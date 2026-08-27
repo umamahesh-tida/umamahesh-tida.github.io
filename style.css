@@ -1,17 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap');
 
 :root {
-  --orange: #F56600;
-  --regalia: #522D80;
-  --diploma: #2E1A47;
-  --deeper-bg: #1A0F2E;
-  --mid-bg: #231440;
-  --white: #FFFFFF;
-  --muted-text: rgba(255, 255, 255, 0.68);
-  --border: rgba(255, 255, 255, 0.10);
-  --stadium-grey: #CBC4BC;
-  --shadow: rgba(0, 0, 0, 0.4);
+  /* Clemson brand */
+  --orange:        #F56600;   /* Clemson Orange */
+  --orange-hover:  #B94700;   /* Campus Brick   */
+  --regalia:       #522D80;   /* Regalia        */
+  --stadium-grey:  #CBC4BC;   /* Stadium        */
+
+  /* Light surfaces: white ground, faint Parchment tint for cards */
+  --deeper-bg: #FFFFFF;
+  --mid-bg:    color-mix(in srgb, #EFDBB2 22%, #FFFFFF);
+  --diploma:   color-mix(in srgb, #EFDBB2 22%, #FFFFFF);  /* card surface */
+
+  /* Text: Diploma is the brand's stand-in for black */
+  --white:      #2E1A47;
+  --text:       #2E1A47;
+  --on-accent:  #FFFFFF;
+  --muted-text: rgba(46, 26, 71, 0.74);
+  --border:     rgba(46, 26, 71, 0.14);
+  --shadow:     rgba(46, 26, 71, 0.10);
+
+  --font-sans:  'Libre Franklin', 'Franklin Gothic', Verdana, sans-serif;
+  --font-serif: 'Source Serif 4', 'Tiempos', Georgia, serif;
 }
+
 
 * {
   margin: 0;
@@ -30,7 +42,7 @@ html {
 
 body {
   font-family: 'Inter', sans-serif;
-  color: var(--white);
+  color: var(--text);
   background-color: var(--deeper-bg);
   line-height: 1.6;
   overflow-x: hidden;
@@ -53,7 +65,7 @@ body {
   gap: 0.5rem;
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .navbar-brand .dot {
@@ -70,7 +82,7 @@ body {
 }
 
 .navbar-links a {
-  color: var(--white);
+  color: var(--on-accent);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
@@ -118,7 +130,7 @@ body {
   position: relative;
   z-index: 10;
   text-align: center;
-  color: var(--white);
+  color: var(--text);
   max-width: 600px;
 }
 
@@ -176,15 +188,15 @@ body {
 }
 
 .btn-gold:hover {
-  background-color: #e55000;
+  background-color: var(--orange-hover);
   box-shadow: 0 8px 24px var(--shadow);
   transform: translateY(-2px);
 }
 
 .btn-ghost {
   background-color: transparent;
-  color: var(--white);
-  border: 2px solid var(--white);
+  color: var(--text);
+  border: 2px solid var(--text);
 }
 
 .btn-ghost:hover {
@@ -254,7 +266,7 @@ body {
 .section-header h2 {
   font-size: 2.5rem;
   margin-bottom: 1rem;
-  color: var(--white);
+  color: var(--text);
 }
 
 .section-header p {
@@ -295,7 +307,7 @@ body {
 .card h3 {
   font-size: 1.25rem;
   margin-bottom: 0.75rem;
-  color: var(--white);
+  color: var(--text);
 }
 
 .card p {
@@ -334,7 +346,7 @@ body {
 
 .news-card h3 {
   font-size: 1.2rem;
-  color: var(--white);
+  color: var(--text);
   padding: 0 1.5rem;
   margin: 0.75rem 0;
 }
@@ -356,7 +368,7 @@ body {
 }
 
 .news-card a:hover {
-  color: #e55000;
+  color: var(--orange-hover);
 }
 
 .cta-band {
@@ -391,7 +403,7 @@ body {
 
 .cta-band h2 {
   font-size: 2rem;
-  color: var(--white);
+  color: var(--on-accent);
   margin-bottom: 1rem;
 }
 
@@ -428,7 +440,7 @@ body {
   position: relative;
   z-index: 10;
   font-size: 2.5rem;
-  color: var(--white);
+  color: var(--text);
   margin-bottom: 1rem;
 }
 
@@ -450,7 +462,7 @@ body {
 
 .pub-section-header h2 {
   font-size: 1.75rem;
-  color: var(--white);
+  color: var(--text);
 }
 
 .pub-count {
@@ -501,7 +513,7 @@ body {
 }
 
 .pub-link:hover {
-  color: #e55000;
+  color: var(--orange-hover);
 }
 .pub-badge {
   display: inline-block;
@@ -547,7 +559,7 @@ body {
 
 .grant-amount {
   background-color: var(--regalia);
-  color: var(--white);
+  color: var(--on-accent);
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
   font-weight: 700;
@@ -567,7 +579,7 @@ body {
 }
 
 .grant-text em {
-  color: var(--white);
+  color: var(--text);
   font-style: normal;
   font-weight: 600;
 }
@@ -603,13 +615,13 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 3rem;
-  color: var(--white);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
 .team-card h4 {
   font-size: 1.15rem;
-  color: var(--white);
+  color: var(--text);
   margin-bottom: 0.25rem;
 }
 
@@ -643,7 +655,7 @@ body {
 .course-code {
   display: inline-block;
   background-color: var(--regalia);
-  color: var(--white);
+  color: var(--on-accent);
   padding: 0.35rem 0.75rem;
   border-radius: 0.35rem;
   font-size: 0.8rem;
@@ -653,7 +665,7 @@ body {
 
 .course-item h3 {
   font-size: 1.1rem;
-  color: var(--white);
+  color: var(--text);
   margin-bottom: 0.5rem;
 }
 
@@ -681,7 +693,7 @@ body {
 
 .contact-info h2 {
   font-size: 1.5rem;
-  color: var(--white);
+  color: var(--text);
   margin-bottom: 0.25rem;
 }
 
@@ -705,7 +717,7 @@ body {
 }
 
 .contact-row a {
-  color: var(--white);
+  color: var(--text);
   text-decoration: none;
   transition: color 0.3s ease;
 }
@@ -723,7 +735,7 @@ body {
 
 .scholar-banner h3 {
   font-size: 1.25rem;
-  color: var(--white);
+  color: var(--on-accent);
   margin-bottom: 0.5rem;
 }
 
@@ -740,7 +752,7 @@ body {
 }
 
 .philosophy-box strong {
-  color: var(--white);
+  color: var(--text);
 }
 
 .divider {
@@ -787,7 +799,7 @@ footer {
 }
 
 .footer-col h4 {
-  color: var(--white);
+  color: var(--text);
   font-size: 0.95rem;
   margin-bottom: 1rem;
   font-weight: 600;
@@ -844,7 +856,7 @@ img.pi-photo {
 .pi-name {
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--white);
+  color: var(--text);
   margin: 0;
 }
 
@@ -863,7 +875,7 @@ img.pi-photo {
 
 .pi-link-btn {
   background-color: var(--regalia);
-  color: var(--white);
+  color: var(--on-accent);
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 0.5rem;
@@ -915,7 +927,7 @@ img.pi-photo {
 }
 
 .pi-contact-item a {
-  color: var(--white);
+  color: var(--text);
   text-decoration: none;
   transition: color 0.3s ease;
   word-break: break-word;
@@ -1106,7 +1118,7 @@ img.pi-photo {
 }
 
 .home-thrust-label {
-  color: var(--white);
+  color: var(--text);
   font-weight: 600;
   margin-bottom: 0.75rem;
 }
@@ -1135,7 +1147,7 @@ img.pi-photo {
 }
 
 .home-research-list li strong {
-  color: var(--white);
+  color: var(--text);
 }
 
 .home-divider {
@@ -1205,7 +1217,7 @@ img.pi-photo {
 }
 
 .sidebar-title {
-  color: var(--white);
+  color: var(--text);
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 1.25rem;
@@ -1257,7 +1269,7 @@ img.pi-photo {
 }
 
 .news-feed-item strong {
-  color: var(--white);
+  color: var(--text);
 }
 
 .news-tag {
@@ -1301,7 +1313,7 @@ img.pi-photo {
 }
 
 .director-name {
-  color: var(--white);
+  color: var(--text);
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.4;
@@ -1332,7 +1344,7 @@ img.pi-photo {
 }
 
 .director-heading {
-  color: var(--white);
+  color: var(--text);
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -1345,7 +1357,7 @@ img.pi-photo {
 }
 
 .director-bio-text strong {
-  color: var(--white);
+  color: var(--text);
 }
 
 .director-links {
@@ -1357,7 +1369,7 @@ img.pi-photo {
 
 .dir-link-btn {
   background-color: var(--regalia);
-  color: var(--white);
+  color: var(--on-accent);
   padding: 0.4rem 0.9rem;
   border-radius: 0.375rem;
   font-size: 0.85rem;
@@ -1413,7 +1425,7 @@ img.pi-photo {
 }
 
 .service-block-title {
-  color: var(--white);
+  color: var(--text);
   font-size: 1.05rem;
   font-weight: 700;
   margin: 0;
@@ -1454,7 +1466,7 @@ img.pi-photo {
 }
 
 .service-venue {
-  color: var(--white);
+  color: var(--text);
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.4;
@@ -1526,8 +1538,67 @@ img.pi-photo {
 ═══════════════════════════════════════════════════════ */
 
 /* Topic list items have a light card background — force dark text so it
-   stays readable against the #f8fafc fallback. */
-.topic-list li { color: #0f172a; }
+   stays readable against the var(--text) fallback. */
+.topic-list li { color: var(--deeper-bg); }
 
 /* Grading cards have a light card background — force dark text. */
-.grading-card { color: #0f172a; }
+.grading-card { color: var(--deeper-bg); }
+
+
+/* ── Brand typography ─────────────────────────────── */
+body { font-family: var(--font-serif); }
+
+.navbar, .navbar-brand, .navbar-links, .btn, .btn-gold, .btn-ghost,
+.news-tag, .pub-count, .grant-amount, .course-code, .dir-link-btn,
+.pi-link-btn, .apply-checklist, .footer-col h4, .footer-brand {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5,
+.section-header h2, .card h3, .news-card h3, .cta-band h2,
+.page-hero h1, .pub-section-header h2, .team-card h4, .course-item h3,
+.contact-info h2, .scholar-banner h3, .sidebar-title, .director-name,
+.director-heading, .service-block-title, .home-section-title,
+.home-thrust-label, .pi-name {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* Fix: the ◆ glyph was rendering on top of the styled orange dot */
+.navbar-brand .dot, .footer-brand .dot {
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+  display: inline-block;
+  flex: none;
+}
+
+/* Show the whole news feed instead of hiding 12 of 15 items */
+.news-feed { max-height: none; overflow-y: visible; }
+
+/* Fix: brand wordmark was underlined and the "2" was not superscripting */
+.navbar-brand, .footer-brand { text-decoration: none; }
+.navbar-brand sup, .footer-brand sup {
+  font-size: 0.55em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.05em;
+}
+
+/* ── Light theme surface corrections ──────────────── */
+.footer { background-color: var(--mid-bg); }
+footer  { background-color: var(--mid-bg); border-top: 1px solid var(--border); }
+.footer-bottom { border-top: 1px solid var(--border); }
+
+.card, .news-card, .pub-item, .grant-item, .team-card, .course-item,
+.contact-card, .philosophy-box, .pi-profile-card, .home-right,
+.director-section {
+  border: 1px solid var(--border);
+}
+
+/* Muted body text sitting on Regalia bands must stay light */
+.cta-band p, .scholar-banner p { color: rgba(255, 255, 255, 0.84); }
+
+.btn-ghost { color: var(--regalia); border-color: var(--regalia); }
+.btn-gold, .pub-count { color: #FFFFFF; }
+.hero-content { color: var(--text); }
