@@ -1573,8 +1573,15 @@ h1, h2, h3, h4, h5,
   flex: none;
 }
 
-/* Show the whole news feed instead of hiding 12 of 15 items */
-.news-feed { max-height: none; overflow-y: visible; }
+/* Scrollable news feed: tall enough to show real content, capped so the
+   sidebar doesn't stretch the page. The 4px orange scrollbar defined above
+   stays visible (a set ::-webkit-scrollbar width defeats macOS overlay
+   scrollbars), so it reads as scrollable. */
+.news-feed {
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 0.6rem;
+}
 
 /* Fix: brand wordmark was underlined and the "2" was not superscripting */
 .navbar-brand, .footer-brand { text-decoration: none; }
