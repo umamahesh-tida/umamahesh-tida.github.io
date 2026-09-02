@@ -1591,13 +1591,27 @@ h1, h2, h3, h4, h5,
   padding-right: 0.6rem;
 }
 
-/* Fix: brand wordmark was underlined and the "2" was not superscripting */
+/* Brand wordmark. The navbar/footer brand is a flex container, so the
+   <sup> became a flex item — laid out beside "ACE" with the container's
+   gap, which is why it never rose above the baseline. Wrapping the text
+   in .brand-text puts it back in inline flow, where vertical-align works. */
 .navbar-brand, .footer-brand { text-decoration: none; }
-.navbar-brand sup, .footer-brand sup {
+
+.brand-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.navbar-brand .brand-text, .footer-brand .brand-text {
+  margin-left: 0.45rem;
+}
+
+.brand-text sup {
   font-size: 0.55em;
-  vertical-align: super;
   line-height: 0;
-  margin-left: 0.05em;
+  vertical-align: super;
+  margin-left: 0.02em;
+  letter-spacing: 0;
 }
 
 /* ── Course pages ─────────────────────────────────── */
