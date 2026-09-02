@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ECE 3270/3271 – Digital Computer Design. Undergraduate course at Clemson University taught by Dr. Umamaheswara Rao Tida." />
+  <title>ECE 3270/3271 – Digital Computer Design | ACE² @ Clemson</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .course-hero { background: var(--dark); color: #fff; padding: 3rem 2rem; }
+    .course-hero .breadcrumb { font-size: 0.85rem; color: rgba(255,255,255,0.72); margin-bottom: 0.75rem; }
+    .course-hero .breadcrumb a { color: var(--orange); text-decoration: none; }
+    .course-hero .course-tag { display: inline-block; background: var(--orange); color: #fff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.25rem 0.7rem; border-radius: 4px; margin-bottom: 0.75rem; }
+    .course-hero h1 { font-size: 2rem; margin: 0.3rem 0 0.5rem; color: #fff; }
+    .course-hero p { color: rgba(255,255,255,0.82); max-width: 640px; }
+    .course-body { max-width: 860px; margin: 0 auto; padding: 3rem 2rem; }
+    .course-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+    .course-meta-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; }
+    .course-meta-card .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem; }
+    .course-meta-card .value { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
+    .course-section { margin-bottom: 2.5rem; }
+    .course-section h2 { font-size: 1.25rem; border-bottom: 2px solid var(--orange); padding-bottom: 0.4rem; margin-bottom: 1rem; color: var(--dark); }
+    .course-section p { color: var(--muted-text); }
+    .course-section p + p { margin-top: 0.85rem; }
+    .module-block { margin-bottom: 1.5rem; }
+    .module-label { display: inline-block; background: var(--dark); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.6rem; }
+    .topic-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .topic-list li { padding: 0.45rem 0.75rem 0.45rem 1.5rem; position: relative; background: var(--card-bg); border-radius: 6px; font-size: 0.9rem; color: var(--text); }
+    .topic-list li::before { content: "◆"; color: var(--orange); position: absolute; left: 0.5rem; font-size: 0.5rem; top: 50%; transform: translateY(-50%); }
+    .textbook-list { list-style: none; padding: 0; }
+    .textbook-list li { padding: 0.5rem 0 0.5rem 1.5rem; position: relative; font-size: 0.9rem; border-bottom: 1px solid var(--border); color: var(--text); }
+    .textbook-list li:last-child { border-bottom: none; }
+    .textbook-list li::before { content: "◆"; color: var(--orange); position: absolute; left: 0; font-size: 0.5rem; top: 50%; transform: translateY(-50%); }
+    .schedule-wrap { overflow-x: auto; }
+    .schedule-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    .schedule-table th { background: var(--dark); color: #fff; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.78rem; letter-spacing: 0.05em; }
+    .schedule-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .schedule-table tr.module-row td { background: var(--orange); color: #fff; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; }
+    .tba { display: inline-block; background: var(--border); color: var(--muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; padding: 0.1rem 0.45rem; border-radius: 3px; text-transform: uppercase; }
+    .lab-note { background: var(--card-bg); border-left: 3px solid var(--orange); border-radius: 0 6px 6px 0; padding: 1rem 1.2rem; font-size: 0.88rem; color: var(--muted-text); }
+    .lab-note a { color: var(--orange); }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--orange); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-top: 1rem; }
+    .back-link:hover { text-decoration: underline; }
+    @media (max-width: 600px) { .topic-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand"><span class="dot">◆</span> ACE<sup>2</sup></a>
+  <ul class="navbar-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="teaching.html" class="active">Teaching</a></li>
+    <li><a href="mentoring.html">Mentoring</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="service.html">Service</a></li>
+  </ul>
+</nav>
+
+<div class="course-hero">
+  <div style="max-width:860px; margin:0 auto;">
+    <div class="breadcrumb"><a href="teaching.html">Teaching</a> / ECE 3270/3271</div>
+    <div class="course-tag">ECE 3270 / 3271</div>
+    <h1>Digital Computer Design</h1>
+    <p>Design of digital systems in Verilog, from combinational building blocks through finite state machines to a working processor datapath, implemented and verified on FPGA hardware.</p>
+  </div>
+</div>
+
+<div class="course-body">
+
+  <div class="course-meta-grid">
+    <div class="course-meta-card"><div class="label">Course Code</div><div class="value">ECE 3270 / 3271</div></div>
+    <div class="course-meta-card"><div class="label">Level</div><div class="value">Undergraduate</div></div>
+    <div class="course-meta-card"><div class="label">Credits</div><div class="value">4 (3 lecture + 1 lab)</div></div>
+    <div class="course-meta-card"><div class="label">Semester</div><div class="value">Fall 2026</div></div>
+    <div class="course-meta-card"><div class="label">Lecture</div><div class="value">Tu Th 12:30 – 1:45 PM</div></div>
+    <div class="course-meta-card"><div class="label">Location</div><div class="value"><span class="tba">TBA</span></div></div>
+    <div class="course-meta-card"><div class="label">Office Hours</div><div class="value"><span class="tba">TBA</span></div></div>
+    <div class="course-meta-card"><div class="label">Instructor</div><div class="value">Dr. Uma Tida</div></div>
+  </div>
+
+  <div class="course-section">
+    <h2>Course Overview</h2>
+    <p>Digital Computer Design covers the design, description, and verification of digital systems using a hardware description language, and their realization on programmable logic. The course moves from combinational modeling and arithmetic circuits through sequential elements, registers, counters and finite state machines, and culminates in the design of a datapath and control unit for a simple processor.</p>
+    <p>The paired lab section (ECE 3271) is a hands-on sequence: every concept introduced in lecture is written in Verilog, simulated against a testbench, synthesized, and run on an FPGA board. Students finish the semester having built and debugged real hardware rather than only having analyzed it on paper.</p>
+  </div>
+
+  <div class="course-section">
+    <h2>Topics Covered</h2>
+    <div class="module-block">
+      <div class="module-label">Module 1 — Combinational Design in Verilog</div>
+      <ul class="topic-list">
+        <li>Verilog modeling concepts and design flow</li>
+        <li>Adders and arithmetic circuits</li>
+        <li>Multi-output and multi-level circuits</li>
+        <li>Tasks, functions, and testbenches</li>
+      </ul>
+    </div>
+    <div class="module-block">
+      <div class="module-label">Module 2 — Sequential Logic and State</div>
+      <ul class="topic-list">
+        <li>Latches and flip-flops</li>
+        <li>Registers, shift registers, and counters</li>
+        <li>Behavioral modeling and timing constraints</li>
+        <li>Counters, timers, and a real-time clock</li>
+        <li>Finite state machines</li>
+        <li>Sequential design using ASM charts</li>
+      </ul>
+    </div>
+    <div class="module-block">
+      <div class="module-label">Module 3 — Processor Datapath and SoC</div>
+      <ul class="topic-list">
+        <li>IP catalog and the architectural wizard</li>
+        <li>Integrated logic analyzer and on-chip debug</li>
+        <li>IP integrator and block design</li>
+        <li>Datapath and control unit design</li>
+        <li>A simple processor</li>
+        <li>Bit-pair recoded multiplier</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="course-section">
+    <h2>Learning Objectives</h2>
+    <p>Students who complete this course will be able to:</p>
+    <ul class="topic-list" style="margin-top:0.75rem;">
+      <li>Model combinational and sequential hardware in Verilog</li>
+      <li>Write testbenches and verify a design by simulation</li>
+      <li>Design finite state machines from a specification</li>
+      <li>Partition a system into datapath and control</li>
+      <li>Apply timing constraints and read synthesis reports</li>
+      <li>Implement and debug a design on an FPGA board</li>
+    </ul>
+  </div>
+
+  <div class="course-section">
+    <h2>Laboratory Sequence (ECE 3271)</h2>
+    <p>The lab meets weekly and follows the lecture. Each lab is written, simulated, synthesized, and demonstrated on hardware.</p>
+    <div class="schedule-wrap">
+      <table class="schedule-table">
+        <thead><tr><th>Week</th><th>Lab</th><th>Deliverable</th></tr></thead>
+        <tbody>
+          <tr class="module-row"><td colspan="3">Module 1 — Combinational Design in Verilog</td></tr>
+          <tr><td>1</td><td>Modeling concepts and toolchain setup</td><td>Simulation waveform</td></tr>
+          <tr><td>2</td><td>Addition: ripple-carry and carry-lookahead</td><td>Synthesis report</td></tr>
+          <tr><td>3</td><td>Multi-output circuits</td><td>Board demo</td></tr>
+          <tr><td>4</td><td>Tasks, functions, and testbenches</td><td>Testbench + coverage</td></tr>
+          <tr class="module-row"><td colspan="3">Module 2 — Sequential Logic and State</td></tr>
+          <tr><td>5</td><td>Latches and flip-flops</td><td>Timing analysis</td></tr>
+          <tr><td>6</td><td>Registers and counters</td><td>Board demo</td></tr>
+          <tr><td>7</td><td>Behavioral modeling and timing constraints</td><td>Constraint file</td></tr>
+          <tr><td>8</td><td>Counters, timers, and real-time clock</td><td>Board demo</td></tr>
+          <tr><td>9</td><td>Finite state machines</td><td>State diagram + RTL</td></tr>
+          <tr><td>10</td><td>Sequential system design using ASM charts</td><td>ASM chart + RTL</td></tr>
+          <tr class="module-row"><td colspan="3">Module 3 — Processor Datapath and SoC</td></tr>
+          <tr><td>11</td><td>Architectural wizard and IP catalog</td><td>Block design</td></tr>
+          <tr><td>12</td><td>Integrated logic analyzer and on-chip debug</td><td>Captured trace</td></tr>
+          <tr><td>13</td><td>Simple processor: datapath and control</td><td>Working processor</td></tr>
+          <tr><td>14</td><td>Bit-pair recoded multiplier</td><td>Final demo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem;"></p>
+    <div class="lab-note">
+      <strong>Lab materials.</strong> The lab exercises follow the open FPGA/SoC/Verilog/HLS lab collection maintained by
+      Prof. Qing (Ken) Yang (University of Rhode Island) and Prof. Tao Wei (Clemson University), available at
+      <a href="https://uri-nextlab.github.io/ParallelProgrammingLabs/" target="_blank" rel="noopener">uri-nextlab.github.io/ParallelProgrammingLabs</a>.
+      That collection draws in turn on AMD/Xilinx university workshops and on course material from UCSD, Clemson, and Georgia Tech.
+    </div>
+  </div>
+
+  <div class="course-section">
+    <h2>Grading Scheme</h2>
+    <p><span class="tba">TBA</span> — weighting for homework, labs, exams, and the final project will be posted with the syllabus.</p>
+  </div>
+
+  <div class="course-section">
+    <h2>Textbooks &amp; References</h2>
+    <ul class="textbook-list">
+      <li><strong>Lab reference:</strong> <a href="https://uri-nextlab.github.io/ParallelProgrammingLabs/docs/Verilog_Labs/" target="_blank" rel="noopener" style="color:var(--orange);">Verilog Labs</a> — URI NextLab / Clemson</li>
+      <li><strong>Tool reference:</strong> AMD/Xilinx Vivado Design Suite user guides</li>
+      <li><strong>Required text:</strong> <span class="tba">TBA</span></li>
+    </ul>
+  </div>
+
+  <a href="teaching.html" class="back-link">← Back to Teaching</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-brand"><span class="dot">◆</span> ACE<sup>2</sup></div><p class="footer-tagline">IC Design Automation &amp; Hardware for Machine Learning at Clemson University.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a></div>
+    <div class="footer-col"><h4>Lab</h4><a href="teaching.html">Teaching</a><a href="mentoring.html">Mentoring</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:umamaheswara.tida@ieee.org">umamaheswara.tida@ieee.org</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ACE² Lab · Clemson University</span></div>
+</footer>
+</body>
+</html>

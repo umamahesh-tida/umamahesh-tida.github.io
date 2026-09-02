@@ -22,6 +22,14 @@
 
   --font-sans:  'Libre Franklin', 'Franklin Gothic', Verdana, sans-serif;
   --font-serif: 'Source Serif 4', 'Tiempos', Georgia, serif;
+
+  /* Aliases the course pages' embedded styles expect. --dark is used both
+     as a dark band behind white text and as a heading color, so it stays
+     true Diploma in the light theme rather than following --diploma. */
+  --diploma-ink: #2E1A47;
+  --dark:        var(--diploma-ink);
+  --muted:       var(--muted-text);
+  --card-bg:     var(--diploma);
 }
 
 
@@ -1591,6 +1599,32 @@ h1, h2, h3, h4, h5,
   line-height: 0;
   margin-left: 0.05em;
 }
+
+/* ── Course pages ─────────────────────────────────── */
+/* Their embedded styles paint backgrounds but rely on inherited text
+   color, which theme rules were overriding — text went near-invisible
+   on the light card fill. Set it explicitly. */
+.topic-list li,
+.textbook-list li,
+.course-meta-card .value,
+.course-section p,
+.grading-row,
+.schedule-table td {
+  color: var(--text);
+}
+
+.course-section p,
+.grading-row span:first-child,
+.textbook-list li { color: var(--muted-text); }
+
+.topic-list li strong, .textbook-list li strong { color: var(--text); }
+
+/* The hero band is Diploma in both themes, so its text stays light */
+.course-hero, .course-hero h1 { color: #FFFFFF; }
+.course-hero p, .course-hero .breadcrumb { color: rgba(255, 255, 255, 0.82); }
+.course-hero .breadcrumb a, .course-hero .course-tag { color: #FFFFFF; }
+.module-label, .schedule-table th { color: #FFFFFF; }
+.schedule-table tr.module-row td { color: #FFFFFF; }
 
 /* ── Light theme surface corrections ──────────────── */
 .footer { background-color: var(--mid-bg); }
