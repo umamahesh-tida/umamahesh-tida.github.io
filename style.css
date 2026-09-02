@@ -1619,8 +1619,27 @@ h1, h2, h3, h4, h5,
 
 .topic-list li strong, .textbook-list li strong { color: var(--text); }
 
+/* Marker for courses no longer offered here */
+.prior-note {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
 /* The hero band is Diploma in both themes, so its text stays light */
 .course-hero, .course-hero h1 { color: #FFFFFF; }
+/* The older pages' own <style> sets .breadcrumb to var(--muted), which is
+   now dark — invisible on the dark hero. Their embedded block loads after
+   this file, so beat it on specificity rather than order. */
+body .course-hero .breadcrumb { color: rgba(255, 255, 255, 0.78); }
 .course-hero p, .course-hero .breadcrumb { color: rgba(255, 255, 255, 0.82); }
 .course-hero .breadcrumb a, .course-hero .course-tag { color: #FFFFFF; }
 .module-label, .schedule-table th { color: #FFFFFF; }
