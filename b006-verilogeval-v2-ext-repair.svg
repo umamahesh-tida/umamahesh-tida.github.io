@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1678" viewBox="0 0 1280 1678" role="img" aria-labelledby="title desc"><title id="title">B006 VerilogEval-v2-EXT — Generate and repair RTL against a design contract</title><desc id="desc">Veri-Sure evaluates 156 original VerilogEval v2 tasks and 53 added tasks using specification-to-RTL prompts. Model prompt, generated design, verification procedure and reported results.</desc>
-<rect x="0" y="0" width="1280" height="1678" fill="#faf9f4" stroke="none" rx="0"/>
-<rect x="0" y="0" width="10" height="1678" fill="#08695f" stroke="none" rx="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1785" viewBox="0 0 1280 1785" role="img" aria-labelledby="title desc"><title id="title">B006 VerilogEval-v2-EXT — Generate and repair RTL against a design contract</title><desc id="desc">Veri-Sure evaluates 156 original VerilogEval v2 tasks and 53 added tasks using specification-to-RTL prompts. Model prompt, generated design, verification procedure and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1785" fill="#faf9f4" stroke="none" rx="0" />
+<rect x="0" y="0" width="10" height="1785" fill="#08695f" stroke="none" rx="0" />
 <text x="46" y="40" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">B006  /  VERILOGEVAL-V2-EXT</text>
 <text x="930" y="40" style="font-family:sans-serif;font-size:16px;font-weight:600" fill="#455f63">BENCHMARKS AND DATASETS</text>
 <text x="45" y="104" style="font-family:Georgia,serif;font-size:51px;font-weight:400" fill="#18373b">Generate and repair RTL against a design contract</text>
-<text x="47" y="145" style="font-family:sans-serif;font-size:22px;font-weight:400" fill="#455f63">Veri-Sure evaluates 156 original VerilogEval v2 tasks and 53 added tasks using specification-to-RTL prompts.</text>
-<rect x="46" y="179" width="558" height="260" fill="#f3f6f1" stroke="#c5d4cd" rx="14"/>
-<rect x="675" y="179" width="559" height="260" fill="#173c41" stroke="none" rx="14"/>
-<path d="M69 199 h16 l7 7 v17 h-23 z M85 199 v8 h7 M75 213 h10" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M710 203 l-8 8 8 8 M721 201 l-5 20 M729 203 l8 8 -8 8" fill="none" stroke="#bce6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="47" y="145" style="font-family:sans-serif;font-size:22px;font-weight:400" fill="#455f63">Veri-Sure turns each task specification into a contract for generating and repairing RTL.</text>
+<rect x="46" y="179" width="558" height="260" fill="#f3f6f1" stroke="#c5d4cd" rx="14" />
+<rect x="675" y="179" width="559" height="260" fill="#173c41" stroke="none" rx="14" />
+<path d="M69 199 h16 l7 7 v17 h-23 z M85 199 v8 h7 M75 213 h10" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M710 203 l-8 8 8 8 M721 201 l-5 20 M729 203 l8 8 -8 8" fill="none" stroke="#bce6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <text x="106" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">INPUT TEMPLATE  /  MODEL PROMPT</text>
 <text x="750" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#bce6d8">OUTPUT TEMPLATE  /  GENERATED CODE</text>
-<path d="M619 309 h40 m-11 -9 11 9 -11 9" fill="none" stroke="#08695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619 309 h40 m-11 -9 11 9 -11 9" fill="none" stroke="#08695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <text x="70" y="263" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Implement module &lt;name&gt;.</text>
 <text x="70" y="294" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Ports: &lt;directions, widths, names&gt;</text>
 <text x="70" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Behavior: &lt;required function&gt;</text>
@@ -21,67 +21,67 @@
 <text x="699" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">endmodule</text>
 <text x="70" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">Include timing and structure when the task specifies them.</text>
 <text x="699" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#cde2db">Return the final RTL module for the task.</text>
-<text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
-<rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<g role="group" aria-label="Dataset size"><rect x="46" y="460" width="1188" height="83" rx="12" fill="#e4f2ea" /><text x="64" y="491" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f" text-anchor="start">DATASET SIZE</text><text x="222" y="492" style="font-family:Arial,sans-serif;font-size:23px;font-weight:700" fill="#18373b" text-anchor="start">156 original tasks + 53 new tasks = 209 RTL tasks</text><text x="64" y="524" style="font-family:Arial,sans-serif;font-size:18px;font-weight:400" fill="#455f63" text-anchor="start">Difficulty groups in the combined suite: 51 easy, 91 medium and 67 hard.</text><a href="https://arxiv.org/pdf/2601.19747v2#page=8" target="_blank"><text x="1216" y="491" style="font-family:Arial,sans-serif;font-size:16px;font-weight:700" fill="#08695f" text-anchor="end">Source ↗</text></a></g><g transform="translate(0 107)"><text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
+<rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="66" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">01</text>
 <text x="66" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Specify and generate</text>
 <text x="66" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Architect converts the prompt to a</text>
 <text x="66" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">contract. Coder drafts the RTL.</text>
-<path d="M426 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="453" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<path d="M426 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="453" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="473" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">02</text>
 <text x="473" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Locate a failure</text>
 <text x="473" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Verifier finds the first mismatch.</text>
 <text x="473" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Trace signals back to relevant RTL.</text>
-<path d="M833 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="860" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<path d="M833 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="860" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="880" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">03</text>
 <text x="880" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Patch and rerun</text>
 <text x="880" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Debugger edits the implicated logic.</text>
 <text x="880" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Recompile and rerun verification.</text>
 <text x="46" y="745" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">What makes a repair actionable?</text>
-<rect x="46" y="775" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="775" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="807" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Design contract</text>
 <text x="338" y="807" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Record the typed interface, behavior, corner cases and any clock, reset or latency rules.</text>
-<rect x="46" y="834" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="834" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="866" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Failure evidence</text>
 <text x="338" y="866" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Give the Debugger the failing signal and cycle, expected and observed values, and a short</text>
 <text x="338" y="892" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">waveform window. Backward dependency tracing narrows the edit to a few RTL blocks.</text>
-<rect x="46" y="919" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="919" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="951" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Targeted edit</text>
 <text x="338" y="951" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Use a formal check where applicable to test the suspected logic against the contract.</text>
 <text x="338" y="977" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Apply the patch and rerun. One scored run permits up to ten repairs.</text>
-<rect x="46" y="1004" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="1004" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="1036" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Benchmark verdict</text>
 <text x="338" y="1036" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">The final RTL must compile and pass the supplied testbench. Functional pass@1 is the</text>
 <text x="338" y="1062" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">fraction of 209 tasks passed in one run each. The model weights stay fixed.</text>
-<rect x="46" y="1099" width="1188" height="222" fill="#faeddf" stroke="none" rx="12"/>
+<rect x="46" y="1099" width="1188" height="222" fill="#faeddf" stroke="none" rx="12" />
 <text x="66" y="1131" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">WORKED CHECK  /  SIGNED MULTIPLIER, TASK 157</text>
 <text x="66" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">FAILING DRAFT</text>
 <text x="66" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">254 + 256 = 510</text>
 <text x="66" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">For 2 × (−1), the sign term is added.</text>
-<path d="M425 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <text x="460" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">PATCH ONE TERM</text>
 <text x="460" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">254 − 256 = −2</text>
 <text x="460" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">Negate the shifted sign-bit contribution.</text>
-<path d="M819 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M819 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <text x="854" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">RECHECK SIGNED MATH</text>
 <text x="854" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">32,640 → 0 errors</text>
 <text x="854" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">Across all 65,536 signed input pairs.</text>
 <text x="66" y="1269" style="font-family:sans-serif;font-size:19px;font-weight:400" fill="#18373b">In our replay the released reference returned −510 for 2 × (−1). Testbench mismatches rose from 65 to 88 out of 121.</text>
 <text x="66" y="1297" style="font-family:sans-serif;font-size:19px;font-weight:400" fill="#18373b">The RTL matches signed arithmetic after the patch. Appendix D.1 reports a testbench pass for the authors’ repair.</text>
 <text x="46" y="1372" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">Reported results</text>
-<rect x="46" y="1397" width="585" height="126" fill="#e4f2ea" stroke="#c5d4cd" rx="14"/>
+<rect x="46" y="1397" width="585" height="126" fill="#e4f2ea" stroke="#c5d4cd" rx="14" />
 <text x="64" y="1426" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">VERI-SURE + GPT-5.2  /  TABLE 1</text>
 <text x="64" y="1470" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">93.30%  ·  195 / 209</text>
 <text x="64" y="1502" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">All 209 compiled. The system passed 57 of 67 hard tasks.</text>
-<rect x="649" y="1397" width="585" height="126" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<rect x="649" y="1397" width="585" height="126" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="667" y="1426" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">GPT-5.2  /  SAME 209 TASKS</text>
 <text x="667" y="1470" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">76.56% → 77.99%</text>
 <text x="667" y="1502" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">Direct prompting → single-agent simulator feedback.</text>
 <text x="47" y="1552" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">MAGE + GPT-5.2 reached 89.95%. Gemini-3-Pro led standalone models at 80.38%. Veri-Sure can use the testbench as optional context.</text>
 <text x="47" y="1576" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">Trace and proof failures guide edits at inference. Table 9 reports API cost of $0.160 per task, or $0.131 with caching.</text>
-<path d="M46 1611 h1188" fill="none" stroke="#c5d4cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 1611 h1188" fill="none" stroke="#c5d4cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <a href="https://arxiv.org/pdf/2601.19747v2#page=8" target="_blank">
 <text x="47" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Paper · results ↗</text>
 </a>
@@ -97,4 +97,4 @@
 <a href="https://github.com/xyjoey/Veri-Sure/blob/6e92285a08f8010bb9461613f1c9752e80f60eb2/benchmarks/verilogeval-v2-ext/dataset_spec-to-rtl/Prob157_parallel_multiplier_8bit_test.sv" target="_blank">
 <text x="972" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Testbench ↗</text>
 </a>
-</svg>
+</g></svg>

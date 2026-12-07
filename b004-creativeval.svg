@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1622" viewBox="0 0 1280 1622" role="img" aria-labelledby="title desc"><title id="title">B004 CreativEval — Measure the variety of working Verilog designs</title><desc id="desc">The prompt depends on the creativity measure. Each response implements the requested circuit. Model prompt, generated design, verification procedure and reported results.</desc>
-<rect x="0" y="0" width="1280" height="1622" fill="#faf9f4" stroke="none" rx="0"/>
-<rect x="0" y="0" width="10" height="1622" fill="#08695f" stroke="none" rx="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1729" viewBox="0 0 1280 1729" role="img" aria-labelledby="title desc"><title id="title">B004 CreativEval — Measure the variety of working Verilog designs</title><desc id="desc">The prompt depends on the creativity measure. Each response implements the requested circuit. Model prompt, generated design, verification procedure and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1729" fill="#faf9f4" stroke="none" rx="0"/>
+<rect x="0" y="0" width="10" height="1729" fill="#08695f" stroke="none" rx="0"/>
 <text x="46" y="40" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">B004  /  CREATIVEVAL</text>
 <text x="930" y="40" style="font-family:sans-serif;font-size:16px;font-weight:600" fill="#455f63">BENCHMARKS AND DATASETS</text>
 <text x="45" y="104" style="font-family:Georgia,serif;font-size:51px;font-weight:400" fill="#18373b">Measure the variety of working Verilog designs</text>
@@ -22,7 +22,12 @@
 <text x="699" y="356" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">endmodule</text>
 <text x="70" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">The ordinary generation prompt supplies the header.</text>
 <text x="699" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#cde2db">One completed implementation per generated response.</text>
-<text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
+<rect x="46" y="460" width="1188" height="91" rx="12" fill="#e4f2ea"/>
+<text x="65" y="487" font-family="Menlo,monospace" font-size="15" font-weight="700" fill="#08695f">DATASET SIZE</text>
+<text x="218" y="490" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#18373b">111 single-module + 9 multi-module = 120 HDLBits prompts</text>
+<text x="65" y="526" font-family="Arial,sans-serif" font-size="18" fill="#455f63">From AutoChip. The nine composition prompts measure elaboration. Functional pass@10 uses all 120 prompts.</text>
+<a href="https://arxiv.org/html/2404.08806v1#S4.SS1" target="_blank"><text x="1211" y="489" text-anchor="end" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#08695f">Experimental setup ↗</text></a>
+<g transform="translate(0 107)"><text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
 <rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
 <text x="66" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">01</text>
 <text x="66" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Sample candidates</text>
@@ -93,4 +98,4 @@
 <a href="https://github.com/matthewdelorenzo/CreativEval/blob/435e0f687581583576f600119a9f8a3a4acea03b/h2vFiles/examples/extract_flexibility.py" target="_blank">
 <text x="932" y="1594" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Flexibility script ↗</text>
 </a>
-</svg>
+</g></svg>

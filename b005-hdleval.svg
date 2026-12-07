@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1678" viewBox="0 0 1280 1678" role="img" aria-labelledby="title desc"><title id="title">B005 HDLEval — Generate in one HDL, then check equivalence</title><desc id="desc">A language-neutral specification can be reused across target HDLs. The reference design supplies the expected behavior. Model prompt, generated design, verification procedure and reported results.</desc>
-<rect x="0" y="0" width="1280" height="1678" fill="#faf9f4" stroke="none" rx="0"/>
-<rect x="0" y="0" width="10" height="1678" fill="#08695f" stroke="none" rx="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1785" viewBox="0 0 1280 1785" role="img" aria-labelledby="title desc"><title id="title">B005 HDLEval — Generate in one HDL, then check equivalence</title><desc id="desc">A language-neutral specification can be reused across target HDLs. The reference design supplies the expected behavior. Model prompt, generated design, verification procedure and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1785" fill="#faf9f4" stroke="none" rx="0"/>
+<rect x="0" y="0" width="10" height="1785" fill="#08695f" stroke="none" rx="0"/>
 <text x="46" y="40" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">B005  /  HDLEVAL</text>
 <text x="930" y="40" style="font-family:sans-serif;font-size:16px;font-weight:600" fill="#455f63">BENCHMARKS AND DATASETS</text>
 <text x="45" y="104" style="font-family:Georgia,serif;font-size:51px;font-weight:400" fill="#18373b">Generate in one HDL, then check equivalence</text>
@@ -22,7 +22,12 @@
 <text x="699" y="356" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">DSLX      fn &lt;name&gt;(…) -&gt; &lt;type&gt; { … }</text>
 <text x="70" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">Choose a target supported for the task.</text>
 <text x="699" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#cde2db">Return one design in the selected language per attempt.</text>
-<text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
+<rect x="46" y="460" width="1188" height="91" rx="12" fill="#e4f2ea"/>
+<text x="65" y="487" font-family="Menlo,monospace" font-size="15" font-weight="700" fill="#08695f">DATASET SIZE</text>
+<text x="218" y="490" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#18373b">138 combinational + 53 pipelined = 191 tests</text>
+<text x="65" y="526" font-family="Arial,sans-serif" font-size="18" fill="#455f63">The original evaluation counts each test once. The later HDLAgent results below use 134 combinational tests.</text>
+<a href="https://masc.soe.ucsc.edu/docs/islad24_hdeval.pdf#page=4" target="_blank"><text x="1211" y="489" text-anchor="end" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#08695f">Original Table III ↗</text></a>
+<g transform="translate(0 107)"><text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
 <rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
 <text x="66" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">01</text>
 <text x="66" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Generate attempts</text>
@@ -95,4 +100,4 @@
 <a href="https://github.com/masc-ucsc/hdeval" target="_blank">
 <text x="966" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Benchmark repository ↗</text>
 </a>
-</svg>
+</g></svg>

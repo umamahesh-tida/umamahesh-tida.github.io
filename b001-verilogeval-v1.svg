@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1212" viewBox="0 0 1200 1212" role="img" aria-labelledby="title desc"><title id="title">VerilogEval v1 in six steps</title><desc id="desc">Follow the arrows from selecting a task to building the prompt, repeatedly sampling a token given the prompt and tokens already written, then sampling twenty whole completions from the same prompt, compiling each one, comparing its simulation with the reference and averaging pass at k. For a task with two passing candidates and eighteen failures, one uniformly drawn candidate passes with probability 10 percent. Of the 15,504 distinct five-candidate groups, 8,568 contain only failures. The other 44.7 percent contain at least one pass. The example reverses an eight-bit vector. Training and reported results are summarized below.</desc><defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path fill="#006f62" d="M0 0 L11 6 L0 12 L3 6Z"/></marker></defs><style>text{font-family:Arial,Helvetica,sans-serif}.m{font-family:Menlo,Consolas,monospace}.s{font-family:Georgia,serif}a:hover text{text-decoration:underline}</style>
-<rect x="0" y="0" width="1200" height="1212" rx="0" fill="#faf9f5" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1306" viewBox="0 0 1200 1306" role="img" aria-labelledby="title desc"><title id="title">VerilogEval v1 in six steps</title><desc id="desc">Follow the arrows from selecting a task to building the prompt, repeatedly sampling a token given the prompt and tokens already written, then sampling twenty whole completions from the same prompt, compiling each one, comparing its simulation with the reference and averaging pass at k. For a task with two passing candidates and eighteen failures, one uniformly drawn candidate passes with probability 10 percent. Of the 15,504 distinct five-candidate groups, 8,568 contain only failures. The other 44.7 percent contain at least one pass. The example reverses an eight-bit vector. Training and reported results are summarized below.</desc><defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path fill="#006f62" d="M0 0 L11 6 L0 12 L3 6Z" /></marker></defs><style>text{font-family:Arial,Helvetica,sans-serif}.m{font-family:Menlo,Consolas,monospace}.s{font-family:Georgia,serif}a:hover text{text-decoration:underline}</style>
+<rect x="0" y="0" width="1200" height="1306" rx="0" fill="#faf9f5" stroke="none" />
 <text x="37" y="38" class="m" font-size="15" fill="#006f62" font-weight="700" text-anchor="start">B001   /   CODE COMPLETION</text>
 <text x="35" y="101" class="s" font-size="58" fill="#172d39" font-weight="700" text-anchor="start">VerilogEval v1</text>
 <text x="485" y="97" class="" font-size="30" fill="#50656b" font-weight="400" text-anchor="start">How a completion earns a pass</text>
@@ -9,78 +9,78 @@
 <a href="https://github.com/NVlabs/verilog-eval/tree/release/1.0.0" xlink:href="https://github.com/NVlabs/verilog-eval/tree/release/1.0.0" target="_blank">
 <text x="1063" y="38" class="" font-size="14" fill="#006f62" font-weight="650" text-anchor="start">v1 release ↗</text>
 </a>
-<rect x="36" y="130" width="350" height="207" rx="12" fill="#fff" stroke="#cbd7d1"/>
-<circle cx="68" cy="160" r="14" fill="#006f62"/>
+<g role="group" aria-label="Dataset size"><rect x="36" y="130" width="1128" height="83" rx="12" fill="#e4f2ea" /><text x="54" y="161" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f" text-anchor="start">DATASET SIZE</text><text x="212" y="162" style="font-family:Arial,sans-serif;font-size:23px;font-weight:700" fill="#18373b" text-anchor="start">156 Human + 143 Machine = 299 prompt entries</text><text x="54" y="194" style="font-family:Arial,sans-serif;font-size:18px;font-weight:400" fill="#455f63" text-anchor="start">The splits share 143 task IDs. Across both files there are 156 distinct task IDs. Score each split separately.</text><a href="https://github.com/NVlabs/verilog-eval/tree/4fa0ac4ed70ff1685114c25cd2e4c17cbba6a0c4/data" target="_blank"><text x="1146" y="161" style="font-family:Arial,sans-serif;font-size:16px;font-weight:700" fill="#08695f" text-anchor="end">Source ↗</text></a></g><g transform="translate(0 94)"><rect x="36" y="130" width="350" height="207" rx="12" fill="#fff" stroke="#cbd7d1" />
+<circle cx="68" cy="160" r="14" fill="#006f62" />
 <text x="68" y="165" class="m" font-size="15" fill="white" font-weight="700" text-anchor="middle">1</text>
 <text x="93" y="168" class="" font-size="24" fill="#172d39" font-weight="700" text-anchor="start">Select a task</text>
-<rect x="425" y="130" width="350" height="207" rx="12" fill="#fff" stroke="#cbd7d1"/>
-<circle cx="457" cy="160" r="14" fill="#006f62"/>
+<rect x="425" y="130" width="350" height="207" rx="12" fill="#fff" stroke="#cbd7d1" />
+<circle cx="457" cy="160" r="14" fill="#006f62" />
 <text x="457" y="165" class="m" font-size="15" fill="white" font-weight="700" text-anchor="middle">2</text>
 <text x="482" y="168" class="" font-size="24" fill="#172d39" font-weight="700" text-anchor="start">Build the prompt</text>
-<rect x="814" y="130" width="350" height="207" rx="12" fill="#fff" stroke="#cbd7d1"/>
-<circle cx="846" cy="160" r="14" fill="#006f62"/>
+<rect x="814" y="130" width="350" height="207" rx="12" fill="#fff" stroke="#cbd7d1" />
+<circle cx="846" cy="160" r="14" fill="#006f62" />
 <text x="846" y="165" class="m" font-size="15" fill="white" font-weight="700" text-anchor="middle">3</text>
 <text x="871" y="168" class="" font-size="24" fill="#172d39" font-weight="700" text-anchor="start">Sample the next token</text>
 <g transform="translate(0,204)">
-<rect x="36" y="378" width="350" height="283" rx="12" fill="#fff" stroke="#cbd7d1"/>
-<circle cx="68" cy="408" r="14" fill="#006f62"/>
+<rect x="36" y="378" width="350" height="283" rx="12" fill="#fff" stroke="#cbd7d1" />
+<circle cx="68" cy="408" r="14" fill="#006f62" />
 <text x="68" y="413" class="m" font-size="15" fill="white" font-weight="700" text-anchor="middle">6</text>
 <text x="93" y="416" class="" font-size="24" fill="#172d39" font-weight="700" text-anchor="start">Score the split</text>
-<rect x="425" y="378" width="350" height="283" rx="12" fill="#fff" stroke="#cbd7d1"/>
-<circle cx="457" cy="408" r="14" fill="#006f62"/>
+<rect x="425" y="378" width="350" height="283" rx="12" fill="#fff" stroke="#cbd7d1" />
+<circle cx="457" cy="408" r="14" fill="#006f62" />
 <text x="457" y="413" class="m" font-size="15" fill="white" font-weight="700" text-anchor="middle">5</text>
 <text x="482" y="416" class="" font-size="24" fill="#172d39" font-weight="700" text-anchor="start">Run the simulation</text>
-<rect x="814" y="378" width="350" height="283" rx="12" fill="#fff" stroke="#cbd7d1"/>
-<circle cx="846" cy="408" r="14" fill="#006f62"/>
+<rect x="814" y="378" width="350" height="283" rx="12" fill="#fff" stroke="#cbd7d1" />
+<circle cx="846" cy="408" r="14" fill="#006f62" />
 <text x="846" y="413" class="m" font-size="15" fill="white" font-weight="700" text-anchor="middle">4</text>
 <text x="871" y="416" class="" font-size="24" fill="#172d39" font-weight="700" text-anchor="start">Compile each candidate</text>
 </g>
-<path d="M388 232h32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M777 232h32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M 989 338 v18" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M388 232h32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M777 232h32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 989 338 v18" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
 <g transform="translate(0,204)">
-<path d="M812 480h-32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M423 480h-32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M812 480h-32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M423 480h-32" stroke="#006f62" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
 </g>
-<path d="M64 202h24l9 9v35h-33z M88 202v10h9 M71 222h17 M71 230h14" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M119 202h24l9 9v35h-33z M143 202v10h9 M126 222h17 M126 230h14" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 83 252 v8 h56 v-8 M110 260 v8" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 202h24l9 9v35h-33z M88 202v10h9 M71 222h17 M71 230h14" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M119 202h24l9 9v35h-33z M143 202v10h9 M126 222h17 M126 230h14" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M 83 252 v8 h56 v-8 M110 260 v8" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <text x="170" y="217" class="" font-size="19" fill="#172d39" font-weight="650" text-anchor="start">Human · 156 tasks</text>
 <text x="170" y="246" class="" font-size="19" fill="#172d39" font-weight="650" text-anchor="start">Machine · 143 tasks</text>
 <text x="58" y="288" class="" font-size="17" fill="#50656b" font-weight="400" text-anchor="start">Join description + header by task ID.</text>
 <text x="58" y="318" class="m" font-size="16" fill="#006f62" font-weight="650" text-anchor="start">Example ID: vectorr</text>
-<rect x="448" y="199" width="305" height="43" rx="9" fill="#e2f2e9" stroke="none"/>
-<path d="M459 239v12l16 -12" fill="#e2f2e9"/>
+<rect x="448" y="199" width="305" height="43" rx="9" fill="#e2f2e9" stroke="none" />
+<path d="M459 239v12l16 -12" fill="#e2f2e9" />
 <text x="463" y="225" class="" font-size="18" fill="#006f62" font-weight="600" text-anchor="start">Reverse the order of eight bits.</text>
 <text x="447" y="266" class="m" font-size="16" fill="#172d39" font-weight="500" text-anchor="start">module top_module (</text>
 <text x="458" y="287" class="m" font-size="14" fill="#172d39" font-weight="500" text-anchor="start">input [7:0] in, output [7:0] out</text>
 <text x="447" y="309" class="m" font-size="16" fill="#172d39" font-weight="500" text-anchor="start">);</text>
 <text x="836" y="202" class="" font-size="16" fill="#50656b" font-weight="400">Read the prompt + tokens written so far.</text>
-<rect x="836" y="218" width="68" height="37" rx="7" fill="#122e39" stroke="none"/>
+<rect x="836" y="218" width="68" height="37" rx="7" fill="#122e39" stroke="none" />
 <text x="850" y="243" class="m" font-size="19" fill="#ffffff" font-weight="700">LLM</text>
-<path d="M912 237h29" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="950" y="218" width="187" height="37" rx="7" fill="#e2f2e9" stroke="none"/>
+<path d="M912 237h29" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="950" y="218" width="187" height="37" rx="7" fill="#e2f2e9" stroke="none" />
 <text x="963" y="242" class="" font-size="18" fill="#006f62" font-weight="650">Sample one token</text>
-<path d="M1041 257v13H869v-13" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1041 257v13H869v-13" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
 <text x="836" y="296" class="" font-size="16" fill="#172d39" font-weight="600">Append it. Repeat until the design ends.</text>
 <text x="836" y="321" class="" font-size="15" fill="#006f62" font-weight="650">Temperature 0.8   ·   top-p 0.95</text>
-<rect x="36" y="362" width="1128" height="193" rx="12" fill="#ffffff" stroke="#9fbfb4"/>
-<path d="M727 379v158" stroke="#cbd7d1"/>
+<rect x="36" y="362" width="1128" height="193" rx="12" fill="#ffffff" stroke="#9fbfb4" />
+<path d="M727 379v158" stroke="#cbd7d1" />
 <text x="58" y="391" class="m" font-size="15" fill="#006f62" font-weight="700">STEP 3   /   ONE INFERENCE RUN</text>
 <text x="58" y="420" class="" font-size="23" fill="#172d39" font-weight="700">Watch the module body grow</text>
 <text x="58" y="448" class="" font-size="16" fill="#50656b" font-weight="400">Example odds: 70%, 25%, 5% → top-p keeps the first two and samples one.</text>
-<rect x="58" y="461" width="62" height="32" rx="7" fill="#e2f2e9" stroke="none"/>
+<rect x="58" y="461" width="62" height="32" rx="7" fill="#e2f2e9" stroke="none" />
 <text x="67" y="483" class="m" font-size="17" fill="#006f62" font-weight="700">for</text>
-<path d="M124 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="145" y="461" width="54" height="32" rx="7" fill="#e2f2e9" stroke="none"/>
+<path d="M124 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="145" y="461" width="54" height="32" rx="7" fill="#e2f2e9" stroke="none" />
 <text x="154" y="483" class="m" font-size="17" fill="#006f62" font-weight="700"> (</text>
-<path d="M203 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="224" y="461" width="93" height="32" rx="7" fill="#e2f2e9" stroke="none"/>
+<path d="M203 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="224" y="461" width="93" height="32" rx="7" fill="#e2f2e9" stroke="none" />
 <text x="233" y="483" class="m" font-size="17" fill="#006f62" font-weight="700">genvar</text>
-<path d="M321 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="342" y="461" width="53" height="32" rx="7" fill="#e2f2e9" stroke="none"/>
+<path d="M321 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="342" y="461" width="53" height="32" rx="7" fill="#e2f2e9" stroke="none" />
 <text x="351" y="483" class="m" font-size="17" fill="#006f62" font-weight="700"> i</text>
-<path d="M399 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M399 477h16" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
 <text x="422" y="483" class="" font-size="21" fill="#50656b" font-weight="700">…</text>
 <text x="58" y="519" class="m" font-size="16" fill="#172d39" font-weight="550">for (genvar i=0; i&lt;8; i++) assign out[i] = in[7-i];</text>
 <text x="58" y="540" class="m" font-size="16" fill="#172d39" font-weight="550">endmodule</text>
@@ -90,13 +90,13 @@
 <text x="748" y="476" class="" font-size="17" fill="#172d39" font-weight="400">Compile and simulate all 20. Count the passes</text>
 <text x="748" y="499" class="" font-size="17" fill="#172d39" font-weight="400">to estimate pass@1, pass@5 and pass@10.</text>
 <text x="748" y="532" class="" font-size="16" fill="#006f62" font-weight="650">One sampled completion yields one design.</text>
-<path d="M989 557v22" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M989 557v22" stroke="#006f62" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)" />
 <g transform="translate(0,204)">
 <g transform="translate(0,28)">
-<rect x="836" y="441" width="306" height="76" rx="8" fill="#122e39" stroke="none"/>
-<circle cx="850" cy="453" r="2.7" fill="#f1b894"/>
-<circle cx="860" cy="453" r="2.7" fill="#d9c879"/>
-<circle cx="870" cy="453" r="2.7" fill="#91d5b5"/>
+<rect x="836" y="441" width="306" height="76" rx="8" fill="#122e39" stroke="none" />
+<circle cx="850" cy="453" r="2.7" fill="#f1b894" />
+<circle cx="860" cy="453" r="2.7" fill="#d9c879" />
+<circle cx="870" cy="453" r="2.7" fill="#91d5b5" />
 <text x="849" y="482" class="m" font-size="21" fill="#c8f1df" font-weight="700" text-anchor="start">› iverilog</text>
 <text x="849" y="505" class="m" font-size="16" fill="#ecf7f0" font-weight="400" text-anchor="start">header + body + testbench</text>
 <text x="836" y="549" class="" font-size="17" fill="#50656b" font-weight="400" text-anchor="start">Compile error → failed candidate</text>
@@ -107,8 +107,8 @@
 <text x="552" y="482" class="m" font-size="18" fill="#172d39" font-weight="600" text-anchor="start">01001011</text>
 <text x="448" y="508" class="" font-size="15" fill="#50656b" font-weight="650" text-anchor="start">Reference</text>
 <text x="552" y="508" class="m" font-size="18" fill="#172d39" font-weight="600" text-anchor="start">01001011</text>
-<path d="M653 473h9v31h-9" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M679 490l4 4 9 -11" fill="none" stroke="#006f62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M653 473h9v31h-9" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M679 490l4 4 9 -11" fill="none" stroke="#006f62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
 <text x="448" y="542" class="" font-size="16" fill="#172d39" font-weight="400" text-anchor="start">Reverse bits</text>
 <text x="578" y="542" class="" font-size="15" fill="#172d39" font-weight="400" text-anchor="start">0/218 mismatches</text>
 <text x="716" y="542" class="m" font-size="15" fill="#006f62" font-weight="700" text-anchor="start">PASS</text>
@@ -117,43 +117,43 @@
 <text x="716" y="568" class="m" font-size="15" fill="#9e482f" font-weight="700" text-anchor="start">FAIL</text>
 </g>
 <text x="58" y="448" class="" font-size="18" fill="#172d39" font-weight="650" text-anchor="start">One task  ·  2 pass, 18 fail</text>
-<circle cx="65.0" cy="468" r="5.6" fill="#006f62"/>
-<circle cx="80.1" cy="468" r="5.6" fill="#006f62"/>
-<circle cx="95.2" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="110.3" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="125.4" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="140.5" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="155.6" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="170.7" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="185.8" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="200.9" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="216.0" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="231.1" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="246.2" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="261.29999999999995" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="276.4" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="291.5" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="306.6" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="321.7" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="336.8" cy="468" r="5.6" fill="#cad4d2"/>
-<circle cx="351.9" cy="468" r="5.6" fill="#cad4d2"/>
+<circle cx="65.0" cy="468" r="5.6" fill="#006f62" />
+<circle cx="80.1" cy="468" r="5.6" fill="#006f62" />
+<circle cx="95.2" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="110.3" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="125.4" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="140.5" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="155.6" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="170.7" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="185.8" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="200.9" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="216.0" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="231.1" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="246.2" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="261.29999999999995" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="276.4" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="291.5" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="306.6" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="321.7" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="336.8" cy="468" r="5.6" fill="#cad4d2" />
+<circle cx="351.9" cy="468" r="5.6" fill="#cad4d2" />
 <text x="58" y="502" class="m" font-size="18" fill="#006f62" font-weight="700" text-anchor="start">pass@1</text>
 <text x="140" y="502" class="" font-size="17" fill="#172d39" font-weight="400" text-anchor="start">Draw 1</text>
 <text x="362" y="502" class="" font-size="18" fill="#172d39" font-weight="700" text-anchor="end">2 / 20 = 10%</text>
-<path d="M58 516h304" fill="none" stroke="#d9e2de" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 516h304" fill="none" stroke="#d9e2de" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <text x="58" y="543" class="m" font-size="18" fill="#006f62" font-weight="700" text-anchor="start">pass@5</text>
 <text x="140" y="543" class="" font-size="16" fill="#172d39" font-weight="400" text-anchor="start">Draw 5 without replacement</text>
 <text x="58" y="566" class="" font-size="14" fill="#50656b" font-weight="400" text-anchor="start">8,568 of 15,504 groups contain only failures.</text>
-<rect x="58" y="577" width="304" height="30" rx="4" fill="#dce4e1" stroke="none"/>
-<rect x="58" y="577" width="136" height="30" rx="4" fill="#006f62" stroke="none"/>
+<rect x="58" y="577" width="304" height="30" rx="4" fill="#dce4e1" stroke="none" />
+<rect x="58" y="577" width="136" height="30" rx="4" fill="#006f62" stroke="none" />
 <text x="126" y="598" class="" font-size="18" fill="white" font-weight="700" text-anchor="middle">44.7%</text>
 <text x="278" y="598" class="" font-size="18" fill="#172d39" font-weight="700" text-anchor="middle">55.3%</text>
 <text x="126" y="625" class="" font-size="15" fill="#006f62" font-weight="650" text-anchor="middle">At least 1 passes</text>
 <text x="278" y="625" class="" font-size="15" fill="#50656b" font-weight="650" text-anchor="middle">All 5 fail</text>
 <text x="58" y="649" class="" font-size="15" fill="#50656b" font-weight="400" text-anchor="start">Average per-task scores within each split.</text>
 <g transform="translate(0,76)">
-<rect x="36" y="608" width="1128" height="85" rx="10" fill="#eae5ef" stroke="none"/>
-<path d="M59 637l14 13 12 -3 17 13 M55 633v33h51" fill="none" stroke="#5a426e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="608" width="1128" height="85" rx="10" fill="#eae5ef" stroke="none" />
+<path d="M59 637l14 13 12 -3 17 13 M55 633v33h51" fill="none" stroke="#5a426e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
 <text x="122" y="644" class="" font-size="21" fill="#523966" font-weight="700" text-anchor="start">Optional training</text>
 <text x="122" y="671" class="" font-size="15" fill="#665a6d" font-weight="400" text-anchor="start">Before step 3</text>
 <text x="351" y="643" class="" font-size="18" fill="#172d39" font-weight="650" text-anchor="start">CodeGen-16B · 8,502 pairs</text>
@@ -161,9 +161,9 @@
 <text x="705" y="643" class="" font-size="18" fill="#523966" font-weight="650" text-anchor="start">Example cost: mean −ln P(target token)</text>
 <text x="705" y="669" class="" font-size="16" fill="#50656b" font-weight="400" text-anchor="start">Higher probability for the correct token → lower loss.</text>
 <text x="36" y="744" class="s" font-size="33" fill="#172d39" font-weight="700" text-anchor="start">Reported v1 results</text>
-<path d="M36 761h1128" fill="none" stroke="#cbd7d1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M405 779v125" fill="none" stroke="#cbd7d1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M794 779v125" fill="none" stroke="#cbd7d1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 761h1128" fill="none" stroke="#cbd7d1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M405 779v125" fill="none" stroke="#cbd7d1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M794 779v125" fill="none" stroke="#cbd7d1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <text x="36" y="793" class="m" font-size="14" fill="#006f62" font-weight="700" text-anchor="start">HUMAN  /  CHIPAGENTS</text>
 <text x="425" y="793" class="m" font-size="14" fill="#006f62" font-weight="700" text-anchor="start">MACHINE  /  HE ET AL.</text>
 <text x="814" y="793" class="m" font-size="14" fill="#006f62" font-weight="700" text-anchor="start">BOTH SPLITS  /  VERIAGENT</text>
@@ -188,4 +188,4 @@
 <a href="https://arxiv.org/html/2603.17613#S3.T1" xlink:href="https://arxiv.org/html/2603.17613#S3.T1" target="_blank">
 <text x="814" y="919" class="" font-size="14" fill="#006f62" font-weight="650" text-anchor="start">VeriAgent, Table 1 ↗</text>
 </a>
-</g></g></svg>
+</g></g></g></svg>

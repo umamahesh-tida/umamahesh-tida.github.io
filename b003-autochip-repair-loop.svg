@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1570" viewBox="0 0 1280 1570" role="img" aria-labelledby="title desc"><title id="title">B003 AutoChip — Repair Verilog with compiler and simulator feedback</title><desc id="desc">Each task supplies a design description and module interface. AutoChip generates and revises the module. Model prompt, generated design, verification procedure and reported results.</desc>
-<rect x="0" y="0" width="1280" height="1570" fill="#faf9f4" stroke="none" rx="0"/>
-<rect x="0" y="0" width="10" height="1570" fill="#08695f" stroke="none" rx="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1677" viewBox="0 0 1280 1677" role="img" aria-labelledby="title desc"><title id="title">B003 AutoChip — Repair Verilog with compiler and simulator feedback</title><desc id="desc">Each task supplies a design description and module interface. AutoChip generates and revises the module. Model prompt, generated design, verification procedure and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1677" fill="#faf9f4" stroke="none" rx="0" />
+<rect x="0" y="0" width="10" height="1677" fill="#08695f" stroke="none" rx="0" />
 <text x="46" y="40" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">B003  /  AUTOCHIP</text>
 <text x="930" y="40" style="font-family:sans-serif;font-size:16px;font-weight:600" fill="#455f63">BENCHMARKS AND DATASETS</text>
 <text x="45" y="104" style="font-family:Georgia,serif;font-size:51px;font-weight:400" fill="#18373b">Repair Verilog with compiler and simulator feedback</text>
 <text x="47" y="145" style="font-family:sans-serif;font-size:22px;font-weight:400" fill="#455f63">Each task supplies a design description and module interface. AutoChip generates and revises the module.</text>
-<rect x="46" y="179" width="558" height="260" fill="#f3f6f1" stroke="#c5d4cd" rx="14"/>
-<rect x="675" y="179" width="559" height="260" fill="#173c41" stroke="none" rx="14"/>
-<path d="M69 199 h16 l7 7 v17 h-23 z M85 199 v8 h7 M75 213 h10" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M710 203 l-8 8 8 8 M721 201 l-5 20 M729 203 l8 8 -8 8" fill="none" stroke="#bce6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="46" y="179" width="558" height="260" fill="#f3f6f1" stroke="#c5d4cd" rx="14" />
+<rect x="675" y="179" width="559" height="260" fill="#173c41" stroke="none" rx="14" />
+<path d="M69 199 h16 l7 7 v17 h-23 z M85 199 v8 h7 M75 213 h10" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M710 203 l-8 8 8 8 M721 201 l-5 20 M729 203 l8 8 -8 8" fill="none" stroke="#bce6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <text x="106" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">INPUT TEMPLATE  /  MODEL PROMPT</text>
 <text x="750" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#bce6d8">OUTPUT TEMPLATE  /  GENERATED CODE</text>
-<path d="M619 309 h40 m-11 -9 11 9 -11 9" fill="none" stroke="#08695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619 309 h40 m-11 -9 11 9 -11 9" fill="none" stroke="#08695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <text x="70" y="263" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Implement &lt;required behavior&gt;.</text>
 <text x="70" y="294" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Use this module declaration:</text>
 <text x="70" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">module &lt;name&gt;(&lt;declared ports&gt;);</text>
@@ -20,63 +20,63 @@
 <text x="699" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">endmodule</text>
 <text x="70" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">The accompanying testbench runs in the evaluator.</text>
 <text x="699" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#cde2db">Each draft implements the same interface.</text>
-<text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
-<rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<g role="group" aria-label="Dataset size"><rect x="46" y="460" width="1188" height="83" rx="12" fill="#e4f2ea" /><text x="64" y="491" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f" text-anchor="start">DATASET SIZE</text><text x="222" y="492" style="font-family:Arial,sans-serif;font-size:23px;font-weight:700" fill="#18373b" text-anchor="start">120 HDLBits design prompts and their testbenches</text><text x="64" y="524" style="font-family:Arial,sans-serif;font-size:18px;font-weight:400" fill="#455f63" text-anchor="start">This is the original AutoChip evaluation. The follow-up uses VerilogEval’s 156 Human and 143 Machine prompts.</text><a href="https://arxiv.org/pdf/2311.04887#page=3" target="_blank"><text x="1216" y="491" style="font-family:Arial,sans-serif;font-size:16px;font-weight:700" fill="#08695f" text-anchor="end">Source ↗</text></a></g><g transform="translate(0 107)"><text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
+<rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="66" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">01</text>
 <text x="66" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Generate drafts</text>
 <text x="66" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Send system instructions and the</text>
 <text x="66" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">design prompt to the model.</text>
-<path d="M426 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="453" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<path d="M426 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="453" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="473" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">02</text>
 <text x="473" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Compile and simulate</text>
 <text x="473" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Compile each draft. If it builds,</text>
 <text x="473" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">run the supplied testbench.</text>
-<path d="M833 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="860" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<path d="M833 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="860" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="880" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">03</text>
 <text x="880" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Select and repair</text>
 <text x="880" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Keep the highest-ranked draft.</text>
 <text x="880" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">On failure, prompt for a revision.</text>
 <text x="46" y="745" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">What goes into the next prompt?</text>
-<rect x="46" y="775" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="775" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="807" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Original request</text>
 <text x="338" y="807" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Keep the task description and module declaration in the conversation.</text>
-<rect x="46" y="834" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="834" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="866" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Selected design</text>
 <text x="338" y="866" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Include the Verilog from the highest-ranked candidate.</text>
-<rect x="46" y="893" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="893" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="925" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Tool feedback</text>
 <text x="338" y="925" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Include compiler diagnostics or the simulator’s failing signal, time and mismatch count,</text>
 <text x="338" y="951" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">when the testbench reports them. Ask for corrected Verilog and rerun the evaluator.</text>
-<rect x="46" y="978" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<rect x="46" y="978" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8" />
 <text x="66" y="1010" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Stopping rule</text>
 <text x="338" y="1010" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Return a passing module when one clears all checks. At the limit, return the best draft.</text>
-<rect x="46" y="1047" width="1188" height="166" fill="#faeddf" stroke="none" rx="12"/>
+<rect x="46" y="1047" width="1188" height="166" fill="#faeddf" stroke="none" rx="12" />
 <text x="66" y="1079" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">WORKED CHECK  /  TWO MUX DRAFTS</text>
 <text x="66" y="1118" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">RANK TWO DRAFTS</text>
 <text x="66" y="1153" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">58/122  vs  86/122</text>
 <text x="66" y="1183" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">Draft B passes more checks.</text>
-<path d="M425 1140 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 1140 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <text x="460" y="1118" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">FEED BACK THE FAILURE</text>
 <text x="460" y="1153" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">36 mismatches</text>
 <text x="460" y="1183" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">First mismatch at 60 ps. B always outputs a.</text>
-<path d="M819 1140 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M819 1140 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <text x="854" y="1118" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">RERUN THE EDIT</text>
 <text x="854" y="1153" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">122/122 pass</text>
 <text x="854" y="1183" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">Replace a with sel ? b : a.</text>
 <text x="46" y="1264" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">Reported results</text>
-<rect x="46" y="1289" width="585" height="126" fill="#e4f2ea" stroke="#c5d4cd" rx="14"/>
+<rect x="46" y="1289" width="585" height="126" fill="#e4f2ea" stroke="#c5d4cd" rx="14" />
 <text x="64" y="1318" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">ORIGINAL 120-TASK STUDY</text>
 <text x="64" y="1362" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">87.15% pass@1</text>
 <text x="64" y="1394" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">GPT-3.5 Turbo generates drafts and GPT-4 repairs them.</text>
-<rect x="649" y="1289" width="585" height="126" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<rect x="649" y="1289" width="585" height="126" fill="#fffefa" stroke="#c5d4cd" rx="14" />
 <text x="667" y="1318" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">VERILOGEVAL FOLLOW-UP</text>
 <text x="667" y="1362" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">87.4% Machine · 84.0% Human</text>
 <text x="667" y="1394" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">GPT-4o with five drafts per round and up to ten repairs.</text>
 <text x="47" y="1444" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">The fraction of checks passed ranks simulated drafts during inference. Model weights stay fixed.</text>
 <text x="47" y="1468" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">The original study also reports 89.19%. Table 4 labels it pass@5, while the conclusion calls it pass@10.</text>
-<path d="M46 1503 h1188" fill="none" stroke="#c5d4cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 1503 h1188" fill="none" stroke="#c5d4cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <a href="https://arxiv.org/pdf/2311.04887#page=5" target="_blank">
 <text x="47" y="1542" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Original paper · Table 4 ↗</text>
 </a>
@@ -89,4 +89,4 @@
 <a href="https://github.com/shailja-thakur/AutoChip/tree/3abe0b606d8819dfe548661b0245b55a1ebab40b/verilogeval_prompts_tbs/ve_testbenches_human/mux2to1" target="_blank">
 <text x="968" y="1542" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Released mux test ↗</text>
 </a>
-</svg>
+</g></svg>
