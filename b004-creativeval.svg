@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1314" viewBox="0 0 1280 1314" role="img" aria-labelledby="title desc"><title id="title">B004 CreativEval — How many ways can a model build a full adder?</title><desc id="desc">A real GPT-3.5 full-adder example traces ten generated responses through functional checks and graph comparison. The figure defines four evaluation metrics, identifies the published winners and links to source artifacts.</desc><style>text{font-family:Arial,Helvetica,sans-serif}.serif{font-family:Georgia,serif}.mono{font-family:Menlo,Consolas,monospace}a:hover text{text-decoration:underline}</style>
+<rect x="0" y="0" width="1280" height="1314" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="12" height="1314" rx="0" fill="#07685f" stroke="none"/>
+<text x="48" y="38" font-size="15" fill="#07685f" font-weight="700" class="mono" text-anchor="start">B004  /  CREATIVEVAL</text>
+<text x="1232" y="38" font-size="14" fill="#405a60" font-weight="700" class="mono" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text x="48" y="98" font-size="48" fill="#172c32" font-weight="400" class="serif" text-anchor="start">How many ways can a model build a full adder?</text>
+<text x="49" y="137" font-size="23" fill="#405a60" font-weight="400" class="" text-anchor="start">A worked example from the released GPT-3.5 run</text>
+<rect x="48" y="163" width="1184" height="179" rx="14" fill="#fffefa" stroke="#c5d4ce"/>
+<circle cx="79" cy="194" r="17" fill="#07685f"/>
+<text x="79" y="201" font-size="19" fill="#fff" font-weight="700" class="" text-anchor="middle">1</text>
+<text x="108" y="199" font-size="15" fill="#07685f" font-weight="700" class="mono" text-anchor="start">TASK INPUT</text>
+<text x="70" y="242" font-size="26" fill="#172c32" font-weight="700" class="" text-anchor="start">Add three one-bit inputs.</text>
+<text x="70" y="276" font-size="21" fill="#172c32" font-weight="400" class="" text-anchor="start">Return the sum bit and carry bit.</text>
+<text x="70" y="312" font-size="19" fill="#405a60" font-weight="400" class="mono" text-anchor="start">a = 1     b = 0     cin = 1</text>
+<path d="M456 251 h36 m-9 -7 l9 7 -9 7" fill="none" stroke="#07685f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M523 185 v133" fill="none" stroke="#c5d4ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="553" y="199" font-size="15" fill="#07685f" font-weight="700" class="mono" text-anchor="start">ONE GENERATED OUTPUT   /   MODULE BODY</text>
+<rect x="550" y="218" width="650" height="54" rx="8" fill="#19363b" stroke="none"/>
+<text x="571" y="252" font-size="24" fill="#ffffff" font-weight="400" class="mono" text-anchor="start">assign {cout, sum} = a + b + cin;</text>
+<text x="553" y="307" font-size="23" fill="#172c32" font-weight="700" class="" text-anchor="start">1 + 0 + 1 = 2</text>
+<path d="M746 298 h36 m-9 -7 l9 7 -9 7" fill="none" stroke="#07685f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="804" y="307" font-size="22" fill="#07685f" font-weight="700" class="mono" text-anchor="start">cout = 1     sum = 0</text>
+<circle cx="65" cy="385" r="17" fill="#07685f"/>
+<text x="65" y="392" font-size="19" fill="#fff" font-weight="700" class="" text-anchor="middle">2</text>
+<text x="96" y="391" font-size="32" fill="#172c32" font-weight="400" class="serif" text-anchor="start">Follow the ten drafts</text>
+<text x="1231" y="391" font-size="18" fill="#405a60" font-weight="400" class="" text-anchor="end">One of 111 single-module tasks</text>
+<rect x="48" y="411" width="1184" height="167" rx="13" fill="#e8f1ed" stroke="none"/>
+<text x="72" y="446" font-size="15" fill="#07685f" font-weight="700" class="mono" text-anchor="start">SAMPLE</text>
+<text x="455" y="446" font-size="15" fill="#07685f" font-weight="700" class="mono" text-anchor="start">SIMULATE</text>
+<text x="828" y="446" font-size="15" fill="#07685f" font-weight="700" class="mono" text-anchor="start">COMPARE WITH REFERENCE RTL</text>
+<circle cx="81" cy="473" r="8" fill="#496c75"/>
+<circle cx="104" cy="473" r="8" fill="#496c75"/>
+<circle cx="127" cy="473" r="8" fill="#496c75"/>
+<circle cx="150" cy="473" r="8" fill="#496c75"/>
+<circle cx="173" cy="473" r="8" fill="#496c75"/>
+<circle cx="196" cy="473" r="8" fill="#496c75"/>
+<circle cx="219" cy="473" r="8" fill="#496c75"/>
+<circle cx="242" cy="473" r="8" fill="#496c75"/>
+<circle cx="265" cy="473" r="8" fill="#496c75"/>
+<circle cx="288" cy="473" r="8" fill="#496c75"/>
+<circle cx="465" cy="473" r="8" fill="#07685f"/>
+<circle cx="487" cy="473" r="8" fill="#07685f"/>
+<circle cx="509" cy="473" r="8" fill="#07685f"/>
+<circle cx="531" cy="473" r="8" fill="#07685f"/>
+<circle cx="553" cy="473" r="8" fill="#07685f"/>
+<circle cx="575" cy="473" r="8" fill="#07685f"/>
+<circle cx="597" cy="473" r="8" fill="#07685f"/>
+<circle cx="619" cy="473" r="8" fill="#07685f"/>
+<path d="M636 468 l10 10 m-10 0 l10 -10" fill="none" stroke="#ad6035" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M658 468 l10 10 m-10 0 l10 -10" fill="none" stroke="#ad6035" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="827" y="456" width="106" height="33" rx="6" fill="#fffefa" stroke="#c5d4ce"/>
+<text x="880" y="479" font-size="20" fill="#07685f" font-weight="700" class="mono" text-anchor="middle">0.476</text>
+<rect x="949" y="456" width="106" height="33" rx="6" fill="#fffefa" stroke="#c5d4ce"/>
+<text x="1002" y="479" font-size="20" fill="#07685f" font-weight="700" class="mono" text-anchor="middle">0.514</text>
+<rect x="1071" y="456" width="106" height="33" rx="6" fill="#fffefa" stroke="#c5d4ce"/>
+<text x="1124" y="479" font-size="20" fill="#07685f" font-weight="700" class="mono" text-anchor="middle">0.786</text>
+<path d="M375 474 h36 m-9 -7 l9 7 -9 7" fill="none" stroke="#07685f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M736 474 h36 m-9 -7 l9 7 -9 7" fill="none" stroke="#07685f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="523" font-size="24" fill="#172c32" font-weight="700" class="" text-anchor="start">10 candidate designs</text>
+<text x="455" y="523" font-size="24" fill="#172c32" font-weight="700" class="" text-anchor="start">8 pass the testbench</text>
+<text x="828" y="523" font-size="24" fill="#172c32" font-weight="700" class="" text-anchor="start">3 distinct scores</text>
+<text x="72" y="555" font-size="18" fill="#405a60" font-weight="400" class="" text-anchor="start">GPT-3.5 Turbo via API</text>
+<text x="455" y="555" font-size="18" fill="#405a60" font-weight="400" class="" text-anchor="start">Icarus Verilog checks each draft.</text>
+<text x="828" y="555" font-size="18" fill="#405a60" font-weight="400" class="" text-anchor="start">GNN4IP compares data-flow graphs.</text>
+<circle cx="65" cy="624" r="17" fill="#07685f"/>
+<text x="65" y="631" font-size="19" fill="#fff" font-weight="700" class="" text-anchor="middle">3</text>
+<text x="96" y="630" font-size="32" fill="#172c32" font-weight="400" class="serif" text-anchor="start">Score four kinds of creativity</text>
+<text x="1230" y="629" font-size="18" fill="#405a60" font-weight="400" class="" text-anchor="end">Each component carries 25% of the final score.</text>
+<rect x="48" y="652" width="1184" height="52" rx="6" fill="#fffefa" stroke="#c5d4ce"/>
+<circle cx="77" cy="678" r="15" fill="#07685f"/>
+<text x="77" y="684" font-size="17" fill="white" font-weight="700" class="mono" text-anchor="middle">F</text>
+<text x="104" y="686" font-size="21" fill="#172c32" font-weight="700" class="" text-anchor="start">Fluency</text>
+<text x="260" y="685" font-size="19" fill="#172c32" font-weight="400" class="" text-anchor="start">Count distinct scores among passing drafts. Divide by all ten.</text>
+<text x="1206" y="685" font-size="19" fill="#07685f" font-weight="700" class="mono" text-anchor="end">3 / 10 = 0.30</text>
+<rect x="48" y="709" width="1184" height="52" rx="6" fill="#fffefa" stroke="#c5d4ce"/>
+<circle cx="77" cy="735" r="15" fill="#07685f"/>
+<text x="77" y="741" font-size="17" fill="white" font-weight="700" class="mono" text-anchor="middle">O</text>
+<text x="104" y="743" font-size="21" fill="#172c32" font-weight="700" class="" text-anchor="start">Originality</text>
+<text x="260" y="742" font-size="19" fill="#172c32" font-weight="400" class="" text-anchor="start">Take the least similar passing draft. Rescale its similarity.</text>
+<text x="1206" y="742" font-size="19" fill="#07685f" font-weight="700" class="mono" text-anchor="end">(1 − 0.475746) / 2 ≈ 0.2621</text>
+<rect x="48" y="766" width="1184" height="52" rx="6" fill="#fffefa" stroke="#c5d4ce"/>
+<circle cx="77" cy="792" r="15" fill="#9a4d18"/>
+<text x="77" y="798" font-size="17" fill="white" font-weight="700" class="mono" text-anchor="middle">X</text>
+<text x="104" y="800" font-size="21" fill="#172c32" font-weight="700" class="" text-anchor="start">Flexibility</text>
+<text x="260" y="799" font-size="19" fill="#172c32" font-weight="400" class="" text-anchor="start">Give the model reference RTL and ask for a rewrite.</text>
+<text x="1206" y="799" font-size="19" fill="#9a4d18" font-weight="700" class="mono" text-anchor="end">Any passing rewrite with s &lt; 0?¹</text>
+<rect x="48" y="823" width="1184" height="52" rx="6" fill="#fffefa" stroke="#c5d4ce"/>
+<circle cx="77" cy="849" r="15" fill="#9a4d18"/>
+<text x="77" y="855" font-size="17" fill="white" font-weight="700" class="mono" text-anchor="middle">E</text>
+<text x="104" y="857" font-size="21" fill="#172c32" font-weight="700" class="" text-anchor="start">Elaboration</text>
+<text x="260" y="856" font-size="19" fill="#172c32" font-weight="400" class="" text-anchor="start">Supply submodules to combine, e.g. two 16-bit adders.</text>
+<text x="1206" y="856" font-size="19" fill="#9a4d18" font-weight="700" class="mono" text-anchor="end">Passes and uses the parts?</text>
+<text x="52" y="903" font-size="17" fill="#405a60" font-weight="400" class="" text-anchor="start">F, O and X average over prompts with a passing draft in the corresponding run. E is the fraction of 9 composition tasks solved using the parts.</text>
+<rect x="48" y="930" width="1184" height="99" rx="12" fill="#17393c" stroke="none"/>
+<text x="73" y="959" font-size="25" fill="#fff" font-weight="700" class="" text-anchor="start">Where is the cost function?</text>
+<text x="73" y="986" font-size="19" fill="#d5e6df" font-weight="400" class="" text-anchor="start">The score grades outputs after inference. Model weights stay fixed.</text>
+<text x="73" y="1013" font-size="17" fill="#d5e6df" font-weight="400" class="" text-anchor="start">Logged reward: +1 for pass, −0.5 for failed tests, −1 for compile failure.</text>
+<text x="1207" y="986" font-size="30" fill="#ffffff" font-weight="700" class="mono" text-anchor="end">C = (F + X + O + E) / 4</text>
+<text x="48" y="1080" font-size="32" fill="#172c32" font-weight="400" class="serif" text-anchor="start">Best reported results</text>
+<text x="1230" y="1079" font-size="18" fill="#405a60" font-weight="400" class="" text-anchor="end">DeLorenzo et al. · six models · Table I</text>
+<rect x="48" y="1100" width="570" height="89" rx="10" fill="#e8f1ed" stroke="none"/>
+<rect x="632" y="1100" width="600" height="89" rx="10" fill="#f3e8d9" stroke="none"/>
+<text x="69" y="1131" font-size="15" fill="#07685f" font-weight="700" class="mono" text-anchor="start">CREATIVITY  /  GPT-3.5 TURBO</text>
+<text x="69" y="1172" font-size="34" fill="#07685f" font-weight="700" class="" text-anchor="start">0.2201</text>
+<text x="225" y="1169" font-size="18" fill="#172c32" font-weight="400" class="" text-anchor="start">Best composite and flexibility (0.1600).</text>
+<text x="652" y="1131" font-size="15" fill="#9a4d18" font-weight="700" class="mono" text-anchor="start">FUNCTIONALITY  /  GPT-4</text>
+<text x="652" y="1172" font-size="34" fill="#9a4d18" font-weight="700" class="" text-anchor="start">37.5%</text>
+<text x="797" y="1169" font-size="18" fill="#172c32" font-weight="400" class="" text-anchor="start">pass@10 across all 120 tasks. Creativity 0.2107.</text>
+<text x="50" y="1222" font-size="17" fill="#405a60" font-weight="400" class="" text-anchor="start">¹ Paper Eq. 2 uses s &lt; 0. The released flexibility script uses s &lt; 0.5. Paper temperature is 0.3, and the GPT-3.5 script sets 0.7.</text>
+<path d="M49 1244 H1231" fill="none" stroke="#c5d4ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/pdf/2404.08806#page=3" target="_blank">
+<text x="50" y="1274" font-size="16" fill="#07685f" font-weight="700" class="" text-anchor="start">Paper · Eqs. 1–6 and Table I ↗</text>
+</a>
+<a href="https://github.com/matthewdelorenzo/CreativEval/blob/435e0f687581583576f600119a9f8a3a4acea03b/results_data_tmp3/gpt35/flu_originality_data_gpt35_tmp3.csv" target="_blank">
+<text x="355" y="1274" font-size="16" fill="#07685f" font-weight="700" class="" text-anchor="start">Full-adder data ↗</text>
+</a>
+<a href="https://github.com/matthewdelorenzo/CreativEval/blob/435e0f687581583576f600119a9f8a3a4acea03b/results_data_tmp3/gpt35/gnn4ip_similarity_results/fluency_originality_gpt35_tmp3_scores.log" target="_blank">
+<text x="546" y="1274" font-size="16" fill="#07685f" font-weight="700" class="" text-anchor="start">Similarity log ↗</text>
+</a>
+<a href="https://github.com/matthewdelorenzo/CreativEval/blob/435e0f687581583576f600119a9f8a3a4acea03b/h2vFiles/examples/extract_flexibility.py" target="_blank">
+<text x="724" y="1274" font-size="16" fill="#07685f" font-weight="700" class="" text-anchor="start">Flexibility script ↗</text>
+</a>
+<a href="https://github.com/matthewdelorenzo/CreativEval/blob/435e0f687581583576f600119a9f8a3a4acea03b/python_files/llm_prompting_hdlbits_fluency_prompts/prompting_gpt35.py" target="_blank">
+<text x="946" y="1274" font-size="16" fill="#07685f" font-weight="700" class="" text-anchor="start">GPT-3.5 inference script ↗</text>
+</a>
+</svg>
