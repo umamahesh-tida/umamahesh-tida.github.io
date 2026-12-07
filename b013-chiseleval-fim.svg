@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1692" viewBox="0 0 1280 1692" role="img" aria-labelledby="title desc"><title id="title">B013 ChiselEval-FIM — Which bit carries the sum?</title><desc id="desc">The benchmark removes one span of Chisel from each input. Three ways of masking each of 156 designs produce 468 tasks. A half-adder shows how to reconstruct and test a fill. CodeV Table VI reports scores by gap type.</desc>
+<rect x="0" y="0" width="1280" height="1692" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1692" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B013  /  CHISELEVAL-FIM</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Fill the missing Chisel in a working circuit</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Fill-in-the-middle gives the model the code on both sides of a gap. The completed circuit must still behave as specified.</text>
+<rect x="45" y="176" width="573" height="129" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="678" y="176" width="555" height="129" rx="12" fill="#173b40" stroke="none"/>
+<path d="M629 246 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="208" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  CODE AROUND THE GAP</text>
+<text x="65" y="247" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">&lt;PRE&gt; prefix  &lt;SUF&gt; suffix  &lt;MID&gt;</text>
+<text x="65" y="282" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">CodeV also supplies the language tag for Chisel.</text>
+<text x="698" y="208" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE  /  ONLY THE MISSING CODE</text>
+<text x="698" y="248" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">&lt;generated middle&gt;</text>
+<text x="698" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cde5dd">Reassemble as prefix + generated middle + suffix.</text>
+<rect x="45" y="327" width="1188" height="76" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="372" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="230" y="373" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">156 ChiselEval designs  ×  3 gaps per design  =  468 completion tasks</text>
+<rect x="45" y="424" width="382" height="124" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="452" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">156 TASKS</text>
+<text x="59" y="488" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Single line</text>
+<text x="59" y="526" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">One nonempty line.</text>
+<rect x="306" y="447" width="92" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="306" y="457" width="84" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="306" y="457" width="84" height="5" rx="2" fill="#914917" stroke="none"/>
+<rect x="306" y="467" width="76" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="447" y="424" width="382" height="124" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="452" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">156 TASKS</text>
+<text x="461" y="488" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Multiple lines</text>
+<text x="461" y="526" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">A contiguous block of lines.</text>
+<rect x="708" y="447" width="92" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="708" y="457" width="84" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="708" y="457" width="84" height="5" rx="2" fill="#914917" stroke="none"/>
+<rect x="708" y="467" width="76" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="708" y="467" width="76" height="5" rx="2" fill="#914917" stroke="none"/>
+<rect x="849" y="424" width="382" height="124" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="452" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">156 TASKS</text>
+<text x="863" y="488" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Random span</text>
+<text x="863" y="526" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">A run of characters, even within a line.</text>
+<rect x="1110" y="447" width="92" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="1110" y="457" width="84" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<rect x="1139" y="457" width="22" height="5" rx="2" fill="#914917" stroke="none"/>
+<rect x="1110" y="467" width="76" height="5" rx="2" fill="#b6c9c1" stroke="none"/>
+<text x="45" y="611" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="607" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Half adder · illustrative character gap in the authors’ example</text>
+<rect x="45" y="636" width="710" height="178" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="666" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">VISIBLE CHISEL  /  MODULE BODY</text>
+<text x="65" y="707" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">val result = io.a +&amp; io.b</text>
+<text x="65" y="746" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">io.sum  := result(0)</text>
+<text x="65" y="786" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">io.cout := result(</text>
+<rect x="326" y="757" width="77" height="39" rx="5" fill="#f3d5ae" stroke="none"/>
+<text x="337" y="785" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">gap</text>
+<text x="411" y="786" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">)</text>
+<rect x="776" y="636" width="457" height="178" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="796" y="666" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TWO CANDIDATE FILLS</text>
+<text x="796" y="709" text-anchor="start" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#06695f">1</text>
+<text x="836" y="707" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Select the carry bit.</text>
+<text x="796" y="753" text-anchor="start" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#914917">0</text>
+<text x="836" y="751" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Copy the sum bit to carry.</text>
+<text x="796" y="791" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">+&amp; keeps both bits of the addition.</text>
+<text x="46" y="855" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Apply all four input pairs. Read the two output bits in the order (carry, sum).</text>
+<text x="66" y="895" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUTS  a b</text>
+<text x="480" y="895" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXPECTED</text>
+<text x="727" y="895" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FILL  1</text>
+<text x="1005" y="895" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FILL  0</text>
+<rect x="45" y="909" width="1188" height="31" rx="4" fill="#fffefa" stroke="none"/>
+<text x="66" y="932" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0  0</text>
+<text x="480" y="932" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">00</text>
+<text x="727" y="932" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">00</text>
+<text x="1005" y="932" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#446168">00</text>
+<rect x="45" y="943" width="1188" height="31" rx="4" fill="#f0f3ec" stroke="none"/>
+<text x="66" y="966" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0  1</text>
+<text x="480" y="966" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">01</text>
+<text x="727" y="966" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">01</text>
+<text x="1005" y="966" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#914917">11</text>
+<rect x="45" y="977" width="1188" height="31" rx="4" fill="#fffefa" stroke="none"/>
+<text x="66" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">1  0</text>
+<text x="480" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">01</text>
+<text x="727" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">01</text>
+<text x="1005" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#914917">11</text>
+<rect x="45" y="1011" width="1188" height="31" rx="4" fill="#f0f3ec" stroke="none"/>
+<text x="66" y="1034" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">1  1</text>
+<text x="480" y="1034" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">10</text>
+<text x="727" y="1034" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">10</text>
+<text x="1005" y="1034" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#914917">00</text>
+<text x="46" y="1080" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Equivalent RTL simulation: fill 1 passes 4/4 cases. Fill 0 passes 1/4 and fails the task.</text>
+<text x="45" y="1144" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How scoring and training work</text>
+<rect x="45" y="1166" width="582" height="155" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="647" y="1166" width="586" height="155" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1198" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EVALUATE  /  WEIGHTS STAY FIXED</text>
+<text x="64" y="1230" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Sample 20 fills per gap at temperature 0.2. Insert each fill,</text>
+<text x="64" y="1256" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">build the Chisel module and simulate its outputs.</text>
+<text x="64" y="1292" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Pass@k estimates the chance that at least one of k fills passes,</text>
+<text x="64" y="1313" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">averaged over the 156 tasks of that type.</text>
+<text x="666" y="1198" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAIN  /  UPDATE THE MODEL WEIGHTS</text>
+<text x="666" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">loss = mean[−log P(next token | context)]</text>
+<text x="666" y="1260" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">For FIM, the loss covers the prefix, suffix and middle tokens.</text>
+<text x="666" y="1287" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Training data: 165.3k Verilog + 18.7k Chisel examples.</text>
+<text x="666" y="1311" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Training ran for 3 epochs on four 80 GB A100 GPUs.</text>
+<text x="45" y="1387" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by gap type</text>
+<text x="1233" y="1384" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">CodeV · Table VI · functional pass rates</text>
+<text x="67" y="1435" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GAP TYPE</text>
+<text x="477" y="1435" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASS@1</text>
+<text x="745" y="1435" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASS@5</text>
+<text x="1013" y="1435" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASS@10</text>
+<rect x="45" y="1450" width="1188" height="37" rx="5" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="67" y="1476" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Single line</text>
+<text x="477" y="1476" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">89.7%  CQ</text>
+<text x="745" y="1476" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">92.3%  CQ / DS</text>
+<text x="1013" y="1476" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">92.8%  DS</text>
+<rect x="45" y="1492" width="1188" height="37" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="67" y="1518" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Multiple lines</text>
+<text x="477" y="1518" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">52.1%  DS</text>
+<text x="745" y="1518" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">55.8%  DS</text>
+<text x="1013" y="1518" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">56.5%  DS</text>
+<rect x="45" y="1534" width="1188" height="37" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="67" y="1560" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Random span</text>
+<text x="477" y="1560" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">52.6%  DS</text>
+<text x="745" y="1560" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">56.5%  DS</text>
+<text x="1013" y="1560" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">57.8%  DS</text>
+<text x="46" y="1611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Both use CodeV-All training. CQ uses CodeQwen1.5-7B-Chat. DS uses DeepSeek-Coder-6.7B. They tie at single-line pass@5.</text>
+<path d="M46 1634 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S4.SS2">
+<text x="46" y="1669" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset · §IV-B ↗</text>
+</a>
+<a target="_blank" href="https://yyyangzhao.github.io/CodeV-Series/#:~:text=ChiselEval-FIM">
+<text x="278" y="1669" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Half-adder example ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/yang-z/CodeV-All-CQ#usage-recommendations">
+<text x="562" y="1669" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Model input ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S3.SS4">
+<text x="777" y="1669" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Loss · Eq. 2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S5.T6">
+<text x="996" y="1669" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results · Table VI ↗</text>
+</a>
+</svg>
