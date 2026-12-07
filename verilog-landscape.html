@@ -1050,7 +1050,14 @@ footer{max-width:74ch;margin:70px auto 0;padding-top:22px;border-top:1px solid v
 <div class="p1-entry"><h4 id="p1-cvdp-verified">CVDP verified releases</h4><p>The non-agentic, agentic and heavy releases revise CVDP specifications or tests. The published totals include tasks outside RTL generation. <a class="ref" href="https://chipagents.ai/research/open-rtl-benchmarks">Report</a> · <a class="ref" href="https://huggingface.co/datasets/chipagents/cvdp-nonagentic-no-commercial-verified">Non-agentic</a> · <a class="ref" href="https://huggingface.co/datasets/chipagents/cvdp-agentic-no-commercial-verified">Agentic</a> · <a class="ref" href="https://huggingface.co/datasets/chipagents/cvdp-agentic-heavy-no-commercial-verified">Heavy</a></p></div>
 <div class="p1-track"><h5 id="p1-jimu-rtl-bench">Jimu RTL-Bench</h5><p>This CVDP-based repository evaluates digital-design agents with open-source EDA checks. Its RTL-generation track belongs in a CVDP comparison alongside the release and scoring procedure used. <a class="ref" href="https://github.com/leoriczhao/jimu-rtl-bench">Repository</a></p></div>
 <h4 class="p1-parent" id="p1-hdlbits-derived-evaluations">HDLBits-derived evaluations</h4>
-<div class="p1-track"><h5 id="p1-autochip">AutoChip</h5><p>AutoChip selects HDLBits exercises to test generation with compiler and simulator feedback. Its selection shares a source of problems with VerilogEval. <a class="ref" href="https://arxiv.org/abs/2311.04887">Paper</a></p></div>
+<div class="p1-track"><h5 id="p1-autochip">B003 AutoChip</h5>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b003-autochip-repair-loop.svg">Open the full-size B003 figure and references</a></figcaption>
+<object data="b003-autochip-repair-loop.svg" type="image/svg+xml" width="1280" height="875" style="display:block;width:100%;height:auto;aspect-ratio:1280/875" aria-label="AutoChip multiplexer repair loop. Draft B passes 86 of 122 checks. AutoChip sends its RTL and simulator feedback for repair. The corrected mux passes all 122 checks.">
+<a href="b003-autochip-repair-loop.svg">View the AutoChip repair loop</a>
+</object>
+</figure>
+</div>
 <div class="p1-track"><h5 id="p1-creativeval">CreativEval</h5><p>This evaluation uses 111 single-module prompts drawn from HDLBits through AutoChip, plus nine multi-module prompts. It tests whether a model can produce several functionally acceptable implementations with different structures. <a class="ref" href="https://arxiv.org/abs/2404.08806">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-synthagentic">SynthAgentic-Eval</h4><p>Scores 202 tasks from VerilogEval and RTLLM. The Hardware Quality Index uses post-synthesis area, delay and warnings relative to reference designs. <a class="ref" href="https://arxiv.org/abs/2603.11287">Paper</a> · <a class="ref" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval">Evaluation outputs</a> · <a class="ref" href="https://github.com/owenfucell/SynthAgentic">Repository</a></p></div>
 <div class="p1-legacy"><h4 id="turtle-turtle-a-unified-evaluation-of-llms-for-rtl-generatio">TuRTLe — "TuRTLe: A Unified Evaluation of LLMs for RTL Generation"</h4>
