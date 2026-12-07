@@ -1076,6 +1076,14 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="p1-chisel-eval"><span class="p1-id">B012</span> ChiselEval</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b012-chiseleval.svg?v=85669c7ca8">Open the full-size B012 figure and references</a></figcaption>
+<object data="b012-chiseleval.svg?v=85669c7ca8" type="image/svg+xml" width="1280" height="1700" style="display:block;width:100%;height:auto;aspect-ratio:1280/1700" aria-label="ChiselEval dataset size, Chisel input and output templates, counter example, scoring, training loss and reported results.">
+<a href="b012-chiseleval.svg?v=85669c7ca8">View the ChiselEval walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <div class="p1-track"><h5 id="p1-vhdlsuite-nyu-vhdlbench"><span class="p1-id">B014</span> VHDLSuite / NYU VHDLBench</h5><p>The NYU suite translates VerilogEval and RTLLM problems into VHDL and supplies scripts to check the answers. The translated tasks make it possible to compare output languages on familiar circuits. <a class="ref" href="https://arxiv.org/abs/2606.13735">Paper</a> · <a class="ref" href="https://github.com/NYU-Serendipity-LLM4Coding/VHDLSuite">Repository</a></p></div>
 <div class="p1-track"><h5 id="p1-fu-et-al-multiple-hardware-representations"><span class="p1-id">B015</span> Fu et al. · multiple hardware representations</h5><p>Fu and colleagues compare six ways to represent hardware using 202 problems from VerilogEval and RTLLM. Keeping the problems fixed lets the study examine how the choice of representation affects generation. <a class="ref" href="https://arxiv.org/abs/2604.17097">Paper</a></p></div>
@@ -1275,7 +1283,6 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <p class="p1-related">Diagram-based accelerator generation · <a href="#p1-mgemmv" class="p1-link">MGEMMV</a></p>
 <div class="p1-entry"><h4 id="p1-circuitweave"><span class="p1-id">B078</span> CircuitWeave</h4><p>CircuitWeave pairs a specification and schematic with design contracts, reference RTL and a self-checking testbench. Its 5,000 packages span multiple dataset splits. The paper reports RTLLM results separately. <a class="ref" href="https://arxiv.org/abs/2607.23523">Paper</a> · <a class="ref" href="https://huggingface.co/datasets/fengjiahao0421/CircuitWeave">Dataset</a></p></div>
 <h3 class="p1-group" id="p1-languages">Cross-language and VHDL evaluations</h3><p>Some suites express the same circuits in several hardware description languages. Others collect problems specifically for VHDL. Several independent projects use the name VHDLBench, so the entries identify them by author, venue or repository.</p>
-<div class="p1-entry"><h4 id="p1-chisel-eval"><span class="p1-id">B012</span> ChiselEval</h4><p>ChiselEval translates all 156 VerilogEval-Human tasks to Chisel. Each task still asks for the same circuit behavior. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-chisel-eval-fim"><span class="p1-id">B013</span> ChiselEval-FIM</h4><p>ChiselEval-FIM masks code in three ways for each of the 156 ChiselEval designs. This produces 468 completion tasks. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-chisel-tutorial"><span class="p1-id">B079</span> ChiselTutorial (CodeV)</h4><p>CodeV turns 17 exercises from the official Chisel tutorial into generation tasks. The model receives a description and a module header. The tutorial tests check its implementation. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a> · <a class="ref" href="https://github.com/ucb-bar/chisel-tutorial">Original exercises</a></p></div>
 <div class="p1-entry"><h4 id="p1-rechisel"><span class="p1-id">B019</span> ReChisel evaluation</h4><p>ReChisel selects 216 specifications from VerilogEval, AutoChip and RTLLM. The model writes Chisel, which the evaluator compiles to Verilog for checking. <a class="ref" href="https://arxiv.org/html/2505.19734v1#S5.SS1">Paper</a> · <a class="ref" href="https://github.com/niujuxin/ReChisel">Repository</a></p></div>

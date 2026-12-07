@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1700" viewBox="0 0 1280 1700" role="img" aria-labelledby="title desc"><title id="title">B012 ChiselEval — Can a Chisel counter count to ten?</title><desc id="desc">ChiselEval tests 156 designs adapted from VerilogEval-Human. A counter illustrates generation, elaboration, simulation and scoring. GPT-4 leads at pass@1 in the CodeV comparison. CodeV-All-QC leads at pass@5 and pass@10.</desc>
+<rect x="0" y="0" width="1280" height="1700" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1700" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B012  /  CHISELEVAL</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">Can a Chisel counter count to ten?</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">The model writes a circuit in Chisel, a hardware construction language embedded in Scala. The benchmark checks its behavior.</text>
+<rect x="45" y="178" width="573" height="148" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="678" y="178" width="555" height="148" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 250 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  SPECIFICATION</text>
+<text x="66" y="251" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">What should the circuit do?</text>
+<text x="66" y="284" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Specify the ports, widths and behavior to implement.</text>
+<text x="66" y="311" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Some tasks include a truth table or Karnaugh map.</text>
+<text x="698" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE  /  CHISEL MODULE</text>
+<text x="698" y="239" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">class TopModule extends Module {</text>
+<text x="698" y="265" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">  val io = IO(new Bundle { &lt;ports&gt; })</text>
+<text x="698" y="291" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">  &lt;circuit logic&gt;</text>
+<text x="698" y="316" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#fffefa">}</text>
+<rect x="45" y="351" width="1188" height="88" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="383" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="235" y="387" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">156 circuit-design tasks</text>
+<text x="65" y="418" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">All 156 come from VerilogEval-Human. The authors adapted the prompts for Chisel and rewrote the reference implementations.</text>
+<text x="45" y="498" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a prompt to a checked circuit</text>
+<rect x="45" y="522" width="382" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="552" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  GENERATE</text>
+<text x="62" y="589" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Sample Chisel designs</text>
+<text x="62" y="620" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Give the model the same task 20 times.</text>
+<text x="62" y="643" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">CodeV uses temperature 0.2.</text>
+<path d="M430 588 h13 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="447" y="522" width="382" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="552" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  ELABORATE</text>
+<text x="464" y="589" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Build the hardware</text>
+<text x="464" y="620" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Compile the Scala code. Elaborate the</text>
+<text x="464" y="643" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Chisel module into a hardware design.</text>
+<path d="M832 588 h13 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="849" y="522" width="382" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="866" y="552" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03  /  SIMULATE</text>
+<text x="866" y="589" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Compare the outputs</text>
+<text x="866" y="620" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Apply the task’s tests. A candidate passes</text>
+<text x="866" y="643" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">only when every checked output agrees.</text>
+<text x="45" y="723" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="718" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Decade counter · CodeV authors’ ChiselEval example</text>
+<rect x="45" y="748" width="500" height="180" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="564" y="748" width="669" height="180" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="781" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  COUNT 1 THROUGH 10</text>
+<text x="65" y="819" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Reset high on a rising edge sets q to 1.</text>
+<text x="65" y="854" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Otherwise advance on each rising edge.</text>
+<text x="65" y="891" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Show 10 for one cycle, then return to 1.</text>
+<text x="585" y="781" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT  /  CORRESPONDING CHISEL BODY</text>
+<text x="585" y="819" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">val q = Reg(UInt(4.W))</text>
+<text x="585" y="851" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">q := Mux(io.reset || (q === 10.U),</text>
+<text x="585" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">         1.U, q + 1.U)</text>
+<text x="585" y="911" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">io.q := q</text>
+<text x="47" y="965" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">After reset is released, compare the two implementations at successive rising edges.</text>
+<rect x="45" y="987" width="1188" height="48" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1019" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Wrap after 10</text>
+<rect x="373" y="993" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="405" y="1019" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">8</text>
+<path d="M457 1011 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="537" y="993" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="569" y="1019" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">9</text>
+<path d="M621 1011 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="701" y="993" width="64" height="36" rx="6" fill="#06695f" stroke="none"/>
+<text x="733" y="1019" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">10</text>
+<path d="M785 1011 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="865" y="993" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="897" y="1019" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">1</text>
+<path d="M949 1011 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1029" y="993" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="1061" y="1019" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">2</text>
+<rect x="45" y="1043" width="1188" height="48" rx="12" fill="#faecdc" stroke="none"/>
+<text x="65" y="1075" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Wrap after 9</text>
+<rect x="373" y="1049" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="405" y="1075" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">8</text>
+<path d="M457 1067 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="537" y="1049" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="569" y="1075" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">9</text>
+<path d="M621 1067 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="701" y="1049" width="64" height="36" rx="6" fill="#914917" stroke="none"/>
+<text x="733" y="1075" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">1</text>
+<path d="M785 1067 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="865" y="1049" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="897" y="1075" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">2</text>
+<path d="M949 1067 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1029" y="1049" width="64" height="36" rx="6" fill="#fffefa" stroke="none"/>
+<text x="1061" y="1075" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">3</text>
+<text x="46" y="1135" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">RTL cross-check using the upstream Verilog testbench: correct rule, 0 mismatches in 439 samples. Early wrap, 336 mismatches.</text>
+<text x="45" y="1198" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the cost function is used</text>
+<rect x="45" y="1221" width="582" height="141" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="647" y="1221" width="586" height="141" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1253" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DURING TRAINING  /  UPDATE MODEL WEIGHTS</text>
+<text x="65" y="1286" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">loss = mean[−log P(next token | context)]</text>
+<text x="65" y="1318" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">CodeV-All learned from 165.3k Verilog and 18.7k Chisel examples.</text>
+<text x="65" y="1346" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Full fine-tuning for 3 epochs on four 80 GB A100 GPUs.</text>
+<text x="667" y="1253" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DURING EVALUATION  /  SCORE THE SAMPLES</text>
+<text x="667" y="1286" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">pass@k = 1 − C(20 − c, k) / C(20, k)</text>
+<text x="667" y="1318" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">c counts passing designs for one task. Pick k from the 20.</text>
+<text x="667" y="1346" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Estimate the chance of at least one pass, then average over tasks.</text>
+<text x="45" y="1427" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results</text>
+<text x="1233" y="1424" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">ChiselEval · Zhao et al., Table V</text>
+<rect x="45" y="1481" width="1188" height="43" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="1510" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">GPT-4 · prompted baseline</text>
+<rect x="675" y="1486" width="105" height="33" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="690" y="1511" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">38.9%</text>
+<text x="883" y="1511" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">46.5%</text>
+<text x="1076" y="1511" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">49.7%</text>
+<rect x="45" y="1530" width="1188" height="43" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="1559" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">CodeV-All-QC · tuned Qwen2.5-Coder-7B</text>
+<text x="690" y="1560" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">34.4%</text>
+<rect x="868" y="1535" width="105" height="33" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="883" y="1560" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">47.3%</text>
+<rect x="1061" y="1535" width="105" height="33" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="1076" y="1560" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">51.0%</text>
+<text x="690" y="1467" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">pass@1</text>
+<text x="883" y="1467" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">pass@5</text>
+<text x="1076" y="1467" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">pass@10</text>
+<text x="46" y="1612" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">CodeV-All-QC combines description-to-code and fill-in-the-middle training with language tags for Chisel and Verilog.</text>
+<path d="M46 1637 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S4.SS1">
+<text x="46" y="1674" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Benchmark · §IV-A ↗</text>
+</a>
+<a target="_blank" href="https://yyyangzhao.github.io/CodeV-Series/#:~:text=Make%20a%20decade%20counter">
+<text x="300" y="1674" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Counter example ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob035_count1to10_test.sv">
+<text x="546" y="1674" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Upstream test ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S3.SS4">
+<text x="787" y="1674" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Loss · Eq. 2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S5.T5">
+<text x="992" y="1674" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results · Table V ↗</text>
+</a>
+</svg>
