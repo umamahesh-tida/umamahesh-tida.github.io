@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1730" viewBox="0 0 1280 1730" role="img" aria-labelledby="title desc"><title id="title">B009 VerilogEval-Defect — Recover the intended behavior</title><desc id="desc">468 defective specifications cover 156 circuits. VClare repairs text with engineer feedback, compares simulated implementations, and grades the chosen RTL on a held-out testbench. A rotator illustrates conflicting load and rotation requirements.</desc>
+<rect x="0" y="0" width="1280" height="1730" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1730" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B009  /  VERILOGEVAL-DEFECT</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="44" y="105" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#18383c">Recover the intended behavior</text>
+<text x="46" y="150" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">A circuit description can be incomplete, vague, or contradictory. VClare asks which behavior the engineer intended.</text>
+<rect x="45" y="180" width="572" height="157" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="675" y="180" width="558" height="157" rx="12" fill="#173b40" stroke="none"/>
+<path d="M626 265 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="213" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  DEFECTIVE REQUEST</text>
+<text x="696" y="213" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE  /  SELECTED RTL</text>
+<text x="65" y="253" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">&lt;module interface&gt;</text>
+<text x="65" y="289" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">&lt;specification with one injected defect&gt;</text>
+<text x="65" y="320" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">One variant per prompt. Each specifies the same underlying circuit.</text>
+<text x="696" y="250" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">module &lt;name&gt;(&lt;ports&gt;);</text>
+<text x="696" y="279" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">  &lt;logic implementing the intended behavior&gt;</text>
+<text x="696" y="309" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">endmodule</text>
+<rect x="45" y="357" width="1188" height="86" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="389" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="227" y="391" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">156 single-module circuits × 3 variants = 468 defective prompts</text>
+<text x="66" y="423" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">156 incomplete  ·  156 vague  ·  156 contradictory. Counts verified in the released archive. ComplexVDB-Defect is a separate suite.</text>
+<text x="45" y="508" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Two stages of hybrid repair</text>
+<rect x="45" y="533" width="580" height="142" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="563" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  SPEC-LEVEL REPAIR</text>
+<text x="62" y="597" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18383c">Clarify the specification</text>
+<text x="62" y="627" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Model flags suspect clauses. Engineer selects the trusted</text>
+<text x="62" y="652" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">clause or dismisses the issue. Model edits the affected text.</text>
+<rect x="653" y="533" width="580" height="142" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="670" y="563" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  SIM-LEVEL REPAIR</text>
+<text x="670" y="597" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18383c">Compare candidate behavior</text>
+<text x="670" y="627" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Generate 10 RTL candidates. Run an LLM-generated testbench</text>
+<text x="670" y="652" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">and group candidates with matching output traces.</text>
+<path d="M631 605 h15 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="714" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">If the two leading groups disagree, an engineer can confirm the expected output on a distinguishing input.</text>
+<text x="45" y="785" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="781" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Problem 105 · 100-bit rotator · Appendix I</text>
+<rect x="45" y="812" width="1188" height="108" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="845" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">CONFLICT IN THE RELEASED PROMPT</text>
+<text x="66" y="878" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffefa">One clause gives load priority. An injected clause also demands right rotation when load and right-enable coincide.</text>
+<text x="66" y="905" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce2d8">The engineer confirms the load-priority clause. The model removes the conflicting requirement.</text>
+<text x="45" y="960" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">At a rising edge, let q = 2, data = 5, load = 1 and ena = 01. The disputed choice is visible in the next q.</text>
+<rect x="45" y="982" width="587" height="130" rx="12" fill="#faecdc" stroke="none"/>
+<text x="63" y="1014" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">ROTATE OLD CONTENTS</text>
+<text x="63" y="1053" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18383c">2 rotated right → q = 1</text>
+<text x="63" y="1089" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#914917">532 mismatches / 4,005 samples</text>
+<rect x="646" y="982" width="587" height="130" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="664" y="1014" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GIVE LOAD PRIORITY</text>
+<text x="664" y="1053" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18383c">q receives data → q = 5</text>
+<text x="664" y="1089" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">0 mismatches / 4,005 samples</text>
+<text x="46" y="1147" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Local replay of two RTL implementations with the released testbench. Appendix I reports 10% before repair and 10/10 passes after.</text>
+<text x="45" y="1211" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where cost and scoring enter</text>
+<rect x="45" y="1236" width="1188" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1268" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DURING SELECTION</text>
+<text x="287" y="1269" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A pair costs 1 if the traces disagree anywhere or either simulation fails. Otherwise it costs 0.</text>
+<text x="287" y="1298" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Rank candidates by 10 minus their summed pair costs. The model weights stay fixed.</text>
+<text x="65" y="1331" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FINAL EVALUATION</text>
+<text x="287" y="1332" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Ranked pass@1 tests the first selected RTL against the held-out golden testbench. Five runs per configuration.</text>
+<text x="45" y="1420" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best overall results</text>
+<text x="1233" y="1416" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Single-module benchmark · Table 2 · functional pass@1</text>
+<rect x="45" y="1445" width="587" height="119" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="65" y="1476" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DEEPSEEK-V4-FLASH</text>
+<text x="65" y="1516" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#06695f">39.2% → 50.0%</text>
+<text x="65" y="1545" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Direct generation → hybrid repair (+10.8 points).</text>
+<rect x="646" y="1445" width="587" height="119" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="666" y="1476" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GPT-5.4-NANO</text>
+<text x="666" y="1516" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#06695f">29.8% → 44.4%</text>
+<text x="666" y="1545" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Direct generation → hybrid repair (+14.6 points).</text>
+<text x="46" y="1605" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">With DeepSeek, simulation-only repair led on incomplete (58.1%) and vague prompts (41.3%) in Table 2.</text>
+<text x="46" y="1636" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Paper setup · Icarus Verilog 13.0 on two Xeon Gold 6126 CPUs. Local replay · Icarus Verilog 12.0.</text>
+<path d="M46 1659 h1186" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2607.24854#page=3">
+<text x="46" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Method · §3 ↗</text>
+</a>
+<a target="_blank" href="https://anonymous.4open.science/r/VClare/">
+<text x="294" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset archive ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2607.24854#page=9">
+<text x="617" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Rotator · Appendix I ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2607.24854#page=5">
+<text x="983" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results · Table 2 ↗</text>
+</a>
+</svg>
