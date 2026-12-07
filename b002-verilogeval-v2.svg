@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1580" viewBox="0 0 1240 1580" role="img" aria-labelledby="title desc"><title id="title">B002 · VerilogEval v2</title><desc id="desc">Two prompts for the same three-bit population count produce either a full module or a completion. RTL-Interact uses final verification and self-check history to reward training trajectories. VeriTrace keeps RTL edits that lower the mismatch count. In the illustrative sequence 119, 4, then 0 mismatches, only 0 earns a benchmark pass. VeriTrace and HORIZON each report 100 percent with distinct feedback protocols. RTL-Interact reports 80.3 percent pass at one for code completion with tools.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l7 4-7 4" fill="none" stroke="#006d60" stroke-width="1.7"/></marker></defs><style>text{font-family:Arial,Helvetica,sans-serif}.mono{font-family:Menlo,Consolas,monospace}.serif{font-family:Georgia,serif}a:hover text{text-decoration:underline}</style>
+<rect x="0" y="0" width="1240" height="1580" rx="0" fill="#faf9f5" stroke="none"/>
+<text x="38" y="37" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">B002   /   BENCHMARKS AND DATASETS</text>
+<text x="36" y="101" text-anchor="start" class="serif" font-size="59" fill="#162e38" font-weight="700">VerilogEval v2</text>
+<text x="524" y="94" text-anchor="start" class="" font-size="31" fill="#465f65" font-weight="400">Two ways to ask for the same circuit</text>
+<a href="https://www.csl.cornell.edu/~cbatten/pdfs/pinckney-revisiting-verilogeval-todaes2025.pdf" target="_blank">
+<text x="956" y="37" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">Benchmark paper ↗</text>
+</a>
+<a href="https://github.com/NVlabs/verilog-eval/tree/c498220d0a52248f8e3fdffe279075215bde2da6/" target="_blank">
+<text x="1129" y="37" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">Code ↗</text>
+</a>
+<rect x="36" y="126" width="1168" height="147" rx="12" fill="#f2ebf5" stroke="#d6c6da"/>
+<text x="58" y="153" text-anchor="start" class="mono" font-size="15" fill="#674875" font-weight="700">BEFORE STEP 2   /   RTL-INTERACT TRAINING</text>
+<a href="https://arxiv.org/html/2610.41225v1" target="_blank">
+<text x="1002" y="153" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">Reward equation ↗</text>
+</a>
+<text x="58" y="184" text-anchor="start" class="" font-size="22" fill="#162e38" font-weight="700">Score a training attempt</text>
+<text x="58" y="211" text-anchor="start" class="" font-size="17" fill="#465f65" font-weight="400">Final verification gates the reward.</text>
+<text x="58" y="239" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="700">A failed design always earns 0.</text>
+<text x="403" y="180" text-anchor="start" class="" font-size="18" fill="#674875" font-weight="700">When the final design passes</text>
+<rect x="403" y="189" width="175" height="57" rx="7" fill="#ffffff" stroke="none"/>
+<text x="413" y="213" text-anchor="start" class="" font-size="20" fill="#674875" font-weight="700">1.5</text>
+<text x="413" y="235" text-anchor="start" class="" font-size="15" fill="#465f65" font-weight="400">One check, passes</text>
+<rect x="593" y="189" width="175" height="57" rx="7" fill="#ffffff" stroke="none"/>
+<text x="603" y="213" text-anchor="start" class="" font-size="20" fill="#674875" font-weight="700">1.2</text>
+<text x="603" y="235" text-anchor="start" class="" font-size="15" fill="#465f65" font-weight="400">Several, last passes</text>
+<rect x="781" y="189" width="175" height="57" rx="7" fill="#ffffff" stroke="none"/>
+<text x="791" y="213" text-anchor="start" class="" font-size="20" fill="#674875" font-weight="700">0.8</text>
+<text x="791" y="235" text-anchor="start" class="" font-size="15" fill="#465f65" font-weight="400">Other check histories</text>
+<path d="M961 218h23" fill="none" stroke="#006d60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="997" y="209" text-anchor="start" class="" font-size="20" fill="#162e38" font-weight="700">Update model</text>
+<text x="997" y="234" text-anchor="start" class="" font-size="20" fill="#162e38" font-weight="700">weights</text>
+<path d="M1061 247v40" fill="none" stroke="#006d60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<g transform="translate(0,162)">
+<rect x="36" y="129" width="562" height="309" rx="12" fill="#ffffff" stroke="#d2ded8"/>
+<rect x="642" y="129" width="562" height="309" rx="12" fill="#ffffff" stroke="#d2ded8"/>
+<circle cx="70" cy="160" r="13" fill="#006d60"/>
+<text x="70" y="165" text-anchor="middle" class="mono" font-size="14" fill="#ffffff" font-weight="700">1</text>
+<text x="94" y="167" text-anchor="start" class="" font-size="23" fill="#162e38" font-weight="700">Choose a prompt</text>
+<circle cx="676" cy="160" r="13" fill="#006d60"/>
+<text x="676" y="165" text-anchor="middle" class="mono" font-size="14" fill="#ffffff" font-weight="700">2</text>
+<text x="700" y="167" text-anchor="start" class="" font-size="23" fill="#162e38" font-weight="700">Generate the requested RTL</text>
+<text x="58" y="198" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">PROBLEM 009   /   THREE-BIT POPULATION COUNT</text>
+<rect x="58" y="212" width="518" height="81" rx="12" fill="#e4f4ea" stroke="none"/>
+<text x="72" y="237" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">A   SPECIFICATION TO RTL</text>
+<text x="72" y="262" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">Count the ones in input in (3 bits). Return the count</text>
+<text x="72" y="283" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">on out (2 bits) in a module named TopModule.</text>
+<rect x="58" y="307" width="518" height="83" rx="12" fill="#f2ebf5" stroke="none"/>
+<text x="72" y="333" text-anchor="start" class="mono" font-size="15" fill="#674875" font-weight="700">B   CODE COMPLETION</text>
+<text x="72" y="356" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">Same behavior, with the Verilog header supplied</text>
+<text x="72" y="379" text-anchor="start" class="mono" font-size="14" fill="#162e38" font-weight="500">module TopModule(input [2:0] in, output [1:0] out);</text>
+<a href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob009_popcount3_prompt.txt" target="_blank">
+<text x="58" y="418" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">Specification prompt ↗</text>
+</a>
+<a href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_code-complete-iccad2023/Prob009_popcount3_prompt.txt" target="_blank">
+<text x="286" y="418" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">Completion prompt ↗</text>
+</a>
+<path d="M600 278h37" fill="none" stroke="#006d60" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="664" y="200" text-anchor="start" class="" font-size="18" fill="#162e38" font-weight="400">A returns the whole module. B supplies the shaded lines.</text>
+<rect x="664" y="215" width="517" height="141" rx="12" fill="#162e38" stroke="none"/>
+<text x="682" y="240" text-anchor="start" class="mono" font-size="17" fill="#f3faf6" font-weight="500">module TopModule (</text>
+<text x="682" y="264" text-anchor="start" class="mono" font-size="17" fill="#f3faf6" font-weight="500">  input [2:0] in, output [1:0] out</text>
+<text x="682" y="288" text-anchor="start" class="mono" font-size="17" fill="#f3faf6" font-weight="500"> );</text>
+<rect x="674" y="292" width="496" height="52" rx="5" fill="#314e59" stroke="none"/>
+<text x="682" y="312" text-anchor="start" class="mono" font-size="17" fill="#c7f6df" font-weight="500">  assign out = in[0] + in[1] + in[2];</text>
+<text x="682" y="336" text-anchor="start" class="mono" font-size="17" fill="#c7f6df" font-weight="500">endmodule</text>
+<text x="664" y="391" text-anchor="start" class="" font-size="18" fill="#006d60" font-weight="700">0-shot</text>
+<text x="735" y="391" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">Task only</text>
+<text x="865" y="391" text-anchor="start" class="" font-size="18" fill="#006d60" font-weight="700">1-shot</text>
+<text x="936" y="391" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">Add one solved example</text>
+<text x="664" y="418" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">The examples go in the prompt. Model weights stay fixed.</text>
+<path d="M922 439v15H318v15" fill="none" stroke="#006d60" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="36" y="476" width="562" height="253" rx="12" fill="#ffffff" stroke="#d2ded8"/>
+<rect x="642" y="476" width="562" height="253" rx="12" fill="#ffffff" stroke="#d2ded8"/>
+<circle cx="70" cy="506" r="13" fill="#006d60"/>
+<text x="70" y="511" text-anchor="middle" class="mono" font-size="14" fill="#ffffff" font-weight="700">3</text>
+<text x="94" y="513" text-anchor="start" class="" font-size="23" fill="#162e38" font-weight="700">Compile and compare outputs</text>
+<text x="58" y="543" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">Icarus Verilog 12 runs candidate and reference on the</text>
+<text x="58" y="565" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">same inputs. This testbench checks 220 output samples.</text>
+<text x="58" y="596" text-anchor="start" class="" font-size="14" fill="#465f65" font-weight="700">Input</text>
+<text x="185" y="596" text-anchor="start" class="" font-size="14" fill="#465f65" font-weight="700">Candidate</text>
+<text x="352" y="596" text-anchor="start" class="" font-size="14" fill="#465f65" font-weight="700">Output for 101</text>
+<text x="502" y="596" text-anchor="start" class="" font-size="14" fill="#465f65" font-weight="700">Mismatches</text>
+<rect x="53" y="608" width="527" height="36" rx="6" fill="#e4f4ea" stroke="none"/>
+<text x="65" y="634" text-anchor="start" class="mono" font-size="18" fill="#162e38" font-weight="600">101</text>
+<text x="185" y="634" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="600">Count ones</text>
+<text x="385" y="634" text-anchor="start" class="mono" font-size="18" fill="#162e38" font-weight="700">10</text>
+<text x="502" y="634" text-anchor="start" class="" font-size="15" fill="#006d60" font-weight="700">0 / 220</text>
+<rect x="53" y="648" width="527" height="36" rx="6" fill="#faeee8" stroke="none"/>
+<text x="65" y="674" text-anchor="start" class="mono" font-size="18" fill="#162e38" font-weight="600">101</text>
+<text x="185" y="674" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="600">Parity (XOR)</text>
+<text x="385" y="674" text-anchor="start" class="mono" font-size="18" fill="#162e38" font-weight="700">00</text>
+<text x="502" y="674" text-anchor="start" class="" font-size="15" fill="#98482f" font-weight="700">119 / 220</text>
+<a href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob009_popcount3_test.sv" target="_blank">
+<text x="58" y="711" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">Problem 009 testbench ↗</text>
+</a>
+<text x="303" y="711" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">101 has two ones → expected 10₂</text>
+<path d="M600 604h37" fill="none" stroke="#006d60" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<circle cx="676" cy="506" r="13" fill="#006d60"/>
+<text x="676" y="511" text-anchor="middle" class="mono" font-size="14" fill="#ffffff" font-weight="700">4</text>
+<text x="700" y="513" text-anchor="start" class="" font-size="23" fill="#162e38" font-weight="700">Score each task, then average</text>
+<text x="664" y="544" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">A candidate passes when it compiles, finishes, and</text>
+<text x="664" y="566" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">matches the reference at every checked sample.</text>
+<text x="664" y="596" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">PASS@1   /   ONE TASK, 20 CANDIDATES</text>
+<circle cx="672" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="690" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="708" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="726" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="744" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="762" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="780" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="798" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="816" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="834" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="852" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="870" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="888" cy="618" r="6.3" fill="#006d60"/>
+<circle cx="906" cy="618" r="6.3" fill="#c9d5d0"/>
+<circle cx="924" cy="618" r="6.3" fill="#c9d5d0"/>
+<circle cx="942" cy="618" r="6.3" fill="#c9d5d0"/>
+<circle cx="960" cy="618" r="6.3" fill="#c9d5d0"/>
+<circle cx="978" cy="618" r="6.3" fill="#c9d5d0"/>
+<circle cx="996" cy="618" r="6.3" fill="#c9d5d0"/>
+<circle cx="1014" cy="618" r="6.3" fill="#c9d5d0"/>
+<text x="1050" y="625" text-anchor="start" class="" font-size="20" fill="#006d60" font-weight="700">13/20 = 65%</text>
+<text x="664" y="655" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Observed for Llama 3 70B on problem 009, completion,</text>
+<text x="664" y="677" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">with one prompt example. Each task has equal weight.</text>
+<text x="664" y="711" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="650">Suite pass@1 = mean of the 156 per-task pass fractions.</text>
+</g>
+<path d="M316 893v20" fill="none" stroke="#006d60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="36" y="920" width="1168" height="199" rx="12" fill="#f1f7f4" stroke="#bdd5ca"/>
+<text x="58" y="948" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">AFTER SIMULATION   /   VERITRACE RTL REPAIR</text>
+<a href="https://arxiv.org/html/2608.02878v1" target="_blank">
+<text x="978" y="948" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">RTL Debugger rule ↗</text>
+</a>
+<text x="58" y="980" text-anchor="start" class="" font-size="23" fill="#162e38" font-weight="700">Keep an RTL edit only if it reduces mismatches.</text>
+<text x="58" y="1007" text-anchor="start" class="" font-size="17" fill="#465f65" font-weight="400">Inspect the waveform, edit the circuit, and simulate again. The model weights stay fixed.</text>
+<rect x="58" y="1022" width="322" height="62" rx="7" fill="#ffffff" stroke="#cbd8d2"/>
+<text x="70" y="1064" text-anchor="start" class="" font-size="33" fill="#97452e" font-weight="700">119</text>
+<text x="143" y="1047" text-anchor="start" class="" font-size="16" fill="#162e38" font-weight="650">Initial parity RTL</text>
+<text x="143" y="1071" text-anchor="start" class="" font-size="15" fill="#465f65" font-weight="400">Benchmark verdict</text>
+<text x="295" y="1064" text-anchor="start" class="mono" font-size="18" fill="#97452e" font-weight="700">FAIL</text>
+<rect x="424" y="1022" width="322" height="62" rx="7" fill="#ffffff" stroke="#cbd8d2"/>
+<text x="436" y="1064" text-anchor="start" class="" font-size="33" fill="#97452e" font-weight="700">4</text>
+<text x="509" y="1047" text-anchor="start" class="" font-size="16" fill="#162e38" font-weight="650">First repair</text>
+<text x="509" y="1071" text-anchor="start" class="" font-size="15" fill="#465f65" font-weight="400">Benchmark verdict</text>
+<text x="661" y="1064" text-anchor="start" class="mono" font-size="18" fill="#97452e" font-weight="700">FAIL</text>
+<rect x="790" y="1022" width="322" height="62" rx="7" fill="#ffffff" stroke="#cbd8d2"/>
+<text x="802" y="1064" text-anchor="start" class="" font-size="33" fill="#006d60" font-weight="700">0</text>
+<text x="875" y="1047" text-anchor="start" class="" font-size="16" fill="#162e38" font-weight="650">Second repair</text>
+<text x="875" y="1071" text-anchor="start" class="" font-size="15" fill="#465f65" font-weight="400">Benchmark verdict</text>
+<text x="1027" y="1064" text-anchor="start" class="mono" font-size="18" fill="#006d60" font-weight="700">PASS</text>
+<path d="M386 1053h29" fill="none" stroke="#006d60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M752 1053h29" fill="none" stroke="#006d60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="58" y="1106" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Mismatches across 220 comparisons. The endpoints were tested locally. The 4-mismatch repair is illustrative.</text>
+<path d="M1125 919v-21" fill="none" stroke="#006d60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<g transform="translate(0,400)">
+<text x="36" y="789" text-anchor="start" class="serif" font-size="39" fill="#162e38" font-weight="700">Best reported results by evaluation method</text>
+<text x="38" y="822" text-anchor="start" class="" font-size="19" fill="#465f65" font-weight="400">The unit being scored changes across these studies. A single agent run can include several RTL revisions.</text>
+<rect x="36" y="846" width="369" height="249" rx="12" fill="#ffffff" stroke="#d2ded8"/>
+<text x="52" y="873" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">WAVEFORM-GUIDED REPAIR</text>
+<text x="52" y="906" text-anchor="start" class="" font-size="29" fill="#162e38" font-weight="700">VeriTrace</text>
+<text x="52" y="948" text-anchor="start" class="" font-size="35" fill="#006d60" font-weight="700">100%</text>
+<text x="159" y="947" text-anchor="start" class="" font-size="15" fill="#162e38" font-weight="650">agent pass@1</text>
+<text x="52" y="975" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Claude Sonnet 4.5 inspects selected</text>
+<text x="52" y="995" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">signals and times, then repairs the RTL.</text>
+<text x="52" y="1015" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Up to 10 inspector–debugger rounds.</text>
+<text x="52" y="1035" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Authors adjusted one task with a</text>
+<text x="52" y="1055" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">prompt/testbench mismatch.</text>
+<a href="https://arxiv.org/html/2608.02878v1#S4.T2" target="_blank">
+<text x="52" y="1081" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">VeriTrace, Table II ↗</text>
+</a>
+<rect x="435" y="846" width="369" height="249" rx="12" fill="#ffffff" stroke="#d2ded8"/>
+<text x="451" y="873" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">REPOSITORY-LEVEL REPAIR</text>
+<text x="451" y="906" text-anchor="start" class="" font-size="29" fill="#162e38" font-weight="700">HORIZON</text>
+<text x="451" y="948" text-anchor="start" class="" font-size="35" fill="#006d60" font-weight="700">100%</text>
+<text x="558" y="947" text-anchor="start" class="" font-size="15" fill="#162e38" font-weight="650">best-so-far task completion</text>
+<text x="451" y="975" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">GPT-5.3 edits RTL, runs the evaluator</text>
+<text x="451" y="995" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">and keeps passing revisions.</text>
+<text x="451" y="1015" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">One run rose from 86.2% at iteration 0</text>
+<text x="451" y="1035" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">to 100% by outer iteration 2.</text>
+<text x="451" y="1055" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">The paper gives one v2 suite score.</text>
+<a href="https://arxiv.org/html/2606.28279v1#S4.T1" target="_blank">
+<text x="451" y="1081" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">HORIZON, Table 1 ↗</text>
+</a>
+<rect x="834" y="846" width="369" height="249" rx="12" fill="#ffffff" stroke="#d2ded8"/>
+<text x="850" y="873" text-anchor="start" class="mono" font-size="15" fill="#006d60" font-weight="700">CODE COMPLETION WITH TOOLS</text>
+<text x="850" y="906" text-anchor="start" class="" font-size="29" fill="#162e38" font-weight="700">RTL-Interact</text>
+<text x="850" y="948" text-anchor="start" class="" font-size="35" fill="#006d60" font-weight="700">80.3%</text>
+<text x="957" y="947" text-anchor="start" class="" font-size="15" fill="#162e38" font-weight="650">completion pass@1</text>
+<text x="850" y="975" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Qwen3-32B learns from tool-use traces,</text>
+<text x="850" y="995" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">then trains with reinforcement learning.</text>
+<text x="850" y="1015" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Up to six tool calls per functional task.</text>
+<text x="850" y="1035" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Completion pass@5 was 87.2%.</text>
+<text x="850" y="1055" text-anchor="start" class="" font-size="16" fill="#465f65" font-weight="400">Spec-to-RTL pass@1 was 77.2%.</text>
+<a href="https://arxiv.org/html/2610.41225v1#S4.T3" target="_blank">
+<text x="850" y="1081" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">RTL-Interact, Table 3 ↗</text>
+</a>
+<rect x="36" y="1111" width="1168" height="49" rx="8" fill="#e4f4ea" stroke="none"/>
+<text x="53" y="1142" text-anchor="start" class="" font-size="18" fill="#006d60" font-weight="700">Original GPT-4o baseline</text>
+<text x="282" y="1142" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="400">One prompt example, 20 samples at T = 0.8</text>
+<text x="638" y="1142" text-anchor="start" class="" font-size="17" fill="#162e38" font-weight="700">60.7% completion  ·  62.6% spec-to-RTL</text>
+<a href="https://www.csl.cornell.edu/~cbatten/pdfs/pinckney-revisiting-verilogeval-todaes2025.pdf#page=12" target="_blank">
+<text x="1025" y="1142" text-anchor="start" class="" font-size="16" fill="#006d60" font-weight="700">Pinckney et al., T2 ↗</text>
+</a>
+</g></svg>
