@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1760" viewBox="0 0 1280 1760" role="img" aria-labelledby="title desc"><title id="title">B014 VHDLSuite / NYU VHDLBench — Generate VHDL and test it against a translated bench</title><desc id="desc">VHDLSuite builds VHDLBench by translating and simulating 206 tasks. Five independent VHDL drafts are tested for each specification. An accumulator demonstrates a passing circuit and a design that drops the first sample. Gemini 3 Pro Preview led all seven models tested.</desc>
+<rect x="0" y="0" width="1280" height="1760" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1760" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B014  /  VHDLSUITE · NYU VHDLBENCH</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#18383c">Can generated VHDL pass a translated testbench?</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">VHDLSuite builds the benchmark. VHDLBench is the resulting collection of circuit specifications, VHDL designs and executable tests.</text>
+<rect x="45" y="174" width="1188" height="76" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="220" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="230" y="221" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18383c">156 VerilogEval v2 tasks  +  50 RTLLM v2 tasks  =  206 VHDL tasks</text>
+<text x="45" y="311" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the benchmark is built</text>
+<rect x="45" y="331" width="382" height="128" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="360" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  TRANSLATE</text>
+<text x="61" y="397" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Convert the design and test</text>
+<text x="61" y="426" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">An LLM translates the original Verilog</text>
+<text x="61" y="448" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">design and testbench into VHDL.</text>
+<path d="M430 395 h13 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="447" y="331" width="382" height="128" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="360" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  VALIDATE</text>
+<text x="463" y="397" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Simulate and repair</text>
+<text x="463" y="426" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">VUnit runs GHDL. A failing translation</text>
+<text x="463" y="448" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">goes back to the LLM with its error log.</text>
+<path d="M832 395 h13 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="849" y="331" width="382" height="128" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="865" y="360" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03  /  RELEASE</text>
+<text x="865" y="397" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Prepare the model’s input</text>
+<text x="865" y="426" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Use the verified design and original spec</text>
+<text x="865" y="448" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">to write the task and library hints.</text>
+<text x="45" y="524" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the evaluated model sees and returns</text>
+<rect x="45" y="547" width="568" height="137" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="678" y="547" width="555" height="137" rx="12" fill="#173b40" stroke="none"/>
+<path d="M628 616 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  DESCRIPTION</text>
+<text x="65" y="620" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">&lt;behavior, timing, entity name and ports&gt;</text>
+<text x="65" y="653" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">&lt;required libraries and packages&gt;</text>
+<text x="698" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE  /  TWO BLOCKS</text>
+<text x="698" y="620" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">reason   &lt;design rationale&gt;</text>
+<text x="698" y="654" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">dut      &lt;VHDL entity + architecture&gt;</text>
+<text x="46" y="720" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Sample five independent designs per task. Each DUT gets one attempt. The evaluator runs the testbench after generation.</text>
+<text x="46" y="751" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The paper specifies temperature 0.85, top-p 0.95 and top-k 50. The released API call explicitly sets temperature and top-p.</text>
+<text x="45" y="821" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="818" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">RTLLM task 1 · four-sample accumulator</text>
+<rect x="45" y="843" width="471" height="183" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="535" y="843" width="698" height="183" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="876" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT EXAMPLE</text>
+<text x="65" y="914" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Add four valid 8-bit inputs.</text>
+<text x="65" y="948" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">On the fourth sample, pulse valid_out</text>
+<text x="65" y="975" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">for one cycle and output the 10-bit sum.</text>
+<text x="65" y="1008" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Active-low asynchronous reset clears the state.</text>
+<text x="555" y="876" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT EXAMPLE  /  CLOCKED VHDL EXCERPT</text>
+<text x="555" y="911" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">if valid_in = &#x27;1&#x27; then</text>
+<text x="555" y="937" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#fffefa">  if count = 0 then acc &lt;= resize(unsigned(data_in), 10);</text>
+<text x="555" y="964" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#fffefa">  else acc &lt;= acc + resize(unsigned(data_in), 10);</text>
+<text x="555" y="990" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#fffefa">  end if;</text>
+<text x="555" y="1013" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#fffefa">end if;</text>
+<text x="65" y="1070" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GROUP</text>
+<text x="231" y="1070" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VALID SAMPLES</text>
+<text x="656" y="1070" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXPECTED SUM</text>
+<text x="944" y="1070" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DROP FIRST SAMPLE</text>
+<rect x="45" y="1088" width="1188" height="35" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1113" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">1</text>
+<text x="232" y="1113" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">1  +  2  +    3  +  14</text>
+<text x="673" y="1113" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">20</text>
+<text x="970" y="1113" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#914917">19</text>
+<rect x="45" y="1128" width="1188" height="35" rx="5" fill="#eef4ee" stroke="#c6d5cd"/>
+<text x="66" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">2</text>
+<text x="232" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">5  +  2  +  103  +   4</text>
+<text x="673" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">114</text>
+<text x="970" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#914917">109</text>
+<rect x="45" y="1168" width="1188" height="35" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1193" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">3</text>
+<text x="232" y="1193" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">5  +  6  +    3  +  54</text>
+<text x="673" y="1193" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">68</text>
+<text x="970" y="1193" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#914917">63</text>
+<text x="46" y="1243" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Local replay with the released testbench: the reference passed. Clearing the sum on the first valid input failed all three groups.</text>
+<text x="45" y="1308" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a design earns a pass</text>
+<rect x="45" y="1328" width="580" height="152" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="645" y="1328" width="588" height="152" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1360" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BENCHMARK SCORE</text>
+<text x="65" y="1394" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Compile the DUT and pass every simulation check.</text>
+<text x="65" y="1426" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Pass@k is the fraction of tasks solved in the first k runs.</text>
+<text x="65" y="1456" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Example: fail, fail, pass, fail, fail → solved at k = 3 and 5.</text>
+<text x="665" y="1360" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">COST FUNCTION AND DIAGNOSTICS</text>
+<text x="665" y="1394" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Evaluation uses fixed models, with no training loss.</text>
+<text x="665" y="1426" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">A separate syntax-tree score measures structural similarity:</text>
+<text x="665" y="1456" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">80% weighted sequence match + 20% weighted Jaccard overlap.</text>
+<text x="45" y="1544" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results</text>
+<text x="1233" y="1540" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Gemini 3 Pro Preview · zero-shot · highest of seven models in Figure 3</text>
+<rect x="45" y="1566" width="382" height="98" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1598" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASS@1</text>
+<text x="61" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">84.95%</text>
+<text x="410" y="1640" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">175 / 206 tasks</text>
+<rect x="447" y="1566" width="382" height="98" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="1598" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASS@3</text>
+<text x="463" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">89.81%</text>
+<text x="812" y="1640" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">185 / 206 tasks</text>
+<rect x="849" y="1566" width="382" height="98" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="865" y="1598" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASS@5</text>
+<text x="865" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">90.29%</text>
+<text x="1214" y="1640" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">186 / 206 tasks</text>
+<path d="M46 1695 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://github.com/NYU-Serendipity-LLM4Coding/VHDLSuite/tree/614b043db466c33ea7868fdbc26f2128555ba4aa/">
+<text x="46" y="1730" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset &amp; pipeline ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NYU-Serendipity-LLM4Coding/VHDLSuite/tree/614b043db466c33ea7868fdbc26f2128555ba4aa/data/VHDLBench/VHDLBench-RTLLM/Prob00001">
+<text x="313" y="1730" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Accumulator files ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NYU-Serendipity-LLM4Coding/VHDLSuite/blob/614b043db466c33ea7868fdbc26f2128555ba4aa/src/analysis/log_check.py">
+<text x="583" y="1730" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Scoring script ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NYU-Serendipity-LLM4Coding/VHDLSuite/blob/614b043db466c33ea7868fdbc26f2128555ba4aa/src/evaluation/solve.py">
+<text x="809" y="1730" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Evaluator ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2606.13735#page=4">
+<text x="1008" y="1730" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Figure 3 ↗</text>
+</a>
+</svg>
