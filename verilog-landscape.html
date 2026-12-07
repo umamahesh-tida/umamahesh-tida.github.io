@@ -1020,6 +1020,14 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="p1-hdleval"><span class="p1-id">B005</span> HDLEval</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b005-hdleval.svg">Open the full-size B005 figure and references</a></figcaption>
+<object data="b005-hdleval.svg" type="image/svg+xml" width="1260" height="2420" style="display:block;width:100%;height:auto;aspect-ratio:1260/2420" aria-label="HDLEval illustrated walkthrough. Five attempts from one prompt lead to candidate RTL. An incrementer illustrates formal comparison, and a FIFO trace illustrates how to diagnose a mismatch against the specification. Benchmark scoring and reported results follow.">
+<a href="b005-hdleval.svg">View the HDLEval walkthrough and FIFO example</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <div class="p1-entry"><h4 id="p1-ve-ntu"><span class="p1-id">B011</span> VerilogEval-v2-NTU</h4><p>The NTU release clarifies requirements in the 156 VerilogEval v2 tasks, including reset behavior and whether the RTL must synthesize. The authors require acceptance of their terms to download the files. <a class="ref" href="https://huggingface.co/datasets/AS-SiliconMind/VerilogEval-v2-NTU">Dataset</a></p></div>
 <div class="p1-track"><h5 id="p1-verilogeval-v2-ext"><span class="p1-id">B006</span> VerilogEval-v2-EXT</h5><p>Veri-Sure extends VerilogEval v2 with 53 design tasks and difficulty labels. Scores can cover the original set, the added tasks or the combined set. <a class="ref" href="https://arxiv.org/abs/2601.19747">Paper</a> · <a class="ref" href="https://github.com/xyjoey/Veri-Sure">Repository</a></p></div>
@@ -1233,7 +1241,6 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <li><strong>Interpretation.</strong> Translating Verilog problems into VHDL imports the source benchmark's simplicity and its contamination exposure. The two halves (translated vs. aggregated) are not methodologically uniform.</li>
 </ul>
 </div>
-<div class="p1-entry"><h4 id="p1-hdleval"><span class="p1-id">B005</span> HDLEval</h4><p>HDLEval presents common hardware tasks in Verilog, Chisel, PyRTL and DSLX. It compares the behavior of each implementation with a reference Verilog module. Some tasks come from HDLBits. <a class="ref" href="https://doi.org/10.1109/LAD62341.2024.10691770">Paper</a> · <a class="ref" href="https://github.com/masc-ucsc/hdeval">Repository</a></p></div>
 <div class="p1-entry"><h4 id="p1-chisel-eval"><span class="p1-id">B012</span> ChiselEval</h4><p>ChiselEval translates all 156 VerilogEval-Human tasks to Chisel. Each task still asks for the same circuit behavior. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-chisel-eval-fim"><span class="p1-id">B013</span> ChiselEval-FIM</h4><p>ChiselEval-FIM masks code in three ways for each of the 156 ChiselEval designs. This produces 468 completion tasks. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-chisel-tutorial"><span class="p1-id">B079</span> ChiselTutorial (CodeV)</h4><p>CodeV turns 17 exercises from the official Chisel tutorial into generation tasks. The model receives a description and a module header. The tutorial tests check its implementation. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a> · <a class="ref" href="https://github.com/ucb-bar/chisel-tutorial">Original exercises</a></p></div>
