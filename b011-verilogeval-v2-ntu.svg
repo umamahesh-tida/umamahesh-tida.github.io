@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1667" viewBox="0 0 1280 1667" role="img" aria-labelledby="title desc"><title id="title">B011 VerilogEval-v2-NTU — Which way should the bits shift?</title><desc id="desc">NTU revises 16 named problems in a suite of 156. A four-bit example shows why a shift direction in the specification changes the RTL verdict. The benchmark scores passing candidates, whereas supervised training minimizes next-token loss. Results are grouped by sampling or search budget.</desc>
+<rect x="0" y="0" width="1280" height="1667" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1667" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B011  /  VERILOGEVAL-V2-NTU</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#18383c">Which way should the bits shift?</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">A revision of VerilogEval v2 aligns the written task, module interface and reference RTL before scoring a generated design.</text>
+<rect x="45" y="177" width="573" height="146" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="678" y="177" width="555" height="146" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 250 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="210" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  REVISED TASK</text>
+<text x="65" y="253" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Behavior, clocking rules and port definitions</text>
+<text x="65" y="291" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">module TopModule (&lt;specified ports&gt;);</text>
+<text x="698" y="210" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE  /  CANDIDATE RTL</text>
+<text x="698" y="247" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">module TopModule (&lt;same ports&gt;);</text>
+<text x="698" y="276" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">  &lt;implement the required behavior&gt;</text>
+<text x="698" y="303" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">endmodule</text>
+<rect x="45" y="347" width="1188" height="107" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="378" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="232" y="380" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">156 specification-to-RTL tasks</text>
+<text x="66" y="419" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">The release names 16 patched tasks. The other 140 come from the same parent suite.</text>
+<text x="45" y="511" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the 16 patches change</text>
+<rect x="45" y="535" width="227" height="96" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="58" y="567" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#06695f">4</text>
+<text x="58" y="594" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Reset and initialization</text>
+<text x="58" y="618" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">34 · 53 · 66 · 104</text>
+<rect x="285" y="535" width="227" height="96" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="298" y="567" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#06695f">4</text>
+<text x="298" y="594" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Synthesizability</text>
+<text x="298" y="618" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">116 · 124 · 151 · 156</text>
+<rect x="525" y="535" width="227" height="96" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="538" y="567" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#06695f">2</text>
+<text x="538" y="594" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Select / shift rules</text>
+<text x="538" y="618" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">62 · 63</text>
+<rect x="765" y="535" width="227" height="96" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="778" y="567" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#06695f">4</text>
+<text x="778" y="594" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">FSMs and interfaces</text>
+<text x="778" y="618" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">89 · 93 · 123 · 134</text>
+<rect x="1005" y="535" width="227" height="96" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="1018" y="567" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#06695f">2</text>
+<text x="1018" y="594" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Port / module names</text>
+<text x="1018" y="618" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">99 · 131</text>
+<text x="45" y="695" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Problem 63</text>
+<text x="240" y="693" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#446168">A single shifted bit makes the ambiguity visible</text>
+<rect x="45" y="719" width="1188" height="139" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="750" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">INPUT EXAMPLE  /  SHIFT MODE</text>
+<text x="66" y="792" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">On each rising edge, shift q left.</text>
+<text x="66" y="828" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#d3e6df">Insert the incoming data bit into bit 0.</text>
+<path d="M637 741 v96" stroke="#668884" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="663" y="750" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">CORRESPONDING OUTPUT  /  RTL EXCERPT</text>
+<text x="663" y="793" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">if (shift_ena)</text>
+<text x="663" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">  q &lt;= {q[2:0], data};</text>
+<text x="46" y="893" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Shift enable stays high. Four zero inputs first clear the register. Then drive 1 and 0 on successive rising edges.</text>
+<text x="69" y="942" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">IMPLEMENTATION</text>
+<text x="586" y="942" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AFTER ZERO FILL</text>
+<text x="834" y="942" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SHIFT IN 1</text>
+<text x="1050" y="942" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SHIFT IN 0</text>
+<rect x="45" y="963" width="1188" height="51" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="69" y="997" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Required left shift</text>
+<rect x="602" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="607" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="627" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="632" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="652" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="657" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="677" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="682" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<path d="M735 988 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="833" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="838" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="858" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="863" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="883" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="888" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="908" y="971" width="23" height="33" rx="4" fill="#06695f" stroke="none"/>
+<text x="913" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#fffefa">1</text>
+<path d="M966 988 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1051" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="1056" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="1076" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="1081" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="1101" y="971" width="23" height="33" rx="4" fill="#06695f" stroke="none"/>
+<text x="1106" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#fffefa">1</text>
+<rect x="1126" y="971" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="1131" y="995" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="45" y="1023" width="1188" height="51" rx="12" fill="#faecdc" stroke="none"/>
+<text x="69" y="1057" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Reversed shift</text>
+<rect x="602" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="607" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="627" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="632" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="652" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="657" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="677" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="682" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<path d="M735 1048 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="833" y="1031" width="23" height="33" rx="4" fill="#914917" stroke="none"/>
+<text x="838" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#fffefa">1</text>
+<rect x="858" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="863" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="883" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="888" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="908" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="913" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<path d="M966 1048 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1051" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="1056" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="1076" y="1031" width="23" height="33" rx="4" fill="#914917" stroke="none"/>
+<text x="1081" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#fffefa">1</text>
+<rect x="1101" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="1106" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<rect x="1126" y="1031" width="23" height="33" rx="4" fill="#fffefa" stroke="none"/>
+<text x="1131" y="1055" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0</text>
+<text x="46" y="1108" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Local simulation using the upstream shift rule. The NTU card documents the clarification. Its patched testbench requires access.</text>
+<text x="45" y="1171" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a draft earns a pass</text>
+<text x="46" y="1213" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate RTL → compile → simulate against the benchmark reference → pass only if every checked output agrees.</text>
+<text x="46" y="1249" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">SiliconMind samples 20 candidates per task. Pass@k estimates the chance at least one of k candidates passes, averaged over tasks.</text>
+<text x="46" y="1280" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">During fine-tuning, SiliconMind minimizes the mean −log P(correct next token | context) over completion tokens.</text>
+<path d="M46 1310 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="1364" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Reported results on the revised suite</text>
+<rect x="45" y="1391" width="388" height="153" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="59" y="1422" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BEST PASS@1  /  TABLE IV</text>
+<text x="59" y="1464" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">87.9%</text>
+<text x="59" y="1491" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18383c">gpt-oss-120b with high reasoning</text>
+<text x="59" y="1515" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">94.2% pass@3 · 95.6% pass@5</text>
+<text x="59" y="1536" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">20 samples per task.</text>
+<rect x="445" y="1391" width="388" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="459" y="1422" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FINE-TUNED  /  TABLE IV</text>
+<text x="459" y="1464" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">82.0% pass@1</text>
+<text x="459" y="1491" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18383c">SiliconMind-V1 · Qwen3-4B-Thinking</text>
+<text x="459" y="1515" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">52.5% before tuning. Agentic inference</text>
+<text x="459" y="1536" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">allows up to 3 test/debug interactions.</text>
+<rect x="845" y="1391" width="388" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="859" y="1422" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SEARCH BUDGET  /  FIGURE 3</text>
+<text x="859" y="1464" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">≈99% solved</text>
+<text x="859" y="1491" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18383c">EvolVE · DeepSeek-R1-FP4</text>
+<text x="859" y="1515" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Monte Carlo tree search, up to 300 nodes,</text>
+<text x="859" y="1536" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">without STG. Value read from the plot.</text>
+<text x="46" y="1580" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">EvolVE can revise a candidate using feedback at each search node. STG is its structured testbench generation method.</text>
+<path d="M46 1606 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://huggingface.co/datasets/AS-SiliconMind/VerilogEval-v2-NTU">
+<text x="46" y="1641" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">NTU dataset &amp; patches ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/main/dataset_spec-to-rtl/Prob063_review2015_shiftcount_ref.sv">
+<text x="349" y="1641" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Upstream task 63 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2603.08719#page=8">
+<text x="645" y="1641" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">SiliconMind · Table IV ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2601.18067#page=9">
+<text x="985" y="1641" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">EvolVE · Figure 3 ↗</text>
+</a>
+</svg>
