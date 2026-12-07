@@ -1028,9 +1028,16 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="p1-verilogeval-v2-ext"><span class="p1-id">B006</span> VerilogEval-v2-EXT</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b006-verilogeval-v2-ext-repair.svg">Open the full-size B006 repair-loop figure and references</a></figcaption>
+<object data="b006-verilogeval-v2-ext-repair.svg" type="image/svg+xml" width="1260" height="1864" style="display:block;width:100%;height:auto;aspect-ratio:1260/1864" aria-label="Veri-Sure signed-multiplier repair. A sign-bit edit corrects 2 times negative 1 from 510 to negative 2. The figure compares the repaired RTL against signed arithmetic and the released testbench, then shows scoring and reported benchmark results.">
+<a href="b006-verilogeval-v2-ext-repair.svg">View the signed-multiplier repair walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <div class="p1-entry"><h4 id="p1-ve-ntu"><span class="p1-id">B011</span> VerilogEval-v2-NTU</h4><p>The NTU release clarifies requirements in the 156 VerilogEval v2 tasks, including reset behavior and whether the RTL must synthesize. The authors require acceptance of their terms to download the files. <a class="ref" href="https://huggingface.co/datasets/AS-SiliconMind/VerilogEval-v2-NTU">Dataset</a></p></div>
-<div class="p1-track"><h5 id="p1-verilogeval-v2-ext"><span class="p1-id">B006</span> VerilogEval-v2-EXT</h5><p>Veri-Sure extends VerilogEval v2 with 53 design tasks and difficulty labels. Scores can cover the original set, the added tasks or the combined set. <a class="ref" href="https://arxiv.org/abs/2601.19747">Paper</a> · <a class="ref" href="https://github.com/xyjoey/Veri-Sure">Repository</a></p></div>
 <div class="p1-track"><h5 id="p1-multi-verilogeval"><span class="p1-id">B007</span> Multi-VerilogEval</h5><p>Each of the 156 designs has a specification in four natural languages. The resulting 624 prompts let researchers vary the language while holding the requested circuit fixed. <a class="ref" href="https://doi.org/10.3390/electronics15112275">Paper</a></p></div>
 <div class="p1-track"><h5 id="p1-verilogeval-fim"><span class="p1-id">B008</span> VerilogEval-FIM</h5><p>CodeV removes one line, multiple lines or a span of text from a VerilogEval solution. The model fills the gap using the code on either side. CodeV applies the same approach to RTLLM and Chisel. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4.SS2">Paper</a></p></div>
 <div class="p1-track"><h5 id="p1-verilogeval-defect"><span class="p1-id">B009</span> VerilogEval-Defect</h5><p>VClare changes VerilogEval-Human specifications by leaving out requirements, making them ambiguous or introducing contradictions. A companion track applies the approach to multi-module ComplexVDB designs. <a class="ref" href="https://arxiv.org/abs/2607.24854">Paper</a></p></div>
