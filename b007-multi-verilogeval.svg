@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1825" viewBox="0 0 1280 1825" role="img" aria-labelledby="title desc"><title id="title">B007 Multi-VerilogEval — One RTL task in four languages</title><desc id="desc">English, Japanese, Hindi and Mongolian versions of a Karnaugh-map prompt share one module interface and testbench. Two local implementations illustrate syntax and functional scoring. The figure compares direct prompting with hard-example in-context learning.</desc>
+<rect x="0" y="0" width="1280" height="1825" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1825" rx="0" fill="#06685e" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">B007  /  MULTI-VERILOGEVAL</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#415e64">BENCHMARKS AND DATASETS</text>
+<text x="44" y="108" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="57" fill="#17383c">One RTL task in four languages</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#415e64">156 circuits × 4 prompt languages = 624 prompts. Each circuit keeps its original interface and testbench.</text>
+<rect x="45" y="178" width="569" height="184" rx="12" fill="#fffefa" stroke="#c9d7d0"/>
+<rect x="666" y="178" width="569" height="184" rx="12" fill="#163b40" stroke="none"/>
+<text x="66" y="210" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">INPUT TEMPLATE  /  ONE MODEL CALL</text>
+<text x="689" y="210" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#b8e0d5">OUTPUT TEMPLATE  /  VERILOG ONLY</text>
+<text x="67" y="250" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#17383c">Fixed English instruction</text>
+<text x="67" y="285" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="21" fill="#17383c">&lt;task description in one language&gt;</text>
+<text x="67" y="319" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="21" fill="#17383c">&lt;exact Verilog module header&gt;</text>
+<path d="M621 265 h35 m-9 -7 9 7 -9 7" fill="none" stroke="#06685e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="689" y="252" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="21" fill="#fffefa">module &lt;name&gt;(&lt;declared ports&gt;);</text>
+<text x="689" y="286" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="21" fill="#fffefa">  &lt;RTL implementing the task&gt;</text>
+<text x="689" y="320" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="21" fill="#fffefa">endmodule</text>
+<text x="45" y="428" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#17383c">Four prompts share one Karnaugh map</text>
+<text x="46" y="465" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#415e64">Task 113 · Short paraphrases of the four specifications in Yang’s Figure 2. Run each prompt separately.</text>
+<rect x="45" y="486" width="720" height="331" rx="12" fill="#fffefa" stroke="#c9d7d0"/>
+<rect x="802" y="486" width="432" height="331" rx="12" fill="#e4f2ea" stroke="none"/>
+<rect x="65" y="510" width="42" height="34" rx="7" fill="#e4f2ea" stroke="none"/>
+<text x="86" y="533" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">EN</text>
+<text x="123" y="520" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#415e64">English</text>
+<text x="123" y="553" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#17383c">Implement f using the Karnaugh map.</text>
+<path d="M65 575 h675" fill="none" stroke="#c9d7d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="65" y="590" width="42" height="34" rx="7" fill="#e4f2ea" stroke="none"/>
+<text x="86" y="613" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">JA</text>
+<text x="123" y="600" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#415e64">Japanese</text>
+<text x="123" y="633" text-anchor="start" font-family="Hiragino Sans, sans-serif" font-weight="400" font-size="23" fill="#17383c">カルノー図に従って f を実装してください。</text>
+<path d="M65 655 h675" fill="none" stroke="#c9d7d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="65" y="670" width="42" height="34" rx="7" fill="#e4f2ea" stroke="none"/>
+<text x="86" y="693" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">HI</text>
+<text x="123" y="680" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#415e64">Hindi</text>
+<text x="123" y="713" text-anchor="start" font-family="Kohinoor Devanagari, Devanagari Sangam MN, sans-serif" font-weight="400" font-size="23" fill="#17383c">कार्नो मानचित्र के अनुसार f लागू करें।</text>
+<path d="M65 735 h675" fill="none" stroke="#c9d7d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="65" y="750" width="42" height="34" rx="7" fill="#e4f2ea" stroke="none"/>
+<text x="86" y="773" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">MN</text>
+<text x="123" y="760" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#415e64">Mongolian</text>
+<text x="123" y="793" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#17383c">Карногийн картын дагуу f функцийг хэрэгжүүл.</text>
+<path d="M768 656 h30 m-8 -6 8 6 -8 6" fill="none" stroke="#06685e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="822" y="522" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">DATA INCLUDED IN EVERY PROMPT</text>
+<text x="821" y="556" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#415e64">Column bits  x[0] x[1]</text>
+<text x="821" y="586" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#415e64">Row bits       x[2] x[3]</text>
+<text x="955" y="623" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">00</text>
+<text x="1020" y="623" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">01</text>
+<text x="1085" y="623" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">11</text>
+<text x="1150" y="623" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">10</text>
+<text x="840" y="663" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">00</text>
+<text x="967" y="663" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">1</text>
+<text x="1032" y="663" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<text x="1097" y="663" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<rect x="1141" y="639" width="45" height="32" rx="5" fill="#06685e" stroke="none"/>
+<text x="1162" y="663" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#fffefa">1</text>
+<text x="840" y="700" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">01</text>
+<text x="967" y="700" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<text x="1032" y="700" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<text x="1097" y="700" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<text x="1162" y="700" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<text x="840" y="737" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">11</text>
+<text x="967" y="737" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">1</text>
+<text x="1032" y="737" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">1</text>
+<text x="1097" y="737" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">1</text>
+<text x="1162" y="737" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<text x="840" y="774" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="18" fill="#17383c">10</text>
+<text x="967" y="774" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">1</text>
+<text x="1032" y="774" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">1</text>
+<text x="1097" y="774" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">0</text>
+<text x="1162" y="774" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">1</text>
+<path d="M912 603 v188" fill="none" stroke="#c9d7d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M829 636 h367" fill="none" stroke="#c9d7d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="45" y="837" width="1189" height="78" rx="12" fill="#163b40" stroke="none"/>
+<text x="67" y="869" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#b8e0d5">SHARED HEADER</text>
+<text x="265" y="870" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="22" fill="#fffefa">module TopModule(input [3:0] x, output f);</text>
+<text x="67" y="896" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#d1e4de">Each call returns its own implementation. All four implementations are graded with the same reference RTL.</text>
+<text x="45" y="975" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#17383c">Worked check</text>
+<text x="1233" y="971" text-anchor="end" font-family="Arial, sans-serif" font-weight="600" font-size="17" fill="#415e64">Local replay · Icarus Verilog 12 · original Task 113 testbench</text>
+<text x="46" y="1011" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#17383c">For x = 0001, row 00 and column 10 select the highlighted 1. Both candidates compile and use f = LUT[x].</text>
+<rect x="45" y="1032" width="572" height="135" rx="12" fill="#e4f2ea" stroke="none"/>
+<rect x="643" y="1032" width="591" height="135" rx="12" fill="#fbecdb" stroke="none"/>
+<text x="65" y="1064" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">CANDIDATE A  /  MATCHES THE MAP</text>
+<text x="664" y="1064" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#8e4718">CANDIDATE B  /  ONE WRONG BIT</text>
+<text x="66" y="1102" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="23" fill="#17383c">LUT = 16&#x27;hD073   →   f = 1</text>
+<text x="664" y="1102" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="23" fill="#17383c">LUT = 16&#x27;hD071   →   f = 0</text>
+<text x="66" y="1143" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#06685e">0 / 100 mismatches   ·   functional pass</text>
+<text x="664" y="1143" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#8e4718">6 / 100 mismatches   ·   functional fail</text>
+<text x="45" y="1223" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#17383c">How the benchmark scores a model</text>
+<text x="46" y="1264" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#17383c">One attempt per task per language. Syntax pass@1 counts compilations. Functional pass@1 requires all checks to pass.</text>
+<rect x="45" y="1284" width="1189" height="80" rx="12" fill="#fffefa" stroke="#c9d7d0"/>
+<text x="66" y="1320" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#17383c">English functional pass@1</text>
+<text x="381" y="1321" text-anchor="start" font-family="Menlo, monospace" font-weight="400" font-size="22" fill="#06685e">141 passing tasks / 156 = 90.38%</text>
+<text x="66" y="1348" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#415e64">Robustness ratio = target-language functional pass@1 / English functional pass@1. A ratio of 1 means equal rates.</text>
+<text x="45" y="1425" text-anchor="start" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#17383c">Best reported results</text>
+<text x="46" y="1461" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#415e64">Claude Opus 4.6 led all four languages with direct prompting. Functional pass@1 in Yang’s Table 2.</text>
+<rect x="45" y="1481" width="289" height="95" rx="12" fill="#e4f2ea" stroke="#c9d7d0"/>
+<text x="62" y="1512" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">ENGLISH</text>
+<text x="62" y="1554" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#06685e">90.38%</text>
+<rect x="345" y="1481" width="289" height="95" rx="12" fill="#fffefa" stroke="#c9d7d0"/>
+<text x="362" y="1512" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">JAPANESE</text>
+<text x="362" y="1554" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#06685e">87.82%</text>
+<rect x="645" y="1481" width="289" height="95" rx="12" fill="#fffefa" stroke="#c9d7d0"/>
+<text x="662" y="1512" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">HINDI</text>
+<text x="662" y="1554" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#06685e">89.74%</text>
+<rect x="945" y="1481" width="289" height="95" rx="12" fill="#fffefa" stroke="#c9d7d0"/>
+<text x="962" y="1512" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06685e">MONGOLIAN</text>
+<text x="962" y="1554" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#06685e">89.74%</text>
+<rect x="45" y="1600" width="1189" height="134" rx="12" fill="#163b40" stroke="none"/>
+<text x="65" y="1631" text-anchor="start" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#b8e0d5">HARD-EXAMPLE IN-CONTEXT LEARNING  /  FIXED WEIGHTS</text>
+<text x="65" y="1663" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#fffefa">Choose three RTLLM-v2 tasks the model passed in English and failed in the target language. Prepend each</text>
+<text x="65" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#fffefa">target prompt, English version and correct RTL. This changes the prompt and requires no training loss or weight update.</text>
+<text x="65" y="1718" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="#c9e7db">Non-English mean pass@1 · HaVen 34.62% → 42.95%   |   Qwen2.5-Coder 7B 33.12% → 39.96% (Table 5).</text>
+<path d="M46 1760 h1185" fill="none" stroke="#c9d7d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<a target="_blank" href="https://www.mdpi.com/2079-9292/15/11/2275">
+<text x="46" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">Yang · Fig. 2 and §5 ↗</text>
+</a>
+<a target="_blank" href="https://www.mdpi.com/2079-9292/15/11/2275#table_body_display_electronics-15-02275-t002">
+<text x="331" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">Results · Tables 2–5 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob113_2012_q1g_prompt.txt">
+<text x="627" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">Task 113 prompt ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob113_2012_q1g_ref.sv">
+<text x="868" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">Reference RTL ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob113_2012_q1g_test.sv">
+<text x="1083" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#06685e">Testbench ↗</text>
+</a>
+</svg>

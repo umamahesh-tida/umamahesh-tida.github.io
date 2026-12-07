@@ -1036,9 +1036,16 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="p1-multi-verilogeval"><span class="p1-id">B007</span> Multi-VerilogEval</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b007-multi-verilogeval.svg?v=36937f7e41">Open the full-size B007 figure and references</a></figcaption>
+<object data="b007-multi-verilogeval.svg?v=36937f7e41" type="image/svg+xml" width="1280" height="1825" style="display:block;width:100%;height:auto;aspect-ratio:1280/1825" aria-label="Multi-VerilogEval input and output templates. One Karnaugh-map task is prompted in English, Japanese, Hindi, and Mongolian. The figure shows a simulation check, scoring, and reported results.">
+<a href="b007-multi-verilogeval.svg?v=36937f7e41">View the Multi-VerilogEval multilingual prompts, worked check, and results</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <div class="p1-entry"><h4 id="p1-ve-ntu"><span class="p1-id">B011</span> VerilogEval-v2-NTU</h4><p>The NTU release clarifies requirements in the 156 VerilogEval v2 tasks, including reset behavior and whether the RTL must synthesize. The authors require acceptance of their terms to download the files. <a class="ref" href="https://huggingface.co/datasets/AS-SiliconMind/VerilogEval-v2-NTU">Dataset</a></p></div>
-<div class="p1-track"><h5 id="p1-multi-verilogeval"><span class="p1-id">B007</span> Multi-VerilogEval</h5><p>Each of the 156 designs has a specification in four natural languages. The resulting 624 prompts let researchers vary the language while holding the requested circuit fixed. <a class="ref" href="https://doi.org/10.3390/electronics15112275">Paper</a></p></div>
 <div class="p1-track"><h5 id="p1-verilogeval-fim"><span class="p1-id">B008</span> VerilogEval-FIM</h5><p>CodeV removes one line, multiple lines or a span of text from a VerilogEval solution. The model fills the gap using the code on either side. CodeV applies the same approach to RTLLM and Chisel. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4.SS2">Paper</a></p></div>
 <div class="p1-track"><h5 id="p1-verilogeval-defect"><span class="p1-id">B009</span> VerilogEval-Defect</h5><p>VClare changes VerilogEval-Human specifications by leaving out requirements, making them ambiguous or introducing contradictions. A companion track applies the approach to multi-module ComplexVDB designs. <a class="ref" href="https://arxiv.org/abs/2607.24854">Paper</a></p></div>
 <div class="p1-track"><h5 id="p1-vhdlsuite-nyu-vhdlbench"><span class="p1-id">B014</span> VHDLSuite / NYU VHDLBench</h5><p>The NYU suite translates VerilogEval and RTLLM problems into VHDL and supplies scripts to check the answers. The translated tasks make it possible to compare output languages on familiar circuits. <a class="ref" href="https://arxiv.org/abs/2606.13735">Paper</a> · <a class="ref" href="https://github.com/NYU-Serendipity-LLM4Coding/VHDLSuite">Repository</a></p></div>
