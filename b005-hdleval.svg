@@ -1,245 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="2420" viewBox="0 0 1260 2420" role="img" aria-labelledby="title desc"><title id="title">B005 HDLEval — From one input to a FIFO trace</title><desc id="desc">Five runs of the same prompt illustrate how temperature, top-p, and the seed shape a draft token by token. Formal comparison exposes a wraparound bug. A five-cycle two-entry FIFO example then shows how an explicit contract distinguishes RTL, checker and assumption errors. The FIFO diagnosis is a proposed extension. Benchmark results and sources appear below.</desc><style>text{font-family:Arial,Helvetica,sans-serif}.serif{font-family:Georgia,serif}.mono{font-family:Menlo,Consolas,monospace}a:hover text{text-decoration:underline}</style>
-<rect x="0" y="0" width="1260" height="2420" rx="0" fill="#faf9f4" stroke="none"/>
-<rect x="0" y="0" width="10" height="2420" rx="0" fill="#00695f" stroke="none"/>
-<text x="44" y="38" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">B005   /   HDLEVAL</text>
-<text x="1216" y="38" font-size="14" fill="#3e585e" font-weight="700" class="mono" text-anchor="end">GENERATION AND VERIFICATION</text>
-<text x="44" y="100" font-size="54" fill="#172f35" font-weight="400" class="serif" text-anchor="start">From one input to a FIFO trace</text>
-<text x="46" y="138" font-size="21" fill="#3e585e" font-weight="400" class="" text-anchor="start">HDLEval compares generated hardware with reference Verilog. The FIFO extends that idea to deciding what to fix.</text>
-<rect x="44" y="171" width="36" height="37" rx="9" fill="#00695f" stroke="none"/>
-<text x="62" y="199" font-size="23" fill="#fff" font-weight="700" class="" text-anchor="middle">1</text>
-<text x="96" y="199" font-size="31" fill="#172f35" font-weight="400" class="serif" text-anchor="start">How one prompt produces five attempts</text>
-<rect x="44" y="219" width="1172" height="83" rx="10" fill="#173b3d" stroke="none"/>
-<text x="63" y="249" font-size="15" fill="#bbdfd1" font-weight="700" class="mono" text-anchor="start">SAME PROMPT</text>
-<text x="63" y="280" font-size="21" fill="white" font-weight="600" class="" text-anchor="start">Increment two-bit x when enabled. Stop at 3. Otherwise return x.</text>
-<text x="1193" y="248" font-size="14" fill="#bbdfd1" font-weight="700" class="mono" text-anchor="end">NEXT TOKEN AFTER</text>
-<text x="1193" y="282" font-size="24" fill="white" font-weight="700" class="mono" text-anchor="end">assign y =</text>
-<rect x="44" y="320" width="398" height="219" rx="11" fill="#fffef9" stroke="#bdcfc5"/>
-<rect x="457" y="320" width="340" height="219" rx="11" fill="#fffef9" stroke="#bdcfc5"/>
-<rect x="812" y="320" width="404" height="219" rx="11" fill="#fffef9" stroke="#bdcfc5"/>
-<text x="63" y="350" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">TEMPERATURE</text>
-<text x="63" y="382" font-size="24" fill="#172f35" font-weight="700" class="" text-anchor="start">Adjust the odds</text>
-<rect x="65" y="400" width="13" height="13" rx="2" fill="#00695f" stroke="none"/>
-<text x="86" y="413" font-size="18" fill="#172f35" font-weight="700" class="mono" text-anchor="start">en</text>
-<rect x="160" y="400" width="13" height="13" rx="2" fill="#355d80" stroke="none"/>
-<text x="181" y="413" font-size="18" fill="#172f35" font-weight="700" class="mono" text-anchor="start">(</text>
-<rect x="255" y="400" width="13" height="13" rx="2" fill="#ad6630" stroke="none"/>
-<text x="276" y="413" font-size="18" fill="#172f35" font-weight="700" class="mono" text-anchor="start">x</text>
-<text x="64" y="448" font-size="15" fill="#3e585e" font-weight="700" class="mono" text-anchor="start">T=0.5</text>
-<rect x="128" y="430" width="223.0" height="24" rx="0" fill="#00695f" stroke="none"/>
-<rect x="351.0" y="430" width="55.8" height="24" rx="0" fill="#355d80" stroke="none"/>
-<rect x="406.8" y="430" width="6.2" height="24" rx="0" fill="#c28048" stroke="none"/>
-<text x="64" y="486" font-size="15" fill="#3e585e" font-weight="700" class="mono" text-anchor="start">T=1.0</text>
-<rect x="128" y="468" width="171.0" height="24" rx="0" fill="#00695f" stroke="none"/>
-<rect x="299.0" y="468" width="85.5" height="24" rx="0" fill="#355d80" stroke="none"/>
-<rect x="384.5" y="468" width="28.5" height="24" rx="0" fill="#c28048" stroke="none"/>
-<text x="64" y="519" font-size="17" fill="#3e585e" font-weight="400" class="" text-anchor="start">Lower T favors the leading token.</text>
-<text x="475" y="350" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">TOP-P</text>
-<text x="475" y="382" font-size="24" fill="#172f35" font-weight="700" class="" text-anchor="start">Keep likely tokens</text>
-<text x="475" y="414" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">At T = 1, use top-p = 0.85.</text>
-<rect x="476" y="430" width="91" height="52" rx="6" fill="#dcefe5" stroke="none"/>
-<text x="521" y="451" font-size="17" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">en</text>
-<text x="521" y="473" font-size="16" fill="#00695f" font-weight="600" class="mono" text-anchor="middle">60%</text>
-<rect x="576" y="430" width="91" height="52" rx="6" fill="#e8f0f6" stroke="none"/>
-<text x="621" y="451" font-size="17" fill="#355d80" font-weight="700" class="mono" text-anchor="middle">(</text>
-<text x="621" y="473" font-size="16" fill="#355d80" font-weight="600" class="mono" text-anchor="middle">30%</text>
-<rect x="676" y="430" width="91" height="52" rx="6" fill="#eeefea" stroke="none"/>
-<text x="721" y="451" font-size="17" fill="#3e585e" font-weight="700" class="mono" text-anchor="middle">x</text>
-<text x="721" y="473" font-size="16" fill="#3e585e" font-weight="600" class="mono" text-anchor="middle">10%</text>
-<path d="M478 488 v5 h188 v-5" fill="none" stroke="#00695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M682 479 l82 -44" fill="none" stroke="#963e21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="475" y="519" font-size="17" fill="#3e585e" font-weight="400" class="" text-anchor="start">60% + 30% reaches the cutoff.</text>
-<text x="830" y="350" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">SEED</text>
-<text x="830" y="382" font-size="24" fill="#172f35" font-weight="700" class="" text-anchor="start">Draw from the survivors</text>
-<text x="830" y="414" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">Renormalized odds for this step</text>
-<rect x="831" y="430" width="220" height="32" rx="0" fill="#00695f" stroke="none"/>
-<rect x="1051" y="430" width="110" height="32" rx="0" fill="#355d80" stroke="none"/>
-<text x="941" y="452" font-size="17" fill="white" font-weight="700" class="" text-anchor="middle">en   ⅔</text>
-<text x="1106" y="452" font-size="17" fill="white" font-weight="700" class="" text-anchor="middle">(   ⅓</text>
-<text x="830" y="487" font-size="17" fill="#3e585e" font-weight="400" class="" text-anchor="start">The seed sets the random draw sequence.</text>
-<text x="830" y="515" font-size="17" fill="#3e585e" font-weight="400" class="" text-anchor="start">Repeat at each token until the draft ends.</text>
-<text x="45" y="578" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">k = 5   /   FIVE RUNS OF THE SAME PROMPT</text>
-<text x="1214" y="578" font-size="17" fill="#3e585e" font-weight="400" class="" text-anchor="end">Temperature and top-p stay fixed across these runs.</text>
-<rect x="44" y="597" width="222" height="86" rx="9" fill="#dcefe5" stroke="none"/>
-<text x="57" y="622" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">RUN 1</text>
-<text x="250" y="622" font-size="15" fill="#3e585e" font-weight="400" class="mono" text-anchor="end">seed 1</text>
-<text x="57" y="658" font-size="19" fill="#172f35" font-weight="700" class="mono" text-anchor="start">first draw → en</text>
-<rect x="281" y="597" width="222" height="86" rx="9" fill="#e8f0f6" stroke="none"/>
-<text x="294" y="622" font-size="15" fill="#355d80" font-weight="700" class="mono" text-anchor="start">RUN 2</text>
-<text x="487" y="622" font-size="15" fill="#3e585e" font-weight="400" class="mono" text-anchor="end">seed 2</text>
-<text x="294" y="658" font-size="19" fill="#172f35" font-weight="700" class="mono" text-anchor="start">first draw → (</text>
-<rect x="518" y="597" width="222" height="86" rx="9" fill="#dcefe5" stroke="none"/>
-<text x="531" y="622" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">RUN 3</text>
-<text x="724" y="622" font-size="15" fill="#3e585e" font-weight="400" class="mono" text-anchor="end">seed 3</text>
-<text x="531" y="658" font-size="19" fill="#172f35" font-weight="700" class="mono" text-anchor="start">first draw → en</text>
-<rect x="755" y="597" width="222" height="86" rx="9" fill="#dcefe5" stroke="none"/>
-<text x="768" y="622" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">RUN 4</text>
-<text x="961" y="622" font-size="15" fill="#3e585e" font-weight="400" class="mono" text-anchor="end">seed 4</text>
-<text x="768" y="658" font-size="19" fill="#172f35" font-weight="700" class="mono" text-anchor="start">first draw → en</text>
-<rect x="992" y="597" width="222" height="86" rx="9" fill="#dcefe5" stroke="none"/>
-<text x="1005" y="622" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">RUN 5</text>
-<text x="1198" y="622" font-size="15" fill="#3e585e" font-weight="400" class="mono" text-anchor="end">seed 5</text>
-<text x="1005" y="658" font-size="19" fill="#172f35" font-weight="700" class="mono" text-anchor="start">first draw → en</text>
-<text x="45" y="721" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">TWO POSSIBLE COMPLETIONS   /   EACH EXPRESSION DRIVES OUTPUT y</text>
-<rect x="44" y="739" width="494" height="72" rx="9" fill="#faebe0" stroke="none"/>
-<text x="61" y="764" font-size="15" fill="#963e21" font-weight="700" class="mono" text-anchor="start">DRAFT A</text>
-<text x="61" y="793" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="start">en ? x + 1&#x27;b1 : x</text>
-<rect x="551" y="739" width="665" height="72" rx="9" fill="#dcefe5" stroke="none"/>
-<text x="569" y="764" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">DRAFT B</text>
-<text x="569" y="793" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="start">(en &amp;&amp; x != 3) ? x + 1&#x27;b1 : x</text>
-<text x="45" y="842" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">Illustrative probabilities and seeds. HDLAgent reports 1, 5 or 10 attempts and does not specify numerical sampling settings.</text>
-<g transform="translate(0 436)">
-<rect x="44" y="436" width="36" height="37" rx="9" fill="#00695f" stroke="none"/>
-<text x="62" y="464" font-size="23" fill="#fff" font-weight="700" class="" text-anchor="middle">2</text>
-<text x="96" y="464" font-size="31" fill="#172f35" font-weight="400" class="serif" text-anchor="start">For the incrementer, one input exposes the bug</text>
-<text x="46" y="498" font-size="19" fill="#3e585e" font-weight="400" class="" text-anchor="start">Compile Verilog, Chisel, PyRTL or DSLX to a common RTL representation. Apply the same inputs to the reference and each draft.</text>
-<rect x="44" y="519" width="1172" height="114" rx="10" fill="#fffef9" stroke="#bdcfc5"/>
-<text x="64" y="548" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">INPUT</text>
-<text x="416" y="548" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">REFERENCE</text>
-<text x="685" y="548" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">DRAFT A</text>
-<text x="972" y="548" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">DRAFT B</text>
-<path d="M62 560 H1198" fill="none" stroke="#bdcfc5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="64" y="607" font-size="24" fill="#172f35" font-weight="700" class="mono" text-anchor="start">x = 3, en = 1</text>
-<text x="420" y="607" font-size="24" fill="#172f35" font-weight="700" class="mono" text-anchor="start">3</text>
-<text x="687" y="607" font-size="24" fill="#963e21" font-weight="700" class="mono" text-anchor="start">0  ·  wraps</text>
-<text x="975" y="607" font-size="24" fill="#00695f" font-weight="700" class="mono" text-anchor="start">3  ·  saturates</text>
-<text x="47" y="666" font-size="21" fill="#963e21" font-weight="700" class="" text-anchor="start">One counterexample fails A.</text>
-<text x="440" y="666" font-size="20" fill="#00695f" font-weight="700" class="" text-anchor="start">Yosys proved B matches the reference for all 8 input combinations.</text>
-<path d="M45 694 H1215" fill="none" stroke="#bdcfc5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="44" y="719" width="36" height="37" rx="9" fill="#00695f" stroke="none"/>
-<text x="62" y="747" font-size="23" fill="#fff" font-weight="700" class="" text-anchor="middle">3</text>
-<text x="96" y="747" font-size="31" fill="#172f35" font-weight="400" class="serif" text-anchor="start">Now give the checker memory</text>
-<text x="46" y="781" font-size="20" fill="#3e585e" font-weight="400" class="" text-anchor="start">FIFO example · Two entries, oldest on the left. The contract says to ignore a write when full and no read is requested.</text>
-<rect x="44" y="802" width="1172" height="226" rx="11" fill="#fffef9" stroke="#bdcfc5"/>
-<text x="299" y="830" font-size="14" fill="#3e585e" font-weight="700" class="mono" text-anchor="middle">CYCLE 0</text>
-<text x="299" y="861" font-size="22" fill="#172f35" font-weight="700" class="" text-anchor="middle">Reset</text>
-<path d="M362 852 h55 m-7 -5.5 l7 5.5 -7 5.5" fill="none" stroke="#00695f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="495" y="830" font-size="14" fill="#3e585e" font-weight="700" class="mono" text-anchor="middle">CYCLE 1</text>
-<text x="495" y="861" font-size="22" fill="#172f35" font-weight="700" class="" text-anchor="middle">Write A</text>
-<path d="M558 852 h55 m-7 -5.5 l7 5.5 -7 5.5" fill="none" stroke="#00695f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="690" y="830" font-size="14" fill="#3e585e" font-weight="700" class="mono" text-anchor="middle">CYCLE 2</text>
-<text x="690" y="861" font-size="22" fill="#172f35" font-weight="700" class="" text-anchor="middle">Write B</text>
-<path d="M753 852 h55 m-7 -5.5 l7 5.5 -7 5.5" fill="none" stroke="#00695f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="885" y="830" font-size="14" fill="#3e585e" font-weight="700" class="mono" text-anchor="middle">CYCLE 3</text>
-<text x="885" y="861" font-size="22" fill="#172f35" font-weight="700" class="" text-anchor="middle">Write C</text>
-<path d="M948 852 h55 m-7 -5.5 l7 5.5 -7 5.5" fill="none" stroke="#00695f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1098" y="830" font-size="14" fill="#3e585e" font-weight="700" class="mono" text-anchor="middle">CYCLE 4</text>
-<text x="1098" y="861" font-size="22" fill="#172f35" font-weight="700" class="" text-anchor="middle">Read</text>
-<path d="M63 877 H1198" fill="none" stroke="#bdcfc5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="65" y="922" font-size="21" fill="#00695f" font-weight="700" class="" text-anchor="start">Reference</text>
-<text x="65" y="990" font-size="21" fill="#963e21" font-weight="700" class="" text-anchor="start">Faulty RTL</text>
-<rect x="256" y="896" width="39" height="34" rx="4" fill="#f6f5ed" stroke="#bdcfc5"/>
-<text x="275" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">–</text>
-<rect x="300" y="896" width="39" height="34" rx="4" fill="#f6f5ed" stroke="#bdcfc5"/>
-<text x="319" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">–</text>
-<rect x="256" y="964" width="39" height="34" rx="4" fill="#f6f5ed" stroke="#bdcfc5"/>
-<text x="275" y="988" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">–</text>
-<rect x="300" y="964" width="39" height="34" rx="4" fill="#f6f5ed" stroke="#bdcfc5"/>
-<text x="319" y="988" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">–</text>
-<rect x="452" y="896" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="471" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">A</text>
-<rect x="496" y="896" width="39" height="34" rx="4" fill="#f6f5ed" stroke="#bdcfc5"/>
-<text x="515" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">–</text>
-<rect x="452" y="964" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="471" y="988" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">A</text>
-<rect x="496" y="964" width="39" height="34" rx="4" fill="#f6f5ed" stroke="#bdcfc5"/>
-<text x="515" y="988" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">–</text>
-<rect x="647" y="896" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="666" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">A</text>
-<rect x="691" y="896" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="710" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">B</text>
-<rect x="647" y="964" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="666" y="988" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">A</text>
-<rect x="691" y="964" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="710" y="988" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">B</text>
-<rect x="842" y="896" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="861" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">A</text>
-<rect x="886" y="896" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="905" y="920" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">B</text>
-<rect x="842" y="964" width="39" height="34" rx="4" fill="#faebe0" stroke="#bdcfc5"/>
-<text x="861" y="988" font-size="20" fill="#963e21" font-weight="600" class="mono" text-anchor="middle">C</text>
-<rect x="886" y="964" width="39" height="34" rx="4" fill="#dcefe5" stroke="#bdcfc5"/>
-<text x="905" y="988" font-size="20" fill="#172f35" font-weight="600" class="mono" text-anchor="middle">B</text>
-<path d="M62 947 H1198" fill="none" stroke="#bdcfc5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1098" y="922" font-size="23" fill="#00695f" font-weight="700" class="" text-anchor="middle">returns A</text>
-<text x="1098" y="990" font-size="23" fill="#963e21" font-weight="700" class="" text-anchor="middle">returns C</text>
-<text x="47" y="1059" font-size="20" fill="#172f35" font-weight="600" class="" text-anchor="start">Cycle 3 creates the error. Both still report full. Cycle 4 exposes it in the data returned to the reader.</text>
-<rect x="44" y="1092" width="36" height="37" rx="9" fill="#00695f" stroke="none"/>
-<text x="62" y="1120" font-size="23" fill="#fff" font-weight="700" class="" text-anchor="middle">4</text>
-<text x="96" y="1120" font-size="31" fill="#172f35" font-weight="400" class="serif" text-anchor="start">Use the written specification to choose the fix</text>
-<text x="1214" y="1118" font-size="14" fill="#3e585e" font-weight="700" class="mono" text-anchor="end">PROPOSED DIAGNOSTIC STEP</text>
-<rect x="44" y="1140" width="1172" height="54" rx="8" fill="#faebe0" stroke="none"/>
-<text x="61" y="1173" font-size="20" fill="#963e21" font-weight="700" class="" text-anchor="start">RTL</text>
-<text x="218" y="1172" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">Ignore writes when full.</text>
-<text x="568" y="1172" font-size="17" fill="#172f35" font-weight="400" class="" text-anchor="start">RTL returns C. The reference expects A.</text>
-<path d="M900 1167 h18 m-7 -5.5 l7 5.5 -7 5.5" fill="none" stroke="#963e21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="930" y="1172" font-size="17" fill="#963e21" font-weight="700" class="" text-anchor="start">Block the full write.</text>
-<rect x="44" y="1202" width="1172" height="54" rx="8" fill="#dcefe5" stroke="none"/>
-<text x="61" y="1235" font-size="20" fill="#00695f" font-weight="700" class="" text-anchor="start">Checker</text>
-<text x="218" y="1234" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">Ignore writes when full.</text>
-<text x="568" y="1234" font-size="17" fill="#172f35" font-weight="400" class="" text-anchor="start">RTL returns A. The checker expects C.</text>
-<path d="M900 1229 h18 m-7 -5.5 l7 5.5 -7 5.5" fill="none" stroke="#00695f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="930" y="1234" font-size="17" fill="#00695f" font-weight="700" class="" text-anchor="start">Fix the checker’s queue update.</text>
-<rect x="44" y="1264" width="1172" height="54" rx="8" fill="#e8f0f6" stroke="none"/>
-<text x="61" y="1297" font-size="20" fill="#355d80" font-weight="700" class="" text-anchor="start">Assumptions</text>
-<text x="218" y="1296" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">Producer must never write when full.</text>
-<text x="568" y="1296" font-size="17" fill="#172f35" font-weight="400" class="" text-anchor="start">The checker admits the illegal cycle 3.</text>
-<path d="M900 1291 h18 m-7 -5.5 l7 5.5 -7 5.5" fill="none" stroke="#355d80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="930" y="1296" font-size="17" fill="#355d80" font-weight="700" class="" text-anchor="start">Constrain that input and rerun.</text>
-<text x="47" y="1350" font-size="19" fill="#3e585e" font-weight="400" class="" text-anchor="start">If the specification is silent on a full write, clarify the rule before changing the design or the checker.</text>
-<rect x="44" y="1382" width="36" height="37" rx="9" fill="#00695f" stroke="none"/>
-<text x="62" y="1410" font-size="23" fill="#fff" font-weight="700" class="" text-anchor="middle">5</text>
-<text x="96" y="1410" font-size="31" fill="#172f35" font-weight="400" class="serif" text-anchor="start">Score the attempts and compare methods</text>
-<rect x="44" y="1432" width="1172" height="110" rx="11" fill="#173b3d" stroke="none"/>
-<text x="65" y="1468" font-size="25" fill="white" font-weight="700" class="" text-anchor="start">A task earns one success if any of its k attempts passes.</text>
-<text x="65" y="1499" font-size="19" fill="#e0eee5" font-weight="400" class="" text-anchor="start">The formal check grades the output after generation. Model weights stay fixed.</text>
-<text x="65" y="1527" font-size="18" fill="#e0eee5" font-weight="400" class="" text-anchor="start">HDLAgent can revise code after compiler errors within an attempt. A new attempt starts the generation again.</text>
-<text x="45" y="1580" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">HDLEVAL-COMB   /   134 COMBINATIONAL TASKS</text>
-<text x="1214" y="1580" font-size="17" fill="#3e585e" font-weight="400" class="" text-anchor="end">Counts of tasks solved · HDLAgent, Table 3</text>
-<rect x="44" y="1599" width="1172" height="229" rx="10" fill="#fffef9" stroke="#bdcfc5"/>
-<text x="66" y="1626" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">METHOD</text>
-<text x="571" y="1626" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">OUTPUT HDL</text>
-<text x="765" y="1626" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">k = 1</text>
-<text x="939" y="1626" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">k = 5</text>
-<text x="1095" y="1626" font-size="15" fill="#00695f" font-weight="700" class="mono" text-anchor="start">k = 10</text>
-<path d="M62 1638 H1198" fill="none" stroke="#bdcfc5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="65" y="1670" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">GPT-4 · direct prompt</text>
-<text x="570" y="1670" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">Verilog</text>
-<text x="791" y="1670" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">97</text>
-<text x="966" y="1670" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">103</text>
-<text x="1123" y="1670" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">111</text>
-<text x="65" y="1705" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">GPT-4 + HDLAgent · guide, examples, compiler feedback</text>
-<text x="570" y="1705" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">Verilog</text>
-<text x="791" y="1705" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">102</text>
-<text x="966" y="1705" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">109</text>
-<text x="1123" y="1705" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">111</text>
-<text x="65" y="1740" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">GPT-4 + HDLAgent</text>
-<text x="570" y="1740" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">Chisel</text>
-<text x="791" y="1740" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">97</text>
-<text x="966" y="1740" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">103</text>
-<text x="1123" y="1740" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">107</text>
-<text x="65" y="1775" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">GPT-4 + HDLAgent</text>
-<text x="570" y="1775" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">PyRTL</text>
-<text x="791" y="1775" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">81</text>
-<text x="966" y="1775" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">92</text>
-<text x="1123" y="1775" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">98</text>
-<text x="65" y="1810" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">GPT-4 + HDLAgent</text>
-<text x="570" y="1810" font-size="18" fill="#3e585e" font-weight="400" class="" text-anchor="start">DSLX</text>
-<text x="791" y="1810" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">86</text>
-<text x="966" y="1810" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">100</text>
-<text x="1123" y="1810" font-size="21" fill="#00695f" font-weight="700" class="mono" text-anchor="middle">104</text>
-<text x="46" y="1864" font-size="17" fill="#172f35" font-weight="600" class="" text-anchor="start">Original HDLEval study · GPT-4 with an in-house agent reached ≈94% on 138 combinational tasks and ≈82% on 53 pipeline tasks.</text>
-<text x="46" y="1893" font-size="17" fill="#3e585e" font-weight="400" class="" text-anchor="start">These are Verilog chart estimates (Fig. 2). An inconclusive pipeline check counted as a pass if the solver reported no mismatch.</text>
-<path d="M45 1920 H1215" fill="none" stroke="#bdcfc5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1678" viewBox="0 0 1280 1678" role="img" aria-labelledby="title desc"><title id="title">B005 HDLEval — Generate in one HDL, then check equivalence</title><desc id="desc">A language-neutral specification can be reused across target HDLs. The reference design supplies the expected behavior. Model prompt, generated design, verification procedure and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1678" fill="#faf9f4" stroke="none" rx="0"/>
+<rect x="0" y="0" width="10" height="1678" fill="#08695f" stroke="none" rx="0"/>
+<text x="46" y="40" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">B005  /  HDLEVAL</text>
+<text x="930" y="40" style="font-family:sans-serif;font-size:16px;font-weight:600" fill="#455f63">BENCHMARKS AND DATASETS</text>
+<text x="45" y="104" style="font-family:Georgia,serif;font-size:51px;font-weight:400" fill="#18373b">Generate in one HDL, then check equivalence</text>
+<text x="47" y="145" style="font-family:sans-serif;font-size:22px;font-weight:400" fill="#455f63">A language-neutral specification can be reused across target HDLs. The reference design supplies the expected behavior.</text>
+<rect x="46" y="179" width="558" height="260" fill="#f3f6f1" stroke="#c5d4cd" rx="14"/>
+<rect x="675" y="179" width="559" height="260" fill="#173c41" stroke="none" rx="14"/>
+<path d="M69 199 h16 l7 7 v17 h-23 z M85 199 v8 h7 M75 213 h10" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710 203 l-8 8 8 8 M721 201 l-5 20 M729 203 l8 8 -8 8" fill="none" stroke="#bce6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">INPUT TEMPLATE  /  MODEL PROMPT</text>
+<text x="750" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#bce6d8">OUTPUT TEMPLATE  /  GENERATED CODE</text>
+<path d="M619 309 h40 m-11 -9 11 9 -11 9" fill="none" stroke="#08695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="263" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Build &lt;behavior&gt; in &lt;target HDL&gt;.</text>
+<text x="70" y="294" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Inputs: &lt;names and widths&gt;</text>
+<text x="70" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Outputs: &lt;names and widths&gt;</text>
+<text x="70" y="356" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Timing: &lt;rules when applicable&gt;</text>
+<text x="699" y="263" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">Verilog   module &lt;name&gt;(…); … endmodule</text>
+<text x="699" y="294" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">Chisel    class &lt;name&gt; extends Module …</text>
+<text x="699" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">PyRTL     &lt;ports, wires and logic&gt;</text>
+<text x="699" y="356" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">DSLX      fn &lt;name&gt;(…) -&gt; &lt;type&gt; { … }</text>
+<text x="70" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">Choose a target supported for the task.</text>
+<text x="699" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#cde2db">Return one design in the selected language per attempt.</text>
+<text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
+<rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="66" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">01</text>
+<text x="66" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Generate attempts</text>
+<text x="66" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Reuse the same task prompt.</text>
+<text x="66" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">k = 5 gives five attempts.</text>
+<path d="M426 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="453" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="473" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">02</text>
+<text x="473" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Compile to RTL</text>
+<text x="473" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Elaborate or translate each design.</text>
+<text x="473" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Match its ports to the reference.</text>
+<path d="M833 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="860" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="880" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">03</text>
+<text x="880" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Compare behavior</text>
+<text x="880" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Check output equivalence with</text>
+<text x="880" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">the reference under shared inputs.</text>
+<text x="46" y="745" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">What changes across attempts and checks?</text>
+<rect x="46" y="775" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="807" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Sampling</text>
+<text x="338" y="807" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Temperature adjusts token probabilities. Top-p keeps a high-probability subset. A different</text>
+<text x="338" y="833" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">seed can change which tokens are drawn. The paper gives no numerical sampling settings.</text>
+<rect x="46" y="860" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="892" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Combinational task</text>
+<text x="338" y="892" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Compare outputs for the same inputs. One differing input is a counterexample.</text>
+<rect x="46" y="919" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="951" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Pipelined task</text>
+<text x="338" y="951" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Check behavior over clock cycles with the applicable timing rules. The original pipeline</text>
+<text x="338" y="977" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">evaluation counted an inconclusive check as a pass if the solver found no mismatch.</text>
+<rect x="46" y="1004" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="1036" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Scoring and feedback</text>
+<text x="338" y="1036" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">A task is solved at k if at least one attempt passes. HDLAgent can use compile errors to</text>
+<text x="338" y="1062" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">revise code within one attempt. Equivalence grades the result with fixed model weights.</text>
+<rect x="46" y="1099" width="1188" height="222" fill="#faeddf" stroke="none" rx="12"/>
+<text x="66" y="1131" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">ILLUSTRATIVE EXTENSION  /  USING A FAILURE TO CHOOSE WHAT TO FIX</text>
+<text x="66" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">ONE INPUT</text>
+<text x="66" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Incrementer wraps</text>
+<text x="66" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">At its limit, should it wrap or saturate?</text>
+<path d="M425 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">A SEQUENCE</text>
+<text x="460" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">FIFO returns C</text>
+<text x="460" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">After a write to a full FIFO, read back.</text>
+<path d="M819 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="854" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">CONSULT THE SPEC</text>
+<text x="854" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Which artifact is wrong?</text>
+<text x="854" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">See the three outcomes below.</text>
+<text x="66" y="1269" style="font-family:sans-serif;font-size:19px;font-weight:400" fill="#18373b">Suppose A is oldest and a write of C must be ignored. The next read should return A. Fix RTL if it returns C, or the checker if it expects C.</text>
+<text x="66" y="1297" style="font-family:sans-serif;font-size:19px;font-weight:400" fill="#18373b">If the spec forbids that write, fix the input assumptions. If the spec is silent, clarify the rule.</text>
+<text x="46" y="1372" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">Reported results</text>
+<rect x="46" y="1397" width="585" height="126" fill="#e4f2ea" stroke="#c5d4cd" rx="14"/>
+<text x="64" y="1426" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">HDLAGENT + GPT-4  /  VERILOG</text>
+<text x="64" y="1470" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">102 → 109 → 111 of 134</text>
+<text x="64" y="1502" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">Combinational tasks solved with 1, 5 and 10 attempts.</text>
+<rect x="649" y="1397" width="585" height="126" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="667" y="1426" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">DIRECT GPT-4  /  VERILOG</text>
+<text x="667" y="1470" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">97 → 103 → 111 of 134</text>
+<text x="667" y="1502" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">Same tasks and attempt budgets, using direct prompting.</text>
+<text x="47" y="1552" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">At ten attempts, HDLAgent + GPT-4 solved 107 in Chisel, 98 in PyRTL and 104 in DSLX on the 134-task split (Table 3).</text>
+<text x="47" y="1576" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">Original HDLEval study, separate split: GPT-4 + in-house agent reached about 94% on 138 combinational and 82% on 53 pipeline tasks.</text>
+<path d="M46 1611 h1188" fill="none" stroke="#c5d4cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <a href="https://masc.soe.ucsc.edu/docs/islad24_hdeval.pdf#page=3" target="_blank">
-<text x="45" y="1952" font-size="16" fill="#00695f" font-weight="700" class="" text-anchor="start">HDLEval · formal comparison ↗</text>
+<text x="47" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Original HDLEval study ↗</text>
 </a>
 <a href="https://arxiv.org/pdf/2501.00642#page=6" target="_blank">
-<text x="373" y="1952" font-size="16" fill="#00695f" font-weight="700" class="" text-anchor="start">HDLAgent · sampling protocol ↗</text>
+<text x="371" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">HDLAgent procedure ↗</text>
 </a>
 <a href="https://arxiv.org/pdf/2501.00642#page=10" target="_blank">
-<text x="709" y="1952" font-size="16" fill="#00695f" font-weight="700" class="" text-anchor="start">Results · Table 3 ↗</text>
+<text x="694" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Results · Table 3 ↗</text>
 </a>
 <a href="https://github.com/masc-ucsc/hdeval" target="_blank">
-<text x="960" y="1952" font-size="16" fill="#00695f" font-weight="700" class="" text-anchor="start">Benchmark repository ↗</text>
+<text x="966" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Benchmark repository ↗</text>
 </a>
-</g></svg>
+</svg>

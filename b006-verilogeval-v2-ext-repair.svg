@@ -1,142 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1864" viewBox="0 0 1260 1864" role="img" aria-labelledby="title desc"><title id="title">B006 VerilogEval-v2-EXT — How Veri-Sure repairs a signed multiplier</title><desc id="desc">One of 53 added tasks illustrates contract-guided RTL generation, localized repair and benchmark scoring. In a local replay, correct signed arithmetic disagrees with the released reference. The paper reports 195 functional passes across all 209 tasks.</desc><style>text{font-family:Arial,Helvetica,sans-serif}.serif{font-family:Georgia,serif}.mono{font-family:Menlo,Consolas,monospace}a:hover text{text-decoration:underline}</style>
-<rect x="0" y="0" width="1260" height="1864" rx="0" fill="#faf9f4" stroke="none"/>
-<rect x="0" y="0" width="10" height="1864" rx="0" fill="#06685e" stroke="none"/>
-<text x="44" y="38" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">B006   /   VERILOGEVAL-v2-EXT</text>
-<text x="1215" y="38" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="end">BENCHMARKS AND DATASETS</text>
-<text x="44" y="100" font-size="52" fill="#162f35" font-weight="400" class="serif" text-anchor="start">How Veri-Sure repairs a signed multiplier</text>
-<text x="46" y="140" font-size="22" fill="#425c63" font-weight="400" class="" text-anchor="start">156 original VerilogEval v2 tasks + 53 new designs = 209 specification-to-RTL tasks.</text>
-<rect x="44" y="175" width="36" height="37" rx="9" fill="#06685e" stroke="none"/>
-<text x="62" y="203" font-size="23" fill="white" font-weight="700" class="" text-anchor="middle">1</text>
-<text x="96" y="203" font-size="32" fill="#162f35" font-weight="400" class="serif" text-anchor="start">Start with the signed-multiply contract</text>
-<rect x="44" y="223" width="1172" height="103" rx="12" fill="#fffef9" stroke="#c4d2c9"/>
-<text x="64" y="251" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">TASK 157   /   INPUT</text>
-<text x="64" y="285" font-size="24" fill="#162f35" font-weight="700" class="mono" text-anchor="start">a = 2</text>
-<text x="174" y="285" font-size="24" fill="#162f35" font-weight="700" class="mono" text-anchor="start">b = 1111 1111₂ = −1</text>
-<text x="65" y="312" font-size="17" fill="#425c63" font-weight="400" class="" text-anchor="start">Two 8-bit operands in two’s complement.</text>
-<path d="M565 277 h33 m-7 -6 l7 6 -7 6" fill="none" stroke="#06685e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="630" y="251" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">REQUIRED 16-BIT OUTPUT</text>
-<text x="630" y="286" font-size="26" fill="#06685e" font-weight="700" class="" text-anchor="start">2 × (−1) = −2</text>
-<text x="630" y="312" font-size="17" fill="#425c63" font-weight="400" class="" text-anchor="start">Use eight shifted partial products. No clock or state.</text>
-<rect x="44" y="356" width="36" height="37" rx="9" fill="#06685e" stroke="none"/>
-<text x="62" y="384" font-size="23" fill="white" font-weight="700" class="" text-anchor="middle">2</text>
-<text x="96" y="384" font-size="32" fill="#162f35" font-weight="400" class="serif" text-anchor="start">Follow one repair, from failing input to one-line patch</text>
-<text x="46" y="419" font-size="18" fill="#425c63" font-weight="400" class="" text-anchor="start">The Verifier flags a mismatch. The Debugger asks the Boolean Proofer to compare the draft with the signed-arithmetic contract.</text>
-<rect x="44" y="444" width="1172" height="190" rx="12" fill="#fffef9" stroke="#c4d2c9"/>
-<text x="65" y="476" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">LOCALIZE THE ERROR</text>
-<text x="65" y="523" font-size="29" fill="#162f35" font-weight="700" class="mono" text-anchor="start">b = −1</text>
-<rect x="283" y="493" width="75" height="49" rx="6" fill="#f9ebdd" stroke="none"/>
-<text x="320" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 7</text>
-<text x="320" y="526" font-size="26" fill="#934219" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="320" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">-128</text>
-<rect x="369" y="493" width="75" height="49" rx="6" fill="#e2f1e9" stroke="none"/>
-<text x="406" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 6</text>
-<text x="406" y="526" font-size="26" fill="#06685e" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="406" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">64</text>
-<rect x="455" y="493" width="75" height="49" rx="6" fill="#e2f1e9" stroke="none"/>
-<text x="492" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 5</text>
-<text x="492" y="526" font-size="26" fill="#06685e" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="492" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">32</text>
-<rect x="541" y="493" width="75" height="49" rx="6" fill="#e2f1e9" stroke="none"/>
-<text x="578" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 4</text>
-<text x="578" y="526" font-size="26" fill="#06685e" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="578" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">16</text>
-<rect x="627" y="493" width="75" height="49" rx="6" fill="#e2f1e9" stroke="none"/>
-<text x="664" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 3</text>
-<text x="664" y="526" font-size="26" fill="#06685e" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="664" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">8</text>
-<rect x="713" y="493" width="75" height="49" rx="6" fill="#e2f1e9" stroke="none"/>
-<text x="750" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 2</text>
-<text x="750" y="526" font-size="26" fill="#06685e" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="750" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">4</text>
-<rect x="799" y="493" width="75" height="49" rx="6" fill="#e2f1e9" stroke="none"/>
-<text x="836" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 1</text>
-<text x="836" y="526" font-size="26" fill="#06685e" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="836" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">2</text>
-<rect x="885" y="493" width="75" height="49" rx="6" fill="#e2f1e9" stroke="none"/>
-<text x="922" y="484" font-size="14" fill="#425c63" font-weight="700" class="mono" text-anchor="middle">bit 0</text>
-<text x="922" y="526" font-size="26" fill="#06685e" font-weight="700" class="mono" text-anchor="middle">1</text>
-<text x="922" y="565" font-size="18" fill="#162f35" font-weight="600" class="mono" text-anchor="middle">1</text>
-<text x="65" y="563" font-size="17" fill="#425c63" font-weight="700" class="" text-anchor="start">Bit weight</text>
-<path d="M370 573 v8 h590 v-8" fill="none" stroke="#06685e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="667" y="610" font-size="19" fill="#06685e" font-weight="600" class="" text-anchor="middle">Low bits sum to 127. Their contribution is 2 × 127 = 254.</text>
-<text x="320" y="610" font-size="17" fill="#934219" font-weight="700" class="" text-anchor="middle">Sign bit</text>
-<rect x="44" y="655" width="575" height="115" rx="11" fill="#f9ebdd" stroke="none"/>
-<text x="62" y="683" font-size="15" fill="#934219" font-weight="700" class="mono" text-anchor="start">FAILING DRAFT   /   ADDS BIT 7</text>
-<text x="62" y="719" font-size="23" fill="#934219" font-weight="700" class="mono" text-anchor="start">(a_ext &lt;&lt;&lt; 7)</text>
-<text x="62" y="751" font-size="23" fill="#162f35" font-weight="700" class="mono" text-anchor="start">254 + 256 = +510</text>
-<rect x="638" y="655" width="578" height="115" rx="11" fill="#e2f1e9" stroke="none"/>
-<text x="656" y="683" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">PATCHED RTL   /   SUBTRACTS BIT 7</text>
-<text x="656" y="719" font-size="23" fill="#06685e" font-weight="700" class="mono" text-anchor="start">-(a_ext &lt;&lt;&lt; 7)</text>
-<text x="656" y="751" font-size="23" fill="#162f35" font-weight="700" class="mono" text-anchor="start">254 − 256 = −2</text>
-<path d="M606 711 h29 m-7 -6 l7 6 -7 6" fill="none" stroke="#06685e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="44" y="790" width="1172" height="99" rx="11" fill="#173a3c" stroke="none"/>
-<text x="66" y="820" font-size="15" fill="#c3e1d0" font-weight="700" class="mono" text-anchor="start">DEBUGGER PATCH  /  EIGHTH PARTIAL PRODUCT</text>
-<text x="66" y="858" font-size="23" fill="white" font-weight="700" class="mono" text-anchor="start">assign term[7] = b[7] ? -(a_ext &lt;&lt;&lt; 7) : 16&#x27;sd0;</text>
-<text x="835" y="854" font-size="17" fill="#e2eee8" font-weight="400" class="" text-anchor="start">a_ext = a widened to 16 signed bits.</text>
-<path d="M83 889 v18 h24 m-7 -5 l7 5 -7 5" fill="none" stroke="#06685e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="123" y="914" font-size="18" fill="#425c63" font-weight="400" class="" text-anchor="start">The Debugger edits term[7]. The Verifier recompiles and reruns the checks. A scored run allows up to 10 repairs.</text>
-<rect x="44" y="948" width="36" height="37" rx="9" fill="#06685e" stroke="none"/>
-<text x="62" y="976" font-size="23" fill="white" font-weight="700" class="" text-anchor="middle">3</text>
-<text x="96" y="976" font-size="32" fill="#162f35" font-weight="400" class="serif" text-anchor="start">Rerun both checks on the same before-and-after RTL</text>
-<text x="46" y="1010" font-size="18" fill="#425c63" font-weight="400" class="" text-anchor="start">Local reproduction of the paper’s sign-bit repair · Icarus Verilog · released Problem 157 reference and testbench</text>
-<rect x="44" y="1031" width="1172" height="162" rx="11" fill="#fffef9" stroke="#c4d2c9"/>
-<text x="65" y="1062" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">CHECK</text>
-<text x="603" y="1062" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">BEFORE</text>
-<text x="913" y="1062" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">AFTER ONE PATCH</text>
-<path d="M63 1075 H1197" fill="none" stroke="#c4d2c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="65" y="1109" font-size="20" fill="#162f35" font-weight="600" class="" text-anchor="start">Signed contract · all 65,536 input pairs</text>
-<text x="603" y="1109" font-size="21" fill="#934219" font-weight="700" class="mono" text-anchor="start">32,640 errors</text>
-<text x="913" y="1109" font-size="22" fill="#06685e" font-weight="700" class="mono" text-anchor="start">0 errors</text>
-<path d="M63 1126 H1197" fill="none" stroke="#c4d2c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="65" y="1164" font-size="20" fill="#162f35" font-weight="600" class="" text-anchor="start">Released testbench · 121 sampled values</text>
-<text x="603" y="1164" font-size="21" fill="#934219" font-weight="700" class="mono" text-anchor="start">65 mismatches</text>
-<text x="913" y="1164" font-size="21" fill="#934219" font-weight="700" class="mono" text-anchor="start">88 mismatches</text>
-<rect x="44" y="1212" width="1172" height="90" rx="10" fill="#f9ebdd" stroke="none"/>
-<text x="65" y="1246" font-size="24" fill="#934219" font-weight="700" class="" text-anchor="start">Why can a correct patch still fail the benchmark?</text>
-<text x="65" y="1277" font-size="18" fill="#162f35" font-weight="400" class="" text-anchor="start">For 2 × −1, the patched RTL returns −2. The released reference returns −510. Appendix D.1 reports a testbench pass.</text>
-<g transform="translate(0 202)">
-<rect x="44" y="1145" width="36" height="37" rx="9" fill="#06685e" stroke="none"/>
-<text x="62" y="1173" font-size="23" fill="white" font-weight="700" class="" text-anchor="middle">4</text>
-<text x="96" y="1173" font-size="32" fill="#162f35" font-weight="400" class="serif" text-anchor="start">How the run is scored · fixed model weights</text>
-<rect x="44" y="1195" width="1172" height="110" rx="10" fill="#173a3c" stroke="none"/>
-<text x="65" y="1229" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">Functional Pass@1 = tasks whose final RTL passes the supplied testbench / 209</text>
-<text x="65" y="1262" font-size="19" fill="#e2eee8" font-weight="400" class="" text-anchor="start">No benchmark training loss is used. Trace and proof failures guide RTL edits within one scored run.</text>
-<text x="65" y="1289" font-size="17" fill="#e2eee8" font-weight="400" class="" text-anchor="start">API cost is measured separately at $0.160 per task, or $0.131 with caching, for Veri-Sure + GPT-5.2 (Table 9).</text>
-<rect x="44" y="1332" width="36" height="37" rx="9" fill="#06685e" stroke="none"/>
-<text x="62" y="1360" font-size="23" fill="white" font-weight="700" class="" text-anchor="middle">5</text>
-<text x="96" y="1360" font-size="32" fill="#162f35" font-weight="400" class="serif" text-anchor="start">Best reported on all 209 tasks</text>
-<rect x="44" y="1381" width="535" height="133" rx="10" fill="#e2f1e9" stroke="none"/>
-<text x="64" y="1410" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">VERI-SURE + GPT-5.2  /  TABLE 1</text>
-<text x="64" y="1455" font-size="40" fill="#06685e" font-weight="700" class="" text-anchor="start">93.30%</text>
-<text x="254" y="1451" font-size="21" fill="#162f35" font-weight="700" class="" text-anchor="start">195 of 209 functional passes</text>
-<text x="65" y="1486" font-size="19" fill="#425c63" font-weight="400" class="" text-anchor="start">All 209 compiled. 57 of 67 Hard tasks passed.</text>
-<rect x="591" y="1381" width="625" height="133" rx="10" fill="#fffef9" stroke="#c4d2c9"/>
-<text x="611" y="1410" font-size="15" fill="#06685e" font-weight="700" class="mono" text-anchor="start">FUNCTIONAL PASS@1  /  SAME SUITE</text>
-<text x="612" y="1438" font-size="18" fill="#162f35" font-weight="400" class="" text-anchor="start">GPT-5.2, direct prompt</text>
-<text x="1196" y="1438" font-size="20" fill="#06685e" font-weight="700" class="mono" text-anchor="end">76.56%</text>
-<text x="612" y="1468" font-size="18" fill="#162f35" font-weight="400" class="" text-anchor="start">GPT-5.2, single-agent simulator feedback</text>
-<text x="1196" y="1468" font-size="20" fill="#06685e" font-weight="700" class="mono" text-anchor="end">77.99%</text>
-<text x="612" y="1498" font-size="18" fill="#162f35" font-weight="400" class="" text-anchor="start">MAGE multi-agent system + GPT-5.2</text>
-<text x="1196" y="1498" font-size="20" fill="#06685e" font-weight="700" class="mono" text-anchor="end">89.95%</text>
-<text x="46" y="1546" font-size="18" fill="#162f35" font-weight="600" class="" text-anchor="start">Best standalone model in Table 1: Gemini-3-Pro reached 80.38%. Veri-Sure + GPT-5.2 led the full comparison.</text>
-<text x="46" y="1585" font-size="17" fill="#425c63" font-weight="400" class="" text-anchor="start">The testbench is available to the Architect and Verifier as optional context. Published rates use that same testbench for grading.</text>
-<path d="M46 1608 H1215" fill="none" stroke="#c4d2c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1678" viewBox="0 0 1280 1678" role="img" aria-labelledby="title desc"><title id="title">B006 VerilogEval-v2-EXT — Generate and repair RTL against a design contract</title><desc id="desc">Veri-Sure evaluates 156 original VerilogEval v2 tasks and 53 added tasks using specification-to-RTL prompts. Model prompt, generated design, verification procedure and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1678" fill="#faf9f4" stroke="none" rx="0"/>
+<rect x="0" y="0" width="10" height="1678" fill="#08695f" stroke="none" rx="0"/>
+<text x="46" y="40" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">B006  /  VERILOGEVAL-V2-EXT</text>
+<text x="930" y="40" style="font-family:sans-serif;font-size:16px;font-weight:600" fill="#455f63">BENCHMARKS AND DATASETS</text>
+<text x="45" y="104" style="font-family:Georgia,serif;font-size:51px;font-weight:400" fill="#18373b">Generate and repair RTL against a design contract</text>
+<text x="47" y="145" style="font-family:sans-serif;font-size:22px;font-weight:400" fill="#455f63">Veri-Sure evaluates 156 original VerilogEval v2 tasks and 53 added tasks using specification-to-RTL prompts.</text>
+<rect x="46" y="179" width="558" height="260" fill="#f3f6f1" stroke="#c5d4cd" rx="14"/>
+<rect x="675" y="179" width="559" height="260" fill="#173c41" stroke="none" rx="14"/>
+<path d="M69 199 h16 l7 7 v17 h-23 z M85 199 v8 h7 M75 213 h10" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710 203 l-8 8 8 8 M721 201 l-5 20 M729 203 l8 8 -8 8" fill="none" stroke="#bce6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">INPUT TEMPLATE  /  MODEL PROMPT</text>
+<text x="750" y="218" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#bce6d8">OUTPUT TEMPLATE  /  GENERATED CODE</text>
+<path d="M619 309 h40 m-11 -9 11 9 -11 9" fill="none" stroke="#08695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="263" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Implement module &lt;name&gt;.</text>
+<text x="70" y="294" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Ports: &lt;directions, widths, names&gt;</text>
+<text x="70" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Behavior: &lt;required function&gt;</text>
+<text x="70" y="356" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#18373b">Constraints: &lt;timing or structure&gt;</text>
+<text x="699" y="263" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">module &lt;name&gt;(&lt;declared ports&gt;);</text>
+<text x="699" y="294" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">  &lt;logic implementing the contract&gt;</text>
+<text x="699" y="325" style="font-family:Menlo,monospace;font-size:20px;font-weight:500" fill="#ffffff">endmodule</text>
+<text x="70" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">Include timing and structure when the task specifies them.</text>
+<text x="699" y="414" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#cde2db">Return the final RTL module for the task.</text>
+<text x="46" y="501" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">How a submission is evaluated</text>
+<rect x="46" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="66" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">01</text>
+<text x="66" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Specify and generate</text>
+<text x="66" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Architect converts the prompt to a</text>
+<text x="66" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">contract. Coder drafts the RTL.</text>
+<path d="M426 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="453" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="473" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">02</text>
+<text x="473" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Locate a failure</text>
+<text x="473" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Verifier finds the first mismatch.</text>
+<text x="473" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Trace signals back to relevant RTL.</text>
+<path d="M833 605 h20 m-6 -5 6 5 -6 5" fill="none" stroke="#08695f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="860" y="526" width="375" height="154" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="880" y="558" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">03</text>
+<text x="880" y="594" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">Patch and rerun</text>
+<text x="880" y="630" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Debugger edits the implicated logic.</text>
+<text x="880" y="655" style="font-family:sans-serif;font-size:18px;font-weight:400" fill="#455f63">Recompile and rerun verification.</text>
+<text x="46" y="745" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">What makes a repair actionable?</text>
+<rect x="46" y="775" width="1188" height="52" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="807" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Design contract</text>
+<text x="338" y="807" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Record the typed interface, behavior, corner cases and any clock, reset or latency rules.</text>
+<rect x="46" y="834" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="866" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Failure evidence</text>
+<text x="338" y="866" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Give the Debugger the failing signal and cycle, expected and observed values, and a short</text>
+<text x="338" y="892" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">waveform window. Backward dependency tracing narrows the edit to a few RTL blocks.</text>
+<rect x="46" y="919" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="951" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Targeted edit</text>
+<text x="338" y="951" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Use a formal check where applicable to test the suspected logic against the contract.</text>
+<text x="338" y="977" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">Apply the patch and rerun. One scored run permits up to ten repairs.</text>
+<rect x="46" y="1004" width="1188" height="78" fill="#fffefa" stroke="#c5d4cd" rx="8"/>
+<text x="66" y="1036" style="font-family:sans-serif;font-size:21px;font-weight:700" fill="#08695f">Benchmark verdict</text>
+<text x="338" y="1036" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">The final RTL must compile and pass the supplied testbench. Functional pass@1 is the</text>
+<text x="338" y="1062" style="font-family:sans-serif;font-size:20px;font-weight:400" fill="#18373b">fraction of 209 tasks passed in one run each. The model weights stay fixed.</text>
+<rect x="46" y="1099" width="1188" height="222" fill="#faeddf" stroke="none" rx="12"/>
+<text x="66" y="1131" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">WORKED CHECK  /  SIGNED MULTIPLIER, TASK 157</text>
+<text x="66" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">FAILING DRAFT</text>
+<text x="66" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">254 + 256 = 510</text>
+<text x="66" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">For 2 × (−1), the sign term is added.</text>
+<path d="M425 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">PATCH ONE TERM</text>
+<text x="460" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">254 − 256 = −2</text>
+<text x="460" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">Negate the shifted sign-bit contribution.</text>
+<path d="M819 1192 h16 m-5 -4 5 4 -5 4" fill="none" stroke="#945020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="854" y="1170" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#945020">RECHECK SIGNED MATH</text>
+<text x="854" y="1205" style="font-family:sans-serif;font-size:25px;font-weight:700" fill="#18373b">32,640 → 0 errors</text>
+<text x="854" y="1235" style="font-family:sans-serif;font-size:16px;font-weight:400" fill="#455f63">Across all 65,536 signed input pairs.</text>
+<text x="66" y="1269" style="font-family:sans-serif;font-size:19px;font-weight:400" fill="#18373b">In our replay the released reference returned −510 for 2 × (−1). Testbench mismatches rose from 65 to 88 out of 121.</text>
+<text x="66" y="1297" style="font-family:sans-serif;font-size:19px;font-weight:400" fill="#18373b">The RTL matches signed arithmetic after the patch. Appendix D.1 reports a testbench pass for the authors’ repair.</text>
+<text x="46" y="1372" style="font-family:Georgia,serif;font-size:32px;font-weight:400" fill="#18373b">Reported results</text>
+<rect x="46" y="1397" width="585" height="126" fill="#e4f2ea" stroke="#c5d4cd" rx="14"/>
+<text x="64" y="1426" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">VERI-SURE + GPT-5.2  /  TABLE 1</text>
+<text x="64" y="1470" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">93.30%  ·  195 / 209</text>
+<text x="64" y="1502" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">All 209 compiled. The system passed 57 of 67 hard tasks.</text>
+<rect x="649" y="1397" width="585" height="126" fill="#fffefa" stroke="#c5d4cd" rx="14"/>
+<text x="667" y="1426" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f">GPT-5.2  /  SAME 209 TASKS</text>
+<text x="667" y="1470" style="font-family:sans-serif;font-size:34px;font-weight:700" fill="#08695f">76.56% → 77.99%</text>
+<text x="667" y="1502" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#18373b">Direct prompting → single-agent simulator feedback.</text>
+<text x="47" y="1552" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">MAGE + GPT-5.2 reached 89.95%. Gemini-3-Pro led standalone models at 80.38%. Veri-Sure can use the testbench as optional context.</text>
+<text x="47" y="1576" style="font-family:sans-serif;font-size:17px;font-weight:400" fill="#455f63">Trace and proof failures guide edits at inference. Table 9 reports API cost of $0.160 per task, or $0.131 with caching.</text>
+<path d="M46 1611 h1188" fill="none" stroke="#c5d4cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <a href="https://arxiv.org/pdf/2601.19747v2#page=8" target="_blank">
-<text x="45" y="1639" font-size="16" fill="#06685e" font-weight="700" class="" text-anchor="start">Paper · Tables 1 &amp; 9 ↗</text>
+<text x="47" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Paper · results ↗</text>
 </a>
 <a href="https://arxiv.org/pdf/2601.19747v2#page=26" target="_blank">
-<text x="285" y="1639" font-size="16" fill="#06685e" font-weight="700" class="" text-anchor="start">Multiplier case study ↗</text>
+<text x="295" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Repair case ↗</text>
 </a>
 <a href="https://github.com/xyjoey/Veri-Sure/blob/6e92285a08f8010bb9461613f1c9752e80f60eb2/benchmarks/verilogeval-v2-ext/dataset_spec-to-rtl/Prob157_parallel_multiplier_8bit_prompt.txt" target="_blank">
-<text x="538" y="1639" font-size="16" fill="#06685e" font-weight="700" class="" text-anchor="start">Task prompt ↗</text>
+<text x="526" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Prompt ↗</text>
 </a>
 <a href="https://github.com/xyjoey/Veri-Sure/blob/6e92285a08f8010bb9461613f1c9752e80f60eb2/benchmarks/verilogeval-v2-ext/dataset_spec-to-rtl/Prob157_parallel_multiplier_8bit_ref.sv" target="_blank">
-<text x="713" y="1639" font-size="16" fill="#06685e" font-weight="700" class="" text-anchor="start">Reference RTL ↗</text>
+<text x="709" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Reference RTL ↗</text>
 </a>
 <a href="https://github.com/xyjoey/Veri-Sure/blob/6e92285a08f8010bb9461613f1c9752e80f60eb2/benchmarks/verilogeval-v2-ext/dataset_spec-to-rtl/Prob157_parallel_multiplier_8bit_test.sv" target="_blank">
-<text x="890" y="1639" font-size="16" fill="#06685e" font-weight="700" class="" text-anchor="start">Testbench ↗</text>
+<text x="972" y="1650" style="font-family:sans-serif;font-size:17px;font-weight:700" fill="#08695f">Testbench ↗</text>
 </a>
-<a href="https://github.com/xyjoey/Veri-Sure/blob/6e92285a08f8010bb9461613f1c9752e80f60eb2/benchmarks/run_verilog_eval_v2.py" target="_blank">
-<text x="1052" y="1639" font-size="16" fill="#06685e" font-weight="700" class="" text-anchor="start">Scoring code ↗</text>
-</a>
-</g></svg>
+</svg>
