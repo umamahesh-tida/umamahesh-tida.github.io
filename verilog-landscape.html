@@ -13381,12 +13381,25 @@ EQY distinguishes strict equivalence from <strong>safe-replacement equivalence u
     window.scrollTo(0,0);
   }
 
-  navs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.sid); }); });
+  function showLocation(){
+    var anchor = location.hash.slice(1);
+    if (anchor === 'the-one-paragraph-version') anchor = 'benchmark-evidence';
+    var target = document.getElementById(anchor);
+    var section = target && target.closest('.part');
+    show(section ? section.id : parts[0].id, section && target !== section ? anchor : undefined);
+  }
+
+  function navigate(anchor){
+    if (location.hash.slice(1) === anchor) showLocation();
+    else location.hash = anchor;
+  }
+
+  navs.forEach(function(b){ b.addEventListener('click', function(){ navigate(b.dataset.sid); }); });
   document.addEventListener('click', function(e){
     var a = e.target.closest('a[data-jump]');
     if (!a) return;
     e.preventDefault();
-    show(a.dataset.sid, a.dataset.anchor);
+    navigate(a.dataset.anchor || a.dataset.sid);
   });
 
   function render(term){
@@ -13418,11 +13431,8 @@ EQY distinguishes strict equivalence from <strong>safe-replacement equivalence u
     if (saved){ document.documentElement.setAttribute('data-theme', saved); tb.textContent = saved === 'dark' ? 'Light' : 'Dark'; }
   } catch(err){}
 
-  var anchor = location.hash.slice(1);
-  if (anchor === "the-one-paragraph-version") anchor = "benchmark-evidence";
-  var target = document.getElementById(anchor);
-  var section = target && target.closest('.part');
-  show(section ? section.id : parts[0].id, section ? anchor : undefined);
+  window.addEventListener('hashchange', showLocation);
+  showLocation();
 })();
 </script>
 
