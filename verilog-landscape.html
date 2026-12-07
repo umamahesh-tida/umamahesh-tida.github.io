@@ -1060,6 +1060,14 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="vhdl-eval-vhdl-eval-a-framework-for-evaluating-large-languag"><span class="p1-id">B010</span> VHDL-Eval</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b010-vhdl-eval.svg?v=9f09112ee9">Open the full-size B010 figure and references</a></figcaption>
+<object data="b010-vhdl-eval.svg?v=9f09112ee9" type="image/svg+xml" width="1280" height="1698" style="display:block;width:100%;height:auto;aspect-ratio:1280/1698" aria-label="VHDL-Eval dataset size, input and output templates, half-adder simulation, scoring, training and reported results.">
+<a href="b010-vhdl-eval.svg?v=9f09112ee9">View the VHDL-Eval walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <div class="p1-entry"><h4 id="p1-ve-ntu"><span class="p1-id">B011</span> VerilogEval-v2-NTU</h4><p>The NTU release clarifies requirements in the 156 VerilogEval v2 tasks, including reset behavior and whether the RTL must synthesize. The authors require acceptance of their terms to download the files. <a class="ref" href="https://huggingface.co/datasets/AS-SiliconMind/VerilogEval-v2-NTU">Dataset</a></p></div>
 <div class="p1-track"><h5 id="p1-vhdlsuite-nyu-vhdlbench"><span class="p1-id">B014</span> VHDLSuite / NYU VHDLBench</h5><p>The NYU suite translates VerilogEval and RTLLM problems into VHDL and supplies scripts to check the answers. The translated tasks make it possible to compare output languages on familiar circuits. <a class="ref" href="https://arxiv.org/abs/2606.13735">Paper</a> · <a class="ref" href="https://github.com/NYU-Serendipity-LLM4Coding/VHDLSuite">Repository</a></p></div>
@@ -1260,15 +1268,6 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <p class="p1-related">Diagram-based accelerator generation · <a href="#p1-mgemmv" class="p1-link">MGEMMV</a></p>
 <div class="p1-entry"><h4 id="p1-circuitweave"><span class="p1-id">B078</span> CircuitWeave</h4><p>CircuitWeave pairs a specification and schematic with design contracts, reference RTL and a self-checking testbench. Its 5,000 packages span multiple dataset splits. The paper reports RTLLM results separately. <a class="ref" href="https://arxiv.org/abs/2607.23523">Paper</a> · <a class="ref" href="https://huggingface.co/datasets/fengjiahao0421/CircuitWeave">Dataset</a></p></div>
 <h3 class="p1-group" id="p1-languages">Cross-language and VHDL evaluations</h3><p>Some suites express the same circuits in several hardware description languages. Others collect problems specifically for VHDL. Several independent projects use the name VHDLBench, so the entries identify them by author, venue or repository.</p>
-<div class="p1-legacy"><h4 id="vhdl-eval-vhdl-eval-a-framework-for-evaluating-large-languag"><span class="p1-id">B010</span> VHDL-Eval — "VHDL-Eval: A Framework for Evaluating Large Language Models in VHDL Code Generation"</h4><p>VHDL-Eval asks models to write VHDL from a description and checks the result with self-checking testbenches. Its 202 problems combine translations of VerilogEval exercises with tasks collected from VHDL tutorials.</p>
-<ul>
-<li><strong>Publication and release.</strong> Prashanth Vijayaraghavan, Luyao Shi, Stefano Ambrogio, Charles Mackin, Apoorva Nitsure, David Beymer, Ehsan Degan (<strong>IBM Research</strong>). <strong>IEEE LAD 2024</strong>, IEEE Xplore doc <a class="ref" href="https://ieeexplore.ieee.org/document/10691836">10691836</a>. <a class="ref" href="https://arxiv.org/abs/2406.04379">arXiv:2406.04379</a>.</li>
-<li><strong>Task design.</strong> <strong>202 problems</strong> assembled from two sources — (a) existing Verilog evaluation problems <strong>translated into VHDL</strong>, and (b) aggregated publicly available VHDL problems. A curated set of <strong>self-verifying testbenches</strong> was written for the aggregated VHDL problem set.</li>
-<li><strong>Scoring.</strong> Functional correctness via self-verifying testbenches; evaluated under zero-shot, in-context learning (ICL), and parameter-efficient fine-tuning (PEFT).</li>
-<li><strong>Reported results.</strong> The paper reports that existing LLMs face "considerable challenges" on VHDL with "significant scope for improvement"; it concludes VHDL-specific supervised fine-tuning is necessary for practical use. (Per-model pass rates were not visible on the pages I fetched — <strong>specific model numbers unverified</strong>.)</li>
-<li><strong>Interpretation.</strong> Translating Verilog problems into VHDL imports the source benchmark's simplicity and its contamination exposure. The two halves (translated vs. aggregated) are not methodologically uniform.</li>
-</ul>
-</div>
 <div class="p1-entry"><h4 id="p1-chisel-eval"><span class="p1-id">B012</span> ChiselEval</h4><p>ChiselEval translates all 156 VerilogEval-Human tasks to Chisel. Each task still asks for the same circuit behavior. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-chisel-eval-fim"><span class="p1-id">B013</span> ChiselEval-FIM</h4><p>ChiselEval-FIM masks code in three ways for each of the 156 ChiselEval designs. This produces 468 completion tasks. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-chisel-tutorial"><span class="p1-id">B079</span> ChiselTutorial (CodeV)</h4><p>CodeV turns 17 exercises from the official Chisel tutorial into generation tasks. The model receives a description and a module header. The tutorial tests check its implementation. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a> · <a class="ref" href="https://github.com/ucb-bar/chisel-tutorial">Original exercises</a></p></div>

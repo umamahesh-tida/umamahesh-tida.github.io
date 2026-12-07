@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1698" viewBox="0 0 1280 1698" role="img" aria-labelledby="title desc"><title id="title">B010 VHDL-Eval — Complete a VHDL design and test its behavior</title><desc id="desc">The benchmark gives the model a description and VHDL declaration. Its 202 problems are scored by simulation. A four-case half-adder test shows why compiling is only the first step. The figure compares the original evaluation with later retrieval-assisted results.</desc>
+<rect x="0" y="0" width="1280" height="1698" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1698" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B010  /  VHDL-EVAL</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="105" text-anchor="start" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#18383c">Complete a VHDL design and test its behavior</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">A description gives the circuit’s behavior. A VHDL declaration fixes its interface. The model supplies the implementation.</text>
+<rect x="45" y="177" width="573" height="176" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="678" y="177" width="555" height="176" rx="12" fill="#173b40" stroke="none"/>
+<path d="M630 266 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  COMMENT + DECLARATION</text>
+<text x="65" y="252" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">-- &lt;required behavior&gt;</text>
+<text x="65" y="284" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">entity &lt;name&gt; is port (&lt;ports&gt;);</text>
+<text x="65" y="315" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">end entity;</text>
+<text x="698" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE  /  ENTITY TASK</text>
+<text x="698" y="251" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">architecture rtl of &lt;name&gt; is</text>
+<text x="698" y="282" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">begin  &lt;logic driving the outputs&gt;</text>
+<text x="698" y="314" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">end architecture;</text>
+<rect x="45" y="375" width="1188" height="94" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="67" y="406" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="234" y="409" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">113 translated entries + 131 tutorial entries → 202 benchmark problems</text>
+<text x="67" y="444" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The two source counts are before post-processing. The authors filtered duplicate statements and reframed tasks during curation.</text>
+<text x="45" y="534" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From prompt to verdict</text>
+<rect x="45" y="559" width="382" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="589" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  GENERATE</text>
+<text x="62" y="625" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Complete the declaration</text>
+<text x="62" y="658" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Generate candidate VHDL for the task.</text>
+<text x="62" y="682" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The evaluator supplies the testbench.</text>
+<path d="M430 628 h13 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="447" y="559" width="382" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="589" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  BUILD</text>
+<text x="464" y="625" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Compile and elaborate</text>
+<text x="464" y="658" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">VUnit manages dependencies. GHDL</text>
+<text x="464" y="682" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">checks the design and builds the test.</text>
+<path d="M832 628 h13 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="849" y="559" width="382" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="866" y="589" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03  /  SIMULATE</text>
+<text x="866" y="625" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Check each output</text>
+<text x="866" y="658" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Drive inputs, wait, and compare outputs</text>
+<text x="866" y="682" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">with the expected values at each check.</text>
+<text x="45" y="762" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="758" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Half adder · published example, Figure A.1</text>
+<rect x="45" y="785" width="502" height="197" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="819" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">ONE IMPLEMENTATION</text>
+<text x="66" y="858" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">sum  &lt;= a xor b;</text>
+<text x="66" y="895" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">cout &lt;= a and b;</text>
+<text x="66" y="941" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#d3e6df">For 1 + 1, the two-bit result is 10.</text>
+<rect x="568" y="785" width="665" height="197" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="587" y="819" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">a b</text>
+<text x="716" y="819" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Expected</text>
+<text x="900" y="819" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">XOR sum</text>
+<text x="1080" y="819" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">OR sum</text>
+<text x="587" y="855" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">0 0</text>
+<text x="716" y="855" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">00</text>
+<text x="900" y="855" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">00</text>
+<text x="1080" y="855" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">00</text>
+<text x="587" y="887" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">0 1</text>
+<text x="716" y="887" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">01</text>
+<text x="900" y="887" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">01</text>
+<text x="1080" y="887" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">01</text>
+<text x="587" y="919" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">1 0</text>
+<text x="716" y="919" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">01</text>
+<text x="900" y="919" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">01</text>
+<text x="1080" y="919" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">01</text>
+<rect x="581" y="928" width="639" height="30" rx="5" fill="#faecdc" stroke="none"/>
+<text x="587" y="951" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">1 1</text>
+<text x="716" y="951" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">10</text>
+<text x="900" y="951" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">10</text>
+<text x="1080" y="951" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#914917">11</text>
+<text x="46" y="1020" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Outputs are shown as (cout, sum). Local GHDL replay: XOR passed 4/4. Replacing XOR with OR passed 3/4 and failed the task.</text>
+<text x="45" y="1090" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How scoring and training differ</text>
+<rect x="45" y="1114" width="1188" height="152" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1147" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BENCHMARK SCORE</text>
+<text x="300" y="1148" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Pass@k estimates the chance at least one of k candidates passes every test. Average over tasks.</text>
+<text x="65" y="1191" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GENERATOR TRAINING</text>
+<text x="300" y="1193" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">IBM tuned CodeGen2.5 adapters on 1,000 VHDL examples using QLoRA and 8-bit AdamW.</text>
+<text x="300" y="1220" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Adapter rank 16, scaling parameter 32, dropout 0.1. The paper gives no explicit loss equation.</text>
+<text x="300" y="1248" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The later SyMDiReC retriever uses a contrastive loss to rank matching RTL above other snippets in the batch.</text>
+<text x="45" y="1332" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results</text>
+<text x="1233" y="1328" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Functional pass@1 on the 202-problem suite</text>
+<rect x="45" y="1358" width="586" height="138" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1388" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ORIGINAL STUDY  /  TABLE II</text>
+<text x="63" y="1430" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">23.7%</text>
+<text x="63" y="1460" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Code Llama 70B Instruct with five prompt examples.</text>
+<text x="63" y="1485" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">34.9% pass@3  ·  40.5% pass@5.</text>
+<rect x="647" y="1358" width="586" height="138" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="665" y="1388" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EACL 2026  /  TABLE 1</text>
+<text x="665" y="1430" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">63.4% ± 2.2 points</text>
+<text x="665" y="1460" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">SyMDiReC + GPT-4o. Plain GPT-4o reached 28.5%.</text>
+<text x="665" y="1485" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Mean ± standard deviation across five runs.</text>
+<text x="46" y="1540" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">SyMDiReC decomposes the request into subproblems, retrieves RTL snippets, then uses the LLM to select and assemble them.</text>
+<text x="46" y="1575" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The same study reports 84.2% with ground-truth information supplied to retrieval. That is its oracle upper bound.</text>
+<path d="M46 1617 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2406.04379#page=2">
+<text x="46" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset · Table I ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2406.04379#page=6">
+<text x="342" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Half adder · Fig. A.1 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2406.04379#page=4">
+<text x="667" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Original · Table II ↗</text>
+</a>
+<a target="_blank" href="https://aclanthology.org/2026.eacl-industry.66.pdf#page=5">
+<text x="980" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">SyMDiReC · Table 1 ↗</text>
+</a>
+</svg>
