@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1724" viewBox="0 0 1280 1724" role="img" aria-labelledby="title desc"><title id="title">ORD-QA and RAG-EDA — Answering questions from OpenROAD documentation</title><desc id="desc">90 benchmark questions refer to 290 searchable passages. Question 25 requires a clock-tree synthesis command and a GUI command. A local keyword retrieval illustrates recall, while published end-to-end results compare the generated answers with reference answers.</desc>
+<rect x="0" y="0" width="1280" height="1724" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1724" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART II  /  ORD-QA AND RAG-EDA</text>
+<text x="1235" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">Answering Questions from OpenROAD Documentation</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">ORD-QA supplies the questions and reference answers. RAG-EDA retrieves manual passages and writes an answer.</text>
+<rect x="45" y="174" width="1190" height="115" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="250" text-anchor="start" font-family="Arial, sans-serif" font-size="65" font-weight="700" fill="#fffefa">90</text>
+<text x="174" y="220" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">evaluation questions</text>
+<text x="174" y="254" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">Each has an answer and labeled supporting passages.</text>
+<path d="M682 193 v76" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="711" y="223" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#fffefa">290 searchable passages</text>
+<text x="711" y="255" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">32 documentation groups in the released index</text>
+<text x="46" y="325" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">48 questions cite one passage, 26 cite two, and 16 cite three or more. The largest reference set has seven passages.</text>
+<text x="46" y="387" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="391" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What goes in and what comes back</text>
+<rect x="45" y="412" width="555" height="104" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="440" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="61" y="474" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">An OpenROAD usage question</text>
+<text x="61" y="502" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The retriever searches the available documentation.</text>
+<rect x="673" y="412" width="562" height="104" rx="12" fill="#173b40" stroke="none"/>
+<text x="689" y="440" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="689" y="474" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">An explanation with relevant commands</text>
+<text x="689" y="502" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">The evaluator compares it with the released reference answer.</text>
+<path d="M622 467 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="573" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="577" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How RAG-EDA builds an answer</text>
+<rect x="45" y="602" width="375" height="104" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="634" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Retrieve candidates</text>
+<text x="60" y="666" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">BM25 ranks keyword matches. Faiss</text>
+<text x="60" y="690" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">ranks embedding matches. Take 20 each.</text>
+<path d="M423 652 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="452" y="602" width="375" height="104" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="467" y="634" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Rerank passages</text>
+<text x="467" y="666" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The journal model scores relevance with</text>
+<text x="467" y="690" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">a tuned Yi-9B-200K. Keep the top five.</text>
+<path d="M830 652 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="859" y="602" width="375" height="104" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="874" y="634" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Generate the answer</text>
+<text x="874" y="666" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Give the question and selected passages</text>
+<text x="874" y="690" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">to the tuned Qwen1.5-14B-Chat model.</text>
+<text x="46" y="768" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="772" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked question</text>
+<text x="1235" y="768" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">ORD-QA #25  /  two labeled passages</text>
+<text x="46" y="813" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18383c">How do I build a clock tree and then highlight its clock nets in the OpenROAD GUI?</text>
+<rect x="45" y="835" width="619" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="62" y="864" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">clock_tree_synthesis_2</text>
+<text x="62" y="903" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">clock_tree_synthesis</text>
+<text x="62" y="932" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Use -buf_list for buffer cells and -clk_nets for clock nets.</text>
+<rect x="680" y="835" width="555" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="697" y="864" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">gui_12</text>
+<text x="697" y="903" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">gui::highlight_net clk1</text>
+<text x="697" y="932" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Run once per clock net you want to highlight.</text>
+<text x="46" y="982" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">clock_tree_synthesis -buf_list {BUF1 BUF2} -clk_nets {clk1 clk2}</text>
+<text x="1235" y="982" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Example design names</text>
+<rect x="45" y="1006" width="1190" height="74" rx="12" fill="#faecdc" stroke="none"/>
+<text x="63" y="1037" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#914917">A keyword-only check ranked the two passages 4th and 35th. At five results, recall = 1 / 2 = 50%.</text>
+<text x="63" y="1064" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">I used the released question and all 290 passages. This illustrates the retrieval metric on one question.</text>
+<text x="46" y="1142" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1146" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where training loss and benchmark scores apply</text>
+<rect x="45" y="1170" width="582" height="164" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="645" y="1170" width="590" height="164" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1199" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING  /  BEFORE EVALUATION</text>
+<text x="662" y="1199" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EVALUATION  /  ON THE 90 QUESTIONS</text>
+<text x="62" y="1232" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Retrieval and ranking</text>
+<text x="62" y="1260" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Contrastive loss favors relevant passages. Pairwise cross-entropy</text>
+<text x="62" y="1283" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">trains the LLM reranker to order passages by relevance.</text>
+<text x="62" y="1316" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#18383c">Generator: next-token loss  L = −Σ log p(target token | prefix)</text>
+<text x="662" y="1232" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Retrieval: labeled passages found ÷ labeled passages.</text>
+<text x="662" y="1260" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">BLEU measures n-gram overlap. ROUGE-L measures the</text>
+<text x="662" y="1284" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">longest common subsequence. UniEval judges factual</text>
+<text x="662" y="1308" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">consistency with the reference answer.</text>
+<text x="46" y="1360" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The authors trained on 16 NVIDIA A100 GPUs (40 GB each) and quantized the answer generator to 4 bits for inference.</text>
+<text x="46" y="1396" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="87" y="1400" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported end-to-end results</text>
+<text x="1235" y="1397" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#06695f">All 90 questions  /  TCAD Table IV</text>
+<rect x="45" y="1424" width="1190" height="129" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1454" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SYSTEM</text>
+<text x="727" y="1454" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BLEU</text>
+<text x="887" y="1454" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ROUGE-L</text>
+<text x="1079" y="1454" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">UNIEVAL</text>
+<text x="64" y="1494" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">RAG-EDA  ·  original reranker</text>
+<text x="727" y="1494" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0.137</text>
+<text x="887" y="1494" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0.283</text>
+<text x="1079" y="1494" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0.729</text>
+<text x="64" y="1534" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">RAG-EDA  ·  learned LLM reranker</text>
+<text x="727" y="1534" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">0.144</text>
+<text x="887" y="1534" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">0.290</text>
+<text x="1079" y="1534" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">0.752</text>
+<text x="46" y="1591" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">With the labeled passages supplied directly, the generator scored 0.177 / 0.334 / 0.795 on the same metrics (Table III).</text>
+<text x="46" y="1622" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">These metrics score documentation answers. The benchmark does not execute the suggested Tcl commands.</text>
+<path d="M46 1653 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://github.com/lesliepy99/RAG-EDA/blob/dc7ff026253d07273bd3b89313a6c7484c8050e1/benchmark/ORD-QA.jsonl#L25">
+<text x="46" y="1693" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Question 25 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/lesliepy99/RAG-EDA/blob/dc7ff026253d07273bd3b89313a6c7484c8050e1/benchmark/openroad_documentation.json">
+<text x="248" y="1693" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Document index ↗</text>
+</a>
+<a target="_blank" href="https://doi.org/10.1145/3676536.3676730">
+<text x="503" y="1693" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ICCAD paper ↗</text>
+</a>
+<a target="_blank" href="https://www.cse.cuhk.edu.hk/~byu/papers/J152-TCAD2025-CragEDA.pdf#page=7">
+<text x="732" y="1693" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training method ↗</text>
+</a>
+<a target="_blank" href="https://www.cse.cuhk.edu.hk/~byu/papers/J152-TCAD2025-CragEDA.pdf#page=10">
+<text x="1004" y="1693" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">TCAD results ↗</text>
+</a>
+</svg>

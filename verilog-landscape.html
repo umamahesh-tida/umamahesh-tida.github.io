@@ -1904,14 +1904,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="ord-qa-rag-eda-customized-retrieval-augmented-generation-and">ORD-QA / RAG-EDA — "Customized Retrieval Augmented Generation and Benchmarking for EDA Tool Documentation QA"</h3>
-<ul>
-<li><strong>Ref:</strong> Yuan Pu, Zhuolun He, Tairu Qiu, Haoyuan Wu, Bei Yu (<strong>CUHK; ChatEDA Tech; Shanghai AI Laboratory</strong>). <strong>ICCAD 2024</strong>, DOI <a class="ref" href="https://doi.org/10.1145/3676536.3676730">10.1145/3676536.3676730</a>. <a class="ref" href="https://arxiv.org/abs/2407.15353">arXiv:2407.15353</a>.</li>
-<li><strong>What it is:</strong> The main open <strong>chip-design QA</strong> benchmark — measures whether a model can answer real EDA tool-usage questions grounded in documentation, complementary to code-generation benchmarks.</li>
-<li><strong>Construction/design:</strong> <strong>ORD-QA: 90 high-quality question–document–answer triplets</strong> grounded in <strong>OpenROAD documentation</strong> (290 document chunks covering the full RTL-to-GDSII platform). Question categories: <strong>Functionality (50)</strong>, <strong>VLSI-flow (46)</strong>, <strong>Installation &amp; test (5)</strong>, <strong>GUI usage (17)</strong>. 82.2% of questions require 1–2 chunks; 17.8% require 3+.</li>
-<li><strong>Metrics:</strong> <strong>BLEU</strong>, <strong>ROUGE-L</strong>, and <strong>UniEval</strong> (factual consistency).</li>
-<li><strong>Headline numbers:</strong> RAG-EDA best at <strong>0.137 BLEU / 0.283 ROUGE-L / 0.729 UniEval</strong>, beating Vanilla-RAG, RAG-fusion, HyDE, LLMlingua and ITER-RETGEN with GPT-4, Qwen, Llama-2, Baichuan2 generators, on both OpenROAD and a commercial EDA tool benchmark.</li>
-<li><strong>Limitations / critiques:</strong> 90 questions. BLEU/ROUGE on technical answers correlate poorly with usefulness; a BLEU of 0.137 for the <em>best</em> system indicates the metric is barely informative. Note the analogous problem in CVDP's comprehension track, which also falls back on BLEU + LLM-as-judge.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="ord-qa-rag-eda-documentation-qa.svg?v=884ae73077">Open the full-size ORD-QA and RAG-EDA figure and references</a></figcaption>
+<object data="ord-qa-rag-eda-documentation-qa.svg?v=884ae73077" type="image/svg+xml" width="1280" height="1724" style="display:block;width:100%;height:auto;aspect-ratio:1280/1724" aria-label="ORD-QA dataset, RAG-EDA retrieval and generation, worked clock-tree question, training objectives and answer scores">
+<a href="ord-qa-rag-eda-documentation-qa.svg?v=884ae73077">View the ORD-QA and RAG-EDA walkthrough</a>
+</object>
+</figure>
 <h3 id="rtl-design-specification-generation-rtlspec-assessing-large-">RTL design specification generation (RTL→spec) — "Assessing Large Language Models in Generating RTL Design Specifications"</h3>
 <ul>
 <li><strong>Ref:</strong> Hung-Ming Huang, Yu-Hsin Yang, Fu-Chieh Chang, Yun-Chia Hsu, Yin-Yu Lin, Ming-Fang Tsai, Chun-Chih Yang, Pei-Yuan Wu (<strong>Graduate Institute of Communication Engineering, National Taiwan University</strong>; <strong>MediaTek Inc.</strong>). ACM publication dated 2026/07; arXiv listing <a class="ref" href="https://arxiv.org/abs/2512.00045">2512.00045</a> (<strong>arXiv ID as listed by the search index; the HTML page did not restate it — treat as lightly unverified</strong>).</li>
