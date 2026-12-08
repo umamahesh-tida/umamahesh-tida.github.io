@@ -1991,12 +1991,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="vericoder-vericoder-enhancing-llm-based-rtl-code-generation-">VeriCoder — "VeriCoder: Enhancing LLM-Based RTL Code Generation through Functional Correctness Validation"</h3>
-<ul>
-<li><strong>Ref:</strong> <a class="ref" href="https://arxiv.org/abs/2504.15659">arXiv:2504.15659</a>. (Full author list/affiliations <strong>unverified</strong> — the abs page did not expose them.)</li>
-<li><strong>Construction:</strong> <strong>125,777 examples</strong>, each a triple of (natural-language description, RTL implementation, passing tests). Built by <strong>feedback-directed refinement</strong>: a teacher model (<strong>GPT-4o-mini</strong>) generates unit tests from the spec and RTL, then <strong>iteratively refines the RTL based on simulation results</strong>, updating the tests where needed to keep them compliant with the specification. Every example must pass functional correctness before inclusion. Source dataset <strong>unverified</strong>.</li>
-<li><strong>Headline results:</strong> Up to <strong>71.7% relative improvement</strong> in functional correctness on VerilogEval and <strong>27.4%</strong> on RTLLM. Ablation confirms models trained on functionally validated data outperform those trained on unvalidated data.</li>
-<li><strong>Significance:</strong> Together with OpenLLM-RTL's 7K verified subset and CraftRTL's correct-by-construction data, this is the third independent demonstration that <strong>functional validation of training data dominates raw scale</strong> — a consistent, well-replicated finding.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="vericoder-training-dataset.svg?v=8fb65961fa">Open the full-size VeriCoder dataset figure and references</a></figcaption>
+<object data="vericoder-training-dataset.svg?v=8fb65961fa" type="image/svg+xml" width="1280" height="1870" style="display:block;width:100%;height:auto;aspect-ratio:1280/1870" aria-label="VeriCoder dataset size, simulation-guided repair, three-input AND check, training objective and benchmark results">
+<a href="vericoder-training-dataset.svg?v=8fb65961fa">View the VeriCoder dataset walkthrough</a>
+</object>
+</figure>
 <h3 id="verithoughts-verithoughts-enabling-automated-verilog-code-ge">VeriThoughts — "VeriThoughts: Enabling Automated Verilog Code Generation using Reasoning and Formal Verification"</h3>
 <ul>
 <li><strong>Ref:</strong> Patrick Yubeaton, Andre Nakkab, Weihua Xiao, Luca Collini, Ramesh Karri, Chinmay Hegde, Siddharth Garg (<strong>NYU</strong>, per author group). <a class="ref" href="https://arxiv.org/abs/2505.20302">arXiv:2505.20302</a> (v1 May 2025; v3 Nov 2025). <strong>NeurIPS 2025 Datasets &amp; Benchmarks Track</strong> (proceedings.neurips.cc, poster 121852). cs.PL; cs.AI; cs.LO.</li>
