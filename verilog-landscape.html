@@ -2035,10 +2035,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="survey-and-benchmarking-of-large-language-models-for-rtl-cod">"Survey and Benchmarking of Large Language Models for RTL Code Generation: Techniques and Open Challenges"</h3>
-<ul>
-<li><strong>Ref:</strong> Arun Ravindran, Aditya Patra, Vahid Babaey, Suresh Purini. Preprints.org 202509.1681, 19 Sep 2025.</li>
-<li><strong>Evaluation challenges it identifies:</strong> (1) benchmark insufficiency — "these benchmarks may no longer stress the limits of today's models"; (2) <strong>specification ambiguity</strong> — prompts contain "degrees of freedom" permitting multiple valid interpretations incompatible with the single reference implementation; (3) <strong>temporal reasoning gaps</strong> — FSM mis-sequencing, handshake drift, blocking vs. non-blocking misuse, state-space oversimplification; (4) post-RTL metrics (PPA) underexplored in generation workflows; (5) <strong>verification scalability</strong> — module-level correctness does not compose to subsystem/SoC without modular contracts; (6) <strong>testbench quality</strong> — the authors "identified multiple errors in existing benchmark testbenches requiring corrections." Also references <strong>ArchXBench</strong> as a recent benchmark of complex digital systems with datapaths and PPA metrics <strong>(ArchXBench itself unverified — I could not locate its paper)</strong>.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="ravindran-rtl-generation-survey.svg?v=1ad2264ee2">Open the full-size Ravindran et al. survey figure and references</a></figcaption>
+<object data="ravindran-rtl-generation-survey.svg?v=1ad2264ee2" type="image/svg+xml" width="1280" height="2080" style="display:block;width:100%;height:auto;aspect-ratio:1280/2080" aria-label="Ravindran et al. survey of 31 projects and evaluation of four models, including feedback-driven repair, the PS/2 receiver example, and benchmark results">
+<a href="ravindran-rtl-generation-survey.svg?v=1ad2264ee2">View the Ravindran et al. survey walkthrough</a>
+</object>
+</figure>
 <h3 id="large-language-model-for-verilog-code-generation-literature-">"Large Language Model for Verilog Code Generation: Literature Review and the Road Ahead"</h3>
 <ul>
 <li><strong>Ref:</strong> Guang Yang, Wei Zheng, Xiang Chen, Dong Liang, Peng Hu, Yukui Yang, Shaohang Peng, Zhenghan Li, Jiahui Feng, Xiao Wei, Kexin Sun, Deyuan Ma, Haotian Cheng, Yiheng Shen, Xing Hu, Terry Yue Zhuo, David Lo (<strong>Northwestern Polytechnical Univ.; Nantong Normal College; Nantong Univ.; Zhejiang Univ.; Monash Univ.; Singapore Management Univ.</strong>). <a class="ref" href="https://arxiv.org/abs/2512.00020">arXiv:2512.00020</a>.</li>
