@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2170" viewBox="0 0 1280 2170" role="img" aria-labelledby="title desc"><title id="title">B021 SynthAgentic-Eval — From a working mux to a hardware quality score</title><desc id="desc">An annotated nine-input multiplexer links specification and Verilog generation to functional verification and synthesis cost. Five actual drafts illustrate a syntax failure and four passing testbench replays. Dataset counts, a hypothetical hardware score and published best-of-five versus single-attempt results follow.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2170" viewBox="0 0 1280 2170" role="img" aria-labelledby="title desc"><title id="title">B021 SynthAgentic-Eval — Scoring generated RTL for correctness and hardware quality</title><desc id="desc">An annotated nine-input multiplexer links specification and Verilog generation to functional verification and synthesis cost. Five actual drafts illustrate a syntax failure and four passing testbench replays. Dataset counts, a hypothetical hardware score and published best-of-five versus single-attempt results follow.</desc>
 <rect x="0" y="0" width="1280" height="2170" rx="0" fill="#faf9f4" stroke="none"/>
 <rect x="0" y="0" width="10" height="2170" rx="0" fill="#06695f" stroke="none"/>
 <text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B021  /  SynthAgentic-Eval</text>
 <text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
-<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#18383c">From a working mux to a hardware quality score</text>
-<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Follow one nine-input multiplexer from a written rule to five Verilog drafts and a hardware quality score.</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="44" font-weight="400" fill="#18383c">Scoring generated RTL for correctness and hardware quality</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Generate five RTL drafts per specification and score each one against the tests and hardware measurements for that task.</text>
 <rect x="45" y="174" width="1188" height="119" rx="12" fill="#e1f1e8" stroke="none"/>
 <text x="66" y="206" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
 <text x="65" y="254" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#18383c">202 RTL tasks</text>
@@ -13,7 +13,7 @@
 <path d="M851 194 v79" stroke="#aecbbf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="875" y="221" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">32,320 generated designs</text>
 <text x="875" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">32 models × 202 tasks × 5 drafts</text>
-<text x="45" y="350" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   Write a nine-input switch in Verilog</text>
+<text x="45" y="350" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   Worked example: a nine-input switch</text>
 <rect x="45" y="371" width="557" height="124" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
 <text x="66" y="402" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  SPECIFICATION</text>
 <text x="66" y="436" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Module name, ports, widths and selection rule</text>

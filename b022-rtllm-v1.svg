@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2558" viewBox="0 0 1280 2558" role="img" aria-labelledby="title desc"><title id="title">B022 RTLLM v1.0 and v1.1 — Can the generated register shift a bit?</title><desc id="desc">The original study scored 30 designs. Each public v1 branch contains 29 task descriptions. A right-shifter trace follows incoming bits from a prompt to Verilog, five successful simulations, a failing left-shift control, hardware measurements and protocol-specific results.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2558" viewBox="0 0 1280 2558" role="img" aria-labelledby="title desc"><title id="title">B022 RTLLM v1.0 / v1.1 — Evaluating generated RTL for correctness, power, timing and area</title><desc id="desc">The original study scored 30 designs. Each public v1 branch contains 29 task descriptions. A right-shifter trace follows incoming bits from a prompt to Verilog, five successful simulations, a failing left-shift control, hardware measurements and protocol-specific results.</desc>
 <rect x="0" y="0" width="1280" height="2558" rx="0" fill="#faf9f4" stroke="none"/>
 <rect x="0" y="0" width="10" height="2558" rx="0" fill="#06695f" stroke="none"/>
 <text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B022  /  RTLLM v1.0 and v1.1</text>
 <text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
-<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="57" font-weight="400" fill="#18383c">Can the generated register shift a bit?</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="41" font-weight="400" fill="#18383c">Evaluating generated RTL for correctness, power, timing and area</text>
 <text x="46" y="150" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">RTLLM turns a written hardware requirement into Verilog, runs a testbench, then measures the synthesized circuit.</text>
 <rect x="45" y="178" width="1188" height="124" rx="12" fill="#e1f1e8" stroke="none"/>
 <text x="64" y="209" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
@@ -14,7 +14,7 @@
 <text x="673" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18383c">29 each</text>
 <text x="850" y="235" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Public v1.0 and v1.1 branches</text>
 <text x="850" y="268" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Counted by design_description.txt files.</text>
-<text x="45" y="363" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   Specify the circuit and generate the module</text>
+<text x="45" y="363" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   Worked example: an eight-bit right-shift register</text>
 <rect x="45" y="388" width="555" height="179" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
 <text x="64" y="421" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  NAME + PORTS + BEHAVIOR</text>
 <text x="64" y="460" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">right_shifter</text>

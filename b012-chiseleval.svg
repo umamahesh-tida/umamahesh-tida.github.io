@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1700" viewBox="0 0 1280 1700" role="img" aria-labelledby="title desc"><title id="title">B012 ChiselEval — Can a Chisel counter count to ten?</title><desc id="desc">ChiselEval tests 156 designs adapted from VerilogEval-Human. A counter illustrates generation, elaboration, simulation and scoring. GPT-4 leads at pass@1 in the CodeV comparison. CodeV-All-QC leads at pass@5 and pass@10.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1700" viewBox="0 0 1280 1700" role="img" aria-labelledby="title desc"><title id="title">B012 ChiselEval — Generating and testing Chisel circuits from specifications</title><desc id="desc">ChiselEval tests 156 designs adapted from VerilogEval-Human. A counter illustrates generation, elaboration, simulation and scoring. GPT-4 leads at pass@1 in the CodeV comparison. CodeV-All-QC leads at pass@5 and pass@10.</desc>
 <rect x="0" y="0" width="1280" height="1700" rx="0" fill="#faf9f4" stroke="none"/>
 <rect x="0" y="0" width="10" height="1700" rx="0" fill="#06695f" stroke="none"/>
 <text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B012  /  CHISELEVAL</text>
 <text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
-<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">Can a Chisel counter count to ten?</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Generating and testing Chisel circuits from specifications</text>
 <text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">The model writes a circuit in Chisel, a hardware construction language embedded in Scala. The benchmark checks its behavior.</text>
 <rect x="45" y="178" width="573" height="148" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
 <rect x="678" y="178" width="555" height="148" rx="12" fill="#173b40" stroke="none"/>

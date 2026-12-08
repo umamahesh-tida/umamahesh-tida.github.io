@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1667" viewBox="0 0 1280 1667" role="img" aria-labelledby="title desc"><title id="title">B011 VerilogEval-v2-NTU — Which way should the bits shift?</title><desc id="desc">NTU revises 16 named problems in a suite of 156. A four-bit example shows why a shift direction in the specification changes the RTL verdict. The benchmark scores passing candidates, whereas supervised training minimizes next-token loss. Results are grouped by sampling or search budget.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1667" viewBox="0 0 1280 1667" role="img" aria-labelledby="title desc"><title id="title">B011 VerilogEval-v2-NTU — RTL generation from corrected specifications and interfaces</title><desc id="desc">NTU revises 16 named problems in a suite of 156. A four-bit example shows why a shift direction in the specification changes the RTL verdict. The benchmark scores passing candidates, whereas supervised training minimizes next-token loss. Results are grouped by sampling or search budget.</desc>
 <rect x="0" y="0" width="1280" height="1667" rx="0" fill="#faf9f4" stroke="none"/>
 <rect x="0" y="0" width="10" height="1667" rx="0" fill="#06695f" stroke="none"/>
 <text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B011  /  VERILOGEVAL-V2-NTU</text>
 <text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
-<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#18383c">Which way should the bits shift?</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#18383c">RTL generation from corrected specifications and interfaces</text>
 <text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">A revision of VerilogEval v2 aligns the written task, module interface and reference RTL before scoring a generated design.</text>
 <rect x="45" y="177" width="573" height="146" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
 <rect x="678" y="177" width="555" height="146" rx="12" fill="#173b40" stroke="none"/>

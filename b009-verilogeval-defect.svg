@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1730" viewBox="0 0 1280 1730" role="img" aria-labelledby="title desc"><title id="title">B009 VerilogEval-Defect — Recover the intended behavior</title><desc id="desc">468 defective specifications cover 156 circuits. VClare repairs text with engineer feedback, compares simulated implementations, and grades the chosen RTL on a held-out testbench. A rotator illustrates conflicting load and rotation requirements.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1730" viewBox="0 0 1280 1730" role="img" aria-labelledby="title desc"><title id="title">B009 VerilogEval-Defect — Clarifying defective specifications for RTL generation</title><desc id="desc">468 defective specifications cover 156 circuits. VClare repairs text with engineer feedback, compares simulated implementations, and grades the chosen RTL on a held-out testbench. A rotator illustrates conflicting load and rotation requirements.</desc>
 <rect x="0" y="0" width="1280" height="1730" rx="0" fill="#faf9f4" stroke="none"/>
 <rect x="0" y="0" width="10" height="1730" rx="0" fill="#06695f" stroke="none"/>
 <text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B009  /  VERILOGEVAL-DEFECT</text>
 <text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
-<text x="44" y="105" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#18383c">Recover the intended behavior</text>
+<text x="44" y="105" text-anchor="start" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#18383c">Clarifying defective specifications for RTL generation</text>
 <text x="46" y="150" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">A circuit description can be incomplete, vague, or contradictory. VClare asks which behavior the engineer intended.</text>
 <rect x="45" y="180" width="572" height="157" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
 <rect x="675" y="180" width="558" height="157" rx="12" fill="#173b40" stroke="none"/>

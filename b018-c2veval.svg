@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2681" viewBox="0 0 1280 2681" role="img" aria-labelledby="title desc"><title id="title">B018 C2VEval — Did the model read the circuit?</title><desc id="desc">167 circuits are evaluated with named or anonymized module headers and real or blank images. A released half-adder case illustrates how working Verilog can be produced with a blank image. The figure shows input and output templates, testbench scoring, VeriGround training losses, and the best reported results by condition.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2681" viewBox="0 0 1280 2681" role="img" aria-labelledby="title desc"><title id="title">B018 C2VEval — Generating Verilog from circuit diagrams</title><desc id="desc">167 circuits are evaluated with named or anonymized module headers and real or blank images. A released half-adder case illustrates how working Verilog can be produced with a blank image. The figure shows input and output templates, testbench scoring, VeriGround training losses, and the best reported results by condition.</desc>
 <rect x="0" y="0" width="1280" height="2681" rx="0" fill="#faf9f4" stroke="none"/>
 <rect x="0" y="0" width="10" height="2681" rx="0" fill="#06695f" stroke="none"/>
 <text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B018  /  C2VEval</text>
 <text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
-<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#18383c">Did the model read the circuit?</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#18383c">Generating Verilog from circuit diagrams</text>
 <text x="45" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Give a vision-language model a schematic and a Verilog header. Then change one clue at a time and run the same testbench.</text>
 <rect x="45" y="178" width="1188" height="117" rx="12" fill="#e1f1e8" stroke="none"/>
 <text x="65" y="209" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
