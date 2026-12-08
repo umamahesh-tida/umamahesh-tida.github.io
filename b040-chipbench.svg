@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2190" viewBox="0 0 1280 2190" role="img" aria-labelledby="title desc"><title id="title">B040 ChipBench — Generating RTL, Debugging Designs and Writing Reference Models</title><desc id="desc">Three ChipBench tracks, paper and released counts, generation templates, a locally reproduced two-bit mux grading blind spot, pass at k and token cost, and best reported results by protocol.</desc>
+<rect x="0" y="0" width="1280" height="2190" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2190" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B040  /  ChipBench</text>
+<text x="1233" y="42" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Generating RTL, Debugging Designs</text>
+<text x="43" y="172" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">and Writing Reference Models</text>
+<text x="46" y="215" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Three tracks test whether a model can implement a specification, repair an implementation, or predict its behavior in software.</text>
+<rect x="45" y="241" width="1188" height="138" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="300" text-anchor="start" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#fffefa">44</text>
+<text x="67" y="334" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#fffefa">Generation modules</text>
+<text x="67" y="360" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d5">Paper count · 45 prompts in repository</text>
+<path d="M446 260 v92" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="463" y="300" text-anchor="start" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#fffefa">89</text>
+<text x="463" y="334" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#fffefa">Debug cases</text>
+<text x="463" y="360" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d5">Four bug families · two prompt modes</text>
+<path d="M842 260 v92" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="859" y="300" text-anchor="start" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#fffefa">132</text>
+<text x="859" y="334" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#fffefa">Reference-model cases</text>
+<text x="859" y="360" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d5">Paper count · 44 designs × 3 languages</text>
+<text x="46" y="419" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The released generation folders contain 30 self-contained, 6 hierarchical and 9 CPU-IP prompts. The tracks reuse designs.</text>
+<text x="45" y="482" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a design task to a checked submission</text>
+<rect x="45" y="507" width="1188" height="242" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="539" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRACK</text>
+<text x="315" y="539" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="844" y="539" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT TEMPLATE</text>
+<path d="M64 555 h1148" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="581" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate RTL</text>
+<text x="315" y="581" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Specification, interface and any supplied modules</text>
+<path d="M787 575 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="844" y="581" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Verilog module</text>
+<text x="315" y="604" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Compile and simulate the candidate and reference on the same inputs.</text>
+<path d="M64 627 h1148" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="653" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Debug RTL</text>
+<text x="315" y="653" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Specification + buggy code, optionally a waveform</text>
+<path d="M787 647 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="844" y="653" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Repaired Verilog</text>
+<text x="315" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">The waveform adds observations from a failing run. The testbench checks the proposed repair.</text>
+<path d="M64 692 h1148" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="718" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Model behavior</text>
+<text x="315" y="718" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Design description and modeling interface</text>
+<path d="M787 712 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="844" y="718" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Python, SystemC or CXXRTL</text>
+<text x="315" y="741" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">The cross-language harness compares its outputs with the Verilated reference on shared stimuli.</text>
+<text x="45" y="823" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="819" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Self-contained generation  /  Prob000 four-to-one multiplexer</text>
+<text x="46" y="862" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The prompt gives four 2-bit inputs and a 2-bit selector. Implement the selection with a continuous assignment.</text>
+<rect x="45" y="889" width="1188" height="155" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bce5d2">CANDIDATE OUTPUT  /  TopModule BODY</text>
+<text x="66" y="970" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">assign mux_out = sel[1] ? (sel[0] ? d3 : d2)</text>
+<text x="66" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">                        : (sel[0] ? d1 : d0);</text>
+<rect x="45" y="1061" width="287" height="68" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="60" y="1102" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">00  →  d0  →  11</text>
+<rect x="345" y="1061" width="287" height="68" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="360" y="1102" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">01  →  d1  →  10</text>
+<rect x="645" y="1061" width="287" height="68" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="660" y="1102" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">10  →  d2  →  01</text>
+<rect x="945" y="1061" width="287" height="68" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="960" y="1102" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">11  →  d3  →  00</text>
+<text x="45" y="1197" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Can the released checker see both bits?</text>
+<text x="46" y="1234" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Icarus Verilog 12 · two candidate modules · same 100-sample stimulus · mismatches counted by each checker</text>
+<rect x="45" y="1256" width="1188" height="148" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1288" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CANDIDATE RTL</text>
+<text x="578" y="1288" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RELEASED 1-BIT COMPARISON</text>
+<text x="940" y="1288" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LOCAL 2-BIT COMPARISON</text>
+<path d="M64 1307 h1150" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="1334" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Selects the full 2-bit input</text>
+<text x="580" y="1334" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0 / 100</text>
+<text x="941" y="1334" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0 / 100</text>
+<path d="M64 1356 h1150" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="1383" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Forces the high output bit to 0</text>
+<text x="580" y="1383" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0 / 100</text>
+<text x="941" y="1383" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">54 / 100</text>
+<text x="46" y="1445" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">At sel = 00 the prompt expects 11. The faulty module returns 01. Comparing only bit 0 makes both outputs look correct.</text>
+<text x="45" y="1518" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Scoring and inference cost</text>
+<rect x="45" y="1543" width="1188" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1580" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">pass@k measures whether at least one of k attempts passes the task checker.</text>
+<text x="66" y="1615" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The paper averages category pass rates. Its RTL-generation average gives equal weight to the three design categories.</text>
+<text x="66" y="1643" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Sampling uses temperature 0.85 and top-p 0.95. MAGE reports pass@1 for its complete multi-agent workflow.</text>
+<text x="46" y="1696" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The benchmark specifies no training loss. Table 5 reports inference cost per pass@1 = API cost / pass@1 (as a fraction).</text>
+<text x="45" y="1767" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by track and protocol</text>
+<rect x="45" y="1790" width="1188" height="72" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1836" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">37.41%</text>
+<text x="229" y="1820" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">RTL generation</text>
+<text x="515" y="1820" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">MAGE · DeepSeek backbone</text>
+<text x="229" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Sampling, debugging and selection agents. Single-model leaders: Claude 4.5 Opus and Gemini 3 Flash, both 30.74%.</text>
+<rect x="45" y="1871" width="1188" height="72" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1917" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">47.45%</text>
+<text x="229" y="1901" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">RTL debugging</text>
+<text x="515" y="1901" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Claude 4.5 Opus</text>
+<text x="229" y="1929" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Highest mean pass@1 in Table 4. With ten attempts, DeepSeek-R1 leads at 72.03% pass@10.</text>
+<rect x="45" y="1952" width="1188" height="72" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1998" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">15.93%</text>
+<text x="229" y="1982" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Python reference models</text>
+<text x="515" y="1982" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Claude 4.5 Sonnet</text>
+<text x="229" y="2010" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Highest mean pass@1 in Table 3. Opus scores 13.33% on the same task.</text>
+<text x="46" y="2071" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Later protocols: Kolpona reports 66.7% on the 30 self-contained prompts. Claude Opus 5.5 in Claude Code solved</text>
+<text x="46" y="2099" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">119/134 original generation and debug tasks under ChipAgents’ two-of-three rule. Each uses a different denominator.</text>
+<path d="M45 2127 h1186" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2601.21448v2">
+<text x="46" y="2161" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Tables 2–5 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/zhongkaiyu/ChipBench">
+<text x="259" y="2161" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Task repository ↗</text>
+</a>
+<a target="_blank" href="https://github.com/zhongkaiyu/ChipBench/blob/d9354fb0d73390eeb5c98c3d40056ea8a43d17f7/Verilog%20Gen/dataset_self_contain/Prob000_Four-to-one_multiplexer_test.sv">
+<text x="454" y="2161" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Mux testbench ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2611.33973v1">
+<text x="642" y="2161" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Kolpona · Table 1 ↗</text>
+</a>
+<a target="_blank" href="https://chipagents.ai/research/open-rtl-benchmarks">
+<text x="874" y="2161" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ChipAgents · Figure 4 ↗</text>
+</a>
+</svg>
