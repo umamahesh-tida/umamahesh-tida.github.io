@@ -1108,6 +1108,14 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="p1-rtl-benchmt-and-rtllm-v2-1"><span class="p1-id">B016</span> RTL-BenchMT and RTLLM v2.1</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b016-rtl-benchmt-rtllm-v2-1.svg?v=92e78bd0b7">Open the full-size B016 figure and references</a></figcaption>
+<object data="b016-rtl-benchmt-rtllm-v2-1.svg?v=92e78bd0b7" type="image/svg+xml" width="1280" height="1940" style="display:block;width:100%;height:auto;aspect-ratio:1280/1940" aria-label="RTL-BenchMT source records and expanded variants, prompt revision, serializer check, evaluation procedure and RTLLM v2.1 results.">
+<a href="b016-rtl-benchmt-rtllm-v2-1.svg?v=92e78bd0b7">View the RTL-BenchMT and RTLLM v2.1 walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <p class="p1-related">Related evaluations · <a href="#p1-c2veval" class="p1-link">C2VEval diagram adaptations</a> · <a href="#p1-rtllm-fim" class="p1-link">RTLLM-FIM</a></p>
 <p class="p1-related">Two further evaluations reuse VerilogEval and RTLLM designs. SynthAgentic-Eval releases synthesis-aware scores and generated outputs, and ChiseLLM evaluates Chisel implementations compiled to SystemVerilog. <a class="ref" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval">Dataset</a> · <a class="ref" href="https://arxiv.org/abs/2504.19144">Paper</a></p>
@@ -1130,7 +1138,6 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <li><strong>Interpretation.</strong> 50 designs is still small. Assertion "correctness" via LLM-generated properties is circular unless the properties themselves are validated. The mutation-testing weaknesses GateTruth found are specifically in <strong>RTLLM v2.0</strong>.</li>
 </ul>
 </div>
-<div class="p1-track"><h5 id="p1-rtl-benchmt-and-rtllm-v2-1"><span class="p1-id">B016</span> RTL-BenchMT and RTLLM v2.1</h5><p>RTL-BenchMT corrects specifications and tests and publishes variants of existing tasks, including RTLLM. The release matters when comparing scores because changing a requirement or a test can change which implementations pass. <a class="ref" href="https://github.com/hkust-zhiyao/RTL-BenchMT">Repository</a></p></div>
 <div class="p1-entry"><h4 id="p1-rtllm-verified"><span class="p1-id">B026</span> RTLLM-verified</h4><p>This release checks the specifications for all 50 RTLLM v2.1 tasks against their reference implementations and tests, and publishes corrections. <a class="ref" href="https://chipagents.ai/research/open-rtl-benchmarks">Report</a> · <a class="ref" href="https://huggingface.co/datasets/chipagents/RTLLM-verified">Dataset</a></p></div>
 <div class="p1-track"><h5 id="p1-rtllm-fim"><span class="p1-id">B024</span> RTLLM-FIM</h5><p>CodeV removes code from RTLLM designs. The model reconstructs the missing portion with the rest of the design in view. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4.SS2">Paper</a></p></div>
 <p class="p1-related">Related evaluations · <a href="#p1-vhdlsuite-nyu-vhdlbench" class="p1-link">Shared VHDLSuite translation</a> · <a href="#p1-fu-et-al-multiple-hardware-representations" class="p1-link">Shared multi-representation evaluation</a> · <a href="#p1-c2veval" class="p1-link">Shared visual adaptation</a></p>

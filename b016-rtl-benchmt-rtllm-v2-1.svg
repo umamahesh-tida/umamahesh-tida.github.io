@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1940" viewBox="0 0 1280 1940" role="img" aria-labelledby="title desc"><title id="title">B016 RTL-BenchMT and RTLLM v2.1 — When should valid_out pulse?</title><desc id="desc">Maintenance agents identify unclear specifications, engineers review revisions, and the same model is evaluated on both prompts. Six source sets contain 676 records, of which 47 are flagged as repaired. An additional 438 variants stem from 168 designs. A four-cycle serializer trace illustrates why a clarified timing requirement changes which RTL passes. Results name each scoring protocol.</desc>
+<rect x="0" y="0" width="1280" height="1940" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1940" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B016  /  RTL-BENCHMT AND RTLLM v2.1</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">When should valid_out pulse?</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">RTL-BenchMT revises ambiguous circuit specifications, then tests whether a model can generate RTL that matches the intended behavior.</text>
+<rect x="45" y="175" width="1188" height="77" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="219" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="231" y="220" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">676 source records across six sets  ·  47 marked as repaired</text>
+<text x="46" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Repaired records / total records in the release</text>
+<rect x="45" y="305" width="188" height="77" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="139" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#18383c">VerilogEval Human v1</text>
+<text x="139" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">14 / 156</text>
+<rect x="245" y="305" width="188" height="77" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="339" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#18383c">VerilogEval Human v2</text>
+<text x="339" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">8 / 156</text>
+<rect x="445" y="305" width="188" height="77" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="539" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#18383c">VerilogEval Machine v1</text>
+<text x="539" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">11 / 143</text>
+<rect x="645" y="305" width="188" height="77" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="739" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#18383c">RTLLM v2.1</text>
+<text x="739" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">5 / 50</text>
+<rect x="845" y="305" width="188" height="77" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="939" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#18383c">CVDP cid002</text>
+<text x="939" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">4 / 94</text>
+<rect x="1045" y="305" width="188" height="77" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="1139" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#18383c">CVDP cid003</text>
+<text x="1139" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">5 / 77</text>
+<text x="46" y="419" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The v2.0 expansion adds 438 variants from 168 source designs: 282 from VerilogEval and 156 from RTLLM.</text>
+<text x="45" y="480" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a failed case to a revised benchmark</text>
+<rect x="45" y="501" width="382" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="530" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  INSPECT</text>
+<text x="62" y="566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Locate the disagreement</text>
+<text x="62" y="600" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Agents compare a prompt with reference</text>
+<text x="62" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">RTL, tests and failing model outputs.</text>
+<path d="M429 566 h14 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="447" y="501" width="382" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="530" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  REVISE</text>
+<text x="464" y="566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Clarify the requirement</text>
+<text x="464" y="600" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">An engineer reviews the proposed fix.</text>
+<text x="464" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The release retains both prompt versions.</text>
+<path d="M831 566 h14 m-4 -4 4 4 -4 4" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="849" y="501" width="382" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="866" y="530" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03  /  RE-EVALUATE</text>
+<text x="866" y="566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Run the same generator twice</text>
+<text x="866" y="600" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Use the original prompt, then the fixed</text>
+<text x="866" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">prompt. Score each DUT with its tests.</text>
+<text x="46" y="670" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Version 2 adds SpecIR for formal validation. Equivalent rewrites probe sensitivity to wording. Logic-changing variants expand coverage.</text>
+<rect x="45" y="693" width="572" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="677" y="693" width="556" height="110" rx="12" fill="#173b40" stroke="none"/>
+<path d="M629 753 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="725" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  RTLLM GENERATION</text>
+<text x="65" y="763" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">&lt;design_prompt&gt;</text>
+<text x="65" y="788" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Module name, ports, timing and behavior.</text>
+<text x="697" y="725" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE  /  VERILOG</text>
+<text x="697" y="759" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">module &lt;name&gt;(&lt;ports&gt;);</text>
+<text x="697" y="787" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">  &lt;implementation&gt;  endmodule</text>
+<text x="45" y="869" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="865" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">RTLLM v2.1 · parallel2serial · released testbench</text>
+<text x="46" y="910" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Serialize one four-bit word, most significant bit first. The revision makes the duration of valid_out explicit.</text>
+<rect x="45" y="932" width="572" height="93" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="639" y="932" width="594" height="93" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CLARIFIED SPECIFICATION</text>
+<text x="65" y="1000" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Raise valid_out only on the first bit of each word.</text>
+<text x="659" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">CORRESPONDING RTL  /  CLOCKED EXCERPT</text>
+<text x="659" y="999" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">valid_out &lt;= (cnt == 2&#x27;d3);</text>
+<text x="440" y="1068" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MSB</text>
+<text x="627" y="1068" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BIT 2</text>
+<text x="814" y="1068" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BIT 1</text>
+<text x="1001" y="1068" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LSB</text>
+<rect x="45" y="1083" width="1188" height="38" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1110" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">dout for input 1011</text>
+<text x="449" y="1111" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">1</text>
+<text x="636" y="1111" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0</text>
+<text x="823" y="1111" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">1</text>
+<text x="1010" y="1111" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">1</text>
+<rect x="45" y="1127" width="1188" height="38" rx="5" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="66" y="1154" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">valid_out · one-cycle pulse</text>
+<text x="449" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">1</text>
+<text x="636" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0</text>
+<text x="823" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0</text>
+<text x="1010" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0</text>
+<rect x="45" y="1171" width="1188" height="38" rx="5" fill="#faecdc" stroke="#c6d5cd"/>
+<text x="66" y="1198" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">valid_out · held high</text>
+<text x="449" y="1199" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">1</text>
+<text x="636" y="1199" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">1</text>
+<text x="823" y="1199" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">1</text>
+<text x="1010" y="1199" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">1</text>
+<text x="46" y="1252" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Icarus replay on the released tests: the reference passed all 100 cases. Holding valid_out high failed all 100.</text>
+<text x="45" y="1316" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a design earns a pass</text>
+<text x="46" y="1360" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Score = tasks passing the functional tests / tasks evaluated. The release’s default evaluator generates one answer per prompt at T = 0.</text>
+<text x="46" y="1392" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">VerilogEval checks simulated outputs; RTLLM reads the testbench verdict; CVDP uses cocotb. Benchmark scoring updates no weights.</text>
+<text x="45" y="1457" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Reported results</text>
+<text x="1233" y="1453" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Compare the benchmark version and trial rule before comparing scores.</text>
+<rect x="45" y="1480" width="1188" height="72" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1510" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MAINTENANCE STUDY</text>
+<text x="294" y="1512" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">GPT-4o rose from 68% to 70% after prompt repair. Claude 3.7 stayed at 70%.</text>
+<text x="65" y="1538" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Wang et al., Table 2. The paper labels its 50-task RTLLM column “v1.1”. The current repository labels the synchronized records v2.1.</text>
+<rect x="45" y="1571" width="382" height="190" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1602" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM v2.1  /  RESEARCH PAPER</text>
+<text x="60" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">46/50  ·  92%</text>
+<text x="60" y="1675" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Kolpona selects one design</text>
+<text x="60" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Qwen3.8-27B agents generate candidates.</text>
+<text x="60" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Simulation and model judgment choose</text>
+<text x="60" y="1747" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">one answer for each task.</text>
+<rect x="447" y="1571" width="382" height="190" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="1602" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM v2.1  /  VENDOR REPORT</text>
+<text x="462" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">48/50  ·  96%</text>
+<text x="462" y="1675" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Vesdiam’s “strict pass@1”</text>
+<text x="462" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">The vendor describes an RTL generation</text>
+<text x="462" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">and verification workflow. The public</text>
+<text x="462" y="1747" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">summary gives limited run details.</text>
+<rect x="849" y="1571" width="382" height="190" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="1602" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM v2.1  /  TWO OF THREE</text>
+<text x="864" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">48/50  ·  96%</text>
+<text x="864" y="1675" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">ChipAgents · Claude Opus 5.5</text>
+<text x="864" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">On the published specs and tests, a task</text>
+<text x="864" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">must pass at least two of three trials.</text>
+<text x="864" y="1747" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Its verified edition is a separate result.</text>
+<text x="46" y="1788" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The RTL-BenchMT bundle incorporates specification fixes. Upstream RTLLM v2.1 also has testbench-only changes.</text>
+<path d="M46 1820 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTL-BenchMT/tree/4a773170f80b80a216a6ecb6b5948f53684eee22/">
+<text x="46" y="1857" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset &amp; variants ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTL-BenchMT/tree/4a773170f80b80a216a6ecb6b5948f53684eee22/per-case-analysis/rtllm_v2.1/parallel2serial">
+<text x="408" y="1857" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Serializer revision ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2605.15537#page=5">
+<text x="814" y="1857" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Wang et al. · Table 2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2611.33973#page=6">
+<text x="46" y="1899" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Kolpona · Table 1 ↗</text>
+</a>
+<a target="_blank" href="https://www.vesdiam.com/">
+<text x="408" y="1899" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Vesdiam · benchmark results ↗</text>
+</a>
+<a target="_blank" href="https://chipagents.ai/research/open-rtl-benchmarks#results">
+<text x="814" y="1899" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ChipAgents · Figure 4 ↗</text>
+</a>
+</svg>
