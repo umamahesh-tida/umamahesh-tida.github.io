@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1732" viewBox="0 0 1280 1732" role="img" aria-labelledby="title desc"><title id="title">VeriGen — How CodeGen learns Verilog and how its RTL is tested</title><desc id="desc">The GitHub corpus feeds next-token fine-tuning. Negative log likelihood updates model weights. At inference the weights are fixed. A counter draft compiles but advances to 13 instead of wrapping to 1. Two panels distinguish compilation and functional scores. The paper and the model card report different training hardware.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.8"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#9a4129" stroke-width="1.8"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1732" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1732" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="40" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">DOMAIN MODELS   /   VERIGEN</text>
+<text xml:space="preserve" x="1240" y="40" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#435d62">Thakur et al.  ·  ACM TODAES, 2024</text>
+<text xml:space="preserve" x="40" y="99" font-family="Georgia, serif" font-size="46" font-weight="400" text-anchor="start" fill="#15393c">How CodeGen learns Verilog and how its RTL is tested</text>
+<rect x="40" y="137" width="50" height="36" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="163" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#fffefa">01</text>
+<text xml:space="preserve" x="105" y="166" font-family="Georgia, serif" font-size="35" font-weight="400" text-anchor="start" fill="#15393c">Build a corpus of Verilog</text>
+<rect x="40" y="192" width="348" height="126" rx="12" fill="#fffefa" stroke="#b9cdc6"/>
+<text xml:space="preserve" x="60" y="224" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">GITHUB</text>
+<text xml:space="preserve" x="60" y="267" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#15393c">≈50,000 RTL files</text>
+<text xml:space="preserve" x="60" y="299" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#435d62">≈300 MB after filtering</text>
+<path d="M389 254 H424" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="434" y="192" width="806" height="126" rx="12" fill="#dceee6" stroke="none"/>
+<text xml:space="preserve" x="456" y="224" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">MAIN TRAINING RUN</text>
+<text xml:space="preserve" x="456" y="262" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#15393c">Learn from the code inside each module.</text>
+<text xml:space="preserve" x="456" y="299" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#435d62">Keep files with module … endmodule. Remove near-duplicates and long files.</text>
+<path d="M213 319 V346 H247" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<text xml:space="preserve" x="264" y="353" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#096b60">Textbook experiment</text>
+<text xml:space="preserve" x="515" y="353" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#15393c">Add prose and code from 70 books → 400 MB combined.</text>
+<rect x="40" y="396" width="50" height="36" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="422" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#fffefa">02</text>
+<text xml:space="preserve" x="105" y="425" font-family="Georgia, serif" font-size="35" font-weight="400" text-anchor="start" fill="#15393c">Fine-tune CodeGen by predicting the next token</text>
+<rect x="40" y="455" width="348" height="134" rx="12" fill="#fffefa" stroke="#b9cdc6"/>
+<text xml:space="preserve" x="60" y="487" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">ILLUSTRATIVE RTL PREFIX</text>
+<text xml:space="preserve" x="60" y="538" font-family="Menlo, monospace" font-size="31" font-weight="700" text-anchor="start" fill="#15393c">assign y = a</text>
+<text xml:space="preserve" x="60" y="569" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#435d62">The corpus continues with &amp;.</text>
+<path d="M391 521 H424" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="434" y="455" width="331" height="134" rx="12" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="455" y="487" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#b2ddcd">PRETRAINED MODEL</text>
+<text xml:space="preserve" x="455" y="538" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#fffefa">CodeGen-16B</text>
+<text xml:space="preserve" x="455" y="569" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#d5e9e2">Weights θ</text>
+<path d="M769 521 H804" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="814" y="455" width="426" height="134" rx="12" fill="#fffefa" stroke="#b9cdc6"/>
+<text xml:space="preserve" x="836" y="487" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">NEXT-TOKEN LOSS</text>
+<text xml:space="preserve" x="836" y="533" font-family="Menlo, monospace" font-size="29" font-weight="400" text-anchor="start" fill="#15393c">−log Pθ(&amp; | prefix)</text>
+<text xml:space="preserve" x="836" y="569" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#435d62">Lower probability → larger loss.</text>
+<path d="M1016 590 V620 H598 V594" fill="none" stroke="#9a4129" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#r)"/>
+<text xml:space="preserve" x="585" y="658" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#9a4129">Backpropagate the loss and update θ for the next batch.</text>
+<rect x="40" y="681" width="1200" height="91" rx="12" fill="#dceee6" stroke="none"/>
+<text xml:space="preserve" x="60" y="718" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#096b60">Training objective</text>
+<text xml:space="preserve" x="286" y="718" font-family="Georgia, serif" font-size="25" font-weight="400" text-anchor="start" fill="#15393c">L = −(1/T) Σ<tspan baseline-shift="sub" font-size="16">t</tspan> log P<tspan baseline-shift="sub" font-size="16">θ</tspan>(x<tspan baseline-shift="sub" font-size="16">t</tspan> | prefix<tspan baseline-shift="sub" font-size="16">t</tspan>)</text>
+<text xml:space="preserve" x="60" y="752" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#435d62">Average over T target tokens. Each prefix contains the preceding tokens.</text>
+<text xml:space="preserve" x="40" y="812" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#15393c">Paper’s 16B run</text>
+<text xml:space="preserve" x="241" y="812" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#096b60">1 epoch   ·   3 × A100 GPUs   ·   6 days   ·   ZeRO-3</text>
+<rect x="40" y="859" width="50" height="36" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="885" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#fffefa">03</text>
+<text xml:space="preserve" x="105" y="888" font-family="Georgia, serif" font-size="35" font-weight="400" text-anchor="start" fill="#15393c">Generate a 1-to-12 counter with the trained weights fixed</text>
+<rect x="40" y="917" width="1200" height="119" rx="12" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="62" y="950" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#b2ddcd">INPUT  /  BEHAVIOR + MODULE HEADER</text>
+<text xml:space="preserve" x="62" y="983" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#fffefa">Count 1 through 12 on rising clock edges. Reset to 1.</text>
+<text xml:space="preserve" x="62" y="1016" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start" fill="#d5e9e2">module counter(input clk, input reset, output reg [3:0] q);</text>
+<rect x="40" y="1055" width="523" height="191" rx="12" fill="#fffefa" stroke="#b9cdc6"/>
+<text xml:space="preserve" x="60" y="1088" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">OUTPUT  /  COMPILES</text>
+<text xml:space="preserve" x="60" y="1124" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start" fill="#15393c">always @(posedge clk)</text>
+<text xml:space="preserve" x="60" y="1155" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start" fill="#15393c">  if (reset) q &lt;= 1;</text>
+<text xml:space="preserve" x="60" y="1186" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="start" fill="#9a4129">  else q &lt;= q + 1;</text>
+<text xml:space="preserve" x="60" y="1217" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start" fill="#15393c">endmodule</text>
+<path d="M566 1150 H598" fill="none" stroke="#096b60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="608" y="1055" width="632" height="191" rx="12" fill="#fffefa" stroke="#b9cdc6"/>
+<text xml:space="preserve" x="627" y="1088" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">SIMULATION  /  RESET LOW</text>
+<text xml:space="preserve" x="627" y="1135" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#15393c">Expected</text>
+<text xml:space="preserve" x="824" y="1135" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#15393c">10</text>
+<text xml:space="preserve" x="872.0" y="1133" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#435d62">→</text>
+<text xml:space="preserve" x="920" y="1135" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#15393c">11</text>
+<text xml:space="preserve" x="968.0" y="1133" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#435d62">→</text>
+<text xml:space="preserve" x="1016" y="1135" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#15393c">12</text>
+<text xml:space="preserve" x="1079.5" y="1133" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#435d62">→</text>
+<rect x="1108" y="1105" width="70" height="39" rx="7" fill="#dceee6" stroke="none"/>
+<text xml:space="preserve" x="1143" y="1135" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#096b60">1</text>
+<text xml:space="preserve" x="627" y="1185" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#15393c">Draft</text>
+<text xml:space="preserve" x="824" y="1185" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#15393c">10</text>
+<text xml:space="preserve" x="872.0" y="1183" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#435d62">→</text>
+<text xml:space="preserve" x="920" y="1185" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#15393c">11</text>
+<text xml:space="preserve" x="968.0" y="1183" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#435d62">→</text>
+<text xml:space="preserve" x="1016" y="1185" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#15393c">12</text>
+<text xml:space="preserve" x="1079.5" y="1183" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#435d62">→</text>
+<rect x="1108" y="1155" width="70" height="39" rx="7" fill="#fae6de" stroke="none"/>
+<text xml:space="preserve" x="1143" y="1185" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#9a4129">13</text>
+<text xml:space="preserve" x="627" y="1224" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#435d62">One step per rising edge. The draft misses the wrap.</text>
+<rect x="40" y="1285" width="50" height="36" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1311" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#fffefa">04</text>
+<text xml:space="preserve" x="105" y="1314" font-family="Georgia, serif" font-size="35" font-weight="400" text-anchor="start" fill="#15393c">Score compilation and behavior separately</text>
+<rect x="40" y="1340" width="551" height="250" rx="12" fill="#fffefa" stroke="#b9cdc6"/>
+<text xml:space="preserve" x="61" y="1373" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">SET I   /   ICARUS VERILOG</text>
+<text xml:space="preserve" x="61" y="1409" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#15393c">17 tasks × 3 prompt levels = 51 prompts</text>
+<text xml:space="preserve" x="61" y="1441" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#435d62">Intermediate tasks · 10 drafts per prompt</text>
+<text xml:space="preserve" x="61" y="1473" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#096b60">Share of drafts that compiled</text>
+<text xml:space="preserve" x="61" y="1533" font-family="Georgia, serif" font-size="46" font-weight="400" text-anchor="start" fill="#15393c">20.3%  →  72.8%</text>
+<text xml:space="preserve" x="61" y="1570" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#435d62">Base CodeGen-16B → fine-tuned CodeGen-16B</text>
+<rect x="609" y="1340" width="631" height="250" rx="12" fill="#fffefa" stroke="#b9cdc6"/>
+<text xml:space="preserve" x="631" y="1373" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#096b60">SET II   /   HDLBITS ONLINE JUDGE</text>
+<text xml:space="preserve" x="631" y="1409" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#15393c">164 tasks · multiplexer category shown</text>
+<text xml:space="preserve" x="631" y="1441" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#435d62">Share passing simulation · 5 drafts/task · temp. 0.2</text>
+<text xml:space="preserve" x="631" y="1482" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#15393c">CodeGen-16B-FT</text>
+<rect x="813" y="1465" width="302" height="16" rx="5" fill="#e7efea" stroke="none"/>
+<rect x="813" y="1465" width="197.206" height="16" rx="5" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="1214" y="1482" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="end" fill="#15393c">65.3%</text>
+<text xml:space="preserve" x="631" y="1526" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#15393c">GPT-3.5-turbo</text>
+<rect x="813" y="1509" width="302" height="16" rx="5" fill="#e7efea" stroke="none"/>
+<rect x="813" y="1509" width="163.08" height="16" rx="5" fill="#66877e" stroke="none"/>
+<text xml:space="preserve" x="1214" y="1526" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="end" fill="#15393c">54.0%</text>
+<text xml:space="preserve" x="631" y="1570" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#15393c">PaLM 2</text>
+<rect x="813" y="1553" width="302" height="16" rx="5" fill="#e7efea" stroke="none"/>
+<rect x="813" y="1553" width="145.86599999999999" height="16" rx="5" fill="#66877e" stroke="none"/>
+<text xml:space="preserve" x="1214" y="1570" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="end" fill="#15393c">48.3%</text>
+<text xml:space="preserve" x="40" y="1633" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#15393c">Hardware note</text>
+<text xml:space="preserve" x="203" y="1633" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#435d62">The paper reports 3 A100s for 6 days. The released model card lists 4 A100s for 15 days.</text>
+<path d="M40 1664 H1240" fill="none" stroke="#b9cdc6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/pdf/2308.00708#page=5" target="_blank" rel="noopener"><title>Corpus &amp; training ↗</title>
+<text xml:space="preserve" x="40" y="1703" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#096b60">Corpus &amp; training ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2308.00708#page=11" target="_blank" rel="noopener"><title>Counter · Fig. 5 ↗</title>
+<text xml:space="preserve" x="279" y="1703" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#096b60">Counter · Fig. 5 ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2308.00708#page=13" target="_blank" rel="noopener"><title>Compile · Table 4 ↗</title>
+<text xml:space="preserve" x="500" y="1703" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#096b60">Compile · Table 4 ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2308.00708#page=18" target="_blank" rel="noopener"><title>Simulation · §5.4 ↗</title>
+<text xml:space="preserve" x="737" y="1703" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#096b60">Simulation · §5.4 ↗</text>
+</a>
+<a href="https://huggingface.co/shailja/fine-tuned-codegen-16B-Verilog#hardware" target="_blank" rel="noopener"><title>Model card · hardware ↗</title>
+<text xml:space="preserve" x="985" y="1703" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#096b60">Model card · hardware ↗</text>
+</a>
+</svg>
