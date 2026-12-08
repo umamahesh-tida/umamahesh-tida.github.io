@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1970" viewBox="0 0 1280 1970" role="img" aria-labelledby="title desc"><title id="title">B067 LLM-FSM — Generating Finite-State Controllers from Specifications</title><desc id="desc">LLM-FSM asks whether a model can implement a controller whose outputs match the reference at every tested clock edge. Dataset size, input and output, procedure, worked example, scoring, results and references.</desc>
+<rect x="0" y="0" width="1280" height="1970" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1970" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B067  /  LLM-FSM</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="111" text-anchor="start" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#18383c">Generating Finite-State Controllers from Specifications</text>
+<text x="46" y="160" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">LLM-FSM asks whether a model can implement a controller whose outputs match the reference at every tested clock edge.</text>
+<rect x="45" y="190" width="1188" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="265" text-anchor="start" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fffefa">1,000</text>
+<text x="238" y="240" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">finite-state machine specifications with 4–59 states</text>
+<text x="238" y="273" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce3d9">334 easy  ·  333 medium  ·  333 hard  ·  18 models compared on three output formats</text>
+<rect x="45" y="329" width="554" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="65" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Natural-language controller specification</text>
+<text x="65" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Ports, reset values, states, transitions and outputs.</text>
+<rect x="679" y="329" width="554" height="131" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="699" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bfe4d7">OUTPUT TEMPLATE</text>
+<text x="699" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#fffefa">SystemVerilog, YAML or SystemC</text>
+<text x="699" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffefa">Translate YAML into RTL or co-simulate SystemC.</text>
+<path d="M626 397 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="526" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a state diagram to a cycle-by-cycle verdict</text>
+<rect x="45" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="98" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Build the task</text>
+<text x="60" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Generate a graph and specify its behavior.</text>
+<text x="60" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Convert to prose. Reconstruct the machine</text>
+<text x="60" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">and check equivalence with Yosys SAT.</text>
+<rect x="449" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="502" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate the controller</text>
+<text x="464" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Give the model the prose and port contract.</text>
+<text x="464" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Request one of the three formats. Compile</text>
+<text x="464" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">the result using that format’s toolchain.</text>
+<rect x="853" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="868" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="906" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Exercise transitions</text>
+<text x="868" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Drive inputs along paths to each transition</text>
+<text x="868" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">and satisfy its guard. Add random traffic.</text>
+<text x="868" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Compare outputs at every tested cycle.</text>
+<text x="45" y="780" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="777" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Four-state read controller  /  illustrative trace</text>
+<text x="46" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Reset enters Idle. A request enters Check. Approval enters Read for one cycle, followed by Done. Only Read asserts read_en.</text>
+<rect x="45" y="849" width="1188" height="174" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">INPUT AT RISING EDGE</text>
+<text x="453" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">STATE AFTER EDGE</text>
+<text x="844" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">EXPECTED OUTPUT</text>
+<text x="67" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">req=1, approve=0</text>
+<text x="453" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">Check</text>
+<text x="844" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">read_en=0</text>
+<text x="67" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">req=0, approve=1</text>
+<text x="453" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">Read</text>
+<text x="844" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">read_en=1</text>
+<text x="67" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">req=0, approve=0</text>
+<text x="453" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">Done</text>
+<text x="844" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">read_en=0</text>
+<rect x="45" y="1039" width="1188" height="65" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">A draft that asserts read_en on the request fails at the first edge. SAT is used to curate tasks before candidate testing.</text>
+<text x="45" y="1175" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the benchmark scores and the fine-tuning optimizes</text>
+<rect x="45" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TEST-TIME ACCURACY</text>
+<text x="61" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Accuracy = fully passing tasks / tasks</text>
+<text x="61" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">A compile failure or any mismatched output fails the task.</text>
+<text x="61" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">A single correct format receives its own accuracy score.</text>
+<rect x="647" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OPTIONAL SUPERVISED FINE-TUNING</text>
+<text x="663" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">L = −meanₜ log pθ(yₜ | x, y&lt;ₜ)</text>
+<text x="663" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Standard next-token loss on teacher reasoning and answers.</text>
+<text x="663" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">QLoRA adapts Qwen3 models on correct Sonnet traces.</text>
+<text x="46" y="1403" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The study caps output at 16,384 tokens. Fine-tuning uses 80% of easy and medium tasks and holds out the hard tier from training.</text>
+<text x="45" y="1473" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported methods on the 1,000-task benchmark</text>
+<rect x="45" y="1495" width="1188" height="88" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1519" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BEST INTERMEDIATE FORMAT</text>
+<text x="63" y="1561" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">83.1%</text>
+<text x="410" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Claude Sonnet 4.5 · generates YAML compiled by fsm2sv</text>
+<text x="410" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Direct RTL reaches 81.6% and SystemC reaches 76.3%. The same model leads all three formats.</text>
+<rect x="45" y="1595" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1619" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DIRECT SYSTEMVERILOG</text>
+<text x="63" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">95.5% → 70.0%</text>
+<text x="410" y="1631" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Claude Sonnet 4.5 · easy versus hard tasks</text>
+<text x="410" y="1662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The drop tracks the difficulty split. The all-task direct-RTL score is 81.6%.</text>
+<rect x="45" y="1695" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1719" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SUPERVISED SUBSTUDY</text>
+<text x="63" y="1761" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">27.9% → 62.2%</text>
+<text x="410" y="1731" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Qwen3-14B · baseline versus QLoRA on the held-out evaluation</text>
+<text x="410" y="1762" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Hard-tier accuracy rises from 4.5% to 34.3%. This substudy uses a different denominator.</text>
+<text x="46" y="1851" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The four-state example illustrates the public protocol. The paper reports model results across the full benchmark and fine-tuning split.</text>
+<path d="M46 1890 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2602.07032v1">
+<text x="46" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">LLM-FSM · paper and methods ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2602.07032v1#S4">
+<text x="483" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results and fine-tuning ↗</text>
+</a>
+<a target="_blank" href="https://peijli.github.io/research/2026-02-03-llm-fsm/">
+<text x="938" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Author project page ↗</text>
+</a>
+</svg>
