@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2128" viewBox="0 0 1280 2128" role="img" aria-labelledby="title desc"><title id="title">B026 RTLLM-verified — Evaluating RTL Generation with Audited Specifications and Tests</title><desc id="desc">50 RTLLM v2.1 tasks. Input and output templates, the Lean audit, a local pipelined-adder comparison, the two-of-three scoring rule, and the best reported results on the verified suite.</desc>
+<rect x="0" y="0" width="1280" height="2128" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2128" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B026  /  RTLLM-verified</text>
+<text x="1233" y="42" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="104" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Evaluating RTL Generation with</text>
+<text x="43" y="171" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Audited Specifications and Tests</text>
+<text x="46" y="211" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">ChipAgents revisited RTLLM v2.1 to ask whether each hidden test checks what the designer was actually told to build.</text>
+<rect x="45" y="242" width="1188" height="106" rx="12" fill="#173b40" stroke="none"/>
+<text x="69" y="318" text-anchor="start" font-family="Arial, sans-serif" font-size="59" font-weight="700" fill="#fffefa">50</text>
+<text x="156" y="299" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">design tasks</text>
+<text x="157" y="326" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#cde1db">audited from v2.1</text>
+<path d="M395 264 v59" stroke="#547270" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="290" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#fffefa">19</text>
+<text x="412" y="319" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d1e8dc">Arithmetic</text>
+<path d="M615 264 v59" stroke="#547270" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="632" y="290" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#fffefa">5</text>
+<text x="632" y="319" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d1e8dc">Memory</text>
+<path d="M791 264 v59" stroke="#547270" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="808" y="290" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#fffefa">6</text>
+<text x="808" y="319" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d1e8dc">Control</text>
+<path d="M964 264 v59" stroke="#547270" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="981" y="290" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#fffefa">20</text>
+<text x="981" y="319" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d1e8dc">Miscellaneous</text>
+<text x="45" y="411" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the generation model receives and returns</text>
+<rect x="45" y="435" width="563" height="112" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="681" y="435" width="552" height="112" rx="12" fill="#173b40" stroke="none"/>
+<path d="M627 492 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="465" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  RELEASED SPECIFICATION</text>
+<text x="67" y="505" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Module name, interface and required behavior</text>
+<text x="67" y="533" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Port widths, parameters and timing where specified.</text>
+<text x="704" y="465" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bdded1">OUTPUT TEMPLATE  /  CANDIDATE RTL</text>
+<text x="704" y="505" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">module &lt;name&gt; (…) … endmodule</text>
+<text x="704" y="533" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d3e7df">The evaluator compiles the design and runs its hidden tests.</text>
+<text x="45" y="615" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the authors verified the benchmark</text>
+<rect x="45" y="639" width="380" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="98" y="670" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Formalize</text>
+<text x="62" y="705" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Model the spec, reference RTL</text>
+<text x="62" y="732" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">and test properties in Lean 4.</text>
+<rect x="449" y="639" width="380" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="466" y="669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="502" y="670" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Check agreement</text>
+<text x="466" y="705" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">An agent writes proofs. The Lean</text>
+<text x="466" y="732" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">kernel checks those proofs.</text>
+<rect x="853" y="639" width="380" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="870" y="669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="906" y="670" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Resolve conflicts</text>
+<text x="870" y="705" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A QA agent revises the spec or tests.</text>
+<text x="870" y="732" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Experts review each change.</text>
+<rect x="45" y="771" width="288" height="90" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="59" y="810" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#06695f">12</text>
+<text x="107" y="809" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Agree</text>
+<text x="60" y="842" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Spec and tests align.</text>
+<rect x="345" y="771" width="288" height="90" rx="12" fill="#faecdc" stroke="none"/>
+<text x="359" y="810" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#914917">24</text>
+<text x="407" y="809" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Weak tests only</text>
+<text x="360" y="842" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Tests omit a requirement.</text>
+<rect x="645" y="771" width="288" height="90" rx="12" fill="#faecdc" stroke="none"/>
+<text x="659" y="810" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#914917">9</text>
+<text x="707" y="809" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Unfair tests only</text>
+<text x="660" y="842" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Tests demand an unstated detail.</text>
+<rect x="945" y="771" width="288" height="90" rx="12" fill="#faecdc" stroke="none"/>
+<text x="959" y="810" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#914917">5</text>
+<text x="1007" y="809" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Both problems</text>
+<text x="960" y="842" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Omissions in both directions.</text>
+<text x="46" y="895" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The release revises 13 specifications, fixes broken tests in 9 tasks and adds checks in 26. Three weak-test tasks still have gaps.</text>
+<text x="45" y="963" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="961" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">Arithmetic  /  adder_pipe_64bit</text>
+<text x="46" y="1001" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Build a pipelined adder that accepts new operands each enabled cycle and marks each 65-bit sum valid with o_en.</text>
+<rect x="45" y="1024" width="577" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="646" y="1024" width="587" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1053" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  CLARIFIED MODULE INTERFACE</text>
+<text x="65" y="1086" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">DATA_WIDTH = 64    STG_WIDTH = 16</text>
+<text x="65" y="1115" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The original test passed both parameters to the module.</text>
+<text x="666" y="1053" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT  /  REFERENCE RTL EXCERPT</text>
+<text x="666" y="1086" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">assign result = {c4, s4, s3_ff1,</text>
+<text x="666" y="1114" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">                 s2_ff2, s1_ff3};</text>
+<rect x="45" y="1150" width="1188" height="154" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1181" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bdded1">THREE CONSECUTIVE ACCEPTED INPUTS  /  ILLUSTRATIVE VALUES</text>
+<text x="258" y="1223" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">2 + 3</text>
+<text x="258" y="1269" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#bdeacb">5</text>
+<text x="440" y="1223" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">7 + 1</text>
+<text x="440" y="1269" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#bdeacb">8</text>
+<text x="622" y="1223" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">4 + 6</text>
+<text x="622" y="1269" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#bdeacb">10</text>
+<text x="66" y="1222" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#fffefa">Inputs (i_en = 1)</text>
+<text x="66" y="1269" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cfe5d9">Valid outputs</text>
+<path d="M795 1174 v104" stroke="#52716f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="821" y="1212" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#fffefa">When o_en is high, compare</text>
+<text x="821" y="1242" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#fffefa">with the next expected sum.</text>
+<text x="821" y="1277" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde4d9">The checker tracks order across cycles.</text>
+<text x="46" y="1344" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LOCAL ICARUS VERILOG 12 SIMULATION</text>
+<text x="620" y="1344" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ORIGINAL v2.1</text>
+<text x="895" y="1344" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERIFIED TESTBENCH</text>
+<path d="M46 1360 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="1389" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#18383c">Released reference RTL</text>
+<text x="620" y="1389" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Pass</text>
+<text x="895" y="1389" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Pass · 64 of 64 outputs</text>
+<path d="M46 1407 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="1436" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#18383c">Faulty RTL · first valid result after each reset only</text>
+<text x="620" y="1436" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Pass</text>
+<text x="895" y="1436" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#914917">Fail · 1 of 64 outputs</text>
+<text x="46" y="1478" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The original test resets between 100 additions. The revised test also streams 64 operand pairs without resetting.</text>
+<text x="45" y="1551" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How three trials become one task score</text>
+<rect x="45" y="1576" width="1188" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="67" y="1614" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#18383c">Task solved = 1 if at least 2 of its 3 trials pass the hidden testbench, otherwise 0.</text>
+<text x="67" y="1653" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Example trials</text>
+<rect x="218" y="1628" width="91" height="36" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="236" y="1653" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">PASS</text>
+<rect x="322" y="1628" width="91" height="36" rx="5" fill="#faecdc" stroke="none"/>
+<text x="340" y="1653" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#914917">FAIL</text>
+<rect x="426" y="1628" width="91" height="36" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="444" y="1653" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">PASS</text>
+<text x="540" y="1653" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">→  1 solved task</text>
+<text x="67" y="1693" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Suite pass rate = 100 × (solved tasks / 50). Each solved task contributes 2 percentage points.</text>
+<text x="46" y="1752" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Training cost: the published evaluation specifies no model-training loss. The two-of-three rule scores the generated RTL.</text>
+<text x="45" y="1817" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results on the verified release</text>
+<rect x="45" y="1840" width="288" height="132" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="60" y="1884" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">100%</text>
+<text x="200" y="1880" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#446168">50 / 50</text>
+<text x="60" y="1922" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Claude Opus 5.5</text>
+<text x="60" y="1950" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Claude Code</text>
+<rect x="345" y="1840" width="288" height="132" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="360" y="1884" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">98%</text>
+<text x="500" y="1880" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#446168">49 / 50</text>
+<text x="360" y="1922" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Claude Haiku 5.5</text>
+<text x="360" y="1950" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Claude Code</text>
+<rect x="645" y="1840" width="288" height="132" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="660" y="1884" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">98%</text>
+<text x="800" y="1880" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#446168">49 / 50</text>
+<text x="660" y="1922" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Kimi K3.1 Pro</text>
+<text x="660" y="1950" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">OpenCode · Fireworks</text>
+<rect x="945" y="1840" width="288" height="132" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="960" y="1884" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#06695f">92%</text>
+<text x="1100" y="1880" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#446168">46 / 50</text>
+<text x="960" y="1922" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Nemotron 3.5 Super VL</text>
+<text x="960" y="1950" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">OpenCode · Fireworks</text>
+<text x="46" y="2010" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The authors report that Opus named RTLLM on 40 of 50 tasks. Familiarity with the public designs may contribute to its score.</text>
+<path d="M46 2043 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://huggingface.co/datasets/chipagents/RTLLM-verified">
+<text x="46" y="2088" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Verified dataset ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/chipagents/RTLLM-verified/tree/035592e7afeb92d18c44d405da85ace9676948cf/Arithmetic/Adder/adder_pipe_64bit">
+<text x="268" y="2088" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Adder spec, RTL and tests ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM/tree/51ed553">
+<text x="573" y="2088" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Original RTLLM v2.1 ↗</text>
+</a>
+<a target="_blank" href="https://chipagents.ai/research/open-rtl-benchmarks">
+<text x="867" y="2088" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ChipAgents report · Fig. 4 ↗</text>
+</a>
+</svg>

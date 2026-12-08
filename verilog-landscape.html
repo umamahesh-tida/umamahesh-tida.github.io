@@ -1188,11 +1188,18 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="p1-rtllm-verified"><span class="p1-id">B026</span> RTLLM-verified</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b026-rtllm-verified.svg?v=b299ceb766">Open the full-size B026 figure and references</a></figcaption>
+<object data="b026-rtllm-verified.svg?v=b299ceb766" type="image/svg+xml" width="1280" height="2128" style="display:block;width:100%;height:auto;aspect-ratio:1280/2128" aria-label="RTLLM-verified dataset and specification audit, pipelined-adder simulation, two-of-three scoring rule and reported model results.">
+<a href="b026-rtllm-verified.svg?v=b299ceb766">View the RTLLM-verified walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <p class="p1-related">Related evaluations · <a href="#p1-c2veval" class="p1-link">C2VEval diagram adaptations</a> · <a href="#p1-rtllm-fim" class="p1-link">RTLLM-FIM</a></p>
 <p class="p1-related">Two further evaluations reuse VerilogEval and RTLLM designs. SynthAgentic-Eval releases synthesis-aware scores and generated outputs, and ChiseLLM evaluates Chisel implementations compiled to SystemVerilog. <a class="ref" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval">Dataset</a> · <a class="ref" href="https://arxiv.org/abs/2504.19144">Paper</a></p>
 <h4 class="p1-parent" id="p1-rtllm">RTLLM</h4>
-<div class="p1-entry"><h4 id="p1-rtllm-verified"><span class="p1-id">B026</span> RTLLM-verified</h4><p>This release checks the specifications for all 50 RTLLM v2.1 tasks against their reference implementations and tests, and publishes corrections. <a class="ref" href="https://chipagents.ai/research/open-rtl-benchmarks">Report</a> · <a class="ref" href="https://huggingface.co/datasets/chipagents/RTLLM-verified">Dataset</a></p></div>
 <p class="p1-related">Related evaluations · <a href="#p1-vhdlsuite-nyu-vhdlbench" class="p1-link">Shared VHDLSuite translation</a> · <a href="#p1-fu-et-al-multiple-hardware-representations" class="p1-link">Shared multi-representation evaluation</a> · <a href="#p1-c2veval" class="p1-link">Shared visual adaptation</a></p>
 <p class="p1-related">RTLuminate reports on RTLLM v2.1 and VerilogEval-Human v2. The assertion-feedback method reuses these tasks. <a class="ref" href="https://arxiv.org/abs/2611.41490">Paper</a></p>
 <div class="p1-legacy"><h4 id="verigen-nyu-benchmark-benchmarking-large-language-models-for"><span class="p1-id">B032</span> VeriGen / NYU benchmark — "Benchmarking Large Language Models for Automated Verilog RTL Code Generation"</h4><p>VeriGen evaluates Verilog completion on 17 hand-written design problems and checks whether the output compiles and passes simulation. The GitHub and textbook examples form a separate corpus used to train the models.</p>
