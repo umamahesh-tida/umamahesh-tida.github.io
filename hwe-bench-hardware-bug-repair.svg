@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1628" viewBox="0 0 1280 1628" role="img" aria-labelledby="title desc"><title id="title">HWE-Bench — Repairing bugs in hardware repositories</title><desc id="desc">417 historical repair tasks from six hardware projects. An agent takes a bug report and a repository checkout and returns a patch. An Ibex example tests that counter 3 returns its written value. The v1.1 leaderboard reports 413 resolved tasks for Claude Opus 5.5 with Claude Code.</desc>
+<rect x="0" y="0" width="1280" height="1628" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1628" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART II  /  HWE-BENCH</text>
+<text x="1235" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#18383c">Repairing Bugs in Hardware Repositories</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#446168">Given a bug report and the project as it existed before the fix, can an agent produce a working patch?</text>
+<rect x="45" y="177" width="1190" height="139" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="67" font-weight="700" fill="#fffefa">417</text>
+<text x="229" y="223" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#fffefa">historical repair tasks</text>
+<text x="229" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#cce5dd">Six open-source projects</text>
+<path d="M586 198 v95" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="617" y="227" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">245</text>
+<text x="674" y="227" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">OpenTitan</text>
+<text x="617" y="275" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">35</text>
+<text x="674" y="275" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">Ibex</text>
+<text x="842" y="227" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">54</text>
+<text x="899" y="227" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">XiangShan</text>
+<text x="842" y="275" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">32</text>
+<text x="899" y="275" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">Rocket Chip</text>
+<text x="1048" y="227" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">35</text>
+<text x="1105" y="227" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">CVA6</text>
+<text x="1048" y="275" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">16</text>
+<text x="1105" y="275" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">Caliptra</text>
+<text x="46" y="375" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="88" y="379" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the agent receives and returns</text>
+<rect x="45" y="402" width="555" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="433" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="470" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Bug report + repository at a pinned commit</text>
+<text x="63" y="501" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The report describes the observed and expected behavior.</text>
+<text x="63" y="524" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Ibex example: counter 3 fails a write followed by a read.</text>
+<rect x="674" y="402" width="561" height="133" rx="12" fill="#173b40" stroke="none"/>
+<text x="692" y="433" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="692" y="470" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">A patch against that same commit</text>
+<text x="692" y="501" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">The agent can change several files to repair one defect.</text>
+<text x="692" y="524" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">Ibex reference fix: update counter decoding in two RTL files.</text>
+<path d="M620 468 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="597" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="88" y="601" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a patch reaches the evaluator</text>
+<rect x="45" y="625" width="373" height="107" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="657" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Locate the fault</text>
+<text x="62" y="689" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Read the report and trace the</text>
+<text x="62" y="714" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">affected behavior in the repository.</text>
+<path d="M422 679 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="453" y="625" width="373" height="107" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="470" y="657" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Edit and test</text>
+<text x="470" y="689" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Change the code. Run local checks</text>
+<text x="470" y="714" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">and revise the patch as needed.</text>
+<path d="M830 679 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="861" y="625" width="373" height="107" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="878" y="657" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Grade the patch</text>
+<text x="878" y="689" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Apply it to a clean checkout. Run the</text>
+<text x="878" y="714" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">task’s hidden tests in its container.</text>
+<text x="46" y="796" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="88" y="800" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1234" y="796" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">Ibex #83  /  optional performance counter</text>
+<rect x="45" y="826" width="1190" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="859" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">WRITE TO COUNTER 3</text>
+<text x="68" y="904" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">0x12345678</text>
+<text x="464" y="859" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">READ THE SAME REGISTER</text>
+<text x="464" y="904" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">address 0xB03</text>
+<text x="846" y="859" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">PASS WHEN BOTH HOLD</text>
+<text x="846" y="904" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">same value · legal access</text>
+<path d="M390 885 h36 m-7 -6 7 6 -7 6" stroke="#cce5dd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780 885 h36 m-7 -6 7 6 -7 6" stroke="#cce5dd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="953" width="586" height="100" rx="12" fill="#faecdc" stroke="none"/>
+<text x="61" y="982" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">BUGGY CHECKOUT  /  FAIL</text>
+<text x="61" y="1015" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">The address decoder misses the optional counter.</text>
+<text x="61" y="1041" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The released write/read test fails.</text>
+<rect x="649" y="953" width="586" height="100" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="665" y="982" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REFERENCE PATCH  /  PASS</text>
+<text x="665" y="1015" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Decode the counter group, then select its index.</text>
+<text x="665" y="1041" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The same test reads back 0x12345678 with no error.</text>
+<text x="46" y="1088" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Source: the released Verilator test and its recorded before/after outcomes. One repaired bug earns credit for one task.</text>
+<text x="46" y="1149" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="88" y="1153" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the score and cost are calculated</text>
+<rect x="45" y="1175" width="1190" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="1217" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#18383c">Resolved rate  =  tasks passing their required checks  ÷  417</text>
+<text x="65" y="1253" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Each task earns 1 or 0. The patch must fix the failing test and keep any required passing tests green.</text>
+<text x="65" y="1284" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Model weights stay fixed during evaluation. Estimated API cost sums token usage × the applicable per-token prices.</text>
+<text x="46" y="1346" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="88" y="1350" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by evaluation version</text>
+<rect x="45" y="1373" width="388" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="1403" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ORIGINAL PAPER  /  v1.0</text>
+<text x="59" y="1443" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18383c">295 / 417  ·  70.7%</text>
+<text x="59" y="1472" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">GPT-5.4 xhigh</text>
+<text x="59" y="1495" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Codex CLI · paper, Table 3</text>
+<rect x="446" y="1373" width="388" height="133" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="460" y="1403" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LATER LEADERBOARD  /  v1.0</text>
+<text x="460" y="1443" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18383c">333 / 417  ·  79.9%</text>
+<text x="460" y="1472" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">GPT-5.6 Sol</text>
+<text x="460" y="1495" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Codex CLI · same task version</text>
+<rect x="847" y="1373" width="388" height="133" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="861" y="1403" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REVISED LEADERBOARD  /  v1.1</text>
+<text x="861" y="1443" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#18383c">413 / 417  ·  99.0%</text>
+<text x="861" y="1472" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Claude Opus 5.5 max</text>
+<text x="861" y="1495" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Claude Code · $5,110 estimated cost</text>
+<text x="46" y="1543" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Version 1.1 kept all 417 tasks and revised 188 hidden tests. Both the agents and the evaluation changed between versions.</text>
+<path d="M46 1566 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/abs/2604.14709">
+<text x="46" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">HWE-Bench paper ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/henryen/hwe-bench/blob/main/lowRISC__ibex.jsonl#L31">
+<text x="279" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Ibex dataset record ↗</text>
+</a>
+<a target="_blank" href="https://github.com/lowRISC/ibex/pull/83">
+<text x="540" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Ibex repair #83 ↗</text>
+</a>
+<a target="_blank" href="https://pku-liang.github.io/hwe-bench/v1.1.html">
+<text x="771" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">v1.1 changes ↗</text>
+</a>
+<a target="_blank" href="https://pku-liang.github.io/hwe-bench/#leaderboard">
+<text x="1015" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Leaderboard ↗</text>
+</a>
+</svg>
