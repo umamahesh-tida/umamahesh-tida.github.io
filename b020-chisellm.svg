@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2120" viewBox="0 0 1280 2120" role="img" aria-labelledby="title desc"><title id="title">B020 ChiseLLM — Two paths to the same Chisel circuit</title><desc id="desc">A worked 100-bit multiplexer connects written specification and Verilog input to a common Chisel module. The figure gives upstream benchmark sizes, the two training datasets, supervised learning loss, functional pass at k, judge scoring for ease of adaptation and the published pass at one leaders for all four evaluation settings.</desc>
+<rect x="0" y="0" width="1280" height="2120" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2120" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B020  /  ChiseLLM</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="104" text-anchor="start" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#18383c">Two paths to the same Chisel circuit</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Start with a written requirement or existing Verilog. Generate Chisel, run the circuit, then assess how easily its design can change.</text>
+<rect x="45" y="176" width="1188" height="119" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="207" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="65" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#18383c">206 source benchmark entries</text>
+<path d="M585 195 v79" stroke="#afcbbf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="608" y="223" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">156 VerilogEval-Human  +  50 RTLLM v2.0</text>
+<text x="608" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The paper evaluates both input formats on each suite.</text>
+<text x="45" y="361" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Two input templates, one output template</text>
+<rect x="45" y="387" width="526" height="99" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="415" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  SPECIFICATION TO CHISEL</text>
+<text x="63" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">〈module, ports, widths and behavior〉</text>
+<text x="63" y="474" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Choose bus a when sel = 0 and bus b when sel = 1.</text>
+<rect x="45" y="501" width="526" height="99" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="529" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  VERILOG TO CHISEL</text>
+<text x="63" y="563" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">〈original Verilog module〉</text>
+<text x="63" y="589" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">assign out = sel ? b : a;</text>
+<path d="M572 436 H611 V495 H660 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M572 550 H611 V495" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="676" y="387" width="557" height="213" rx="12" fill="#173b40" stroke="none"/>
+<text x="694" y="416" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c5e3d7">OUTPUT  /  SCALA RESULT BLOCK</text>
+<text x="694" y="453" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">class &lt;name&gt; extends RawModule {</text>
+<text x="694" y="484" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">  val io = FlatIO(new Bundle { … })</text>
+<text x="694" y="515" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">  &lt;circuit logic&gt;</text>
+<text x="694" y="546" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">}</text>
+<text x="694" y="577" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">object &lt;name&gt; { def apply() = … }</text>
+<text x="45" y="673" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="670" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">VerilogEval-Human · mux2to1v · 100-bit data buses</text>
+<rect x="45" y="700" width="572" height="188" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ONE TEST VECTOR  /  HIGHER BITS ARE ZERO</text>
+<text x="65" y="783" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">a = …0011</text>
+<text x="65" y="828" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">b = …0101</text>
+<path d="M225 777 H290 M225 821 H290" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 753 L349 771 V825 L290 844 Z" fill="#e1f1e8" stroke="#06695f" stroke-width="2"/>
+<text x="307" y="780" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#18383c">0</text>
+<text x="307" y="823" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#18383c">1</text>
+<path d="M350 799 H389 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="399" y="807" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#06695f">…0101</text>
+<path d="M322 834 V854" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="288" y="876" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="400" fill="#446168">sel = 1</text>
+<rect x="640" y="700" width="593" height="188" rx="12" fill="#173b40" stroke="none"/>
+<text x="659" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c5e3d7">ILLUSTRATIVE CHISEL BODY</text>
+<text x="659" y="777" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">io.out := Mux(io.sel, io.b, io.a)</text>
+<text x="659" y="826" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">sel = 1 selects all 100 bits of b.</text>
+<text x="659" y="861" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#c5e3d7">Swapping the last two arguments selects a instead.</text>
+<text x="46" y="926" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Icarus replay of the source Verilog testbench</text>
+<rect x="45" y="946" width="572" height="64" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="986" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Reference mux</text>
+<text x="602" y="986" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">0 / 114 mismatches</text>
+<rect x="640" y="946" width="593" height="64" rx="12" fill="#faecdc" stroke="none"/>
+<text x="659" y="986" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Swapped inputs</text>
+<text x="1215" y="986" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#914917">114 / 114 mismatches</text>
+<text x="45" y="1076" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the paper scores a candidate</text>
+<rect x="45" y="1099" width="382" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1129" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="104" y="1130" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Compile Scala</text>
+<text x="60" y="1167" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Check the proposed Chisel</text>
+<text x="60" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">with Scala 2.13.</text>
+<path d="M428 1156 h15 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="447" y="1099" width="382" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="1129" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="506" y="1130" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Emit SystemVerilog</text>
+<text x="462" y="1167" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Elaborate the module using</text>
+<text x="462" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">ChiselStage.emitSystemVerilog.</text>
+<path d="M830 1156 h15 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="849" y="1099" width="382" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="1129" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="908" y="1130" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Simulate</text>
+<text x="864" y="1167" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Run the source testbench in a</text>
+<text x="864" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">commercial simulator. Compare outputs.</text>
+<text x="46" y="1254" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Functional pass@k is the chance at least one of k candidates passes. For N samples and c passes per task,</text>
+<text x="47" y="1291" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">pass@k = 1 − C(N−c, k) / C(N, k)</text>
+<text x="582" y="1291" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Average the task estimates. Syntax rate counts compilable samples.</text>
+<text x="45" y="1362" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the training loss is used</text>
+<rect x="45" y="1386" width="572" height="168" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1419" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING DATA  /  RELEASED RECORDS</text>
+<text x="63" y="1461" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">8,132 completion  +  6,802 decompilation</text>
+<text x="63" y="1495" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Sample the two sources in a 3:7 ratio. Fine-tune all weights</text>
+<text x="63" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">of Qwen2.5-Coder-Instruct (7B or 32B) on target responses.</text>
+<rect x="640" y="1386" width="593" height="168" rx="12" fill="#173b40" stroke="none"/>
+<text x="659" y="1419" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c5e3d7">SUPERVISED NEXT-TOKEN LOSS</text>
+<text x="659" y="1460" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">L = −(1/T) Σₜ log p(yₜ | x, y₍&lt;t₎)</text>
+<text x="659" y="1494" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#c5e3d7">x is the prompt. Each of the T target tokens is predicted</text>
+<text x="659" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#c5e3d7">from x and the preceding tokens. The 32B recipe uses 2.3 epochs.</text>
+<rect x="45" y="1576" width="1188" height="109" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1605" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DESIGN VARIABILITY  /  SEPARATE JUDGE SCORE</text>
+<text x="65" y="1639" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">If the mux grows from 100 to 256 bits, can one width parameter update every data port?</text>
+<text x="65" y="1667" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">An LLM judge rates the refactoring work from 1 to 10. Higher means easier adaptation. ChiseLLM-32B averaged 5.19 on RTLLM decompilation.</text>
+<text x="45" y="1750" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported functional pass@1</text>
+<text x="1233" y="1746" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Wang et al., Table II · highest in each comparison</text>
+<text x="65" y="1790" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TASK</text>
+<text x="347" y="1790" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERILOGEVAL-HUMAN</text>
+<text x="798" y="1790" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM v2.0</text>
+<rect x="45" y="1806" width="1188" height="48" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1838" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Specification → Chisel</text>
+<text x="347" y="1838" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">62.74%  ·  DeepSeek-R1-671B</text>
+<text x="798" y="1838" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">46.75%  ·  DeepSeek-R1-671B</text>
+<rect x="45" y="1861" width="1188" height="48" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="65" y="1893" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Verilog → Chisel</text>
+<text x="347" y="1893" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">56.41%  ·  ChiseLLM-32B</text>
+<text x="798" y="1893" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">55.25%  ·  DeepSeek-R1-671B</text>
+<text x="46" y="1950" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">ChiseLLM-32B reached 51.43% and 42.32% from specifications, and 56.41% and 54.32% from Verilog, respectively.</text>
+<text x="46" y="1982" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Multi-attempt results need care. For VerilogEval spec-to-Chisel, Table II calls 68.29% pass@5. The model card labels it pass@3.</text>
+<path d="M46 2008 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2504.19144v1#S5">
+<text x="46" y="2048" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Tables II and III ↗</text>
+</a>
+<a target="_blank" href="https://github.com/observerw/ChiseLLM/tree/941b495e93e7f0818e2925b8059882b6408ee003/chisellm/eval">
+<text x="451" y="2048" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Prompts and judge rubric ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/collections/observerw/chisellm-v10">
+<text x="859" y="2048" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Published training datasets ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/4fa0ac4ed70ff1685114c25cd2e4c17cbba6a0c4/data/VerilogEval_Human.jsonl">
+<text x="46" y="2087" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Upstream mux and testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/observerw/ChiseLLM/tree/941b495e93e7f0818e2925b8059882b6408ee003/chisellm/train_config">
+<text x="451" y="2087" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Full training configuration ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/observerw/ChiseLLM-32B">
+<text x="859" y="2087" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">32B results and checkpoint ↗</text>
+</a>
+</svg>

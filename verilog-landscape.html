@@ -1140,6 +1140,14 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="p1-chisellm"><span class="p1-id">B020</span> ChiseLLM evaluation</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b020-chisellm.svg?v=6990b219e2">Open the full-size B020 figure and references</a></figcaption>
+<object data="b020-chisellm.svg?v=6990b219e2" type="image/svg+xml" width="1280" height="2120" style="display:block;width:100%;height:auto;aspect-ratio:1280/2120" aria-label="ChiseLLM benchmark and training dataset sizes, specification and Verilog input templates, mux example, training loss, variability and functional scores.">
+<a href="b020-chisellm.svg?v=6990b219e2">View the ChiseLLM walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <p class="p1-related">Related evaluations · <a href="#p1-c2veval" class="p1-link">C2VEval diagram adaptations</a> · <a href="#p1-rtllm-fim" class="p1-link">RTLLM-FIM</a></p>
 <p class="p1-related">Two further evaluations reuse VerilogEval and RTLLM designs. SynthAgentic-Eval releases synthesis-aware scores and generated outputs, and ChiseLLM evaluates Chisel implementations compiled to SystemVerilog. <a class="ref" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval">Dataset</a> · <a class="ref" href="https://arxiv.org/abs/2504.19144">Paper</a></p>
@@ -1327,7 +1335,6 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <div class="p1-entry"><h4 id="p1-circuitweave"><span class="p1-id">B078</span> CircuitWeave</h4><p>CircuitWeave pairs a specification and schematic with design contracts, reference RTL and a self-checking testbench. Its 5,000 packages span multiple dataset splits. The paper reports RTLLM results separately. <a class="ref" href="https://arxiv.org/abs/2607.23523">Paper</a> · <a class="ref" href="https://huggingface.co/datasets/fengjiahao0421/CircuitWeave">Dataset</a></p></div>
 <h3 class="p1-group" id="p1-languages">Cross-language and VHDL evaluations</h3><p>Some suites express the same circuits in several hardware description languages. Others collect problems specifically for VHDL. Several independent projects use the name VHDLBench, so the entries identify them by author, venue or repository.</p>
 <div class="p1-entry"><h4 id="p1-chisel-tutorial"><span class="p1-id">B079</span> ChiselTutorial (CodeV)</h4><p>CodeV turns 17 exercises from the official Chisel tutorial into generation tasks. The model receives a description and a module header. The tutorial tests check its implementation. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4">Paper</a> · <a class="ref" href="https://github.com/ucb-bar/chisel-tutorial">Original exercises</a></p></div>
-<div class="p1-entry"><h4 id="p1-chisellm"><span class="p1-id">B020</span> ChiseLLM evaluation</h4><p>ChiseLLM adapts VerilogEval-Human and RTLLM v2 specifications for Chisel generation. The evaluator compiles the generated Chisel to SystemVerilog and simulates it. The paper reports a separate decompilation task. <a class="ref" href="https://arxiv.org/html/2504.19144v1#S5.SS2">Paper</a> · <a class="ref" href="https://github.com/observerw/ChiseLLM">Repository</a></p></div>
 <div class="p1-entry"><h4 id="p1-pyhdl-eval"><span class="p1-id">B080</span> PyHDL-Eval</h4><p>PyHDL-Eval presents the same 168 hardware tasks in Verilog and five Python-based hardware languages. The common tasks allow comparisons across output languages. <a class="ref" href="https://github.com/cornell-brg/pyhdl-eval">Repository</a></p></div>
 <div class="p1-entry"><h4 id="p1-vhdl-repobench"><span class="p1-id">B081</span> VHDL-RepoBench</h4><p>VHDL-RepoBench evaluates VHDL completion and generation using context from multiple files in a project. <a href="#p1-mhrc-bench-hdl-repobench" class="p1-link">MHRC-Bench / HDL-RepoBench</a> has a separate task collection. <a class="ref" href="https://arxiv.org/abs/2610.05380">Paper</a></p></div>
 <div class="p1-entry"><h4 id="p1-svvhd"><span class="p1-id">B082</span> SVVHD</h4><p>SVVHD translates 156 Verilog problems into VHDL. Automated testbenches compare each candidate implementation with a reference solution. <a class="ref" href="https://doi.org/10.1109/ISCAS66217.2026.11563038">Paper</a></p></div>
