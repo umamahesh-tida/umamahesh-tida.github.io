@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1960" viewBox="0 0 1280 1960" role="img" aria-labelledby="title desc"><title id="title">B015 Fu et al. — One circuit specification, six hardware representations</title><desc id="desc">The study compares three models on 202 tasks in six representations. Generated code is lowered to Verilog, checked by simulation, and mapped to two FPGAs. A mux example illustrates the common simulation test. Best results distinguish the simulation denominator from all 202 starting tasks. An audit reconciles the aggregate model and reference counts.</desc>
+<rect x="0" y="0" width="1280" height="1960" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1960" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B015  /  FU ET AL. · MULTIPLE HARDWARE REPRESENTATIONS</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">One circuit specification, six ways to write it</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Which designs survive the whole flow, from model-generated source code to a circuit that fits on an FPGA?</text>
+<rect x="45" y="175" width="1188" height="99" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="209" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="232" y="210" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18383c">202 circuit tasks  =  156 VerilogEval  +  46 RTLLM</text>
+<text x="66" y="249" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Each task runs in 6 representations with 3 models: 3,636 initial generations. The reference baseline contains 195 designs.</text>
+<rect x="45" y="301" width="574" height="121" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="675" y="301" width="558" height="121" rx="12" fill="#173b40" stroke="none"/>
+<path d="M628 365 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="333" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="65" y="370" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">&lt;behavior and interface&gt; + &lt;target language&gt;</text>
+<text x="65" y="400" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The authors adapt the prompt for each target language.</text>
+<text x="695" y="333" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">OUTPUT TEMPLATE</text>
+<text x="695" y="370" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">&lt;implementation in the requested language&gt;</text>
+<text x="695" y="400" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cde5dd">One zero-shot draft per task, language and model.</text>
+<text x="45" y="487" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the six paths meet at the same testbench</text>
+<rect x="45" y="509" width="188" height="79" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="139" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Verilog</text>
+<text x="139" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Direct</text>
+<path d="M139 589 v20" stroke="#06695f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="245" y="509" width="188" height="79" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="339" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">VHDL</text>
+<text x="339" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">GHDL synth</text>
+<path d="M339 589 v20" stroke="#06695f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="445" y="509" width="188" height="79" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="539" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Chisel</text>
+<text x="539" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">SBT / FIRRTL</text>
+<path d="M539 589 v20" stroke="#06695f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="645" y="509" width="188" height="79" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="739" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Bluespec</text>
+<text x="739" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">BSC</text>
+<path d="M739 589 v20" stroke="#06695f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="845" y="509" width="188" height="79" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="939" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">PyMTL3</text>
+<text x="939" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Python elaboration</text>
+<path d="M939 589 v20" stroke="#06695f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1045" y="509" width="188" height="79" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="1139" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">HLS C</text>
+<text x="1139" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Bambu HLS</text>
+<path d="M1139 589 v20" stroke="#06695f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M139 609 H1139 M639 609 v14 m-5 -5 5 5 5 -5" stroke="#06695f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="634" width="1188" height="51" rx="12" fill="#173b40" stroke="none"/>
+<text x="639" y="667" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">Common Verilog implementation  →  Icarus Verilog  →  compare outputs against the task testbench</text>
+<rect x="45" y="703" width="382" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="733" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Simulation failure</text>
+<text x="61" y="765" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The LLM gets up to two rounds</text>
+<text x="61" y="790" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">to repair the Verilog and retest.</text>
+<rect x="447" y="703" width="382" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="733" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Simulation pass</text>
+<text x="463" y="765" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Yosys synthesizes the RTL. NextPNR</text>
+<text x="463" y="790" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">tries iCE40UP5K and ECP5-85K.</text>
+<rect x="849" y="703" width="382" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="865" y="733" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">FPGA failure</text>
+<text x="865" y="765" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Allow one Verilog repair round for</text>
+<text x="865" y="790" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">issues such as excess resource use.</text>
+<text x="45" y="875" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="870" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">VerilogEval · one-bit 2-to-1 multiplexer · local replay</text>
+<text x="46" y="912" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Input specification: select a when sel = 0, and b when sel = 1. Both implementations below drive the same output.</text>
+<rect x="45" y="933" width="573" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="640" y="933" width="593" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="964" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERILOG  /  ASSIGNMENT</text>
+<text x="65" y="1002" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">assign out = sel ? b : a;</text>
+<text x="660" y="964" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VHDL  /  ASSIGNMENT BEFORE LOWERING</text>
+<text x="660" y="1002" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">y &lt;= b when sel = &#x27;1&#x27; else a;</text>
+<rect x="45" y="1044" width="1188" height="98" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1074" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ONE DISTINGUISHING INPUT</text>
+<text x="65" y="1114" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">a=0   b=1   sel=1</text>
+<text x="445" y="1114" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Expected 1</text>
+<path d="M639 1106 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="712" y="1114" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">Correct 1</text>
+<text x="990" y="1114" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#914917">Reversed 0</text>
+<text x="46" y="1176" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Direct Verilog and GHDL-lowered VHDL each passed 122/122 samples. Swapping a and b caused 64 mismatches.</text>
+<text x="46" y="1206" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The replay uses the upstream testbench and a port-name adapter for VHDL. These counts illustrate the check on one task.</text>
+<text x="45" y="1267" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What earns a pass, and where cost enters</text>
+<text x="46" y="1306" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Fixed models use default API settings. Tool failures guide repairs during inference. The study reports no training loss.</text>
+<text x="46" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Measured costs include logic cells and tool time. Table II also reports estimated maximum clock frequency on mapped designs.</text>
+<text x="45" y="1400" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by representation</text>
+<text x="1233" y="1396" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Fu et al. · Table I · includes repair</text>
+<text x="46" y="1437" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Simulation rates use the designs that reached simulation. The last column counts final iCE40 passes out of all 202 tasks.</text>
+<text x="66" y="1473" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SOURCE</text>
+<text x="285" y="1473" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HIGHEST SIMULATION RATE</text>
+<text x="820" y="1473" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MOST iCE40 PASSES / 202</text>
+<rect x="45" y="1487" width="1188" height="35" rx="5" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="66" y="1512" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Verilog</text>
+<text x="285" y="1512" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Claude   177 / 202   (87.6%)</text>
+<text x="820" y="1512" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">Claude   160 / 202</text>
+<rect x="45" y="1527" width="1188" height="35" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1552" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">VHDL</text>
+<text x="285" y="1552" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Gemini   142 / 182   (78.0%)</text>
+<text x="820" y="1552" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">Gemini   123 / 202</text>
+<rect x="45" y="1567" width="1188" height="35" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1592" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Chisel</text>
+<text x="285" y="1592" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Claude   105 / 123   (85.4%)</text>
+<text x="820" y="1592" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">GPT      107 / 202</text>
+<rect x="45" y="1607" width="1188" height="35" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1632" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Bluespec</text>
+<text x="285" y="1632" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Gemini   126 / 157   (80.3%)</text>
+<text x="820" y="1632" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">Gemini   105 / 202</text>
+<rect x="45" y="1647" width="1188" height="35" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1672" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">PyMTL3</text>
+<text x="285" y="1672" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Claude    93 / 127   (73.2%)</text>
+<text x="820" y="1672" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">GPT       99 / 202</text>
+<rect x="45" y="1687" width="1188" height="35" rx="5" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1712" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">HLS C</text>
+<text x="285" y="1712" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Claude    20 / 200   (10.0%)</text>
+<text x="820" y="1712" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">Claude    20 / 202</text>
+<text x="46" y="1760" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Claude = Sonnet 4.6     ·     Gemini = 3 Flash Preview     ·     GPT = 5.4</text>
+<rect x="45" y="1782" width="1188" height="93" rx="12" fill="#faecdc" stroke="none"/>
+<text x="66" y="1811" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">RECONCILING THE TOTAL</text>
+<text x="66" y="1844" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">The 18 model rows sum to 1,614 / 3,636 iCE40 passes (44.4%). The paper reports 1,748 (48.1%).</text>
+<text x="66" y="1867" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The difference is exactly the 134 passing reference designs listed separately in Table I.</text>
+<path d="M46 1891 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2604.17097#page=3">
+<text x="46" y="1931" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset &amp; flow · §III ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2604.17097#page=4">
+<text x="367" y="1931" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results · Table I ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2604.17097#page=5">
+<text x="656" y="1931" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Costs · Table II ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob022_mux2to1_test.sv">
+<text x="962" y="1931" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Upstream mux test ↗</text>
+</a>
+</svg>
