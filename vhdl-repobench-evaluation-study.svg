@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2050" viewBox="0 0 1280 2050" role="img" aria-labelledby="title desc"><title id="title">VHDL-RepoBench: What a repository-level pass measures</title><desc id="desc">Study size, five task variants, a simulated three-bit saturating incrementer, evaluation criteria and best results in the original study. Only a subset of the generated modules receives a simulation check.</desc>
+<rect x="0" y="0" width="1280" height="2050" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2050" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  VHDL-REPOBENCH</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">VIJAYARAGHAVAN ET AL.   /   2026</text>
+<text x="43" y="105" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">What a repository-level VHDL pass measures</text>
+<text x="46" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">Can a model use declarations from other files to produce a design that compiles and behaves as specified?</text>
+<rect x="45" y="178" width="1190" height="113" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">≈100</text>
+<text x="65" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">open-source repositories</text>
+<text x="480" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">≈2,500</text>
+<text x="480" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">VHDL source files</text>
+<text x="872" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">≈500</text>
+<text x="872" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">testbenches across the corpus</text>
+<path d="M444 199 v72" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M837 199 v72" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="352" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="357" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="385" width="1190" height="290" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="418" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TASK</text>
+<text x="355" y="418" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INSTANCES</text>
+<text x="506" y="418" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="957" y="418" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT TEMPLATE</text>
+<text x="62" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Next-line prediction</text>
+<text x="355" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">≈7,000</text>
+<text x="506" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Preceding lines + file context</text>
+<text x="957" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">One VHDL line</text>
+<path d="M62 475 H1217" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="507" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Block completion</text>
+<text x="355" y="507" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">≈1,000</text>
+<text x="506" y="507" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">File with a masked region</text>
+<text x="957" y="507" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Missing block or file</text>
+<path d="M62 521 H1217" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="553" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Module generation</text>
+<text x="355" y="553" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">≈1,200</text>
+<text x="506" y="553" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Entity stub + spec + dependency files</text>
+<text x="957" y="553" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Architecture body</text>
+<path d="M62 567 H1217" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="599" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Repository generation</text>
+<text x="355" y="599" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">20</text>
+<text x="506" y="599" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">System spec + entity and package stubs</text>
+<text x="957" y="599" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Complete RTL files</text>
+<path d="M62 613 H1217" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="645" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Repository summary</text>
+<text x="355" y="645" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">850</text>
+<text x="506" y="645" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Source files and their dependencies</text>
+<text x="957" y="645" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Natural-language summary</text>
+<text x="46" y="743" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="748" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a module receives its verdict</text>
+<rect x="45" y="775" width="370" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="806" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STEP 1</text>
+<text x="60" y="839" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Gather dependencies</text>
+<text x="60" y="870" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#18383c">Follow imports and entity links.</text>
+<text x="60" y="894" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#18383c">Supply the prompt and relevant files.</text>
+<path d="M420 838 h26 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="455" y="775" width="370" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="470" y="806" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STEP 2</text>
+<text x="470" y="839" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Generate an architecture</text>
+<text x="470" y="870" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#18383c">Sample from a pretrained model.</text>
+<text x="470" y="894" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#18383c">Temperature 0.2 · top-k 50 · top-p 1.0</text>
+<path d="M830 838 h26 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="865" y="775" width="370" height="131" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="880" y="806" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STEP 3</text>
+<text x="880" y="839" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Build and test</text>
+<text x="880" y="870" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#18383c">Compile with GHDL. For the verified</text>
+<text x="880" y="894" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#18383c">subset, also run its testbench.</text>
+<text x="46" y="948" text-anchor="start" font-family="Arial, sans-serif" font-size="18.5" font-weight="400" fill="#446168">Across module tasks, 135 of ≈1,200 (≈11%) have testbenches. The paper describes both output-checking and run-only benches.</text>
+<text x="46" y="1019" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1024" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">One boundary input reveals the difference</text>
+<text x="46" y="1065" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Local GHDL illustration. A package defines a three-bit unsigned word. Increment x, holding at the largest value, 7.</text>
+<rect x="45" y="1091" width="1190" height="102" rx="12" fill="#173b40" stroke="none"/>
+<text x="63" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">ARCHITECTURE BODIES</text>
+<text x="63" y="1167" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">A   y &lt;= x + 1;</text>
+<text x="462" y="1167" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">B   y &lt;= x when x = MAX_WORD else x + 1;</text>
+<rect x="45" y="1210" width="1190" height="193" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1241" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CHECK</text>
+<text x="508" y="1241" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXPECTED</text>
+<text x="733" y="1241" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">A  /  WRAPS</text>
+<text x="985" y="1241" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B  /  SATURATES</text>
+<text x="63" y="1283" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Compilation</text>
+<text x="508" y="1283" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">—</text>
+<text x="733" y="1283" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">Pass</text>
+<text x="985" y="1283" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">Pass</text>
+<path d="M63 1296 H1215" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1329" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Simulate x = 6</text>
+<text x="508" y="1329" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">7</text>
+<text x="733" y="1329" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">7</text>
+<text x="985" y="1329" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">7</text>
+<path d="M63 1342 H1215" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1375" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Simulate x = 7</text>
+<text x="508" y="1375" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">7</text>
+<text x="733" y="1375" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">0  ✕</text>
+<text x="985" y="1375" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">7  ✓</text>
+<text x="46" y="1443" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Both bodies fit the same types. An explicit check at x = 7 catches the wraparound; a successful build alone cannot detect it.</text>
+<text x="46" y="1513" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1518" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results in the original comparison</text>
+<text x="46" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">GPT-4o led Table IV. Pass@1 estimates the chance that one sampled answer meets that task’s acceptance checks.</text>
+<rect x="45" y="1585" width="290" height="97" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="60" y="1617" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">NEXT LINE  /  PASS@1</text>
+<text x="60" y="1660" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#18383c">60.9%</text>
+<rect x="345" y="1585" width="290" height="97" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="360" y="1617" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BLOCK  /  PASS@1</text>
+<text x="360" y="1660" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#18383c">45.1%</text>
+<rect x="645" y="1585" width="290" height="97" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="660" y="1617" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MODULE  /  PASS@1</text>
+<text x="660" y="1660" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#18383c">41.3%</text>
+<rect x="945" y="1585" width="290" height="97" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="960" y="1617" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REPOSITORY  /  PASS@1</text>
+<text x="960" y="1660" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#18383c">19.8%</text>
+<text x="46" y="1725" text-anchor="start" font-family="Arial, sans-serif" font-size="18.5" font-weight="400" fill="#18383c">GPT-4o also scored 59.2% exact match on next lines, 44.5 ROUGE-L on summaries and 0.49 on the judge’s preference rate.</text>
+<text x="46" y="1758" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">On module generation, Qwen2.5-72B scored 34.8% directly, 37.2% with Reflexion self-critique and 36.9% with CoDes decomposition.</text>
+<rect x="45" y="1795" width="1190" height="147" rx="12" fill="#173b40" stroke="none"/>
+<text x="63" y="1827" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">HOW TO READ THE MODULE SCORE</text>
+<text x="63" y="1866" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#fffefa">41.3% combines the checks available to each task.</text>
+<text x="63" y="1900" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">The study gives no separate pass rate for generated modules with output-checking testbenches.</text>
+<text x="63" y="1927" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Models are prompted at inference. Pass@1 scores outputs; the benchmark defines no model-training loss.</text>
+<path d="M46 1971 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/abs/2610.05380">
+<text x="46" y="2015" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Original paper · 2026 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2610.05380v1#S3">
+<text x="421" y="2015" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Tasks and verification · §III ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2610.05380#page=6">
+<text x="866" y="2015" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Model results · Table IV ↗</text>
+</a>
+</svg>
