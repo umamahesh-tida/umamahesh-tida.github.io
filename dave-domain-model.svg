@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1760" viewBox="0 0 1280 1760" role="img" aria-labelledby="title desc"><title id="title">DAVE: How GPT-2 learns to translate English into Verilog</title><desc id="desc">Four connected panels show the OR training pair, the next-token loss and weight-update loop, fixed-weight inference on a call-button register, and canonical-text scoring with validation results. DAVE reports 7,500 training steps. Epochs and batch size are unreported.</desc><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.7"/></marker>
+<marker id="warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#985020" stroke-width="1.7"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1760" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1760" rx="0" fill="#096b60" stroke="none"/>
+<text x="37" y="42" fill="#096b60" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">DOMAIN MODELS   /   DAVE</text>
+<text x="1242" y="42" fill="#466269" font-family="Arial, sans-serif" font-size="19" font-weight="500" text-anchor="end">Pearce, Tan &amp; Karri   ·   2020</text>
+<text x="36" y="105" fill="#15393c" font-family="Georgia, serif" font-size="48" font-weight="400" text-anchor="start">How GPT-2 learns to translate English into Verilog</text>
+<rect x="36" y="147" width="44" height="34" rx="9" fill="#096b60" stroke="none"/>
+<text x="58" y="171" fill="#fffefa" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">01</text>
+<text x="96" y="173" fill="#15393c" font-family="Georgia, serif" font-size="33" font-weight="400" text-anchor="start">Create a training pair from one circuit</text>
+<rect x="36" y="195" width="331" height="150" rx="12" fill="#15393c" stroke="none"/>
+<text x="57" y="226" fill="#b7e1d2" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">CIRCUIT RECORD</text>
+<text x="57" y="270" fill="#fffefa" font-family="Arial, sans-serif" font-size="32" font-weight="650" text-anchor="start">OR assignment</text>
+<text x="57" y="310" fill="#d5e9e2" font-family="Menlo, monospace" font-size="19" font-weight="400" text-anchor="start">inputs a, b   ·   output c</text>
+<path d="M367 270 H400 V231 H436" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M400 270 V309 H436" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="445" y="195" width="797" height="68" rx="12" fill="#fffefa" stroke="#c4d4cd"/>
+<text x="462" y="237" fill="#096b60" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">TASK</text>
+<text x="565" y="238" fill="#15393c" font-family="Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start">Set c high when either input a or b is high.</text>
+<rect x="445" y="278" width="797" height="67" rx="12" fill="#e1f1e9" stroke="#c4d4cd"/>
+<text x="462" y="320" fill="#096b60" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">RESULT</text>
+<text x="565" y="321" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="400" text-anchor="start">assign c = a | b;</text>
+<text x="37" y="387" fill="#15393c" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">101,000 single-task pairs*</text>
+<text x="37" y="418" fill="#466269" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">From training templates, before the 95/5 split.</text>
+<text x="683" y="387" fill="#15393c" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">5,250 composite examples</text>
+<text x="683" y="418" fill="#466269" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">5,000 used for fine-tuning.</text>
+<path d="M36 448 H1242" fill="none" stroke="#c4d4cd" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="477" width="44" height="34" rx="9" fill="#096b60" stroke="none"/>
+<text x="58" y="501" fill="#fffefa" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">02</text>
+<text x="96" y="503" fill="#15393c" font-family="Georgia, serif" font-size="33" font-weight="400" text-anchor="start">Use next-token loss to update GPT-2</text>
+<rect x="36" y="528" width="796" height="244" rx="12" fill="#fffefa" stroke="#c4d4cd"/>
+<text x="55" y="558" fill="#096b60" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">ONE PREDICTION INSIDE THE OR TRAINING EXAMPLE</text>
+<text x="55" y="596" fill="#15393c" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">Given the task and the prefix</text>
+<text x="362" y="596" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="600" text-anchor="start">assign c = a</text>
+<text x="542" y="596" fill="#15393c" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">the target is</text>
+<text x="671" y="596" fill="#096b60" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="start">|</text>
+<rect x="62" y="620" width="167" height="60" rx="8" fill="#15393c" stroke="none"/>
+<text x="145" y="659" fill="#fffefa" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle">GPT-2</text>
+<path d="M232 650 H270" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="281" y="620" width="223" height="60" rx="8" fill="#e1f1e9" stroke="#c4d4cd"/>
+<text x="393" y="657" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="500" text-anchor="middle">P(next token)</text>
+<path d="M507 650 H545" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="558" y="620" width="246" height="60" rx="8" fill="#f6ecdc" stroke="none"/>
+<text x="681" y="657" fill="#985020" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Next-token loss</text>
+<path d="M681 682 V730 H148 V687" fill="none" stroke="#985020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#warm)"/>
+<rect x="250" y="707" width="337" height="44" rx="0" fill="#fffefa" stroke="none"/>
+<text x="418" y="735" fill="#985020" font-family="Arial, sans-serif" font-size="21" font-weight="650" text-anchor="middle">Backpropagate · update weights</text>
+<rect x="851" y="528" width="391" height="244" rx="12" fill="#15393c" stroke="none"/>
+<text x="871" y="558" fill="#b7e1d2" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">FINE-TUNING RUN</text>
+<text x="871" y="598" fill="#fffefa" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">345M parameters</text>
+<text x="871" y="634" fill="#fffefa" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">7,500 training steps</text>
+<text x="871" y="666" fill="#daeae3" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Learning rate 0.0001 · decay 0.05</text>
+<text x="871" y="697" fill="#daeae3" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Adam ε = 10⁻⁸ · 1 × V100 (32 GB)</text>
+<text x="871" y="739" fill="#fffefa" font-family="Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Epochs and batch size: unreported</text>
+<rect x="36" y="786" width="1206" height="104" rx="12" fill="#e1f1e9" stroke="none"/>
+<text x="56" y="828" fill="#15393c" font-family="Georgia, serif" font-size="28" font-weight="650" text-anchor="start">L = −(1/T) Σₜ ln pθ(xₜ | x₁, …, xₜ₋₁)</text>
+<text x="56" y="863" fill="#466269" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Mean loss over T target tokens.</text>
+<text x="642" y="827" fill="#15393c" font-family="Arial, sans-serif" font-size="21" font-weight="650" text-anchor="start">Illustrative update for the correct token</text>
+<text x="642" y="862" fill="#466269" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Probability 0.20 → 0.80     •     Loss 1.61 → 0.22 nats</text>
+<path d="M36 914 H1242" fill="none" stroke="#c4d4cd" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="942" width="44" height="34" rx="9" fill="#096b60" stroke="none"/>
+<text x="58" y="966" fill="#fffefa" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">03</text>
+<text x="96" y="968" fill="#15393c" font-family="Georgia, serif" font-size="33" font-weight="400" text-anchor="start">Generate RTL for a call button using the trained DAVE</text>
+<rect x="36" y="995" width="456" height="183" rx="12" fill="#fffefa" stroke="#c4d4cd"/>
+<text x="55" y="1027" fill="#096b60" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">INPUT   /   ENGLISH TASK</text>
+<text x="55" y="1070" fill="#15393c" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">Press the call button to light the lamp.</text>
+<text x="55" y="1105" fill="#15393c" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">Keep it on after the button is released.</text>
+<text x="55" y="1140" fill="#15393c" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">A synchronous cancel clears the lamp.</text>
+<path d="M499 1085 H548" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="562" y="995" width="680" height="183" rx="12" fill="#15393c" stroke="none"/>
+<text x="583" y="1027" fill="#b7e1d2" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">OUTPUT   /   VERILOG SNIPPET</text>
+<text x="585" y="1055" fill="#f0f6ee" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">reg lamp;</text>
+<text x="585" y="1080" fill="#f0f6ee" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">always @(posedge clk) begin</text>
+<text x="585" y="1105" fill="#f0f6ee" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">  if (cancel)      lamp &lt;= 0;</text>
+<text x="585" y="1130" fill="#f0f6ee" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">  else if (button) lamp &lt;= 1;</text>
+<text x="585" y="1155" fill="#f0f6ee" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">end</text>
+<text x="37" y="1213" fill="#466269" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">Weights stay fixed. DAVE samples one token at a time (temperature 0.7, top-p 0.9, top-k disabled).</text>
+<text x="37" y="1255" fill="#096b60" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">AT RISING EDGES</text>
+<rect x="243" y="1229" width="271" height="41" rx="7" fill="#e1f1e9" stroke="none"/>
+<text x="378" y="1257" fill="#15393c" font-family="Arial, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Press → 1</text>
+<rect x="562" y="1229" width="271" height="41" rx="7" fill="#e1f1e9" stroke="none"/>
+<text x="697" y="1257" fill="#15393c" font-family="Arial, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Release → 1</text>
+<rect x="901" y="1229" width="271" height="41" rx="7" fill="#e1f1e9" stroke="none"/>
+<text x="1036" y="1257" fill="#15393c" font-family="Arial, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Cancel → 0</text>
+<path d="M36 1294 H1242" fill="none" stroke="#c4d4cd" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="1321" width="44" height="34" rx="9" fill="#096b60" stroke="none"/>
+<text x="58" y="1345" fill="#fffefa" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">04</text>
+<text x="96" y="1347" fill="#15393c" font-family="Georgia, serif" font-size="33" font-weight="400" text-anchor="start">Score the generated text against the canonical answer</text>
+<text x="37" y="1383" fill="#466269" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Strip whitespace and compute Ratcliff–Obershelp string similarity. The authors manually reviewed imperfect matches.</text>
+<rect x="36" y="1404" width="589" height="91" rx="12" fill="#e1f1e9" stroke="none"/>
+<rect x="642" y="1404" width="600" height="91" rx="12" fill="#f6ecdc" stroke="none"/>
+<text x="54" y="1434" fill="#096b60" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">OR EXAMPLE   /   CANONICAL ORDER</text>
+<text x="661" y="1434" fill="#985020" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">SWAPPED OPERANDS   /   SAME BEHAVIOR</text>
+<text x="54" y="1472" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="start">assign c = a | b;</text>
+<text x="603" y="1472" fill="#096b60" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="end">1.000</text>
+<text x="661" y="1472" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="start">assign c = b | a;</text>
+<text x="1220" y="1472" fill="#985020" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="end">0.833</text>
+<rect x="36" y="1511" width="1206" height="93" rx="12" fill="#15393c" stroke="none"/>
+<text x="57" y="1552" fill="#fffefa" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start">94.8%</text>
+<text x="57" y="1583" fill="#d6e7df" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">correct across validation tests</text>
+<text x="443" y="1552" fill="#fffefa" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start">52.0%  ·  130/250</text>
+<text x="443" y="1583" fill="#d6e7df" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">composites from familiar templates</text>
+<text x="845" y="1552" fill="#fffefa" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start">41.2%  ·  103/250</text>
+<text x="845" y="1583" fill="#d6e7df" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">composites from unseen templates</text>
+<text x="37" y="1642" fill="#466269" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">*Derived from Table 1. Tables 2–3 list additional register templates. The call-button signal names are expanded for clarity.</text>
+<path d="M36 1671 H1242" fill="none" stroke="#c4d4cd" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/pdf/2009.01026#page=1" target="_blank">
+<text x="37" y="1712" fill="#096b60" font-family="Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Call button · Fig. 1 ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2009.01026#page=2" target="_blank">
+<text x="341" y="1712" fill="#096b60" font-family="Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Training pairs · Fig. 2 ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2009.01026#page=4" target="_blank">
+<text x="657" y="1712" fill="#096b60" font-family="Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Training run · §3.3 ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2009.01026#page=5" target="_blank">
+<text x="969" y="1712" fill="#096b60" font-family="Arial, sans-serif" font-size="19" font-weight="650" text-anchor="start">Validation · §§4–5 ↗</text>
+</a>
+</svg>
