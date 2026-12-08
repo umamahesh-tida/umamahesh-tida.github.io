@@ -1977,15 +1977,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="deepcircuitx-deepcircuitx-a-comprehensive-repository-level-d">DeepCircuitX — "DeepCircuitX: A Comprehensive Repository-Level Dataset for RTL Code Understanding, Generation, and PPA Analysis"</h3>
-<ul>
-<li><strong>Ref:</strong> Zeju Li, Changran Xu, Zhengyuan Shi, Zedong Peng, Yi Liu, Yunhao Zhou, Lingfeng Zhou, Chengyu Ma, Jianyuan Zhong, Xi Wang, Jieru Zhao, Zhufei Chu, Xiaoyan Yang, Qiang Xu (<strong>CUHK</strong>; Shanghai Jiao Tong Univ.; Hangzhou Dianzi Univ.; Ningbo Univ.; Southeast Univ.; National Center of Technology Innovation for EDA, Nanjing). <a class="ref" href="https://arxiv.org/abs/2502.18297">arXiv:2502.18297</a>. IEEE Xplore doc <a class="ref" href="https://ieeexplore.ieee.org/document/11105939">11105939</a>; also an ICLR 2025 submission (OpenReview <code>TkXisc47la</code>).</li>
-<li><strong>Construction:</strong> <strong>4,000+ repository-level RTL projects</strong>, <strong>140,000 RTL files</strong>, <strong>77 functional categories</strong>, spanning chip-level (1,002 repos / 54,650 files / 7,587 modules), IP-level (1,410 / 92,467 / 12,863) and module-level (2,383 / 38,692 / 28,901), including RISC-V architectures. <strong>Annotated: 2,256 repositories, 49,351 modules, 57,056 blocks.</strong> Annotations are <strong>Chain-of-Thought descriptions generated with GPT-4 and Claude</strong> via multi-round question-answering plus structured prompting, at module, block and repository level. Also includes circuit transformations: <strong>CDFG, AST, AIG, post-mapping netlists</strong>.</li>
-<li><strong>PPA data:</strong> <strong>146 training + 10 test RTL designs</strong>, all &gt;10k cells post-synthesis. Synthesis with <strong>Synopsys Design Compiler 2019.12</strong>, power via <strong>PrimeTime (Synopsys 2023.12)</strong>; libraries tested: <strong>GlobalFoundries 180nm, SkyWater 130nm, IHP-SG 130nm, Nangate 45nm, ASAP 7nm</strong>.</li>
-<li><strong>Task splits:</strong> RTL code understanding ~26,155 samples; completion ~25,443; generation ~28,333; plus PPA prediction.</li>
-<li><strong>Metrics:</strong> BLEU-4, METEOR, ROUGE for understanding; pass@k for completion/generation; <strong>MAPE and RRSE</strong> for PPA prediction.</li>
-<li><strong>Headline results:</strong> CodeT5+ 220M BLEU-4 0.141 → 4.91; CodeGen2.5 7B 0.106 → 13.69. <strong>PPA prediction remains hard, delay especially (MAPE 4.74–3.48)</strong>. Human evaluation of annotations scored ≥3.5/4 on accuracy, completeness, clarity.</li>
-<li><strong>Limitations:</strong> License not stated. Annotations are LLM-generated. The PPA subset (156 designs total) is tiny relative to the 140K-file corpus, and requires commercial Synopsys tools to extend.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="deepcircuitx-training-dataset.svg?v=08d68b2f92">Open the full-size DeepCircuitX dataset figure and references</a></figcaption>
+<object data="deepcircuitx-training-dataset.svg?v=08d68b2f92" type="image/svg+xml" width="1280" height="1920" style="display:block;width:100%;height:auto;aspect-ratio:1280/1920" aria-label="DeepCircuitX dataset sizes, a simulated FIFO pointer decoder, training targets and benchmark results">
+<a href="deepcircuitx-training-dataset.svg?v=08d68b2f92">View the DeepCircuitX dataset walkthrough</a>
+</object>
+</figure>
 <h3 id="verilogdb-verilogdb-the-largest-highest-quality-dataset-with">VerilogDB — "VerilogDB: The Largest, Highest-Quality Dataset with a Preprocessing Framework for LLM-based RTL Generation"</h3>
 <ul>
 <li><strong>Ref:</strong> Paul E. Calzada, Zahin Ibnat, Tanvir Rahman, Kamal Kandula, Danyu Lu, Sujan Kumar Saha, Farimah Farahmandi, Mark Tehranipoor (<strong>University of Florida</strong>, per the author group). <a class="ref" href="https://arxiv.org/abs/2507.13369">arXiv:2507.13369</a> (Jul 2025). <strong>CC BY 4.0</strong>.</li>
