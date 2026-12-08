@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2170" viewBox="0 0 1280 2170" role="img" aria-labelledby="title desc"><title id="title">B021 SynthAgentic-Eval — From a working mux to a hardware quality score</title><desc id="desc">An annotated nine-input multiplexer links specification and Verilog generation to functional verification and synthesis cost. Five actual drafts illustrate a syntax failure and four passing testbench replays. Dataset counts, a hypothetical hardware score and published best-of-five versus single-attempt results follow.</desc>
+<rect x="0" y="0" width="1280" height="2170" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2170" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B021  /  SynthAgentic-Eval</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#18383c">From a working mux to a hardware quality score</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Follow one nine-input multiplexer from a written rule to five Verilog drafts and a hardware quality score.</text>
+<rect x="45" y="174" width="1188" height="119" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="206" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="65" y="254" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#18383c">202 RTL tasks</text>
+<text x="355" y="220" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">155 VerilogEval + 47 RTLLM</text>
+<text x="355" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">176 have reference area and delay for quality scoring.</text>
+<path d="M851 194 v79" stroke="#aecbbf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="875" y="221" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">32,320 generated designs</text>
+<text x="875" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">32 models × 202 tasks × 5 drafts</text>
+<text x="45" y="350" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   Write a nine-input switch in Verilog</text>
+<rect x="45" y="371" width="557" height="124" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="402" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  SPECIFICATION</text>
+<text x="66" y="436" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Module name, ports, widths and selection rule</text>
+<text x="66" y="471" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Nine 16-bit inputs a–i, a 4-bit selector and one 16-bit output.</text>
+<path d="M615 433 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="656" y="371" width="577" height="124" rx="12" fill="#173b40" stroke="none"/>
+<text x="678" y="402" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bde0d5">OUTPUT TEMPLATE  /  ONE COMPLETE VERILOG MODULE</text>
+<text x="678" y="439" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">module top_module(&lt;ports&gt;);</text>
+<text x="678" y="471" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">  &lt;selection logic&gt;  endmodule</text>
+<text x="46" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WORKED TASK  /  VE_mux9to1v</text>
+<text x="46" y="581" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18383c">Hold a at 25 and i at 42. Change only the selector.</text>
+<text x="46" y="614" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Counting starts at zero. Values 0–8 select one of the nine inputs. Values 9–15 return sixteen ones.</text>
+<rect x="45" y="637" width="386" height="183" rx="12" fill="#e1f1e8" stroke="none"/>
+<rect x="61" y="653" width="105" height="35" rx="18" fill="#fffefa" stroke="none"/>
+<text x="72" y="677" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">sel = 0</text>
+<path d="M179 670 h33 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">First input (a)</text>
+<text x="63" y="727" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">out = a</text>
+<text x="63" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#06695f">OUTPUT</text>
+<text x="141" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">25</text>
+<text x="63" y="802" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Copy the value on a.</text>
+<rect x="446" y="637" width="386" height="183" rx="12" fill="#e1f1e8" stroke="none"/>
+<rect x="462" y="653" width="105" height="35" rx="18" fill="#fffefa" stroke="none"/>
+<text x="473" y="677" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#06695f">sel = 8</text>
+<path d="M580 670 h33 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="626" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Ninth input (i)</text>
+<text x="464" y="727" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">out = i</text>
+<text x="464" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#06695f">OUTPUT</text>
+<text x="542" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">42</text>
+<text x="464" y="802" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Copy the value on i.</text>
+<rect x="847" y="637" width="386" height="183" rx="12" fill="#faecdc" stroke="none"/>
+<rect x="863" y="653" width="105" height="35" rx="18" fill="#fffefa" stroke="none"/>
+<text x="874" y="677" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#914917">sel = 9</text>
+<path d="M981 670 h33 m-6 -5 6 5 -6 5" stroke="#914917" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1027" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Default case</text>
+<text x="865" y="727" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">out = 16&#x27;hFFFF</text>
+<text x="865" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#914917">OUTPUT</text>
+<text x="943" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#914917">65,535</text>
+<text x="865" y="802" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">All 16 output bits are 1.</text>
+<text x="45" y="880" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">02   Generate five drafts and check each one</text>
+<g transform="translate(0 236)">
+<rect x="45" y="669" width="378" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="62" y="684" width="34" height="34" rx="17" fill="#06695f" stroke="none"/>
+<text x="79" y="709" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">1</text>
+<text x="110" y="709" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Parse</text>
+<text x="62" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Icarus Verilog checks that the</text>
+<text x="62" y="765" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">emitted source is legal RTL.</text>
+<path d="M425 722 h20 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="450" y="669" width="378" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="467" y="684" width="34" height="34" rx="17" fill="#06695f" stroke="none"/>
+<text x="484" y="709" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">2</text>
+<text x="515" y="709" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Synthesize</text>
+<text x="467" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Yosys and ABC map the design to</text>
+<text x="467" y="765" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Nangate45 cells for area and delay.</text>
+<path d="M830 722 h20 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="855" y="669" width="378" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="872" y="684" width="34" height="34" rx="17" fill="#06695f" stroke="none"/>
+<text x="889" y="709" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">3</text>
+<text x="920" y="709" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Simulate</text>
+<text x="872" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Run the task testbench. Compare</text>
+<text x="872" y="765" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">outputs with the reference.</text>
+</g>
+<text x="46" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OBSERVED RESULTS  /  GEMINI-3-PRO  /  FIVE INDEPENDENT DRAFTS OF THE SAME MUX</text>
+<rect x="45" y="1086" width="228" height="110" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="61" y="1115" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 1</text>
+<path d="M61 1144 l6 6 12 -13" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="1154" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">Passed</text>
+<text x="61" y="1180" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">220 / 220 checks</text>
+<rect x="285" y="1086" width="228" height="110" rx="12" fill="#faecdc" stroke="none"/>
+<text x="301" y="1115" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">DRAFT 2</text>
+<path d="M303 1138 l13 13 m0 -13 l-13 13" stroke="#914917" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="331" y="1154" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#914917">Failed to parse</text>
+<text x="301" y="1180" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Simulation never ran</text>
+<rect x="525" y="1086" width="228" height="110" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="541" y="1115" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 3</text>
+<path d="M541 1144 l6 6 12 -13" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="571" y="1154" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">Passed</text>
+<text x="541" y="1180" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">220 / 220 checks</text>
+<rect x="765" y="1086" width="228" height="110" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="781" y="1115" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 4</text>
+<path d="M781 1144 l6 6 12 -13" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="811" y="1154" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">Passed</text>
+<text x="781" y="1180" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">220 / 220 checks</text>
+<rect x="1005" y="1086" width="228" height="110" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="1021" y="1115" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 5</text>
+<path d="M1021 1144 l6 6 12 -13" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1051" y="1154" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">Passed</text>
+<text x="1021" y="1180" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">220 / 220 checks</text>
+<text x="46" y="1233" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Draft 2 begins with a stray “systemverilog” before the module declaration. Icarus stops on the first line.</text>
+<text x="45" y="1297" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">03   Turn hardware measurements into a score</text>
+<text x="46" y="1340" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ILLUSTRATIVE PASSING MUX  /  ASSUMED VALUES RELATIVE TO THE EXPERT REFERENCE</text>
+<rect x="45" y="1360" width="386" height="104" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1390" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#06695f">CELL AREA</text>
+<text x="62" y="1420" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">20% larger</text>
+<text x="62" y="1449" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">0.5 × 1.20 = 0.60</text>
+<rect x="446" y="1360" width="386" height="104" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="1390" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#06695f">DELAY</text>
+<text x="463" y="1420" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Equal delay</text>
+<text x="463" y="1449" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">0.5 × 1.00 = 0.50</text>
+<rect x="847" y="1360" width="386" height="104" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="1390" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#06695f">WARNINGS</text>
+<text x="864" y="1420" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">1 extra warning</text>
+<text x="864" y="1449" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">0.1 × 1 = 0.10</text>
+<rect x="45" y="1480" width="1188" height="95" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="1510" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bde0d5">ADD THE THREE COSTS</text>
+<text x="66" y="1548" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#fffefa">0.60 + 0.50 + 0.10 = 1.20</text>
+<path d="M563 1528 H615 m-8 -6 8 6 -8 6" stroke="#bde0d5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="656" y="1510" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bde0d5">HARDWARE QUALITY INDEX (HQI)</text>
+<text x="656" y="1550" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#fffefa">100 ÷ 1.20 = 83.3 points</text>
+<text x="46" y="1612" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">For a passing design, HQI = min(100, 100 ÷ cost). A failed check earns 0. Only warnings above the reference add cost.</text>
+<text x="46" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The model weights stay fixed. The benchmark applies this equation after it evaluates each draft.</text>
+<g transform="translate(0 290)">
+<text x="45" y="1483" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">04   Best reported results</text>
+<text x="1233" y="1479" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Fu et al. · GLSVLSI 2026 · Table 1 · 32 models</text>
+<text x="46" y="1520" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Gemini-3-Pro led all three measures. The study called each model five times per task using provider defaults.</text>
+<rect x="45" y="1545" width="386" height="155" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1574" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">COVERAGE</text>
+<text x="62" y="1624" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">87.5%</text>
+<text x="63" y="1657" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">At least one draft passed.</text>
+<text x="63" y="1683" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">All 202 tasks</text>
+<rect x="446" y="1545" width="386" height="155" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="464" y="1574" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GLOBAL HQI</text>
+<text x="463" y="1624" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">85.1 / 100</text>
+<text x="464" y="1657" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Use the best of five scores per task.</text>
+<text x="464" y="1683" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">176 tasks with references</text>
+<rect x="847" y="1545" width="386" height="155" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="865" y="1574" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXPECTED HQI</text>
+<text x="864" y="1624" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">78.5 / 100</text>
+<text x="865" y="1657" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Average all five scores per task.</text>
+<text x="865" y="1683" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">176 tasks with references</text>
+<text x="46" y="1739" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">All three aggregates give more weight to structurally complex reference circuits. Failed drafts lower the single-attempt average.</text>
+<path d="M45 1771 H1233" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2603.11287v2#S4.T1">
+<text x="46" y="1810" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper and results · Table 1 ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval">
+<text x="461" y="1810" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset and released drafts ↗</text>
+</a>
+<a target="_blank" href="https://github.com/owenfucell/SynthAgentic/blob/220d8d993de311fda59e3ed68f632bbcd701f5cf/scripts/compute_metrics.py">
+<text x="869" y="1810" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">HQI scoring code ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval/blob/ff43a18715dcb6509898e25a276b7f2bc962310d/data/golden_reference.csv">
+<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Expert reference measurements ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/4fa0ac4ed70ff1685114c25cd2e4c17cbba6a0c4/data/VerilogEval_Human.jsonl">
+<text x="461" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Mux source and testbench ↗</text>
+</a>
+<a target="_blank" href="https://doi.org/10.1145/3787109.3815245">
+<text x="869" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Conference publication ↗</text>
+</a>
+</g>
+</svg>
