@@ -2078,12 +2078,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="lw019-verilogeval-prob099-undriveable-testbench">VerilogEval Prob099 — a shipped testbench that cannot elaborate, and a byte-size-neutral fix</h3>
-<ul>
-<li><strong>The defect, established by diff against the design's own port list rather than by citation.</strong> Upstream VerilogEval's <code>Prob099_m2014_q6b</code> testbench declares <code>output logic[6:1] y</code> and drives <code>.Y2(…)</code> and <code>.Y4(…)</code> on ports the reference module does not expose; the reference declares <code>module RefModule ( input [5:0] y, input w, output Y1, output Y3 )</code>. The Veri-Sure fork's version declares <code>[5:0]</code> and drives <code>.Y1</code> and <code>.Y3</code>.</li>
-<li><strong>Correction to a claim that had reached proposal-bound text:</strong> the fork corrects <strong>only the testbench</strong>. Both <code>ref.sv</code> files are byte-identical at 173 bytes — the reference was already correct and needed no change.</li>
-<li><strong>A standing defect, not an in-window event.</strong> The full 156-testbench aggregate reproduces bit-exact at every run, so the field-standard benchmark has been shipping a testbench that cannot elaborate for the whole period this review covers.</li>
-<li><strong>The methodological lesson, which is the part worth keeping:</strong> both <code>test.sv</code> files are <strong>exactly 3,037 bytes across 11 differing hunks</strong>. The fix is byte-size-neutral, so a size-only invariant is blind to precisely the class of defect this citation rests on. Content digests, not byte counts.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="verilogeval-prob099-testbench-study.svg?v=2c13149a3a">Open the full-size VerilogEval Prob099 testbench figure and references</a></figcaption>
+<object data="verilogeval-prob099-testbench-study.svg?v=2c13149a3a" type="image/svg+xml" width="1280" height="1940" style="display:block;width:100%;height:auto;aspect-ratio:1280/1940" aria-label="VerilogEval Prob099 m2014_q6c port mismatch, comparison of two testbenches, and Icarus simulation results for reference and faulty RTL">
+<a href="verilogeval-prob099-testbench-study.svg?v=2c13149a3a">View the VerilogEval Prob099 testbench walkthrough</a>
+</object>
+</figure>
 
 <h2 id="1-comparison-table-of-benchmarks">1. COMPARISON TABLE OF BENCHMARKS</h2>
 <div class="tablebox"><table>
