@@ -1949,13 +1949,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="mg-verilog-mg-verilog-multi-grained-dataset-towards-enhanced">MG-Verilog — "MG-Verilog: Multi-grained Dataset Towards Enhanced LLM-assisted Verilog Generation"</h3>
-<ul>
-<li><strong>Ref:</strong> Yongan Zhang, Zhongzhi Yu, Yonggan Fu, Cheng Wan, Yingyan (Celine) Lin (<strong>Georgia Tech, EIC Lab</strong>). <strong>IEEE <a class="ref" href="https://doi.org/10.1109/lad62341.2024.10691738">LAD 2024</a></strong> (<strong>Best Paper Award</strong>), IEEE Xplore doc <a class="ref" href="https://ieeexplore.ieee.org/document/10691738">10691738</a>. <a class="ref" href="https://arxiv.org/abs/2407.01910">arXiv:2407.01910</a>. Data: <a class="ref" href="https://huggingface.co/datasets/GaTech-EIC/MG-Verilog">https://huggingface.co/datasets/GaTech-EIC/MG-Verilog</a>, <strong>MIT License</strong>, 61.2 MB. Code: <a class="ref" href="https://github.com/GATECH-EIC/mg-verilog">https://github.com/GATECH-EIC/mg-verilog</a></li>
-<li><strong>Construction:</strong> <strong>&gt;11,000 Verilog code samples</strong>, each paired with descriptions at <strong>multiple granularities</strong>: block-level summaries of individual code sections, detailed global summaries, and high-level global summaries, plus the module header for structural context. Descriptions generated primarily by <strong>LLaMA2-70B-Chat</strong> (temperature 0.7, top_p 0.95), with <strong>GPT-3.5-turbo</strong> as backup for token-limit overruns. Underlying Verilog "compiled using information collected from various online sources through <strong>BigQuery</strong>."</li>
-<li><strong>Training scheme:</strong> A <strong>balanced fine-tuning</strong> scheme that randomly selects samples at varying description granularity each iteration, balancing global and local code semantics.</li>
-<li><strong>Headline results (CodeLLaMA-7B-Instruct, 143 test questions):</strong> balanced fine-tune pass@1 <strong>45.2%</strong> / pass@5 52.2%; high-level-only 42.4 / 48.1; detailed-only 54.5 / 59.7. (Note the detailed-only variant scores <em>highest</em> on pass@1; the paper argues for robustness across settings rather than peak.)</li>
-<li><strong>Limitations:</strong> Descriptions are LLM-generated and unvalidated against the code's actual behavior; no functional verification of the code; source provenance ("various online sources through BigQuery") is coarse and raises the same license questions as the VeriGen corpus.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="mg-verilog-training-dataset.svg?v=462c72deac">Open the full-size MG-Verilog dataset figure and references</a></figcaption>
+<object data="mg-verilog-training-dataset.svg?v=462c72deac" type="image/svg+xml" width="1280" height="1800" style="display:block;width:100%;height:auto;aspect-ratio:1280/1800" aria-label="MG-Verilog dataset sizes, three prompt formats, a simulated flip-flop, training loss and benchmark results">
+<a href="mg-verilog-training-dataset.svg?v=462c72deac">View the MG-Verilog dataset walkthrough</a>
+</object>
+</figure>
 <h3 id="origen-dataset-origen-enhancing-rtl-code-generation-with-cod">OriGen dataset — "OriGen: Enhancing RTL Code Generation with Code-to-Code Augmentation and Self-Reflection"</h3>
 <ul>
 <li><strong>Ref:</strong> Cui, Yin, Zhou, Xiao, Sun, Xu, Guo, Song, Lin, Zhang et al. (<strong>PKU-Liang</strong>). <strong>ICCAD 2024</strong>, DOI <a class="ref" href="https://doi.org/10.1145/3676536.3676830">10.1145/3676536.3676830</a>. <a class="ref" href="https://arxiv.org/abs/2407.16237">arXiv:2407.16237</a>. Code: <a class="ref" href="https://github.com/pku-liang/OriGen">https://github.com/pku-liang/OriGen</a>. Three HF datasets: <code>origen_dataset_instruction</code>, <code>origen_dataset_debug</code>, <code>origen_dataset_description</code>.</li>
