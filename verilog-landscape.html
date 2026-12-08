@@ -1876,14 +1876,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <li><strong>Limitations / critiques:</strong> 180 tasks; per-model results not surfaced in accessible metadata; "silicon-proven designs" implies IP that may not be fully redistributable.</li>
 </ul>
 <h3 id="verifllmbench-verifllmbench-an-open-source-benchmark-for-tes">VerifLLMBench — "VerifLLMBench: An Open-Source Benchmark for Testbenches Generated with Large Language Models"</h3>
-<ul>
-<li><strong>Ref:</strong> Nishanth Somashekara Murthy, Sachin S. Sapatnekar, John Sartori (<strong>Dept. of ECE, University of Minnesota, Twin Cities</strong>), Eldon Nelson (<strong>Synopsys Inc.</strong>). <a class="ref" href="https://dvcon-proceedings.org/document/verifllmbench-an-open-source-benchmark-for-testbenches-generated-with-large-language-models/">DVCon 2025</a> (paper hosted at <a class="ref" href="https://people.ece.umn.edu/users/jsartori/papers/dvcon25.pdf">https://people.ece.umn.edu/users/jsartori/papers/dvcon25.pdf</a>; <strong>venue label unverified beyond the DVCon filename</strong>; a working copy with a valid certificate is at <a class="ref" href="https://dvcon-proceedings.org/wp-content/uploads/1059.pdf">dvcon-proceedings.org/wp-content/uploads/1059.pdf</a>).</li>
-<li><strong>What it is:</strong> Evaluates LLM generation of <strong>UVM testbenches</strong> — the inverse of every design benchmark, and directly relevant because every design benchmark's validity rests on testbench quality.</li>
-<li><strong>Construction/design:</strong> <strong>Five hardware designs</strong> of varying complexity: accumulator, 8-bit adder, 16-bit adder, FSM sequence detector, 32-bit ALU. Provides verified RTL DUTs, predefined interfaces, and a structured natural-language prompt framework, with iterative prompt refinement for syntax errors (capped at four iterations), compilation via <strong>Synopsys VCS</strong>, simulation with coverage collection, and UVM linting via <strong>Synopsys Euclide</strong>.</li>
-<li><strong>Metrics:</strong> Build success rate (syntax); <strong>functional coverage</strong> decomposed into line, conditional, toggle, FSM, branch and group coverage; lint errors and warnings.</li>
-<li><strong>Headline numbers:</strong> ChatGPT-4o and Gemini 1.5 Pro reach ~<strong>84–88% average build success</strong> and ~<strong>70–79% average coverage</strong>; Llama3.2 far behind at 64% build success / 46.8% coverage. LLMs are good at <strong>line and toggle</strong> coverage but <strong>struggle with FSM and branch coverage</strong> — precisely the coverage classes that catch real control bugs.</li>
-<li><strong>Limitations / critiques:</strong> Only 5 designs. Requires commercial Synopsys VCS and Euclide. Coverage is a necessary but insufficient proxy for bug-finding power (mutation testing, as in GateTruth, is the stronger oracle).</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="verifllmbench-uvm-testbench-generation.svg?v=36f124967f">Open the full-size VerifLLMBench figure and references</a></figcaption>
+<object data="verifllmbench-uvm-testbench-generation.svg?v=36f124967f" type="image/svg+xml" width="1280" height="1696" style="display:block;width:100%;height:auto;aspect-ratio:1280/1696" aria-label="VerifLLMBench dataset, UVM generation and repair, worked adder check, coverage metrics and results">
+<a href="verifllmbench-uvm-testbench-generation.svg?v=36f124967f">View the VerifLLMBench walkthrough</a>
+</object>
+</figure>
 <h3 id="autobench-autobench-automatic-testbench-generation-and-evalu">AutoBench — "AutoBench: Automatic Testbench Generation and Evaluation Using LLMs for HDL Design"</h3>
 <ul>
 <li><strong>Ref:</strong> Ruidi Qiu, Grace Li Zhang, Rolf Drechsler, Ulf Schlichtmann, Bing Li (TU Munich / TU Darmstadt / Univ. Bremen, per TUM's portal listing). <strong>MLCAD 2024</strong>, DOI <a class="ref" href="https://doi.org/10.1145/3670474.3685956">10.1145/3670474.3685956</a>. <a class="ref" href="https://arxiv.org/abs/2407.03891">arXiv:2407.03891</a>. Code: <a class="ref" href="https://github.com/AutoBench/AutoBench">https://github.com/AutoBench/AutoBench</a></li>
