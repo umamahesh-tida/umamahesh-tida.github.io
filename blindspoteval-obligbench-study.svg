@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2150" viewBox="0 0 1280 2150" role="img" aria-labelledby="title desc"><title id="title">BlindSpotEval and ObligBench: What do generated unit tests actually check?</title><desc id="desc">Java study by Shi et al. covering 895 complex functions and 700 controls. A clamp example distinguishes boundary values, control-flow checks, and return-value assertions. The results separate test eligibility from adequacy and give a FIFO illustration of possible future RTL use.</desc>
+<rect x="0" y="0" width="1280" height="2150" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2150" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  BLINDSPOTEVAL AND OBLIGBENCH</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">SHI ET AL.   /   JAVA UNIT TESTS   /   2026 PREPRINT</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">What do generated unit tests actually check?</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">ObligBench supplies the Java methods. BlindSpotEval measures the inputs, decisions and observable results a test checks.</text>
+<rect x="45" y="177" width="1190" height="116" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="231" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">895 methods</text>
+<text x="65" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="16.5" font-weight="400" fill="#cce5dd">higher-complexity study group</text>
+<text x="487" y="231" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">700 methods</text>
+<text x="487" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="16.5" font-weight="400" fill="#cce5dd">lower-complexity control group</text>
+<text x="907" y="231" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">14,320 runs</text>
+<text x="907" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="16.5" font-weight="400" fill="#cce5dd">main study · 895 × 4 models × 4 strategies</text>
+<path d="M451 198 v75" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870 198 v75" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="350" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="355" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From method source to an executable test</text>
+<rect x="45" y="384" width="551" height="90" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="415" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="450" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Java method source + task metadata</text>
+<path d="M611 431 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="665" y="384" width="570" height="90" rx="12" fill="#173b40" stroke="none"/>
+<text x="684" y="415" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="684" y="450" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">JUnit 5 file with inputs, calls and assertions</text>
+<text x="46" y="517" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Four models at temperature 0: GPT-5.4, Gemini-3.6-flash, Gemma-4-31B and Qwen3-Coder-30B.</text>
+<text x="46" y="550" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Four strategies: direct prompting, plan then generate, one round of mutation feedback, and Panta with one repair iteration.</text>
+<rect x="45" y="574" width="1190" height="85" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="62" y="609" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18383c">14,320 generated   →   compile and run against the reference   →   10,329 eligible (72.1%)</text>
+<text x="62" y="639" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The Java 17 / Maven harness excludes failed, placeholder and unclassified runs. The control study adds 5,600 runs with two models.</text>
+<text x="46" y="725" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="730" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Three questions about each eligible test</text>
+<rect x="45" y="757" width="390" height="144" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="786" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ARRANGE</text>
+<text x="60" y="823" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">Boundary values</text>
+<text x="60" y="855" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Which applicable inputs appear?</text>
+<text x="60" y="881" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Score each parameter, then average.</text>
+<rect x="445" y="757" width="390" height="144" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="460" y="786" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ACT</text>
+<text x="460" y="823" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">Control flow</text>
+<text x="460" y="855" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Force a decision or remove a path.</text>
+<text x="460" y="881" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Does the test detect the change?</text>
+<rect x="845" y="757" width="390" height="144" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="860" y="786" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ASSERT</text>
+<text x="860" y="823" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">Oracle strength</text>
+<text x="860" y="855" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Change a return value or exception.</text>
+<text x="860" y="881" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Does the test detect that change?</text>
+<text x="46" y="940" text-anchor="start" font-family="Arial, sans-serif" font-size="18.5" font-weight="400" fill="#446168">Oracle strength = detected changes ÷ reached, scorable return or exception obligations. An unrelated crash earns zero credit.</text>
+<text x="46" y="1009" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1014" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Same input and path, different fault detection</text>
+<text x="46" y="1054" text-anchor="start" font-family="Arial, sans-serif" font-size="18.3" font-weight="400" fill="#446168">The authors’ clamp example maps negative integers to zero and preserves other values. Their tests check −1 → 0, 0 → 0 and 2 → 2.</text>
+<rect x="45" y="1082" width="1190" height="94" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1112" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">WORKED RETURN-VALUE MUTATION  /  INPUT = 2</text>
+<text x="65" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#fffefa">return value;  →  2</text>
+<path d="M547 1144 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="670" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#fffefa">return value + 1;  →  3</text>
+<rect x="45" y="1198" width="577" height="112" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1227" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ILLUSTRATIVE WEAK CHECK</text>
+<text x="62" y="1261" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">assertTrue(clamp(2) &gt;= 0);</text>
+<text x="62" y="1291" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#914917">Both 2 and 3 pass. Mutant survives  ·  credit 0/1.</text>
+<rect x="643" y="1198" width="592" height="112" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="660" y="1227" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXACT RESULT CHECK</text>
+<text x="660" y="1261" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">assertEquals(2, clamp(2));</text>
+<text x="660" y="1291" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#06695f">3 fails the assertion. Mutant detected  ·  credit 1/1.</text>
+<text x="46" y="1350" text-anchor="start" font-family="Arial, sans-serif" font-size="17.8" font-weight="400" fill="#446168">The input and executed branch stay the same. What changes is the assertion’s ability to distinguish the required result from a wrong one.</text>
+<text x="46" y="1415" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1420" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the main study found blind spots</text>
+<rect x="45" y="1447" width="1190" height="213" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1480" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MEASURE</text>
+<text x="384" y="1480" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OBSERVATION ON ELIGIBLE TESTS</text>
+<text x="62" y="1526" text-anchor="start" font-family="Arial, sans-serif" font-size="20.5" font-weight="700" fill="#18383c">Boundary-value coverage</text>
+<text x="384" y="1526" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">Negative 23.8%   ·   null 34.8%   ·   empty 38.8%   ·   boolean values above 93%</text>
+<path d="M62 1541 H1218" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="1577" text-anchor="start" font-family="Arial, sans-serif" font-size="20.5" font-weight="700" fill="#18383c">Control-flow adequacy</text>
+<text x="384" y="1577" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">Catch blocks 0.100   ·   default groups 0.312</text>
+<path d="M62 1592 H1218" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="1628" text-anchor="start" font-family="Arial, sans-serif" font-size="20.5" font-weight="700" fill="#18383c">Oracle strength</text>
+<text x="384" y="1628" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">Boolean returns 0.899   ·   exception type 0.625   ·   concrete object defaults 0.325</text>
+<text x="46" y="1700" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Among the 3,991 excluded runs, 623 (15.6%) asserted an incorrect expected result against the reference implementation.</text>
+<rect x="45" y="1726" width="1190" height="137" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1758" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BEST EXECUTION ELIGIBILITY  /  RECOUNT OF RELEASED MAIN-STUDY RESULTS</text>
+<text x="63" y="1795" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Gemini-3.6-flash + intention-planning: 867 of 895 runs qualified (96.9%).</text>
+<text x="63" y="1827" text-anchor="start" font-family="Arial, sans-serif" font-size="17.8" font-weight="400" fill="#446168">Averaged across strategies, GPT-5.4 led at 3,100/3,580 (86.6%). Eligibility measures readiness for scoring, before fault detection.</text>
+<text x="63" y="1850" text-anchor="start" font-family="Arial, sans-serif" font-size="17.8" font-weight="400" fill="#446168">Mutation feedback revises the generated test once. These scores evaluate the test and do not serve as model-training losses.</text>
+<text x="46" y="1928" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="87" y="1933" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the distinction could apply to a FIFO</text>
+<text x="46" y="1976" text-anchor="start" font-family="Arial, sans-serif" font-size="18.2" font-weight="400" fill="#18383c">Proposed RTL example. Fill the FIFO, attempt one more write, then drain it. A full flag can look correct even if the oldest word was lost.</text>
+<text x="46" y="2010" text-anchor="start" font-family="Arial, sans-serif" font-size="18.3" font-weight="400" fill="#446168">Check the returned words in order. That comparison can expose data loss even when the stimulus and full-flag check both succeed.</text>
+<path d="M46 2049 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2610.32548v1">
+<text x="46" y="2102" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Shi et al. · definitions and results ↗</text>
+</a>
+<a target="_blank" href="https://github.com/rabbit0v0/Beyond-Coverage-and-Mutation-A-Blind-Spot-Analysis-of-LLM-Generated-Unit-Tests/tree/main/examples/java-tests">
+<text x="492" y="2102" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Authors’ clamp example ↗</text>
+</a>
+<a target="_blank" href="https://github.com/rabbit0v0/Beyond-Coverage-and-Mutation-A-Blind-Spot-Analysis-of-LLM-Generated-Unit-Tests/tree/main/analysis/final-mixed-runs/release">
+<text x="913" y="2102" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Archived study results ↗</text>
+</a>
+</svg>
