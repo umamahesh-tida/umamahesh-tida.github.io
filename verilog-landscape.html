@@ -1156,19 +1156,18 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="rtllm-v10-v11-rtllm-an-open-source-benchmark-for-design-rtl-"><span class="p1-id">B022</span> RTLLM (v1.0 / v1.1)</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b022-rtllm-v1.svg?v=30c23db36b">Open the full-size B022 figure and references</a></figcaption>
+<object data="b022-rtllm-v1.svg?v=30c23db36b" type="image/svg+xml" width="1280" height="2558" style="display:block;width:100%;height:auto;aspect-ratio:1280/2558" aria-label="RTLLM dataset sizes, right-shifter clock trace, five drafts and one solved design, hardware measurements and reported results.">
+<a href="b022-rtllm-v1.svg?v=30c23db36b">View the RTLLM v1 walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <p class="p1-related">Related evaluations · <a href="#p1-c2veval" class="p1-link">C2VEval diagram adaptations</a> · <a href="#p1-rtllm-fim" class="p1-link">RTLLM-FIM</a></p>
 <p class="p1-related">Two further evaluations reuse VerilogEval and RTLLM designs. SynthAgentic-Eval releases synthesis-aware scores and generated outputs, and ChiseLLM evaluates Chisel implementations compiled to SystemVerilog. <a class="ref" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval">Dataset</a> · <a class="ref" href="https://arxiv.org/abs/2504.19144">Paper</a></p>
 <h4 class="p1-parent" id="p1-rtllm">RTLLM</h4>
-<div class="p1-legacy"><h5 id="rtllm-v10-v11-rtllm-an-open-source-benchmark-for-design-rtl-"><span class="p1-id">B022</span> RTLLM (v1.0 / v1.1) — "RTLLM: An Open-Source Benchmark for Design RTL Generation with Large Language Model"</h5><p>RTLLM asks the model to implement a complete digital design from a written specification. The original release contains 30 designs. Its evaluation distinguishes valid RTL, behavior that passes the testbench, and the quality of the synthesized hardware.</p>
-<ul>
-<li><strong>Publication and release.</strong> Yao Lu, Shang Liu, Qijun Zhang, Zhiyao Xie (HKUST). <strong><a class="ref" href="https://doi.org/10.1109/asp-dac58780.2024.10473904">ASP-DAC 2024</a></strong>, DOI <a class="ref" href="https://doi.org/10.1109/ASP-DAC58780.2024.10473904">10.1109/ASP-DAC58780.2024.10473904</a>. <a class="ref" href="https://arxiv.org/abs/2308.05345">arXiv:2308.05345</a>. Code: <a class="ref" href="https://github.com/hkust-zhiyao/RTLLM">https://github.com/hkust-zhiyao/RTLLM</a></li>
-<li><strong>Task design.</strong> <strong>30 hand-crafted digital designs</strong> in v1.0 — 11 arithmetic (accumulators, adders, multipliers, dividers, 4–64 bit) and 19 logic designs (counters, FSMs, a RISC CPU, specialized PEs). v1.1 (Dec 2023) kept 29–30 designs but fixed bugs and improved descriptions, testbenches and scripts. Each design ships <code>design_description.txt</code>, <code>testbench.v</code>, <code>verified_verilog.v</code> (golden), and a sample <code>LLM_generated_verilog.v</code>.</li>
-<li><strong>Scoring.</strong> Three progressive goals — (1) <strong>syntax</strong>: synthesizes without error, measured over <strong>5 parallel trials</strong> per design; (2) <strong>functionality</strong>: passes the provided testbench under <strong>Synopsys VCS</strong>; (3) <strong>design quality</strong>: post-synthesis PPA and worst negative slack (WNS) versus the human reference.</li>
-<li><strong>Reported results.</strong> GPT-3.5 alone 55% syntax, 10/30 functional; GPT-4 81% syntax, 15/30 functional; GPT-3.5 + the paper's <strong>self-planning</strong> prompting 73% syntax, 14/30 functional. (RTLCoder later reports on RTLLM v1.1: GPT-4 100% syntax / 65.5% functional; RTLCoder-Mistral 96.6 / 48.3.)</li>
-<li><strong>Interpretation.</strong> Only 30 designs (48 LoC average per RTL-BenchLS), so a single design flips the score by 3.3 pp — statistically fragile. Requires commercial VCS in the original flow. Most damningly, <strong>GateTruth (Aug 2026) audited RTLLM v2.0's public testbenches with mutation testing and found 72% of the 46 auditable designs fall below a 95% mutation-kill floor, with three designs at a 0% kill rate</strong> — in two of those, undetected faults included an <em>inverted primary output</em>. One RTLLM design's own shipped golden reference fails its own shipped testbench. TuRTLe separately had to manually correct 6 RTLLM reference samples. License not stated in the README.</li>
-</ul>
-</div>
 <div class="p1-legacy"><h5 id="rtllm-20-asserteval-rtlcoder-data-openllm-rtl-open-dataset-a"><span class="p1-id">B023</span> RTLLM 2.0 + AssertEval + RTLCoder-Data — "OpenLLM-RTL: Open Dataset and Benchmark for LLM-Aided Design RTL Generation"</h5><p>OpenLLM-RTL brings together three resources with different purposes. RTLLM 2.0 evaluates RTL generation on 50 designs. RTLCoder-Data supplies training examples, and AssertEval evaluates generated assertions.</p>
 <ul>
 <li><strong>Publication and release.</strong> Shang Liu, Yao Lu, Wenji Fang, Mengming Li, Zhiyao Xie (HKUST). <strong><a class="ref" href="https://doi.org/10.1145/3676536.3697118">ICCAD 2024</a></strong>, DOI <a class="ref" href="https://doi.org/10.1145/3676536.3697118">10.1145/3676536.3697118</a>. <a class="ref" href="https://arxiv.org/abs/2503.15112">arXiv:2503.15112</a>. PDF: <a class="ref" href="https://zhiyaoxie.com/files/ICCAD24_OpenLLM.pdf">https://zhiyaoxie.com/files/ICCAD24_OpenLLM.pdf</a></li>

@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2558" viewBox="0 0 1280 2558" role="img" aria-labelledby="title desc"><title id="title">B022 RTLLM v1.0 and v1.1 — Can the generated register shift a bit?</title><desc id="desc">The original study scored 30 designs. Each public v1 branch contains 29 task descriptions. A right-shifter trace follows incoming bits from a prompt to Verilog, five successful simulations, a failing left-shift control, hardware measurements and protocol-specific results.</desc>
+<rect x="0" y="0" width="1280" height="2558" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2558" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B022  /  RTLLM v1.0 and v1.1</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="57" font-weight="400" fill="#18383c">Can the generated register shift a bit?</text>
+<text x="46" y="150" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">RTLLM turns a written hardware requirement into Verilog, runs a testbench, then measures the synthesized circuit.</text>
+<rect x="45" y="178" width="1188" height="124" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="209" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="64" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18383c">30 designs</text>
+<text x="290" y="235" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Original v1.0 paper</text>
+<text x="290" y="268" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">11 arithmetic + 19 logic designs</text>
+<path d="M647 200 v80" stroke="#a6c8b6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="673" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18383c">29 each</text>
+<text x="850" y="235" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Public v1.0 and v1.1 branches</text>
+<text x="850" y="268" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Counted by design_description.txt files.</text>
+<text x="45" y="363" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   Specify the circuit and generate the module</text>
+<rect x="45" y="388" width="555" height="179" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="421" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  NAME + PORTS + BEHAVIOR</text>
+<text x="64" y="460" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">right_shifter</text>
+<text x="64" y="492" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">clk, d → q[7:0]</text>
+<text x="64" y="527" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Start q at zero. At each rising edge, shift right one place.</text>
+<text x="64" y="551" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Insert the incoming bit d at the left end (bit 7).</text>
+<path d="M615 479 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="658" y="388" width="575" height="179" rx="12" fill="#173b40" stroke="none"/>
+<text x="676" y="421" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bde0d5">OUTPUT TEMPLATE  /  COMPLETE VERILOG MODULE</text>
+<text x="676" y="458" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">module right_shifter(input clk, d,</text>
+<text x="676" y="484" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">                     output reg [7:0] q);</text>
+<text x="676" y="510" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">  initial q = 0;</text>
+<text x="676" y="536" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">  always @(posedge clk) q &lt;= {d, q[7:1]};</text>
+<text x="676" y="559" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">endmodule</text>
+<rect x="45" y="590" width="1188" height="89" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="620" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ORIGINAL SELF-PLANNING METHOD  /  FIXED MODEL WEIGHTS</text>
+<text x="65" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">① Ask for a design plan and syntax pitfalls.</text>
+<text x="613" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">② Give the model the plan and spec to write the RTL.</text>
+<text x="45" y="744" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">02   Watch the first 1 travel from left to right</text>
+<text x="46" y="785" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Start with eight zeros. At each rising edge, d enters bit 7, the stored bits move right, and the old bit 0 drops out.</text>
+<rect x="45" y="815" width="750" height="565" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="852" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RISING EDGE</text>
+<text x="195" y="852" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT d</text>
+<text x="326" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">7</text>
+<text x="385" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">6</text>
+<text x="444" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">5</text>
+<text x="503" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">4</text>
+<text x="562" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">3</text>
+<text x="621" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">2</text>
+<text x="680" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">1</text>
+<text x="739" y="851" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">0</text>
+<text x="68" y="904" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">5 ns</text>
+<text x="222" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">0</text>
+<path d="M255 895 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="326" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="360" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="385" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="419" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="444" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="478" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="503" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="537" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="562" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="596" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="655" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="878" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="904" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="958" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">15 ns</text>
+<text x="222" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">0</text>
+<path d="M255 949 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="326" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="360" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="385" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="419" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="444" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="478" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="503" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="537" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="562" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="596" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="655" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="932" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="958" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="1012" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">25 ns</text>
+<text x="222" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">1</text>
+<path d="M255 1003 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="986" width="50" height="36" rx="6" fill="#faecdc" stroke="#914917"/>
+<text x="326" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">1</text>
+<rect x="360" y="986" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="385" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="419" y="986" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="444" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="478" y="986" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="503" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="537" y="986" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="562" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="596" y="986" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="655" y="986" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="986" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="1066" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">35 ns</text>
+<text x="222" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">0</text>
+<path d="M255 1057 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="1040" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="326" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<path d="M326 1023 l34 17" stroke="#b56627" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="360" y="1040" width="50" height="36" rx="6" fill="#faecdc" stroke="#914917"/>
+<text x="385" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">1</text>
+<rect x="419" y="1040" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="444" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="478" y="1040" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="503" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="537" y="1040" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="562" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="596" y="1040" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="655" y="1040" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="1040" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="1120" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">45 ns</text>
+<text x="222" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">1</text>
+<path d="M255 1111 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="1094" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="326" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="360" y="1094" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="385" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<path d="M385 1077 l34 17" stroke="#b56627" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="419" y="1094" width="50" height="36" rx="6" fill="#faecdc" stroke="#914917"/>
+<text x="444" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">1</text>
+<rect x="478" y="1094" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="503" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="537" y="1094" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="562" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="596" y="1094" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="655" y="1094" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="1094" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="1120" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="1174" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">55 ns</text>
+<text x="222" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">0</text>
+<path d="M255 1165 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="1148" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="326" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="360" y="1148" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="385" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="419" y="1148" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="444" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<path d="M444 1131 l34 17" stroke="#b56627" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="478" y="1148" width="50" height="36" rx="6" fill="#faecdc" stroke="#914917"/>
+<text x="503" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">1</text>
+<rect x="537" y="1148" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="562" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="596" y="1148" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="655" y="1148" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="1148" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="1174" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="1228" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">65 ns</text>
+<text x="222" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">1</text>
+<path d="M255 1219 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="1202" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="326" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="360" y="1202" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="385" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="419" y="1202" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="444" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="478" y="1202" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="503" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<path d="M503 1185 l34 17" stroke="#b56627" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="537" y="1202" width="50" height="36" rx="6" fill="#faecdc" stroke="#914917"/>
+<text x="562" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">1</text>
+<rect x="596" y="1202" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="655" y="1202" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="1202" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="1228" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="1282" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">75 ns</text>
+<text x="222" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">1</text>
+<path d="M255 1273 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="1256" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="326" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="360" y="1256" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="385" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="419" y="1256" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="444" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="478" y="1256" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="503" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="537" y="1256" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="562" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<path d="M562 1239 l34 17" stroke="#b56627" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="596" y="1256" width="50" height="36" rx="6" fill="#faecdc" stroke="#914917"/>
+<text x="621" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">1</text>
+<rect x="655" y="1256" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="680" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="714" y="1256" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="1282" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="1336" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">85 ns</text>
+<text x="222" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">1</text>
+<path d="M255 1327 h25 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="1310" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="326" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="360" y="1310" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="385" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="419" y="1310" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="444" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="478" y="1310" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="503" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="537" y="1310" width="50" height="36" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="562" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">1</text>
+<rect x="596" y="1310" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="621" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<path d="M621 1293 l34 17" stroke="#b56627" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="655" y="1310" width="50" height="36" rx="6" fill="#faecdc" stroke="#914917"/>
+<text x="680" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">1</text>
+<rect x="714" y="1310" width="50" height="36" rx="6" fill="#f4f5f0" stroke="none"/>
+<text x="739" y="1336" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#18383c">0</text>
+<rect x="815" y="815" width="418" height="565" rx="12" fill="#173b40" stroke="none"/>
+<text x="838" y="852" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e2d4">READ THE TRACE</text>
+<text x="838" y="904" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#fffefa">At 25 ns</text>
+<text x="838" y="942" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#fffefa">The first 1 enters at bit 7.</text>
+<text x="838" y="974" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#f5c698">Follow the amber diagonal.</text>
+<path d="M838 1007 h370" stroke="#537375" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="838" y="1053" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#fffefa">At 85 ns</text>
+<text x="838" y="1090" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d4e7df">The last eight inputs arrived as</text>
+<text x="838" y="1134" text-anchor="start" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#fffefa">0 1 0 1 0 1 1 1</text>
+<text x="838" y="1165" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#bcdcd3">oldest</text>
+<text x="1098" y="1165" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#bcdcd3">newest</text>
+<text x="838" y="1213" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Bit 7 holds the newest input.</text>
+<text x="838" y="1246" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d4e7df">Read newest to oldest to get q.</text>
+<path d="M838 1273 h370" stroke="#537375" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="838" y="1308" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e2d4">EXPECTED AT THE 90 ns CHECK</text>
+<text x="838" y="1358" text-anchor="start" font-family="Menlo, monospace" font-size="39" font-weight="700" fill="#fffefa">11101010</text>
+<rect x="45" y="1400" width="1188" height="66" rx="12" fill="#faecdc" stroke="none"/>
+<text x="65" y="1441" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#914917">Changing the update to a left shift gives 01010111. The same testbench rejects it at 90 ns.</text>
+<text x="45" y="1538" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">03   Why five passing drafts count as one solved design</text>
+<text x="46" y="1579" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">The original study asked for five drafts of each specification. All five candidates here implement the same right shifter.</text>
+<text x="46" y="1621" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FIVE RELEASED GPT-4 DRAFTS  /  v1.1 TESTBENCH REPLAY</text>
+<rect x="45" y="1642" width="140" height="80" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="58" y="1669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 1</text>
+<path d="M60 1694 l6 6 11 -15" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="1705" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Pass</text>
+<rect x="198" y="1642" width="140" height="80" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="211" y="1669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 2</text>
+<path d="M213 1694 l6 6 11 -15" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240" y="1705" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Pass</text>
+<rect x="351" y="1642" width="140" height="80" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="364" y="1669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 3</text>
+<path d="M366 1694 l6 6 11 -15" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="393" y="1705" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Pass</text>
+<rect x="504" y="1642" width="140" height="80" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="517" y="1669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 4</text>
+<path d="M519 1694 l6 6 11 -15" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="546" y="1705" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Pass</text>
+<rect x="657" y="1642" width="140" height="80" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="670" y="1669" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT 5</text>
+<path d="M672 1694 l6 6 11 -15" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="699" y="1705" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Pass</text>
+<path d="M816 1681 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="866" y="1620" width="367" height="119" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="886" y="1651" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FUNCTIONALITY</text>
+<text x="886" y="1692" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">1 solved design</text>
+<text x="886" y="1721" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Any one pass is sufficient.</text>
+<text x="46" y="1782" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Syntax counts valid drafts (150 attempts in the paper). Functionality counts distinct tasks with a pass (30 possible).</text>
+<g transform="translate(0 418)">
+<text x="46" y="1425" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Hardware cost in RTLLM</text>
+<text x="349" y="1425" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Design Compiler maps RTL to a netlist. Area, power and timing are reported separately.</text>
+<rect x="45" y="1448" width="1188" height="129" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1477" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">v1.0 RIGHT SHIFTER</text>
+<text x="496" y="1477" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CELL AREA</text>
+<text x="750" y="1477" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">POWER</text>
+<text x="1000" y="1477" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WORST SLACK</text>
+<text x="65" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Human reference</text>
+<text x="496" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">42 µm²</text>
+<text x="750" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">4.2 µW</text>
+<text x="1000" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">−0.14 ns</text>
+<text x="65" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GPT-4 example</text>
+<text x="496" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">46 µm²</text>
+<text x="750" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">5,700 µW</text>
+<text x="1000" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">−0.13 ns</text>
+<text x="46" y="1615" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The GPT-4 example used more area and power but missed timing by 0.01 ns less. These are Table IV synthesis estimates.</text>
+<text x="46" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Model weights stay fixed. The benchmark compares each hardware measurement directly with the human reference.</text>
+<text x="45" y="1715" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">04   Best reported results within each comparison</text>
+<rect x="45" y="1740" width="386" height="152" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1770" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">v1.0  /  ORIGINAL STUDY</text>
+<text x="61" y="1800" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Five drafts per design</text>
+<text x="61" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">19 / 30 solved</text>
+<text x="61" y="1876" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">GPT-4 + self-planning</text>
+<rect x="446" y="1740" width="386" height="152" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="1770" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">v1.1  /  VERIASSIST</text>
+<text x="462" y="1800" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Functional pass@5</text>
+<text x="462" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">75.9%</text>
+<text x="462" y="1876" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">GPT-4 + simulation-guided repair</text>
+<rect x="847" y="1740" width="386" height="152" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="1770" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">v1.1  /  QIMENG-SALV</text>
+<text x="863" y="1800" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Functional pass@1 / 5 / 10</text>
+<text x="863" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">62.6 / 75.1 / 81.1%</text>
+<text x="863" y="1876" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">7B model + signal-aware DPO</text>
+<text x="46" y="1930" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">In the original study, planning raised GPT-4 from 15 to 19 solved designs and from 81% to 90% syntactically valid drafts.</text>
+<text x="46" y="1964" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">With revised testbenches for six v1.1 tasks, SpecLens (o3-mini-medium) rose from 61.6% to 81.0% functional pass@1</text>
+<text x="46" y="1991" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">on the same generated RTL. Testbench version and number of attempts both matter when comparing scores.</text>
+<path d="M45 2020 H1233" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2308.05345#page=5">
+<text x="46" y="2062" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">RTLLM · Tables III and IV ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM/tree/8e10f0b051e548dc126f667cc138865c1e42452a">
+<text x="405" y="2062" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Public v1.0 tasks ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM/tree/f6d03dee61fd80b868eddc3bf3e675424726a68f/right_shifter">
+<text x="675" y="2062" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">v1.1 shifter testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM/tree/f6d03dee61fd80b868eddc3bf3e675424726a68f/_chatgpt4">
+<text x="968" y="2062" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released GPT-4 drafts ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2406.00115">
+<text x="46" y="2104" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">VeriAssist · Table 1 ↗</text>
+</a>
+<a target="_blank" href="https://papers.nips.cc/paper_files/paper/2025/file/ea052d3e98adfefa0fbff1766ee2efde-Paper-Conference.pdf#page=8">
+<text x="405" y="2104" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">QiMeng-SALV · Table 2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2609.16729v1#S4.F6">
+<text x="795" y="2104" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">SpecLens · Figure 6 ↗</text>
+</a>
+</g>
+</svg>
