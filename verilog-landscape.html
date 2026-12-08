@@ -1935,12 +1935,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <h2 id="part-iii-training-datasets-construction-not-models">PART III — TRAINING DATASETS (construction, not models)</h2>
 <p>A <strong>training dataset</strong> supplies examples used to update a model during training. A paper can release both training examples and a benchmark. Scores on held-out benchmark tasks help assess how well the model generalizes.</p>
 <h3 id="verigen-corpus-github-textbooks">VeriGen corpus (GitHub + textbooks)</h3>
-<ul>
-<li><strong>Ref:</strong> Thakur et al. (NYU/Calgary), <a class="ref" href="https://arxiv.org/abs/2212.11140">arXiv:2212.11140</a> / DATE 2023; corpus at <a class="ref" href="https://huggingface.co/datasets/shailja/Verilog_GitHub">https://huggingface.co/datasets/shailja/Verilog_GitHub</a></li>
-<li><strong>Construction:</strong> ~<strong>50K Verilog files, ~300 MB</strong> scraped from GitHub, plus <strong>70 Verilog textbooks</strong> in PDF processed by <strong>OCR</strong>; combined corpus ~<strong>400 MB</strong>. Pretraining-style corpus (raw code), not instruction pairs.</li>
-<li><strong>Quality control:</strong> Minimal — no functional validation; OCR noise from textbooks; no license filtering reported.</li>
-<li><strong>Significance:</strong> Still the seed corpus for downstream work (OriGen filters from StarCoder2 + VeriGen; RTL-BenchLS and others reference it). Its licensing exposure motivated the later copyright-focused line of work.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="verigen-training-corpus.svg?v=48152ebfaf">Open the full-size VeriGen figure and references</a></figcaption>
+<object data="verigen-training-corpus.svg?v=48152ebfaf" type="image/svg+xml" width="1280" height="1650" style="display:block;width:100%;height:auto;aspect-ratio:1280/1650" aria-label="VeriGen corpus construction, training loss, 181 evaluation problems, counter example and reported results">
+<a href="verigen-training-corpus.svg?v=48152ebfaf">View the VeriGen training corpus walkthrough</a>
+</object>
+</figure>
 <h3 id="rtlcoder-27k-rtlcoder-data-80k-raw-7k-functionally-verified">RTLCoder-27K / RTLCoder-Data (80K raw + 7K functionally verified)</h3>
 <ul>
 <li><strong>Ref:</strong> Shang Liu, Wenji Fang, Yao Lu, Jing Wang, Qijun Zhang, Hongce Zhang, Zhiyao Xie (<strong>HKUST</strong>). "RTLCoder: Fully Open-Source and Efficient LLM-Assisted RTL Code Generation Technique," <strong>IEEE TCAD</strong>, DOI <a class="ref" href="https://doi.org/10.1109/TCAD.2024.3483089">10.1109/TCAD.2024.3483089</a>. <a class="ref" href="https://arxiv.org/abs/2312.08617">arXiv:2312.08617</a>. Code/data: <a class="ref" href="https://github.com/hkust-zhiyao/RTL-Coder">https://github.com/hkust-zhiyao/RTL-Coder</a></li>
