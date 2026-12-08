@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2080" viewBox="0 0 1280 2080" role="img" aria-labelledby="title desc"><title id="title">GateTruth: Measuring which RTL faults a testbench can detect</title><desc id="desc">GateTruth certifies testbenches using mutation testing. The study includes 68 reference tasks and audits 46 of 50 RTLLM v2.0 designs. A local replay of the released adder mutant shows an inverted carry escaping all 100 original checks. The figure distinguishes the fault detection rate from the score used to evaluate generated designs.</desc>
+<rect x="0" y="0" width="1280" height="2080" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2080" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  GATETRUTH</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">EVALUATION METHODOLOGY</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#18383c">Measuring which RTL faults a testbench can detect</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">GateTruth changes one piece of working RTL at a time and reruns the same testbench. Which faults make the test fail?</text>
+<rect x="45" y="175" width="1190" height="116" rx="12" fill="#173b40" stroke="none"/>
+<text x="64" y="230" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">68 reference tasks</text>
+<text x="64" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">60 generation + 8 agentic repair</text>
+<text x="516" y="230" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">46 of 50</text>
+<text x="516" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">RTLLM v2.0 designs audited</text>
+<text x="922" y="230" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">775 mutants</text>
+<text x="922" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">in the external RTLLM audit</text>
+<path d="M487 197 v70" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M891 197 v70" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="355" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="360" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a working design to a testbench score</text>
+<rect x="45" y="386" width="338" height="150" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="420" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  BASELINE</text>
+<text x="61" y="456" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Reference RTL + testbench</text>
+<text x="61" y="491" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Run the original design first.</text>
+<text x="61" y="517" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Continue only if it passes.</text>
+<rect x="435" y="386" width="348" height="150" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="451" y="420" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CHANGE ONE THING</text>
+<text x="451" y="456" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate seeded mutants</text>
+<text x="451" y="491" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Flip an output, reverse a shift,</text>
+<text x="451" y="517" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">or change a comparison.</text>
+<rect x="836" y="386" width="399" height="150" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="852" y="420" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT  /  ONE VERDICT PER MUTANT</text>
+<text x="852" y="456" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Run each mutant separately</text>
+<text x="852" y="491" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">A behavioral failure kills it. A pass</text>
+<text x="852" y="517" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">means the fault survived the test.</text>
+<path d="M391 464 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790 464 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="576" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Reported RTLLM run: Icarus Verilog 12.0, SystemVerilog mode, seed 20260729. A second timeout after a retry is indeterminate.</text>
+<text x="46" y="639" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="644" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">A 100-case testbench that misses an inverted carry</text>
+<text x="46" y="680" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Released RTLLM adder  •  Example input: 255 + 1, with carry-in 0. The correct nine-bit result is 1 00000000.</text>
+<rect x="45" y="705" width="585" height="167" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="739" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REFERENCE RTL</text>
+<text x="64" y="776" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">assign cout = c[7];</text>
+<text x="65" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#06695f">1</text>
+<text x="158" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#18383c">00000000</text>
+<text x="65" y="854" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">carry</text>
+<text x="158" y="854" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">sum</text>
+<rect x="650" y="705" width="585" height="167" rx="12" fill="#faecdc" stroke="none"/>
+<text x="669" y="739" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RELEASED MUTATION</text>
+<text x="669" y="776" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">assign cout = ~(c[7]);</text>
+<text x="670" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#914917">0</text>
+<text x="763" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#18383c">00000000</text>
+<text x="670" y="854" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">carry</text>
+<text x="763" y="854" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">sum</text>
+<text x="46" y="910" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The released operator changes only cout. Section 9 of the paper describes this as a sum inversion.</text>
+<rect x="45" y="934" width="1190" height="175" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="968" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SAME 100 INPUTS</text>
+<text x="594" y="968" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REFERENCE</text>
+<text x="886" y="968" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MUTANT</text>
+<text x="64" y="1014" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Shipped checker compares the 8-bit sum</text>
+<text x="594" y="1014" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">100 / 100 pass</text>
+<text x="886" y="1014" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#914917">100 / 100 pass</text>
+<path d="M64 1036 H1213" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1073" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Local checker compares carry and sum</text>
+<text x="594" y="1073" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">100 / 100 pass</text>
+<text x="886" y="1073" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">0 / 100 pass</text>
+<text x="46" y="1149" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">The original kill rate is 0/1. Adding the carry to the expected result kills the same mutant on the same stimulus: 1/1.</text>
+<text x="46" y="1210" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1215" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How many faults did the benchmarks catch?</text>
+<rect x="45" y="1241" width="1190" height="84" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1291" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#fffefa">kill rate = killed mutants / mutants counted</text>
+<text x="1213" y="1289" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#cce5dd">Certification floor per task: 95%</text>
+<rect x="45" y="1342" width="578" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1373" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GATETRUTH  /  60 GENERATION TASKS</text>
+<text x="62" y="1424" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#06695f">46 / 60</text>
+<text x="213" y="1422" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">testbenches reached the 95% floor</text>
+<text x="62" y="1465" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">1,105 simulation kills / 1,149 valid mutants = 96.2%.</text>
+<rect x="646" y="1342" width="589" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1373" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM V2.0  /  46 AUDITABLE DESIGNS</text>
+<text x="663" y="1424" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#06695f">13 / 46</text>
+<text x="814" y="1422" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">testbenches reached the 95% floor</text>
+<text x="663" y="1465" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">33 fell below the floor. Three detected zero mutants.</text>
+<text x="46" y="1534" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">RTLLM pooled: 440 / 775 = 56.8%. The median design caught 74.0%. Fifteen timeouts stayed in the denominator.</text>
+<text x="46" y="1567" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Thirteen of the 440 kills were compile failures. Excluding those from both counts gives 427 / 762 = 56.0%.</text>
+<text x="46" y="1600" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Four RTLLM designs could not establish a passing baseline. Public CVDP withheld reference RTL, so it received no mutation score.</text>
+<text x="46" y="1667" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1672" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How GateTruth scores a generated design</text>
+<rect x="45" y="1700" width="1190" height="167" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1735" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CORRECTNESS AND TIMING FIRST  /  ANY FAILED REQUIRED GATE SCORES ZERO</text>
+<text x="65" y="1771" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Lint, simulate against hidden vectors, check formal properties where supplied, then synthesize and check timing.</text>
+<text x="65" y="1813" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">r = ∛[(Aref/A) × (Dref/D) × (Pref/P)]</text>
+<text x="690" y="1813" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">score = 100 × min(r, 1.5) / 1.5</text>
+<text x="65" y="1846" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Yosys and OpenSTA supply area, delay and power. Matching the reference earns 66.7/100. The score is used at evaluation time.</text>
+<text x="46" y="1910" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Track A: GPT-5 led the seven-model run at a 16,384-token cap, passing 43/60 with a mean score of 48.83/100.</text>
+<text x="46" y="1944" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Track B: Claude Opus 4.8 met 5/8 repair objectives. The paper reports these results under the study’s stated budgets.</text>
+<path d="M46 1982 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2608.12635">
+<text x="46" y="2031" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Bhadra · paper ↗</text>
+</a>
+<a target="_blank" href="https://github.com/meetbhadra701-cloud/GateTruth/blob/v1.0.0/external-audit/results/rtllm/final-g2012/adder_8bit.json">
+<text x="276" y="2031" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Adder audit record ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM/blob/41b26896e33b536940116a975626455eed3de65e/Arithmetic/Adder/adder_8bit/testbench.v">
+<text x="573" y="2031" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Pinned adder testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/meetbhadra701-cloud/GateTruth/blob/v1.0.0/external-audit/results/summary-g2012.md">
+<text x="931" y="2031" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">RTLLM audit results ↗</text>
+</a>
+</svg>
