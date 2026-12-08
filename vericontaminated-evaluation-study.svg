@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2070" viewBox="0 0 1280 2070" role="img" aria-labelledby="title desc"><title id="title">VeriContaminated: Detecting possible benchmark leakage in Verilog generation</title><desc id="desc">Study of 206 benchmark tasks with 12 baseline models in Table I and 50 sampled completions per task and model. A shift register illustrates functional evaluation. CDD and Min-K estimate exposure using different signals. The study also measures the trade-off when TED filters suspected completions.</desc>
+<rect x="0" y="0" width="1280" height="2070" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2070" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  VERICONTAMINATED</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">EVALUATION METHODOLOGY</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="51" font-weight="400" fill="#18383c">Detecting possible leakage in Verilog benchmarks</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">A working design passes simulation. Could a model have seen the task during training? Wang et al. look for two signals.</text>
+<rect x="45" y="175" width="1190" height="109" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">206 tasks</text>
+<text x="65" y="260" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">156 VerilogEval + 50 RTLLM</text>
+<text x="516" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">12 models</text>
+<text x="516" y="260" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">in the baseline comparison (Table I)</text>
+<text x="940" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">50 drafts</text>
+<text x="940" y="260" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">per task and model</text>
+<path d="M480 196 v67" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M900 196 v67" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="351" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="355" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What goes into the study, and what comes out?</text>
+<rect x="45" y="381" width="557" height="130" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="414" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  BENCHMARK TASK + MODEL</text>
+<text x="62" y="453" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Design specification and module interface</text>
+<text x="62" y="487" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Sample RTL at temperature 0.8 and top-p 0.95.</text>
+<path d="M612 448 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="665" y="381" width="570" height="130" rx="12" fill="#173b40" stroke="none"/>
+<text x="683" y="414" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT  /  THREE MEASUREMENTS</text>
+<text x="683" y="453" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">CDD flags  ·  Min-K flags  ·  functional pass@1</text>
+<text x="683" y="487" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">Each is reported per model and benchmark.</text>
+<text x="46" y="576" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="580" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">One task, one pulse, four rising clock edges</text>
+<text x="46" y="619" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">VerilogEval task 060 asks for a four-stage shift register. A low reset clears it on a rising edge. Then send one 1 followed by zeros.</text>
+<rect x="45" y="645" width="1190" height="173" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="681" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AFTER RESET</text>
+<text x="320" y="681" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EDGE 1</text>
+<text x="552" y="681" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EDGE 2</text>
+<text x="785" y="681" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EDGE 3</text>
+<text x="1018" y="681" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EDGE 4</text>
+<rect x="65" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="73" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="99" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="107" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="133" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="141" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="167" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="175" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<text x="65" y="780" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">out 0</text>
+<path d="M222 719 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="320" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="328" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="354" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="362" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="388" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="396" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="422" y="697" width="30" height="47" rx="5" fill="#06695f" stroke="none"/>
+<text x="430" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fffefa">1</text>
+<text x="320" y="780" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">in 1   out 0</text>
+<path d="M477 719 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="552" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="560" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="586" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="594" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="620" y="697" width="30" height="47" rx="5" fill="#06695f" stroke="none"/>
+<text x="628" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fffefa">1</text>
+<rect x="654" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="662" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<text x="552" y="780" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">in 0   out 0</text>
+<path d="M709 719 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="785" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="793" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="819" y="697" width="30" height="47" rx="5" fill="#06695f" stroke="none"/>
+<text x="827" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fffefa">1</text>
+<rect x="853" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="861" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="887" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="895" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<text x="785" y="780" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">in 0   out 0</text>
+<path d="M942 719 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1018" y="697" width="30" height="47" rx="5" fill="#06695f" stroke="none"/>
+<text x="1026" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fffefa">1</text>
+<rect x="1052" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1060" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="1086" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1094" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<rect x="1120" y="697" width="30" height="47" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1128" y="730" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#446168">0</text>
+<text x="1018" y="780" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">in 0   out 1</text>
+<text x="46" y="854" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The released reference produces 0, 0, 0, 1 in local simulation. Many authors could independently write the same short shift operation.</text>
+<text x="46" y="918" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="922" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How each detector turns model output into a signal</text>
+<rect x="45" y="950" width="580" height="258" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="646" y="950" width="589" height="258" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="985" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CDD  /  REPETITION ACROSS DRAFTS</text>
+<text x="665" y="985" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MIN-K% PROB  /  CONFIDENCE WITHIN A DRAFT</text>
+<text x="63" y="1025" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">How many drafts resemble the anchor?</text>
+<text x="63" y="1061" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Compare token edit distances against one anchor draft.</text>
+<text x="63" y="1089" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The released script examines up to 100 tokens per draft.</text>
+<text x="63" y="1136" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">peak = close drafts / sampled drafts</text>
+<text x="63" y="1173" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Example: at 100 tokens and α = 0.05, up to 5 edits</text>
+<text x="63" y="1197" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">count as close. If 15 of 50 qualify, the peak is 0.30.</text>
+<text x="665" y="1025" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Were even the hardest tokens likely?</text>
+<text x="665" y="1061" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Take the 20% least likely emitted tokens. Combine their</text>
+<text x="665" y="1089" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">probabilities using the geometric mean g.</text>
+<text x="665" y="1136" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">g = exp(mean(log p))</text>
+<text x="665" y="1173" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Example: for 10 tokens, the lowest two probabilities</text>
+<text x="665" y="1197" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">of 0.60 and 0.80 give g ≈ 0.69, above T = 0.55.</text>
+<text x="46" y="1246" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Both examples use illustrative numbers. A flag measures resemblance or confidence. Confirming exposure requires independent evidence.</text>
+<text x="46" y="1310" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1314" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How often did each detector flag the same benchmark?</text>
+<text x="46" y="1353" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Selected Table I results  •  CDD α = 0.05  •  Min-K threshold T = 0.55  •  Flag rate = flagged tasks / tasks in that benchmark.</text>
+<rect x="45" y="1377" width="1190" height="209" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1410" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MODEL</text>
+<text x="358" y="1410" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BENCHMARK</text>
+<text x="622" y="1410" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CDD FLAGGED</text>
+<text x="822" y="1410" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MIN-K FLAGGED</text>
+<text x="1050" y="1410" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASS@1</text>
+<text x="63" y="1453" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">GPT-4o</text>
+<text x="358" y="1453" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">VerilogEval</text>
+<text x="622" y="1453" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">100.00%</text>
+<text x="822" y="1453" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">99.36%</text>
+<text x="1050" y="1453" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">60.26%</text>
+<path d="M62 1470 H1214" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1504" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">GPT-4o</text>
+<text x="358" y="1504" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">RTLLM</text>
+<text x="622" y="1504" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">100.00%</text>
+<text x="822" y="1504" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">98.00%</text>
+<text x="1050" y="1504" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">44.00%</text>
+<path d="M62 1521 H1214" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1555" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">LLaMA 3.1 8B</text>
+<text x="358" y="1555" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">RTLLM</text>
+<text x="622" y="1555" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#914917">22.00%</text>
+<text x="822" y="1555" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#914917">84.00%</text>
+<text x="1050" y="1555" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">20.00%</text>
+<text x="46" y="1625" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">On RTLLM, the two detectors flag 11 and 42 of 50 tasks for LLaMA 3.1 8B. The choice of detector changes the estimated rate.</text>
+<text x="46" y="1690" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="87" y="1694" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where training and mitigation enter</text>
+<rect x="45" y="1718" width="580" height="194" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="646" y="1718" width="589" height="194" rx="12" fill="#faecdc" stroke="none"/>
+<text x="63" y="1754" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAIN TWO CONTROLLED VARIANTS</text>
+<text x="63" y="1793" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">LLaMA 3.1 8B → two fine-tuned copies</text>
+<text x="63" y="1826" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">One uses RTLCoder data, the other filtered VeriGen data.</text>
+<text x="63" y="1856" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Adam · 3 epochs · learning rate 10⁻⁵ · A100 80 GB.</text>
+<text x="63" y="1886" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The study specifies no new training loss for detection.</text>
+<text x="665" y="1754" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">TED  /  FILTER AT EVALUATION TIME</text>
+<text x="665" y="1793" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Remove suspect drafts and rescore.</text>
+<text x="665" y="1826" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Increasing the exclusion fraction can also remove correct</text>
+<text x="665" y="1856" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">RTL. The authors observed a drop in functional pass rates</text>
+<text x="665" y="1886" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">as filtering increased on these fine-tuned models.</text>
+<path d="M46 1961 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://ieeexplore.ieee.org/document/11106053/">
+<text x="46" y="2014" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Wang et al. · IEEE ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2503.13572#page=4">
+<text x="348" y="2014" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Methods &amp; Table I ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2503.13572#page=5">
+<text x="642" y="2014" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">TED · Figures 5–7 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/DfX-NYUAD/VeriContaminated/blob/fffd0d4303bde4321b7d287ce2e6f5875610074e/VeriContaminated.ipynb">
+<text x="934" y="2014" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Notebook &amp; task files ↗</text>
+</a>
+</svg>

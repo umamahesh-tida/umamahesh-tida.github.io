@@ -2007,14 +2007,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 <hr />
 <h2 id="part-iv-evaluation-methodology-papers-the-critique-literatur">PART IV — EVALUATION-METHODOLOGY PAPERS (the critique literature)</h2>
 <h3 id="vericontaminated-vericontaminated-assessing-llm-driven-veril">VeriContaminated — "VeriContaminated: Assessing LLM-Driven Verilog Coding for Data Contamination"</h3>
-<ul>
-<li><strong>Ref:</strong> Zeng Wang, Minghao Shao, Jitendra Bhandari, Likhitha Mankali, Ramesh Karri, Ozgur Sinanoglu, Muhammad Shafique, Johann Knechtel (<strong>NYU / NYU Abu Dhabi</strong>, per author group). <a class="ref" href="https://arxiv.org/abs/2503.13572">arXiv:2503.13572</a>. cs.AR / cs.CR / cs.LG. Also on OpenReview (<code>DofNcuPoWs</code>).</li>
-<li><strong>What it is:</strong> The first systematic contamination analysis for hardware coding benchmarks — the single most important methodological paper for anyone claiming a pass@k improvement.</li>
-<li><strong>Method:</strong> Two established contamination-detection techniques — <strong>CCD</strong> and <strong>Min-K% Prob</strong> — applied to determine whether benchmark data leaked into training.</li>
-<li><strong>Scope:</strong> Benchmarks <strong>VerilogEval</strong> and <strong>RTLLM</strong>. Models: GPT-2/3.5/4o; CodeGen2.5, Minitron 4B, Mistral 7B, phi-4 mini, LLaMA-1/2/3.1, DeepSeek-Coder, CodeQwen 1.5; fine-tuned <strong>RTLCoder</strong> and <strong>VeriGen</strong>.</li>
-<li><strong>Findings:</strong> Confirms that <strong>data contamination is a critical concern</strong> across models and benchmarks; explores mitigation strategies that involve explicit <strong>trade-offs between code quality and evaluation fairness</strong>. Concludes that hardware coding faces the same validity threats as software engineering, potentially limiting industrial adoption until contamination is addressed. (Per-model contamination percentages were not in the abstract — <strong>numbers unverified</strong>.)</li>
-<li><strong>Why it matters for a proposal:</strong> Every headline pass@k on VerilogEval/RTLLM published after ~2024 is of uncertain validity absent contamination control. Related work: <strong>SALAD</strong> (<a class="ref" href="https://arxiv.org/abs/2506.02089">arXiv:2506.02089</a>) applies machine unlearning to remove contaminated data, sensitive IP, and malicious code from LLM-aided hardware design models without full retraining <strong>(unverified — abstract only)</strong>.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="vericontaminated-evaluation-study.svg?v=fba6838cc5">Open the full-size VeriContaminated study figure and references</a></figcaption>
+<object data="vericontaminated-evaluation-study.svg?v=fba6838cc5" type="image/svg+xml" width="1280" height="2070" style="display:block;width:100%;height:auto;aspect-ratio:1280/2070" aria-label="VeriContaminated study of 206 RTL tasks, shift-register example, contamination detectors, functional pass rates and filtering results">
+<a href="vericontaminated-evaluation-study.svg?v=fba6838cc5">View the VeriContaminated study walkthrough</a>
+</object>
+</figure>
 <h3 id="gatetruth-gatetruth-auditing-the-rigor-of-rtl-design-benchma">GateTruth — "GateTruth: Auditing the Rigor of RTL Design Benchmarks via Mutation Testing"</h3>
 <ul>
 <li><strong>Ref:</strong> <a class="ref" href="https://arxiv.org/abs/2608.12635">arXiv:2608.12635</a> (paper dated 5 Aug 2026; HTML published 14 Aug 2026). Reference suite released under <strong>Apache 2.0</strong>. (Author list <strong>unverified</strong> — not present in the fetched HTML front matter.)</li>
