@@ -1998,15 +1998,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="verithoughts-verithoughts-enabling-automated-verilog-code-ge">VeriThoughts — "VeriThoughts: Enabling Automated Verilog Code Generation using Reasoning and Formal Verification"</h3>
-<ul>
-<li><strong>Ref:</strong> Patrick Yubeaton, Andre Nakkab, Weihua Xiao, Luca Collini, Ramesh Karri, Chinmay Hegde, Siddharth Garg (<strong>NYU</strong>, per author group). <a class="ref" href="https://arxiv.org/abs/2505.20302">arXiv:2505.20302</a> (v1 May 2025; v3 Nov 2025). <strong>NeurIPS 2025 Datasets &amp; Benchmarks Track</strong> (proceedings.neurips.cc, poster 121852). cs.PL; cs.AI; cs.LO.</li>
-<li><strong>What it is (both a dataset and a benchmark):</strong> A reasoning-trace dataset for Verilog <em>and</em> a formally-verified benchmark that replaces testbenches with equivalence checking.</li>
-<li><strong>Construction:</strong> Ground-truth Verilog taken from the <strong>MetRex</strong> dataset (25.8K designs from public sources, machine- and human-written), filtered to ~25K entries under 10,000 characters. Training set: <strong>20,173 Verilog modules</strong> with paired prompts, reasoning traces, and self-consistency labels. <strong>Benchmark: 291 questions</strong> randomly sampled from VeriThoughts and evaluated by formal verification.</li>
-<li><strong>Formal equivalence method (fully specified, reproducible, open):</strong> a <strong>Yosys</strong> script that (1) loads golden and generated Verilog, (2) performs synthesis optimizations, (3) converts clocked flip-flops to combinational logic for sequential circuits, (4) builds a <strong>miter circuit</strong>, and (5) runs a <strong>SAT solver</strong> to decide equivalence.</li>
-<li><strong>Metrics:</strong> pass@1 / pass@5 / pass@10 over 20 trials, scored by formal equivalence (VeriThoughts benchmark) and by human-designed test cases (VerilogEval, 156 problems).</li>
-<li><strong>Headline results:</strong> A fine-tuned <strong>Qwen-2.5-Instruct-14B reasoning model reaches 78.5% pass@1 on VeriThoughts and 43.7% on VerilogEval</strong> using only ~10K training samples, competitive with much larger open models. Closed baselines evaluated: GPT-4o, Claude 3.7 Sonnet, Gemini variants; open: DeepSeek-R1, CodeLlama, CL-Verilog.</li>
-<li><strong>Significance:</strong> The clearest open-tool demonstration that <strong>formal equivalence can replace hand-written testbenches as the correctness oracle</strong> for benchmark scoring — the same idea RTL-BenchLS, NotSoTiny, and ChipVerilog independently adopt.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="verithoughts-training-dataset.svg?v=ea7937755b">Open the full-size VeriThoughts dataset figure and references</a></figcaption>
+<object data="verithoughts-training-dataset.svg?v=ea7937755b" type="image/svg+xml" width="1280" height="1960" style="display:block;width:100%;height:auto;aspect-ratio:1280/1960" aria-label="VeriThoughts dataset size, formal equivalence labels, a four-bit comparator check, training loss and held-out results">
+<a href="verithoughts-training-dataset.svg?v=ea7937755b">View the VeriThoughts dataset walkthrough</a>
+</object>
+</figure>
 <hr />
 <h2 id="part-iv-evaluation-methodology-papers-the-critique-literatur">PART IV — EVALUATION-METHODOLOGY PAPERS (the critique literature)</h2>
 <h3 id="vericontaminated-vericontaminated-assessing-llm-driven-veril">VeriContaminated — "VeriContaminated: Assessing LLM-Driven Verilog Coding for Data Contamination"</h3>
