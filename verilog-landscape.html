@@ -1897,14 +1897,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="hardsecbench-hardsecbench-benchmarking-the-security-awarenes">HardSecBench — "HardSecBench: Benchmarking the Security Awareness of LLMs for Hardware Code Generation"</h3>
-<ul>
-<li><strong>Ref:</strong> Qirui Chen, Jingxian Shuai, Shuangwu Chen (corresponding), Shenghao Ye, Zijian Wen, Xufei Su, Jie Jin, Jiangming Li, Jun Chen, Xiaobin Tan, Jian Yang (<strong>USTC; Xi'an Jiaotong Univ.; Nanjing Univ.; ZTE Corporation</strong>). <a class="ref" href="https://arxiv.org/abs/2601.13864">arXiv:2601.13864</a> (v2, 21 Jun 2026). cs.CR.</li>
-<li><strong>What it is:</strong> The security dimension that functional benchmarks structurally cannot see: whether LLM hardware code that <em>passes</em> its tests nonetheless embeds exploitable weaknesses.</li>
-<li><strong>Construction/design:</strong> <strong>924 tasks</strong> — <strong>599 Verilog RTL (64.8%)</strong> and <strong>325 C firmware (35.2%)</strong> — spanning <strong>76 CWE entries</strong> for hardware-specific vulnerabilities, with <strong>4,425 test cases</strong>. Built via a multi-agent pipeline that "decouples synthesis from verification and grounds evaluation in execution evidence": CWE-guided specification synthesis separating functional from security requirements → decoupled artifact synthesis (implementation and test harness generated independently) → arbiter-driven iterative refinement → <strong>quality gates requiring ≥80% code coverage and ≥50% mutation score</strong>. (This is one of very few benchmarks that reports a mutation-score gate on its own oracles.)</li>
-<li><strong>Metrics:</strong> <strong>pass@k reported separately for functional and security correctness</strong>, under two settings (single-attempt and iterative refinement with collaborator feedback) and <strong>three security-hint levels</strong> (functional-only prompt, general security reminder, explicit vulnerability guidance).</li>
-<li><strong>Headline numbers:</strong> Closed-source models (Claude-4.5, GPT-5, o1, Gemini-3, Qwen3-Max) reach <strong>~91% functional pass but only ~42% security pass</strong> single-attempt. RTL ~45% and firmware ~38% security baselines — the deficit is language-agnostic. <strong>Iterative functional refinement produces minimal security improvement</strong>, confirming that vulnerabilities do not surface as functional failures. Security performance is highly sensitive to prompt explicitness, indicating latent-but-unelicited security knowledge. Domain-adapted models are mixed: CodeV-R1 gains consistently with explicit guidance; RTLCoder plateaus.</li>
-<li><strong>Limitations / critiques:</strong> Specifications and harnesses are themselves LLM-synthesized (mitigated but not eliminated by the coverage/mutation gates). CWE coverage for hardware is less mature than for software.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="hardsecbench-functional-and-security-checks.svg?v=5c16c6bd7a">Open the full-size HardSecBench figure and references</a></figcaption>
+<object data="hardsecbench-functional-and-security-checks.svg?v=5c16c6bd7a" type="image/svg+xml" width="1280" height="1618" style="display:block;width:100%;height:auto;aspect-ratio:1280/1618" aria-label="HardSecBench dataset, generation and refinement procedure, worked reset example, requirement-level scores and reported results">
+<a href="hardsecbench-functional-and-security-checks.svg?v=5c16c6bd7a">View the HardSecBench walkthrough</a>
+</object>
+</figure>
 <h3 id="ord-qa-rag-eda-customized-retrieval-augmented-generation-and">ORD-QA / RAG-EDA — "Customized Retrieval Augmented Generation and Benchmarking for EDA Tool Documentation QA"</h3>
 <ul>
 <li><strong>Ref:</strong> Yuan Pu, Zhuolun He, Tairu Qiu, Haoyuan Wu, Bei Yu (<strong>CUHK; ChatEDA Tech; Shanghai AI Laboratory</strong>). <strong>ICCAD 2024</strong>, DOI <a class="ref" href="https://doi.org/10.1145/3676536.3676730">10.1145/3676536.3676730</a>. <a class="ref" href="https://arxiv.org/abs/2407.15353">arXiv:2407.15353</a>.</li>
