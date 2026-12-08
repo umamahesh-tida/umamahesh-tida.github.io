@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2048" viewBox="0 0 1280 2048" role="img" aria-labelledby="title desc"><title id="title">B028 Jimu RTL-Bench — Evaluating RTL Engineering Agents with Open-Source EDA</title><desc id="desc">Core-100 tasks and the 324-task CVDP pool, agent inputs and submissions, deterministic EDA grading, and a four-mutant counter exercise. A new lower-limit check raises the testbench component from 7.5 to 10 points.</desc>
+<rect x="0" y="0" width="1280" height="2048" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2048" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B028  /  Jimu RTL-Bench</text>
+<text x="1233" y="42" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="104" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Evaluating RTL Engineering Agents</text>
+<text x="43" y="170" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">with Open-Source EDA</text>
+<text x="46" y="211" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">An agent edits a hardware project. Independent tools grade the submitted files against a task-specific scorecard.</text>
+<rect x="45" y="239" width="1188" height="120" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="315" text-anchor="start" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#fffefa">100</text>
+<text x="180" y="290" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">Core-100 tasks</text>
+<text x="180" y="320" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d0e5da">selected from 324 eligible CVDP v1.1.0 tasks</text>
+<path d="M635 260 v79" stroke="#659084" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="655" y="271" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c0e2d2">ALTERNATE SUITES</text>
+<text x="655" y="308" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">19 converted tasks</text>
+<text x="935" y="308" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">7 joint designs</text>
+<text x="655" y="336" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#d0e5da">From comprehension to code</text>
+<text x="935" y="336" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#d0e5da">RTL + tests · 28 mutants</text>
+<text x="45" y="396" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CORE-100 TASK MIX</text>
+<text x="1232" y="396" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">13 tasks use Heavy repositories</text>
+<rect x="45" y="414" width="158" height="74" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="57" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">24</text>
+<text x="57" y="475" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Design</text>
+<rect x="215" y="414" width="158" height="74" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="227" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">18</text>
+<text x="227" y="475" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Debug</text>
+<rect x="385" y="414" width="158" height="74" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="397" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">16</text>
+<text x="397" y="475" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Behavior change</text>
+<rect x="555" y="414" width="158" height="74" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="567" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">12</text>
+<text x="567" y="475" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Integration</text>
+<rect x="725" y="414" width="158" height="74" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="737" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">12</text>
+<text x="737" y="475" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Verification</text>
+<rect x="895" y="414" width="158" height="74" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="907" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">10</text>
+<text x="907" y="475" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Lint</text>
+<rect x="1065" y="414" width="158" height="74" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="1077" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">8</text>
+<text x="1077" y="475" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Optimization</text>
+<text x="45" y="551" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the agent receives and returns</text>
+<rect x="45" y="575" width="575" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="681" y="575" width="552" height="126" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 634 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="605" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="65" y="642" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Task prompt + editable project files</text>
+<text x="65" y="674" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Interface, requirements and any supplied starting RTL.</text>
+<text x="702" y="605" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c0e2d2">OUTPUT TEMPLATE</text>
+<text x="702" y="642" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">Edited files at the requested paths</text>
+<text x="702" y="674" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d0e5da">RTL, a checker, stimulus or assertions, depending on the task.</text>
+<text x="45" y="768" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a trial runs</text>
+<rect x="45" y="791" width="389" height="102" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="821" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Select and prepare</text>
+<text x="61" y="853" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Pin a task list, model and harness.</text>
+<text x="61" y="877" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Preflight the Linux/Docker tools.</text>
+<rect x="445" y="791" width="389" height="102" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="821" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Generate and edit</text>
+<text x="461" y="853" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Start the agent in a fresh project.</text>
+<text x="461" y="877" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Freeze its submitted files.</text>
+<rect x="845" y="791" width="389" height="102" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="821" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Grade and aggregate</text>
+<text x="861" y="853" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Run private EDA checks separately.</text>
+<text x="861" y="877" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Score each task, then each category.</text>
+<text x="46" y="932" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The task selects the tools: simulation for functionality, Yosys/OpenSTA for area and timing, or formal and coverage checks.</text>
+<text x="45" y="1000" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1232" y="997" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">7-design mutation suite  /  rtl_sat_counter_0001</text>
+<text x="46" y="1041" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Write a 4-bit up/down counter and a self-checking testbench. An increment at 15 and a decrement at 0 must each hold the count.</text>
+<rect x="45" y="1063" width="1188" height="132" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1096" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c0e2d2">SUBMITTED FILES</text>
+<text x="65" y="1133" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">rtl/sat_counter.sv</text>
+<text x="65" y="1168" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">verif/sat_counter_tb.sv</text>
+<path d="M502 1080 v97" stroke="#659084" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="525" y="1096" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c0e2d2">COUNTER OUTPUT  /  AFTER THE RISING EDGE</text>
+<text x="525" y="1132" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">14 + up → 15      15 + up → 15</text>
+<text x="525" y="1169" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa"> 0 + down → 0</text>
+<text x="812" y="1169" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#c0e2d2">A wraparound bug returns 15.</text>
+<text x="46" y="1234" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LOCAL SIMULATION  /  ICARUS VERILOG 12</text>
+<text x="1232" y="1234" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Both testbenches pass the released reference RTL.</text>
+<rect x="45" y="1250" width="587" height="120" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1284" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Initial self-test</text>
+<text x="62" y="1315" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Checks reset, enable and upper limit.</text>
+<text x="62" y="1351" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">3 / 4 mutants detected</text>
+<rect x="645" y="1250" width="587" height="120" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="662" y="1284" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Add a decrement at zero</text>
+<text x="662" y="1315" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The assertion now catches lower-limit wraparound.</text>
+<text x="662" y="1351" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">4 / 4 mutants detected</text>
+<text x="45" y="1435" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the counter earns its 100 points</text>
+<rect x="45" y="1458" width="1188" height="98" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1500" text-anchor="start" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#06695f">Score = 70F + 20I + 10M</text>
+<text x="65" y="1534" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">F = weighted fraction of functional checks passed</text>
+<text x="487" y="1502" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">I = (hygiene + timing + area points) / 20   ·   maxima: 4, 8, 8</text>
+<text x="487" y="1534" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">M = detected mutants / 4, after the reference passes the testbench</text>
+<text x="46" y="1592" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The added check raises self-test credit from 10 × 3/4 = 7.5 to 10 × 4/4 = 10. Area and timing credit requires F = 1.</text>
+<text x="46" y="1623" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Compilation failure gives zero. Yosys maps cells to Nangate45. OpenSTA measures timing against the reference.</text>
+<text x="46" y="1653" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Each category has its own scorecard. Jimu scores inference-time submissions and specifies no model-training loss.</text>
+<text x="45" y="1723" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How to read a Core-100 result</text>
+<rect x="45" y="1746" width="1188" height="109" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1790" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#06695f">Core score = (sum of 7 category means) / 7</text>
+<text x="65" y="1828" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Average trials within each task first. Verification weights stimulus, checker and assertion scores equally.</text>
+<text x="46" y="1900" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Reported model results</text>
+<text x="46" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The release provides Claude and Codex configurations. A public model score covering all seven Core-100 categories</text>
+<text x="46" y="1960" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">could not be verified as of December 8, 2026. The counter results above come from local simulation.</text>
+<path d="M46 1988 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://github.com/leoriczhao/jimu-rtl-bench/blob/b0294f5aec4f0405764c1a479815b6446d712319/README.md">
+<text x="46" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Repository and setup ↗</text>
+</a>
+<a target="_blank" href="https://github.com/leoriczhao/jimu-rtl-bench/blob/b0294f5aec4f0405764c1a479815b6446d712319/examples/full-harness-agent/core-100.v1.yaml">
+<text x="315" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Core-100 manifest ↗</text>
+</a>
+<a target="_blank" href="https://github.com/leoriczhao/jimu-rtl-bench/blob/b0294f5aec4f0405764c1a479815b6446d712319/examples/full-harness-agent/mutation-designs.v1.jsonl">
+<text x="550" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Counter and mutants ↗</text>
+</a>
+<a target="_blank" href="https://github.com/leoriczhao/jimu-rtl-bench/blob/b0294f5aec4f0405764c1a479815b6446d712319/examples/full-harness-agent/README.md">
+<text x="808" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Scoring guide ↗</text>
+</a>
+<a target="_blank" href="https://github.com/leoriczhao/jimu-rtl-bench/blob/b0294f5aec4f0405764c1a479815b6446d712319/src/harness_experiment.py">
+<text x="997" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Suite aggregation ↗</text>
+</a>
+</svg>
