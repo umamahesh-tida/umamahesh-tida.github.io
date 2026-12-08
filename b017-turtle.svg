@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2296" viewBox="0 0 1280 2296" role="img" aria-labelledby="title desc"><title id="title">B017 TuRTLe — What happens after the RTL passes?</title><desc id="desc">TuRTLe evaluates three ways to prompt hardware language models. A two-input mux shows how simulation gates synthesis and how the published power, delay and area estimates feed the score. Two hypothetical implementations use 20% less area. Raising power by 30% drops the mean from 106.7 to 96.7 points. The figure distinguishes original dataset sizes, physical references and text completions, and lists leaders for each task.</desc>
+<rect x="0" y="0" width="1280" height="2296" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2296" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B017  /  TuRTLe</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="105" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">What happens after the RTL passes?</text>
+<text x="45" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">A testbench checks behavior. TuRTLe then asks how much power, time and silicon area the working design needs.</text>
+<rect x="45" y="177" width="1188" height="145" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="207" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<path d="M687 196 v106" stroke="#a8c7b9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="251" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#18383c">223 source designs</text>
+<text x="65" y="287" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">156 VerilogEval  +  50 RTLLM  +  17 VeriGen</text>
+<text x="710" y="251" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#18383c">1,174 next-line test prompts</text>
+<text x="710" y="287" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">RTL-Repo holds 4,098 examples across all splits.</text>
+<text x="46" y="357" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">The 156 VerilogEval designs serve two tasks. The released PPA tables contain 219 references (155 + 47 + 17).</text>
+<text x="45" y="418" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Three ways to prompt the model</text>
+<text x="65" y="453" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TASK</text>
+<text x="362" y="453" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="817" y="453" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT TEMPLATE</text>
+<rect x="45" y="469" width="1188" height="41" rx="6" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="497" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Specification to RTL</text>
+<text x="361" y="497" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Behavior, module name and ports</text>
+<path d="M755 489 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="816" y="497" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A complete Verilog module</text>
+<rect x="45" y="516" width="1188" height="41" rx="6" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="544" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Module completion</text>
+<text x="361" y="544" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Problem statement + module header</text>
+<path d="M755 536 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="816" y="544" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Missing body through endmodule</text>
+<rect x="45" y="563" width="1188" height="41" rx="6" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Next-line completion</text>
+<text x="361" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Repository context up to the cursor</text>
+<path d="M755 583 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="816" y="591" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">One line of Verilog</text>
+<text x="46" y="638" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Full modules and completed bodies enter the flow below. RTL-Repo scores the generated line against the reference text.</text>
+<text x="45" y="702" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a design reaches the physical score</text>
+<rect x="45" y="727" width="280" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="756" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="94" y="757" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate</text>
+<text x="60" y="794" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Sample five drafts per task</text>
+<text x="60" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">at T = 0.2 in the paper.</text>
+<path d="M327 786 h16 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347" y="727" width="280" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="362" y="756" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="396" y="757" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Compile &amp; simulate</text>
+<text x="362" y="794" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Icarus checks syntax, then</text>
+<text x="362" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">runs the task’s testbench.</text>
+<path d="M629 786 h16 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="649" y="727" width="280" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="664" y="756" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="698" y="757" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Synthesize</text>
+<text x="664" y="794" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">OpenLANE / Yosys maps</text>
+<text x="664" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">passing RTL to SKY130A.</text>
+<path d="M931 786 h16 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="951" y="727" width="280" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="966" y="756" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="1000" y="757" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Measure</text>
+<text x="966" y="794" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Extract power, delay and</text>
+<text x="966" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">area at a 10 ns constraint.</text>
+<text x="46" y="881" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">At each binary stage, three successes in five drafts give estimated pass@1 = 3/5 = 60% for that task. Average across tasks.</text>
+<text x="45" y="944" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="941" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">VerilogEval  ·  Prob022_mux2to1  ·  released testbench</text>
+<rect x="45" y="968" width="365" height="181" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="998" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  ONE-BIT MUX</text>
+<text x="62" y="1034" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Select a when sel = 0,</text>
+<text x="62" y="1061" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">and b when sel = 1.</text>
+<text x="62" y="1112" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">a = 0   b = 1   sel = 1</text>
+<text x="62" y="1137" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Expected output = 1</text>
+<rect x="431" y="968" width="387" height="181" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="449" y="998" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CORRECT RTL  /  BODY</text>
+<text x="449" y="1041" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">assign out = sel ? b : a;</text>
+<text x="449" y="1080" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Output = 1</text>
+<text x="449" y="1112" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">0 mismatches / 122 checks</text>
+<text x="449" y="1138" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#06695f">Proceed to synthesis →</text>
+<rect x="840" y="968" width="393" height="181" rx="12" fill="#faecdc" stroke="none"/>
+<text x="859" y="998" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">SWAPPED INPUTS</text>
+<text x="859" y="1041" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">assign out = sel ? a : b;</text>
+<text x="859" y="1080" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Output = 0</text>
+<text x="859" y="1112" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#914917">64 mismatches / 122 checks</text>
+<text x="859" y="1138" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#914917">Stop here. This draft earns 0 PPA points.</text>
+<text x="45" y="1211" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the PPA values come from</text>
+<text x="1233" y="1207" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Published measurements for the reference mux · Prob022</text>
+<text x="46" y="1252" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Synthesize the reference and the passing draft with the same SKY130A cells and 10 ns timing constraint. Read three report values.</text>
+<rect x="45" y="1273" width="385" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1301" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">POWER</text>
+<text x="61" y="1344" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">1.204 µW</text>
+<text x="61" y="1371" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Estimated total power of the mapped circuit</text>
+<rect x="446" y="1273" width="385" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="1301" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PERFORMANCE  /  DELAY</text>
+<text x="462" y="1344" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">4.712 ns</text>
+<text x="462" y="1371" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">10 ns period minus worst setup slack</text>
+<rect x="847" y="1273" width="385" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="1301" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AREA</text>
+<text x="863" y="1344" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">11.2608 µm²</text>
+<text x="863" y="1371" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Sum of the mapped cell areas</text>
+<text x="45" y="1451" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What if a smaller mux draws more power?</text>
+<text x="46" y="1490" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Two hypothetical passing drafts use 9.00864 µm² each. That is 80% of the reference area, so each earns 120 area points.</text>
+<rect x="45" y="1512" width="1188" height="92" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1543" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">SCORING ONLY  /  MODEL WEIGHTS STAY FIXED</text>
+<text x="65" y="1581" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">points = 100 × max(0, 2 − draft / reference)</text>
+<path d="M790 1525 v65" stroke="#668588" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="812" y="1547" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cde5dd">Area at 80% of reference</text>
+<text x="812" y="1582" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">100 × (2 − 0.80) = 120</text>
+<text x="65" y="1640" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PASSING DRAFT</text>
+<text x="372" y="1640" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">POWER</text>
+<text x="588" y="1640" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DELAY</text>
+<text x="799" y="1640" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AREA</text>
+<text x="1022" y="1640" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MEAN PPA</text>
+<rect x="45" y="1656" width="1188" height="97" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1697" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">A  ·  Smaller mux</text>
+<text x="65" y="1726" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Power matches reference</text>
+<text x="372" y="1697" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">100 pts</text>
+<rect x="372" y="1713" width="145" height="9" rx="3" fill="#e0e7e1" stroke="none"/>
+<rect x="372" y="1713" width="100" height="9" rx="3" fill="#06695f" stroke="none"/>
+<path d="M472 1708 v19" stroke="#18383c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588" y="1697" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">100 pts</text>
+<rect x="588" y="1713" width="145" height="9" rx="3" fill="#e0e7e1" stroke="none"/>
+<rect x="588" y="1713" width="100" height="9" rx="3" fill="#06695f" stroke="none"/>
+<path d="M688 1708 v19" stroke="#18383c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="799" y="1697" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">120 pts</text>
+<rect x="799" y="1713" width="145" height="9" rx="3" fill="#e0e7e1" stroke="none"/>
+<rect x="799" y="1713" width="120" height="9" rx="3" fill="#06695f" stroke="none"/>
+<path d="M899 1708 v19" stroke="#18383c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1005" y="1668" width="208" height="72" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="1109" y="1716" text-anchor="middle" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#06695f">106.7</text>
+<rect x="45" y="1765" width="1188" height="97" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1806" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">B  ·  Same smaller area</text>
+<text x="65" y="1835" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Power rises 30% to 1.565 µW</text>
+<text x="372" y="1806" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#914917">70 pts</text>
+<rect x="372" y="1822" width="145" height="9" rx="3" fill="#e0e7e1" stroke="none"/>
+<rect x="372" y="1822" width="70" height="9" rx="3" fill="#914917" stroke="none"/>
+<path d="M472 1817 v19" stroke="#18383c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588" y="1806" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">100 pts</text>
+<rect x="588" y="1822" width="145" height="9" rx="3" fill="#e0e7e1" stroke="none"/>
+<rect x="588" y="1822" width="100" height="9" rx="3" fill="#06695f" stroke="none"/>
+<path d="M688 1817 v19" stroke="#18383c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="799" y="1806" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">120 pts</text>
+<rect x="799" y="1822" width="145" height="9" rx="3" fill="#e0e7e1" stroke="none"/>
+<rect x="799" y="1822" width="120" height="9" rx="3" fill="#06695f" stroke="none"/>
+<path d="M899 1817 v19" stroke="#18383c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1005" y="1777" width="208" height="72" rx="12" fill="#faecdc" stroke="none"/>
+<text x="1109" y="1825" text-anchor="middle" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#914917">96.7</text>
+<text x="46" y="1903" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Each tick marks 100 points, the reference value. Mean PPA weights power, delay and area equally. Failed drafts earn zero.</text>
+<g transform="translate(0 428)">
+<text x="45" y="1533" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Leaderboard results</text>
+<text x="1233" y="1529" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Authors’ Icarus results  ·  best listed score in each category</text>
+<rect x="45" y="1553" width="1188" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1580" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Specification to RTL</text>
+<text x="283" y="1580" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Gemma-4-31B-it  ·  functional pass@1 of 87.95% on VerilogEval and 71.91% on RTLLM.</text>
+<text x="60" y="1611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Module completion</text>
+<text x="283" y="1611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">VerilogEval  88.46%  ·  GLM-5-FP8      |      VeriGen  77.65%  ·  Gemini 2.5 Flash (Medium).</text>
+<text x="60" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Next-line completion</text>
+<text x="283" y="1642" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Qwen3-235B-A22B  ·  41.94% exact match on RTL-Repo (also reported in the original paper).</text>
+<text x="60" y="1673" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#18383c">Combined PPA score</text>
+<text x="283" y="1673" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Spec-to-RTL  81.51  ·  Gemma-4-31B-it      |      Module completion  83.98  ·  GLM-5-FP8.</text>
+<text x="46" y="1716" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Later extension: NotSoTiny masks a module and checks formal equivalence. Its July 2026 release has 1,146 tasks.</text>
+<path d="M46 1741 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2504.01986#page=3">
+<text x="46" y="1774" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">TuRTLe paper · Table II &amp; Eq. 1 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/HPAI-BSC/TuRTLe/tree/6a32467e79d7a6cfbf3a6c579c24f20662475101/turtle/tasks/verilog-eval/dataset_spec-to-rtl/Prob022_mux2to1_test.sv">
+<text x="478" y="1774" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Mux task and testbench ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/spaces/HPAI-BSC/TuRTLe-Leaderboard/blob/8e7c5ce80dd8cdabe0a59b4b7ffa8b789b697360/src/data/results_icarus_november_2025.csv">
+<text x="893" y="1774" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Icarus leaderboard data ↗</text>
+</a>
+<a target="_blank" href="https://doi.org/10.1145/3831369">
+<text x="46" y="1809" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Extended journal paper ↗</text>
+</a>
+<a target="_blank" href="https://github.com/HPAI-BSC/TuRTLe/blob/6a32467e79d7a6cfbf3a6c579c24f20662475101/turtle/metrics/PPA_golden_solutions/verilogeval.json#L309-L312">
+<text x="478" y="1809" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">PPA reference records ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/HPAI-BSC/NotSoTiny-26-07">
+<text x="893" y="1809" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">NotSoTiny release ↗</text>
+</a>
+<a target="_blank" href="https://github.com/HPAI-BSC/TuRTLe/blob/6a32467e79d7a6cfbf3a6c579c24f20662475101/turtle/metrics/openlane_unified.py#L375-L377">
+<text x="46" y="1844" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Report extraction code ↗</text>
+</a>
+</g></svg>
