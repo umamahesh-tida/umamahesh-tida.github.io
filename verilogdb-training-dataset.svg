@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1800" viewBox="0 0 1280 1800" role="img" aria-labelledby="title desc"><title id="title">VerilogDB: Filtering RTL into synthesizable training examples</title><desc id="desc">The paper reports 20,392 unique modules totaling 751 MB. Source filtering, syntax checks, synthesis and database validation prepare each example. A replay of the paper’s 16-bit adder and an illustrative XOR variant shows why synthesis alone cannot test addition.</desc>
+<rect x="0" y="0" width="1280" height="1800" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1800" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  VERILOGDB</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="51" font-weight="400" fill="#18383c">Filtering RTL into synthesizable training examples</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">VerilogDB uses design tools to decide which source modules enter the database. Their descriptions and ports become training prompts.</text>
+<rect x="45" y="175" width="1190" height="108" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">20,392</text>
+<text x="65" y="260" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">unique modules in the final dataset</text>
+<text x="536" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">751 MB</text>
+<text x="536" y="260" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">retained Verilog data</text>
+<text x="908" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">≈30 GB</text>
+<text x="908" y="260" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">raw source collection</text>
+<path d="M490 196 v67" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M863 196 v67" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="346" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="350" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the database is built</text>
+<text x="46" y="389" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Collect GitHub, OpenCores and academic examples. Initial filtering leaves about 72,600 modules (2,000 MB). Table 1 traces the rest.</text>
+<rect x="45" y="412" width="1190" height="248" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="444" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STAGE</text>
+<text x="392" y="444" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WHAT THE FILTER CHECKS</text>
+<text x="879" y="444" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT SIZE</text>
+<text x="64" y="486" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Remove duplicates</text>
+<text x="392" y="486" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Hash Verilog files to detect exact copies.</text>
+<text x="879" y="486" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">1,750 MB</text>
+<rect x="995" y="471" width="211" height="12" rx="4" fill="#e1ebe5" stroke="none"/>
+<rect x="995" y="471" width="184.625" height="12" rx="4" fill="#06695f" stroke="none"/>
+<path d="M63 502 H1213" stroke="#dfe9e2" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="535" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Check syntax</text>
+<text x="392" y="535" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Icarus Verilog checks source files in project context.</text>
+<text x="879" y="535" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">1,104 MB</text>
+<rect x="995" y="520" width="211" height="12" rx="4" fill="#e1ebe5" stroke="none"/>
+<rect x="995" y="520" width="116.472" height="12" rx="4" fill="#06695f" stroke="none"/>
+<path d="M63 551 H1213" stroke="#dfe9e2" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="584" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Synthesize</text>
+<text x="392" y="584" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Yosys resolves the module hierarchy and builds logic.</text>
+<text x="879" y="584" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">767 MB</text>
+<rect x="995" y="569" width="211" height="12" rx="4" fill="#e1ebe5" stroke="none"/>
+<rect x="995" y="569" width="80.9185" height="12" rx="4" fill="#06695f" stroke="none"/>
+<path d="M63 600 H1213" stroke="#dfe9e2" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="633" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Validate records</text>
+<text x="392" y="633" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Check extracted fields before insertion into PostgreSQL.</text>
+<text x="879" y="633" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">751 MB</text>
+<rect x="995" y="618" width="211" height="12" rx="4" fill="#e1ebe5" stroke="none"/>
+<rect x="995" y="618" width="79.2305" height="12" rx="4" fill="#06695f" stroke="none"/>
+<text x="46" y="697" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Store source RTL, module name, port directions and widths, comments, token estimate, and an o3-mini description of up to 40 words.</text>
+<text x="46" y="760" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="764" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Turn one database record into a prompt and answer</text>
+<rect x="45" y="789" width="544" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="820" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  NAME + PORTS + BEHAVIOR</text>
+<text x="62" y="859" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">ADD takes two 16-bit inputs.</text>
+<text x="62" y="892" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Return their sum on the 16-bit output out.</text>
+<path d="M611 856 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="665" y="789" width="570" height="131" rx="12" fill="#173b40" stroke="none"/>
+<text x="683" y="820" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE  /  COMPLETE VERILOG MODULE</text>
+<text x="683" y="864" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">always @(*) out = in1 + in2;</text>
+<text x="683" y="897" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Behavioral excerpt from the paper’s example on page 17.</text>
+<text x="46" y="986" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="990" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Does a synthesizable module add correctly?</text>
+<text x="46" y="1029" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Local check: keep the ports fixed and change only + to ^ (bitwise XOR). Both designs produced a Yosys netlist.</text>
+<rect x="45" y="1052" width="1190" height="197" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1084" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SIMULATED INPUTS  /  HEX</text>
+<text x="500" y="1084" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXPECTED SUM</text>
+<text x="764" y="1084" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PAPER ADDER</text>
+<text x="1016" y="1084" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">XOR VARIANT</text>
+<text x="64" y="1129" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0002 + 0001</text>
+<text x="500" y="1129" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0003</text>
+<text x="764" y="1129" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0003  ✓</text>
+<text x="1016" y="1129" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">0003  ✓</text>
+<path d="M64 1144 H1211" stroke="#c3dacb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1175" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0001 + 0001</text>
+<text x="500" y="1175" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0002</text>
+<text x="764" y="1175" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0002  ✓</text>
+<text x="1016" y="1175" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#914917">0000  ×</text>
+<path d="M64 1190 H1211" stroke="#c3dacb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1221" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">FFFF + 0001</text>
+<text x="500" y="1221" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0000</text>
+<text x="764" y="1221" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0000  ✓</text>
+<text x="1016" y="1221" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#914917">FFFE  ×</text>
+<text x="46" y="1288" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">With 1 + 1, addition carries into bit 1. With FFFF + 1, the carry falls outside the 16-bit output. XOR propagates neither carry.</text>
+<text x="46" y="1353" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1357" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where a training loss would enter</text>
+<rect x="45" y="1381" width="586" height="172" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="650" y="1381" width="585" height="172" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1413" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REPORTED EXPERIMENT  /  CORPUS CURATION</text>
+<text x="62" y="1451" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Compilation, synthesis and schema checks</text>
+<text x="62" y="1485" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Each check keeps or rejects a record. The paper reports</text>
+<text x="62" y="1510" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">dataset yields. It gives no trained-model pass@k, measured</text>
+<text x="62" y="1535" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">training loss, or GPU configuration for an LLM run.</text>
+<text x="667" y="1413" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DOWNSTREAM EXAMPLE  /  SUPERVISED FINE-TUNING</text>
+<text x="667" y="1451" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">L = mean[−log P(next RTL token)]</text>
+<text x="667" y="1485" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">A trainer could condition on the prompt and minimize the</text>
+<text x="667" y="1510" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">prediction loss on the answer tokens. This illustrates how</text>
+<text x="667" y="1535" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">to use the pairs; VerilogDB does not report running it.</text>
+<rect x="45" y="1590" width="1190" height="92" rx="12" fill="#173b40" stroke="none"/>
+<text x="64" y="1620" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">PUBLISHED CORPUS RESULT  /  TABLE 1</text>
+<text x="64" y="1658" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">751 MB from 2,000 MB entering deduplication</text>
+<text x="1209" y="1658" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="600" fill="#cce5dd">37.6% of the input bytes</text>
+<path d="M46 1716 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2507.13369#page=8">
+<text x="46" y="1760" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Collection and filters ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2507.13369#page=17">
+<text x="382" y="1760" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Prompt and adder ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2507.13369#page=18">
+<text x="691" y="1760" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Filtering results ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2507.13369#page=23">
+<text x="991" y="1760" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Downstream use ↗</text>
+</a>
+</svg>

@@ -1984,12 +1984,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="verilogdb-verilogdb-the-largest-highest-quality-dataset-with">VerilogDB — "VerilogDB: The Largest, Highest-Quality Dataset with a Preprocessing Framework for LLM-based RTL Generation"</h3>
-<ul>
-<li><strong>Ref:</strong> Paul E. Calzada, Zahin Ibnat, Tanvir Rahman, Kamal Kandula, Danyu Lu, Sujan Kumar Saha, Farimah Farahmandi, Mark Tehranipoor (<strong>University of Florida</strong>, per the author group). <a class="ref" href="https://arxiv.org/abs/2507.13369">arXiv:2507.13369</a> (Jul 2025). <strong>CC BY 4.0</strong>.</li>
-<li><strong>Construction:</strong> <strong>20,392 Verilog samples / 751 MB</strong> of Verilog code, gathered from <strong>OpenCores and GitHub</strong>. Automated three-pronged preprocessing enforced <em>before</em> database insertion: PostgreSQL-based database creation/management, <strong>syntax verification and logic synthesis</strong>, and extraction of module metadata.</li>
-<li><strong>Claim:</strong> "the largest high-quality Verilog dataset for LLM fine-tuning" — note this is a <em>quality-filtered</em> claim; PyraNet is 34× larger in raw sample count but unverified for synthesis.</li>
-<li><strong>Limitations:</strong> Synthesis-passing is stronger than syntax-passing but still not functional correctness. OpenCores code is long-public and contamination-exposed.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="verilogdb-training-dataset.svg?v=9a7b12f834">Open the full-size VerilogDB dataset figure and references</a></figcaption>
+<object data="verilogdb-training-dataset.svg?v=9a7b12f834" type="image/svg+xml" width="1280" height="1800" style="display:block;width:100%;height:auto;aspect-ratio:1280/1800" aria-label="VerilogDB filtering stages, dataset size, training-pair template and 16-bit adder synthesis and simulation checks">
+<a href="verilogdb-training-dataset.svg?v=9a7b12f834">View the VerilogDB dataset walkthrough</a>
+</object>
+</figure>
 <h3 id="vericoder-vericoder-enhancing-llm-based-rtl-code-generation-">VeriCoder — "VeriCoder: Enhancing LLM-Based RTL Code Generation through Functional Correctness Validation"</h3>
 <ul>
 <li><strong>Ref:</strong> <a class="ref" href="https://arxiv.org/abs/2504.15659">arXiv:2504.15659</a>. (Full author list/affiliations <strong>unverified</strong> — the abs page did not expose them.)</li>
