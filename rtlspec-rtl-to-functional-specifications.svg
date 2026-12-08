@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1724" viewBox="0 0 1280 1724" role="img" aria-labelledby="title desc"><title id="title">RTLSpec — From RTL to a functional specification</title><desc id="desc">Two reused suites provide 206 tasks. A language model reads RTL and writes a specification. A second model reconstructs RTL from the text alone. An asynchronous-reset example illustrates how a specification can score well on a textual judgment yet fail the original testbench.</desc>
+<rect x="0" y="0" width="1280" height="1724" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1724" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART II  /  RTLSPEC</text>
+<text x="1235" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">From RTL to a Functional Specification</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Could another engineer rebuild the design using only the description? This study tests that idea with a second model.</text>
+<rect x="45" y="174" width="1190" height="114" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="252" text-anchor="start" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#fffefa">206</text>
+<text x="205" y="221" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#fffefa">RTL design tasks</text>
+<text x="205" y="254" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">Two existing suites used in reverse</text>
+<path d="M654 193 v76" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="682" y="224" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">156</text>
+<text x="682" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#cce5dd">VerilogEval v2</text>
+<text x="968" y="224" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">50</text>
+<text x="968" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#cce5dd">RTLLM 2.0</text>
+<text x="46" y="347" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="351" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="375" width="552" height="135" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="404" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="62" y="439" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Reference Verilog RTL</text>
+<text x="62" y="470" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Module header, ports, and implementation.</text>
+<text x="62" y="496" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Example: an 8-bit register with an active-high reset.</text>
+<rect x="671" y="375" width="564" height="135" rx="12" fill="#173b40" stroke="none"/>
+<text x="688" y="404" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="688" y="439" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">A human-readable design specification</text>
+<text x="688" y="470" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">State the interface, behavior, clock edge, and reset timing.</text>
+<text x="688" y="496" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#cce5dd">Example: capture d on a rising clock edge. Clear q as soon as reset rises.</text>
+<path d="M618 444 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="572" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="576" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How reconstruction tests the specification</text>
+<rect x="45" y="599" width="375" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="633" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Write the specification</text>
+<text x="60" y="665" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Read the RTL, identify its behavior,</text>
+<text x="60" y="691" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">draft the spec, and check it against the code.</text>
+<path d="M423 651 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="452" y="599" width="375" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="467" y="633" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Rebuild from text alone</text>
+<text x="467" y="665" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5 Codex sees only the generated</text>
+<text x="467" y="691" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">specification. It writes one RTL candidate.</text>
+<path d="M830 651 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="859" y="599" width="375" height="106" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="874" y="633" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Run the original testbench</text>
+<text x="874" y="665" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Compare the candidate with the reference</text>
+<text x="874" y="691" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">on the same inputs. Record pass or fail.</text>
+<text x="46" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The study compares a minimal request, a hardware-specific prompt, and a multi-step prompt with a final consistency check.</text>
+<text x="46" y="807" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="811" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1235" y="808" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#06695f">VerilogEval problem 47  /  8-bit register, asynchronous reset</text>
+<text x="46" y="851" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Both implementations store A5 at the first rising clock edge. Reset then rises between clock edges and stays high.</text>
+<rect x="45" y="875" width="1190" height="164" rx="12" fill="#173b40" stroke="none"/>
+<text x="64" y="907" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">WHAT HAPPENS TO q?</text>
+<text x="515" y="907" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">CAPTURE d</text>
+<text x="743" y="907" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">RESET RISES</text>
+<text x="995" y="907" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">NEXT CLOCK EDGE</text>
+<rect x="722" y="918" width="215" height="105" rx="7" fill="#2c5154" stroke="none"/>
+<text x="65" y="956" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Asynchronous reset (reference)</text>
+<text x="518" y="956" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">A5</text>
+<text x="743" y="956" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#fffefa">00</text>
+<text x="1000" y="956" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">00</text>
+<text x="65" y="1008" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Synchronous reset (rebuild)</text>
+<text x="518" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">A5</text>
+<text x="743" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#ffd198">A5</text>
+<text x="1000" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">00</text>
+<text x="46" y="1076" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Original testbench, locally rerun: 0 / 436 mismatches with asynchronous reset and 44 / 436 with synchronous reset.</text>
+<text x="46" y="1105" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">In the paper, the flawed spec earned 0.90 from the general judge and 0.92 from the hardware judge. Its reconstruction failed.</text>
+<text x="46" y="1167" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1171" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the three scores measure</text>
+<rect x="45" y="1193" width="390" height="99" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="1223" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Text and meaning</text>
+<text x="59" y="1253" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">BLEU, ROUGE-L, BERTScore recall and</text>
+<text x="59" y="1278" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">SentenceBERT compare the two texts.</text>
+<rect x="445" y="1193" width="390" height="99" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="459" y="1223" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Hardware-aware judgment</text>
+<text x="459" y="1253" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Average five ratings: intent, ports, logic,</text>
+<text x="459" y="1278" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">state and timing, and data/control flow.</text>
+<rect x="845" y="1193" width="390" height="99" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="859" y="1223" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Reconstruction rate (RR)</text>
+<text x="859" y="1253" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">RR = passing rebuilds ÷ specs tested.</text>
+<text x="859" y="1278" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">One rebuild per spec. Higher is better.</text>
+<text x="46" y="1328" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">The study uses pretrained models at inference. It reports no training loss. RR depends on the rebuilder and the testbench coverage.</text>
+<text x="46" y="1388" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="87" y="1392" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Reported reconstruction results</text>
+<text x="1235" y="1388" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">RR reported separately for each suite</text>
+<rect x="45" y="1417" width="585" height="136" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="61" y="1447" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HUANG ET AL.  /  MULTI-STEP PROMPT</text>
+<text x="61" y="1488" text-anchor="start" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#18383c">98.7%   VerilogEval v2</text>
+<text x="61" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">GPT-5 Codex led VerilogEval. On RTLLM 2.0, GPT-5 Codex</text>
+<text x="61" y="1542" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">and Claude Sonnet 4.5 tied at 76%.</text>
+<rect x="650" y="1417" width="585" height="136" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="666" y="1447" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SPECLOOP  /  FORMAL VERIFICATION FEEDBACK</text>
+<text x="666" y="1488" text-anchor="start" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#18383c">88.0%   RTLLM</text>
+<text x="666" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">GLM-4.6 with diagnostic feedback led its RTLLM comparison.</text>
+<text x="666" y="1542" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">DeepSeek-V3.1 led its VerilogEval comparison at 94.0%.</text>
+<text x="46" y="1591" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">SpecLoop allows revisions using equivalence-checking feedback and reports means over three runs. The original study used one round.</text>
+<path d="M46 1644 H1234" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2512.00045v1#S4.T1">
+<text x="46" y="1687" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Original results ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2512.00045v1#S4.F8">
+<text x="283" y="1687" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Reset example ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob047_dff8ar_test.sv">
+<text x="507" y="1687" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Original testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM">
+<text x="770" y="1687" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">RTLLM 2.0 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2603.02895v1#S4.T3">
+<text x="981" y="1687" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">SpecLoop results ↗</text>
+</a>
+</svg>

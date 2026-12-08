@@ -1911,14 +1911,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="rtl-design-specification-generation-rtlspec-assessing-large-">RTL design specification generation (RTL→spec) — "Assessing Large Language Models in Generating RTL Design Specifications"</h3>
-<ul>
-<li><strong>Ref:</strong> Hung-Ming Huang, Yu-Hsin Yang, Fu-Chieh Chang, Yun-Chia Hsu, Yin-Yu Lin, Ming-Fang Tsai, Chun-Chih Yang, Pei-Yuan Wu (<strong>Graduate Institute of Communication Engineering, National Taiwan University</strong>; <strong>MediaTek Inc.</strong>). ACM publication dated 2026/07; arXiv listing <a class="ref" href="https://arxiv.org/abs/2512.00045">2512.00045</a> (<strong>arXiv ID as listed by the search index; the HTML page did not restate it — treat as lightly unverified</strong>).</li>
-<li><strong>What it is:</strong> Evaluates the <strong>reverse</strong> direction — RTL to human-readable functional specification — and, more importantly for methodology, proposes and compares <strong>three families of metrics</strong> including a rigorous behavioral alternative to LLM-as-judge.</li>
-<li><strong>Construction/design:</strong> Reuses <strong>VerilogEval-V2</strong> and <strong>RTLLM-2.0</strong>, which supply golden specifications <em>and</em> testbenches; this enables <strong>bidirectional evaluation</strong> — convert golden RTL to a spec, then validate a design reconstructed from that spec against the original testbench.</li>
-<li><strong>Metrics — the contribution most relevant to a proposal:</strong> (1) <strong>Textual/semantic similarity</strong> — BLEU, ROUGE-L, BERTScore-R, SentenceBERT; (2) <strong>GPT-RTL Score</strong> — LLM-as-judge over five hardware-specific dimensions: design intent, I/O ports, logical functionality, state transitions/timing, and data/control flow; (3) <strong>RTL-Reconstruction (RR) Score</strong> — behavioral: can an oracle LLM reconstruct functionally equivalent RTL from the generated spec and pass the testbench?</li>
-<li><strong>Headline numbers:</strong> GPT-5-Codex best overall, then Claude-Sonnet-4.5. Multi-step reasoning prompts raise <strong>RR Score from 42% to 76% on RTLLM</strong>. Open models &gt;30B (Qwen3-Coder-480B/30B, LLaMA-3.1-405B/70B, DeepSeek-V3.1) remain competitive; smaller models degrade sharply. Critically: <strong>LLM-based metrics are more reliable than text-similarity metrics</strong>, and the <strong>RR Score has higher sensitivity (46–98% range) than the GPT Score (77–93%)</strong>, better identifying specification errors.</li>
-<li><strong>Limitations / critiques:</strong> The authors acknowledge limited human evaluation. The RR Score depends on the oracle LLM's own reconstruction ability, so it measures a composite.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="rtlspec-rtl-to-functional-specifications.svg?v=4fcdf034f0">Open the full-size RTLSpec figure and references</a></figcaption>
+<object data="rtlspec-rtl-to-functional-specifications.svg?v=4fcdf034f0" type="image/svg+xml" width="1280" height="1724" style="display:block;width:100%;height:auto;aspect-ratio:1280/1724" aria-label="RTL-to-specification generation, dataset size, reconstruction score, worked reset example, and published results">
+<a href="rtlspec-rtl-to-functional-specifications.svg?v=4fcdf034f0">View the RTLSpec walkthrough</a>
+</object>
+</figure>
 <h3 id="ic-rtl-introduced-by-evolve-evolve-evolutionary-search-for-l">IC-RTL (introduced by EvolVE) — "EvolVE: Evolutionary Search for LLM-based Verilog Generation and Optimization"</h3>
 <ul>
 <li><strong>Ref:</strong> <a class="ref" href="https://arxiv.org/abs/2601.18067">arXiv:2601.18067</a> (26 Jan 2026). Benchmark code: <a class="ref" href="https://github.com/weiber2002/ICRTL">https://github.com/weiber2002/ICRTL</a>. (Authors <strong>unverified</strong> — abstract only.)</li>
