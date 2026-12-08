@@ -1925,14 +1925,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="benchmarking-llms-for-verilog-design-flows-end-to-end-toolch">Benchmarking LLMs for Verilog Design Flows (end-to-end toolchain suite)</h3>
-<ul>
-<li><strong>Ref:</strong> Angshuman Chakravertty, Rahul Koshti (<strong>School of Technology Management and Engineering, NMIMS Hyderabad</strong>), Buddhi Prakash Sharma (<strong>IIT Roorkee</strong>), Vinay Chamola (<strong>BITS Pilani</strong>). <a class="ref" href="https://arxiv.org/abs/2607.22759">arXiv:2607.22759</a> (23 Jul 2026).</li>
-<li><strong>What it is:</strong> A small end-to-end pipeline benchmark whose argument is methodological: pass@k on simulation alone is not a design flow. Useful mainly for its critique and its Table I comparison.</li>
-<li><strong>Construction/design:</strong> <strong>50 tasks</strong>: 23 combinational, 14 sequential, 8 FSM, 5 mixed — gates, adders, multiplexers, flip-flops, counters, shift registers, sequence detectors, traffic-light and turnstile controllers. <strong>Table I</strong> compares against six prior efforts (<strong>VeriGen, VerilogEval, AutoVCoder, AutoBench, HaVen</strong>) across nine dimensions: task count, design categories, models tested, evaluation metrics, simulation validation, formal verification, repair capabilities, synthesis/PPA analysis, open-source availability.</li>
-<li><strong>Metrics:</strong> Syntax validity, lint, simulation pass rate, synthesis to gates, with <strong>iterative repair</strong> in the loop.</li>
-<li><strong>Headline numbers:</strong> Across Llama-3-8B, StarCoder2-7B, TinyLlama-1.1B: syntax validity improved <strong>0% → 70.43%</strong> through the pipeline; <strong>51.8% simulation pass rate</strong>. Counter-intuitively, <strong>TinyLlama-1.1B achieved the highest syntax validity (80.0%)</strong> with functional correctness comparable to the 8B model. FSMs remained hard for all models.</li>
-<li><strong>Limitations / critiques:</strong> 50 simple tasks; only three small open models; results are pipeline-dependent rather than model-intrinsic. Its critique is nonetheless sound: prior work "lacks proper end-to-end toolchain validation," validating through simulation alone while omitting iterative repair and never checking whether generated code lints or synthesizes to gates.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="verilog-design-flows-tool-feedback-and-repair.svg?v=6d0757b80d">Open the full-size Verilog Design Flows figure and references</a></figcaption>
+<object data="verilog-design-flows-tool-feedback-and-repair.svg?v=6d0757b80d" type="image/svg+xml" width="1280" height="1688" style="display:block;width:100%;height:auto;aspect-ratio:1280/1688" aria-label="Verilog Design Flows dataset, tool-guided repair, worked counter check, candidate ranking and published results">
+<a href="verilog-design-flows-tool-feedback-and-repair.svg?v=6d0757b80d">View the Verilog Design Flows walkthrough</a>
+</object>
+</figure>
 <hr />
 <h2 id="part-iii-training-datasets-construction-not-models">PART III — TRAINING DATASETS (construction, not models)</h2>
 <p>A <strong>training dataset</strong> supplies examples used to update a model during training. A paper can release both training examples and a benchmark. Scores on held-out benchmark tasks help assess how well the model generalizes.</p>

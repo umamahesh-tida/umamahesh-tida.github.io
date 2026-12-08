@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1688" viewBox="0 0 1280 1688" role="img" aria-labelledby="title desc"><title id="title">Benchmarking LLMs for Verilog Design Flows</title><desc id="desc">Fifty task IDs share twenty reference design and testbench pairs. A four-bit counter illustrates tool-guided repair and a gap in the released wraparound check. Results distinguish syntax, simulation and synthesis and separate the earlier single-model run from the final comparison.</desc>
+<rect x="0" y="0" width="1280" height="1688" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1688" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART II  /  VERILOG DESIGN FLOWS</text>
+<text x="1235" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#18383c">Benchmarking LLMs for Verilog Design Flows</text>
+<text x="46" y="146" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#446168">Can tool feedback repair a generated module, and what does a passing testbench actually establish?</text>
+<rect x="45" y="174" width="1190" height="119" rx="12" fill="#173b40" stroke="none"/>
+<text x="64" y="253" text-anchor="start" font-family="Arial, sans-serif" font-size="65" font-weight="700" fill="#fffefa">50</text>
+<text x="162" y="219" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#fffefa">task IDs</text>
+<text x="162" y="256" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">23 combinational  ·  14 sequential  ·  8 FSM  ·  5 mixed</text>
+<path d="M687 194 v76" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="714" y="223" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">20 reference RTL/testbench pairs</text>
+<text x="714" y="255" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">Multiple task descriptions point to the same files.</text>
+<text x="46" y="350" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="354" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="377" width="551" height="108" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="406" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="61" y="442" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Behavior + module name, ports and widths</text>
+<text x="61" y="471" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Example: 4-bit counter with clock, reset and enable.</text>
+<rect x="671" y="377" width="564" height="108" rx="12" fill="#173b40" stroke="none"/>
+<text x="687" y="406" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="687" y="442" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">One Verilog-2001 module</text>
+<text x="687" y="471" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">On a rising edge: reset to 0, increment if enabled, otherwise hold.</text>
+<path d="M618 432 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="546" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="550" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How tool feedback changes the next draft</text>
+<rect x="45" y="573" width="375" height="103" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="606" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Generate and lint</text>
+<text x="60" y="638" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Constrain the prompt and clean the RTL.</text>
+<text x="60" y="662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Verilator checks syntax and lint issues.</text>
+<path d="M423 624 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="452" y="573" width="375" height="103" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="467" y="606" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Simulate and diagnose</text>
+<text x="467" y="638" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Icarus runs the task testbench. Optional</text>
+<text x="467" y="662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">checks compare waveforms or equivalence.</text>
+<path d="M830 624 h25 m-7 -6 7 6 -7 6" stroke="#06695f" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="859" y="573" width="375" height="103" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="874" y="606" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Repair and recheck</text>
+<text x="874" y="638" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Use tool feedback and syntax-tree edits.</text>
+<text x="874" y="662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Repeat up to six times in strict phase 5.</text>
+<text x="46" y="713" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Yosys also measures whether a candidate can be synthesized into logic. The paper reports that outcome separately.</text>
+<text x="46" y="772" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="776" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1234" y="773" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#06695f">4-bit synchronous up-counter  /  local Icarus replay</text>
+<text x="46" y="817" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">The counter is at 2. Disable counting for two rising edges. What should the checker observe?</text>
+<rect x="45" y="839" width="1190" height="144" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="868" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">IMPLEMENTATION</text>
+<text x="495" y="868" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">START</text>
+<text x="670" y="868" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">AFTER 1 EDGE</text>
+<text x="879" y="868" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">AFTER 2 EDGES</text>
+<text x="1093" y="868" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">TESTS PASSED</text>
+<text x="65" y="912" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#fffefa">Draft: increments every edge</text>
+<text x="495" y="912" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">2</text>
+<text x="670" y="912" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">3</text>
+<text x="879" y="912" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#ffd198">4</text>
+<text x="1093" y="912" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#ffd198">4 / 5</text>
+<text x="65" y="958" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#fffefa">Repair: increment only if enabled</text>
+<text x="495" y="958" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">2</text>
+<text x="670" y="958" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">2</text>
+<text x="879" y="958" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">2</text>
+<text x="1093" y="958" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">5 / 5</text>
+<path d="M64 929 H1212" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="999" width="1190" height="91" rx="12" fill="#faecdc" stroke="none"/>
+<text x="63" y="1032" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#914917">A second draft also passed 5/5 even though it stopped at 15.</text>
+<text x="63" y="1062" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">The released wrap check accepts 0 or 15. With one more enabled edge from 15, the reference gave 0 and this draft gave 15.</text>
+<text x="46" y="1149" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1153" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a repair is ranked and how a model is scored</text>
+<rect x="45" y="1177" width="595" height="130" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="657" y="1177" width="578" height="130" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1205" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CANDIDATE RANKING  /  HIGHER WINS</text>
+<text x="62" y="1237" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">1 for syntax + (2 + test fraction) for a simulation pass.</text>
+<text x="62" y="1266" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">If token entropy H is available, add 0.5 × (1 − H).</text>
+<text x="62" y="1292" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Without entropy, the 4/5 draft scores 1 and the 5/5 repair scores 4.</text>
+<text x="674" y="1205" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BENCHMARK RATES  /  FIXED MODEL WEIGHTS</text>
+<text x="674" y="1237" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Pass rate = passing runs ÷ evaluated runs</text>
+<text x="674" y="1266" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Each phase 5 model ran 50 tasks × 3 repetitions = 150 runs.</text>
+<text x="674" y="1292" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">The repair score ranks drafts at inference. No training loss is fitted.</text>
+<text x="46" y="1367" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="87" y="1371" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results on the full 50-task suite</text>
+<rect x="45" y="1394" width="1190" height="139" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1421" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FINAL PHASE  /  SAME REPAIR WORKFLOW</text>
+<text x="570" y="1421" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SYNTAX</text>
+<text x="791" y="1421" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SIMULATION</text>
+<text x="1031" y="1421" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SYNTHESIS</text>
+<text x="65" y="1454" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">TinyLlama-1.1B</text>
+<text x="570" y="1454" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">80.0%</text>
+<text x="791" y="1454" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">60.7%</text>
+<text x="1031" y="1454" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">75.3%</text>
+<text x="65" y="1487" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Llama-3-8B</text>
+<text x="570" y="1487" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">72.0%</text>
+<text x="791" y="1487" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">59.3%</text>
+<text x="1031" y="1487" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">70.0%</text>
+<text x="65" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">StarCoder2-7B</text>
+<text x="570" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">59.3%</text>
+<text x="791" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">35.3%</text>
+<text x="1031" y="1519" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">54.7%</text>
+<text x="46" y="1572" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Earlier full-suite result: Llama-3-8B reached 61.3% simulation passes with phase 4 repair (benchmark 11, single model).</text>
+<path d="M46 1609 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://github.com/Ganglet/Benchmarking-Generative-AI-in-EDA-Workflows/blob/9b7b09017eb9455a7d91359cd59787954e2f4ae7/Quantitative/dataset/tasks.json">
+<text x="46" y="1651" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Task directory ↗</text>
+</a>
+<a target="_blank" href="https://github.com/Ganglet/Benchmarking-Generative-AI-in-EDA-Workflows/blob/9b7b09017eb9455a7d91359cd59787954e2f4ae7/Quantitative/dataset/sequential/counter_4bit/testbench.v">
+<text x="265" y="1651" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Counter testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/Ganglet/Benchmarking-Generative-AI-in-EDA-Workflows/blob/9b7b09017eb9455a7d91359cd59787954e2f4ae7/Quantitative/iterative_evaluator.py#L338-L354">
+<text x="553" y="1651" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Repair score ↗</text>
+</a>
+<a target="_blank" href="https://github.com/Ganglet/Benchmarking-Generative-AI-in-EDA-Workflows/blob/9b7b09017eb9455a7d91359cd59787954e2f4ae7/Quantitative/Research_Data/11th_Benchmark_Results.md">
+<text x="777" y="1651" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Earlier result ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2607.22759v1#S6.T3">
+<text x="1025" y="1651" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Final results ↗</text>
+</a>
+</svg>
