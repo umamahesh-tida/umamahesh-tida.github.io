@@ -2021,13 +2021,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="stg-testbench-reliability-structured-testbench-generation-fo">STG / testbench reliability — "Structured Testbench Generation for LLM-Driven HDL Design and Verification-Oriented Data Curation"</h3>
-<ul>
-<li><strong>Ref:</strong> En-Ming Huang, Yu-Hung Kao, Ren-Hao Deng, Wei-Po Hsin, Yao-Ting Hsieh, Cheng Liang, Hsiang-Yu Tsou, Mu-Chi Chen, Yu-Kai Hung, Shao-Chun Ho, Po-Hsuang Huang, Shih-Hao Hung (<strong>National Taiwan University</strong>, <strong>Academia Sinica</strong>), H.T. Kung (<strong>Harvard</strong>). <a class="ref" href="https://arxiv.org/abs/2606.12983">arXiv:2606.12983</a> (11 Jun 2026).</li>
-<li><strong>Method:</strong> Replaces stochastic LLM testbench synthesis with <strong>deterministic template-based rendering</strong> exploiting design structure. Evaluated on <strong>VerilogEval (156, corrected)</strong>, <strong>RTLLM-v2 (50)</strong>, <strong>CVDP (172 problems, cid02/cid03)</strong>, and <strong>PyraNet (692K down-selected to 115K)</strong>. Generates ~10 correct and ~10 incorrect DUT variants per problem — <strong>3,046 total DUTs</strong> — to measure whether testbenches actually discriminate.</li>
-<li><strong>Metrics:</strong> Line and toggle coverage via Verilator instrumentation; <strong>false-pass rate</strong> on deliberately faulty DUTs.</li>
-<li><strong>Headline numbers:</strong> <strong>720× faster</strong> than iterative LLM testbench generation; <strong>+1.9 pp line and +10.4 pp toggle coverage</strong>; <strong>detects 7.8% more faulty designs</strong> (i.e., cuts false-pass verdicts); <strong>11× faster data curation with 127× less energy</strong>; 14–47% reduction in MCTS search nodes for test-time scaling.</li>
-<li><strong>Critical finding for the field:</strong> <strong>VerilogEval's original testbenches contain a race condition</strong> — stimulus and checker blocks trigger on the same clock edge without ordering guarantees, so the checker compares newly driven inputs against stale reference outputs. Fix: insert a <code>#1</code> delay after the clock edge. Both manual inspection and STG agreed that certain DUTs were functionally correct despite the original testbench reporting failure. The authors conclude this indicates <strong>systematic unreliability in manually written benchmark testbenches</strong>.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="stg-evaluation-study.svg?v=4513378ec3">Open the full-size STG study figure and references</a></figcaption>
+<object data="stg-evaluation-study.svg?v=4513378ec3" type="image/svg+xml" width="1280" height="2120" style="display:block;width:100%;height:auto;aspect-ratio:1280/2120" aria-label="Structured Testbench Generation study of 3,046 RTL variants, stimulus strategies, a between-edge mismatch, and classification and training results">
+<a href="stg-evaluation-study.svg?v=4513378ec3">View the STG study walkthrough</a>
+</object>
+</figure>
 <h3 id="revolution-or-hype-seeking-the-limits-of-large-models-in-har">"Revolution or Hype? Seeking the Limits of Large Models in Hardware Design"</h3>
 <ul>
 <li><strong>Ref:</strong> Qiang Xu (<strong>CUHK</strong>), Xi Wang (<strong>Southeast University</strong>), Leon Stok (<strong>IBM</strong>), Grace Li Zhang (<strong>TU Darmstadt</strong>), Rolf Drechsler (<strong>University of Bremen / DFKI</strong>), Igor L. Markov (<strong>Synopsys</strong>). <a class="ref" href="https://arxiv.org/abs/2509.04905">arXiv:2509.04905</a>. <strong>ICCAD 2025 panel.</strong></li>
