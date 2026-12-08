@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2050" viewBox="0 0 1280 2050" role="img" aria-labelledby="title desc"><title id="title">SimFuzz: How should we measure processor verification?</title><desc id="desc">A DATE 2026 study of three RISC-V processors compares mux and toggle coverage with confirmed bugs. A separate four-bit mux simulation illustrates how a new input can reveal a wrong output after both mux inputs have already been selected.</desc>
+<rect x="0" y="0" width="1280" height="2050" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2050" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  SIMFUZZ</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">LYU ET AL.   /   DATE 2026</text>
+<text x="43" y="105" text-anchor="start" font-family="Georgia, serif" font-size="51" font-weight="400" fill="#18383c">How should we measure processor verification?</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">The study compares how much of a processor the tests exercise with what engineers can confirm when two models disagree.</text>
+<rect x="45" y="177" width="1190" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">3 processors</text>
+<text x="65" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Rocket, BOOM and XiangShan</text>
+<text x="473" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">42 historical tests</text>
+<text x="473" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">collected from 37 earlier bug reports</text>
+<text x="901" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">2,000 other seeds</text>
+<text x="901" y="257" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">1,000 Csmith + 1,000 Cascade</text>
+<path d="M436 197 v70" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M866 197 v70" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="349" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="354" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What goes in and what comes out</text>
+<rect x="45" y="382" width="556" height="89" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="412" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="62" y="448" text-anchor="start" font-family="Arial, sans-serif" font-size="20.5" font-weight="700" fill="#18383c">A test program + processor RTL + reference model</text>
+<path d="M613 427 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="665" y="382" width="570" height="89" rx="12" fill="#173b40" stroke="none"/>
+<text x="683" y="412" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="683" y="448" text-anchor="start" font-family="Arial, sans-serif" font-size="20.5" font-weight="700" fill="#fffefa">Coverage measurements + observed discrepancies</text>
+<rect x="45" y="494" width="370" height="132" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="523" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GENERATE</text>
+<text x="60" y="557" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Vary the stimulus</text>
+<text x="60" y="585" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">SimFuzz uses similarity between</text>
+<text x="60" y="611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">instruction blocks to choose variations.</text>
+<path d="M420 558 h25 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="455" y="494" width="370" height="132" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="470" y="523" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">COMPARE</text>
+<text x="470" y="557" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Check observable behavior</text>
+<text x="470" y="585" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Run a program on both models.</text>
+<text x="470" y="611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Compare their architectural results.</text>
+<path d="M830 558 h25 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="865" y="494" width="370" height="132" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="880" y="523" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INTERPRET</text>
+<text x="880" y="557" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Review the disagreement</text>
+<text x="880" y="585" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Use the instruction-set specification</text>
+<text x="880" y="611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">to identify which behavior is required.</text>
+<text x="46" y="664" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Rocket and BOOM use Spike as a reference; XiangShan uses NEMU. The reference itself can contain a defect.</text>
+<text x="46" y="733" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="738" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Why another test can matter after mux coverage stops growing</text>
+<text x="46" y="777" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Worked illustration with a four-bit mux. Select 0 should return A. Select 1 should return B. A faulty design drops B’s top bit.</text>
+<rect x="45" y="807" width="1190" height="224" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="841" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TEST</text>
+<text x="236" y="841" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SELECT</text>
+<text x="415" y="841" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">A</text>
+<text x="535" y="841" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B</text>
+<text x="664" y="841" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXPECTED</text>
+<text x="856" y="841" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ACTUAL</text>
+<text x="1040" y="841" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CHECK</text>
+<text x="62" y="890" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1</text>
+<text x="236" y="890" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<text x="415" y="890" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0101</text>
+<text x="535" y="890" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0011</text>
+<text x="664" y="890" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0101</text>
+<text x="856" y="890" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0101</text>
+<text x="1040" y="890" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">Pass</text>
+<path d="M62 903 H1214" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="943" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">2</text>
+<text x="236" y="943" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1</text>
+<text x="415" y="943" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0101</text>
+<text x="535" y="943" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0011</text>
+<text x="664" y="943" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0011</text>
+<text x="856" y="943" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0011</text>
+<text x="1040" y="943" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">Pass</text>
+<path d="M62 956 H1214" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="996" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">3</text>
+<text x="236" y="996" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1</text>
+<text x="415" y="996" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0101</text>
+<text x="535" y="996" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1011</text>
+<text x="664" y="996" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1011</text>
+<text x="856" y="996" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#914917">0011</text>
+<text x="1040" y="996" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#914917">Fail</text>
+<text x="46" y="1069" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Tests 1 and 2 select both mux inputs. Test 3 selects the same input again but exposes a wrong value: expected 11, observed 3.</text>
+<text x="46" y="1101" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#446168">Local Icarus Verilog simulation. This small example illustrates the metric distinction independently of the processor experiments.</text>
+<text x="46" y="1166" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1171" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Which method reached more hardware?</text>
+<text x="46" y="1208" text-anchor="start" font-family="Arial, sans-serif" font-size="18.8" font-weight="400" fill="#446168">Mux coverage tracks selection behavior. Toggle coverage tracks signal transitions. Table II reports these percentages separately.</text>
+<rect x="45" y="1235" width="1190" height="237" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1271" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SEED CORPUS</text>
+<text x="414" y="1271" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MUX COVERAGE (%)</text>
+<text x="842" y="1271" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TOGGLE COVERAGE (%)</text>
+<text x="414" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#06695f">SimFuzz</text>
+<text x="581" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">PathFuzz</text>
+<text x="842" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#06695f">SimFuzz</text>
+<text x="1009" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">PathFuzz</text>
+<text x="62" y="1346" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Historical</text>
+<text x="414" y="1346" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">73.22</text>
+<text x="581" y="1346" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">71.33</text>
+<text x="842" y="1346" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">54.51</text>
+<text x="1009" y="1346" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">54.57</text>
+<path d="M62 1359 H1215" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="1395" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Cascade</text>
+<text x="414" y="1395" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">62.80</text>
+<text x="581" y="1395" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">68.44</text>
+<text x="842" y="1395" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">47.46</text>
+<text x="1009" y="1395" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">55.81</text>
+<path d="M62 1408 H1215" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="1444" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Csmith</text>
+<text x="414" y="1444" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">56.78</text>
+<text x="581" y="1444" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">62.31</text>
+<text x="842" y="1444" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">43.12</text>
+<text x="1009" y="1444" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">46.95</text>
+<text x="46" y="1513" text-anchor="start" font-family="Arial, sans-serif" font-size="17.7" font-weight="400" fill="#18383c">Historical seeds gave SimFuzz a 1.89-point mux lead. PathFuzz led on toggle coverage there and on both metrics for the other corpora.</text>
+<text x="46" y="1545" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Run budgets differed: SimFuzz used 4,200 historical tests and 10,000 per generated corpus; PathFuzz used 10,000 per corpus.</text>
+<text x="46" y="1613" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1618" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the bug count measures</text>
+<rect x="45" y="1645" width="1190" height="117" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1700" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#06695f">17</text>
+<text x="65" y="1734" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">bugs across processors and reference models</text>
+<text x="590" y="1700" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#06695f">14</text>
+<text x="590" y="1734" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">previously unknown</text>
+<text x="938" y="1700" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#06695f">7</text>
+<text x="938" y="1734" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">assigned CVE identifiers</text>
+<text x="46" y="1805" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">The authors report that all 14 newly identified bugs were confirmed and fixed. Some errors affected reference models as well as RTL.</text>
+<text x="46" y="1842" text-anchor="start" font-family="Arial, sans-serif" font-size="17.6" font-weight="400" fill="#446168">An agreement can conceal a shared error. A disagreement gives engineers a reason to check both implementations against the specification.</text>
+<rect x="45" y="1876" width="1190" height="73" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1921" text-anchor="start" font-family="Arial, sans-serif" font-size="17.7" font-weight="600" fill="#fffefa">Scoring and cost. This is a verification experiment. It reports coverage, test counts and confirmed defects, with no model-training loss.</text>
+<path d="M46 1971 H1234" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://ieeexplore.ieee.org/document/11539115">
+<text x="46" y="2012" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">DATE 2026 · published paper ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2601.11838v1#S4.T2">
+<text x="492" y="2012" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Coverage · Table II ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2601.11838v1#S4.SS2">
+<text x="872" y="2012" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Bug results · §IV-B ↗</text>
+</a>
+</svg>
