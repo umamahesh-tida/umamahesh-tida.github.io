@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2400" viewBox="0 0 1280 2400" role="img" aria-labelledby="title desc"><title id="title">B023 OpenLLM-RTL — Train a model, generate a circuit, write its checks</title><desc id="desc">Three companion resources from OpenLLM-RTL. RTLLM 2.0 has 50 design tasks, AssertEval has 18 designs in the paper, and RTLCoder-Data reports 80K raw and 7K assertion-checked training pairs. A comparator, an I2C interrupt assertion, and a supervised next-token example illustrate the different outputs and scores.</desc>
+<rect x="0" y="0" width="1280" height="2400" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2400" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B023  /  OpenLLM-RTL</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">One training dataset and two hardware benchmarks</text>
+<text x="46" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">RTLCoder-Data teaches a model to write Verilog. RTLLM tests the circuits a model writes. AssertEval tests the checks it writes.</text>
+<text x="46" y="199" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<rect x="45" y="218" width="386" height="122" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="62" y="247" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM 2.0</text>
+<text x="61" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18383c">50 designs</text>
+<text x="62" y="321" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Specification → Verilog module</text>
+<rect x="446" y="218" width="386" height="122" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="247" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AssertEval</text>
+<text x="462" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18383c">18 designs</text>
+<text x="463" y="321" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Specification → assertions</text>
+<rect x="847" y="218" width="386" height="122" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="864" y="247" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLCoder-Data</text>
+<text x="863" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#18383c">80K raw  /  7K verified</text>
+<text x="864" y="321" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Instruction + target code → training pair</text>
+<text x="45" y="408" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   RTLLM 2.0 asks for a working circuit</text>
+<rect x="45" y="430" width="555" height="158" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="462" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  MODULE NAME + PORTS + BEHAVIOR</text>
+<text x="63" y="504" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Compare two unsigned 3-bit numbers.</text>
+<text x="63" y="541" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Raise exactly one flag for A &gt; B, A = B, or A &lt; B.</text>
+<text x="63" y="569" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Module comparator_3bit · A and B each range from 0 to 7.</text>
+<path d="M615 507 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="658" y="430" width="575" height="158" rx="12" fill="#173b40" stroke="none"/>
+<text x="677" y="462" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c0e0d6">OUTPUT  /  COMPLETE VERILOG MODULE</text>
+<text x="677" y="499" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#fffefa">Combinational logic inside the module</text>
+<text x="677" y="529" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">assign A_greater = (A &gt; B);</text>
+<text x="677" y="552" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">assign A_equal   = (A == B);</text>
+<text x="677" y="575" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">assign A_less    = (A &lt; B);</text>
+<text x="46" y="638" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WORKED CHECK  /  THE THREE FLAGS ARE ORDERED GREATER, EQUAL, LESS</text>
+<rect x="45" y="658" width="386" height="86" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="708" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">A = 5, B = 3</text>
+<path d="M198 700 h28 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="245" y="678" width="45" height="43" rx="6" fill="#06695f" stroke="none"/>
+<text x="267" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">1</text>
+<rect x="300" y="678" width="45" height="43" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="322" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#446168">0</text>
+<rect x="355" y="678" width="45" height="43" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="377" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#446168">0</text>
+<rect x="446" y="658" width="386" height="86" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="708" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">A = 3, B = 3</text>
+<path d="M599 700 h28 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="646" y="678" width="45" height="43" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="668" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#446168">0</text>
+<rect x="701" y="678" width="45" height="43" rx="6" fill="#06695f" stroke="none"/>
+<text x="723" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">1</text>
+<rect x="756" y="678" width="45" height="43" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="778" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#446168">0</text>
+<rect x="847" y="658" width="386" height="86" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="862" y="708" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">A = 2, B = 3</text>
+<path d="M1000 700 h28 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1047" y="678" width="45" height="43" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="1069" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#446168">0</text>
+<rect x="1102" y="678" width="45" height="43" rx="6" fill="#e1f1e8" stroke="none"/>
+<text x="1124" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#446168">0</text>
+<rect x="1157" y="678" width="45" height="43" rx="6" fill="#06695f" stroke="none"/>
+<text x="1179" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">1</text>
+<text x="46" y="784" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The released reference passed the stock testbench’s 100 random trials. Our separate check compared all three flags on all 64 input pairs.</text>
+<rect x="45" y="804" width="1188" height="108" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="833" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BENCHMARK PROCEDURE</text>
+<text x="65" y="872" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Synthesize RTL</text>
+<path d="M245 864 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="872" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Simulate against testbench</text>
+<path d="M612 864 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="665" y="872" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Compare performance, power and area</text>
+<text x="65" y="898" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">HORIZON + GPT-5.3 used evaluator feedback to edit and retry. In one run, solved tasks rose from 78% at iteration 0 to 100% at iteration 2.</text>
+<text x="45" y="978" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">02   AssertEval asks for a rule the circuit must obey</text>
+<rect x="45" y="1000" width="550" height="144" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1031" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  DESIGN SPECIFICATION + SIGNALS</text>
+<text x="63" y="1068" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">I²C controller interrupt</text>
+<text x="63" y="1102" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A synchronous bus reset clears the interrupt output.</text>
+<text x="63" y="1129" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Sample the reset on the rising bus clock edge.</text>
+<path d="M613 1069 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="658" y="1000" width="575" height="144" rx="12" fill="#173b40" stroke="none"/>
+<text x="676" y="1031" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c0e0d6">OUTPUT  /  ILLUSTRATIVE SYSTEMVERILOG ASSERTION</text>
+<text x="676" y="1072" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">assert property (@(posedge wb_clk_i)</text>
+<text x="676" y="1105" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">  wb_rst_i |=&gt; !wb_inta_o);</text>
+<text x="676" y="1131" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#c9e3db">|=&gt; checks the consequence at the next sampled edge.</text>
+<rect x="45" y="1164" width="1188" height="112" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1195" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CLOCK EDGE n</text>
+<text x="65" y="1235" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#18383c">Reset = 1</text>
+<path d="M252 1225 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="324" y="1195" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CLOCK EDGE n + 1</text>
+<text x="324" y="1235" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Interrupt must be 0</text>
+<path d="M607 1225 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="680" y="1195" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FORMAL CHECK AGAINST REFERENCE RTL</text>
+<text x="680" y="1235" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">A reachable 1 here is a counterexample.</text>
+<text x="46" y="1318" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Check syntax, then ask the formal tool to prove the property. Cone-of-influence coverage measures how much logic can affect it.</text>
+<text x="46" y="1352" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">On I²C in a five-design study, AssertGen (GPT-4o) linked signals across modules and reported 84.85% FPV pass and 98.80% COI coverage.</text>
+<text x="46" y="1380" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">That study counted five-hour proof timeouts as passes. Its percentages describe the I²C assertion set.</text>
+<text x="45" y="1452" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">03   RTLCoder-Data teaches the model which code to write</text>
+<rect x="45" y="1475" width="1188" height="93" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1507" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING-PAIR TEMPLATE  /  ILLUSTRATIVE EXAMPLE</text>
+<text x="65" y="1545" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Instruction</text>
+<text x="177" y="1545" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">“Copy a to y when en is 1, otherwise output 0.”</text>
+<path d="M648 1537 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="701" y="1545" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">assign y = en ? a : 1&#x27;b0;</text>
+<rect x="45" y="1591" width="386" height="118" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1620" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">1</text>
+<text x="88" y="1622" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate pairs</text>
+<text x="60" y="1663" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Draft an instruction and code.</text>
+<text x="60" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Check diversity and syntax.</text>
+<rect x="446" y="1591" width="386" height="118" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="461" y="1620" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">2</text>
+<text x="489" y="1622" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Filter for the verified set</text>
+<text x="461" y="1663" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Generate assertions from the instruction.</text>
+<text x="461" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Keep code that passes every property.</text>
+<rect x="847" y="1591" width="386" height="118" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="862" y="1620" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">3</text>
+<text x="890" y="1622" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Fine-tune the model</text>
+<text x="862" y="1663" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Predict each next target-code token.</text>
+<text x="862" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Update weights using the loss below.</text>
+<rect x="45" y="1729" width="1188" height="136" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1759" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c0e0d6">DIRECT SUPERVISED TRAINING  /  CROSS-ENTROPY ON TARGET TOKENS</text>
+<text x="65" y="1800" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#fffefa">L = −(1/T) Σₜ log pθ(yₜ | instruction, earlier code tokens)</text>
+<text x="65" y="1835" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cbe2da">T counts target tokens. Prompt tokens are masked. Adam · learning rate 10⁻⁵ · batch 256 · context 2,048 · 4 × RTX 4090 (24 GB).</text>
+<text x="46" y="1903" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">A passing filter means the code satisfied the generated assertions. A requirement that those assertions omit can still be wrong.</text>
+<text x="45" y="1967" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What changed when the training pairs were verified?</text>
+<text x="46" y="2004" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">DeepSeek-Coder-6.7B-Instruct, direct fine-tuning · Liu et al., Table 5 · downstream RTLLM v1.1, functional pass@5</text>
+<rect x="45" y="2028" width="386" height="73" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="2071" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">7K VERIFIED</text>
+<text x="408" y="2079" text-anchor="end" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">48.3%</text>
+<rect x="446" y="2028" width="386" height="73" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="2071" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">50K RAW</text>
+<text x="809" y="2079" text-anchor="end" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">55.2%</text>
+<rect x="847" y="2028" width="386" height="73" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="2071" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">80K RAW</text>
+<text x="1210" y="2079" text-anchor="end" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">48.3%</text>
+<text x="46" y="2141" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The 7K run used under 20% of the 50K run’s training time and matched or beat it on six of eight displayed metrics (five wins, one tie).</text>
+<text x="46" y="2172" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">On functional pass@5 specifically, 50K raw pairs scored highest among these three runs.</text>
+<path d="M45 2204 H1233" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="2240" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Release sizes above follow the ICCAD paper. The AssertEval snapshot contains 19 specification PDFs and 20 RTL directories.</text>
+<text x="46" y="2267" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The linked RTL-Coder repository lists the earlier 27K file. The 80K and 7K counts are paper-reported.</text>
+<a target="_blank" href="https://arxiv.org/html/2503.15112v1">
+<text x="46" y="2316" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">OpenLLM-RTL · methods and results ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM/tree/41b26896e33b536940116a975626455eed3de65e/Arithmetic/Comparator/comparator_3bit">
+<text x="461" y="2316" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Comparator and testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/AssertLLM/blob/ffa78709657308d603f83e1434a34396b77a9631/rtl/i2c/i2c_master_top.v#L284">
+<text x="860" y="2316" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">I²C reference RTL ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2606.28279v1">
+<text x="46" y="2360" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">HORIZON · Table 1 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2509.23674v1">
+<text x="461" y="2360" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">AssertGen · Tables I and III ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTL-Coder/tree/b2847073be62d5f1d6d9b17bb247f0cfeb1ce642">
+<text x="860" y="2360" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training code and data ↗</text>
+</a>
+</svg>

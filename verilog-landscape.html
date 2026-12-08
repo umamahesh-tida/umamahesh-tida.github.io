@@ -1164,19 +1164,18 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 </div>
+<div class="p1-entry"><h4 id="rtllm-20-asserteval-rtlcoder-data-openllm-rtl-open-dataset-a"><span class="p1-id">B023</span> OpenLLM-RTL: RTLLM 2.0, AssertEval and RTLCoder-Data</h4>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="b023-openllm-rtl.svg?v=d514296aa1">Open the full-size B023 figure and references</a></figcaption>
+<object data="b023-openllm-rtl.svg?v=d514296aa1" type="image/svg+xml" width="1280" height="2400" style="display:block;width:100%;height:auto;aspect-ratio:1280/2400" aria-label="OpenLLM-RTL dataset sizes, a three-bit comparator test, an I²C interrupt assertion, RTLCoder training loss and reported results.">
+<a href="b023-openllm-rtl.svg?v=d514296aa1">View the OpenLLM-RTL walkthrough</a>
+</object>
+</figure>
+</div>
 <h4 class="p1-parent">VerilogEval adaptations and related evaluations</h4>
 <p class="p1-related">Related evaluations · <a href="#p1-c2veval" class="p1-link">C2VEval diagram adaptations</a> · <a href="#p1-rtllm-fim" class="p1-link">RTLLM-FIM</a></p>
 <p class="p1-related">Two further evaluations reuse VerilogEval and RTLLM designs. SynthAgentic-Eval releases synthesis-aware scores and generated outputs, and ChiseLLM evaluates Chisel implementations compiled to SystemVerilog. <a class="ref" href="https://huggingface.co/datasets/KSU-HW-SEC/SynthAgentic-Eval">Dataset</a> · <a class="ref" href="https://arxiv.org/abs/2504.19144">Paper</a></p>
 <h4 class="p1-parent" id="p1-rtllm">RTLLM</h4>
-<div class="p1-legacy"><h5 id="rtllm-20-asserteval-rtlcoder-data-openllm-rtl-open-dataset-a"><span class="p1-id">B023</span> RTLLM 2.0 + AssertEval + RTLCoder-Data — "OpenLLM-RTL: Open Dataset and Benchmark for LLM-Aided Design RTL Generation"</h5><p>OpenLLM-RTL brings together three resources with different purposes. RTLLM 2.0 evaluates RTL generation on 50 designs. RTLCoder-Data supplies training examples, and AssertEval evaluates generated assertions.</p>
-<ul>
-<li><strong>Publication and release.</strong> Shang Liu, Yao Lu, Wenji Fang, Mengming Li, Zhiyao Xie (HKUST). <strong><a class="ref" href="https://doi.org/10.1145/3676536.3697118">ICCAD 2024</a></strong>, DOI <a class="ref" href="https://doi.org/10.1145/3676536.3697118">10.1145/3676536.3697118</a>. <a class="ref" href="https://arxiv.org/abs/2503.15112">arXiv:2503.15112</a>. PDF: <a class="ref" href="https://zhiyaoxie.com/files/ICCAD24_OpenLLM.pdf">https://zhiyaoxie.com/files/ICCAD24_OpenLLM.pdf</a></li>
-<li><strong>Task design.</strong> <strong>RTLLM 2.0: 50 hand-crafted designs</strong> (up from 30), categorized into Arithmetic, Memory, Control, and Miscellaneous modules; each with NL description, testbench, and reference RTL. <strong>RTLCoder-Data:</strong> an 80K raw GPT-generated instruction-code set (syntax-checked only) plus a <strong>7K verified subset</strong> filtered by an automated <em>functionality checker</em> that generates assertions with an LLM and discharges them with formal property verification — a notable attempt to automate functional data validation. <strong>AssertEval: 18 open-source designs</strong> (crypto units, processor cores, arithmetic units, communication protocols, memory controllers) with specification documents, golden RTL, and FPV scripts.</li>
-<li><strong>Scoring.</strong> RTLLM 2.0 — syntax correctness, functional pass rate, PPA. AssertEval — assertion syntax correctness, FPV pass/fail, and <strong>cone-of-influence coverage</strong>.</li>
-<li><strong>Reported results.</strong> The headline data-quality result: the <strong>7K verified set outperforms even 50K raw samples</strong>, i.e. functional validity of training data dominates raw volume.</li>
-<li><strong>Interpretation.</strong> 50 designs is still small. Assertion "correctness" via LLM-generated properties is circular unless the properties themselves are validated. The mutation-testing weaknesses GateTruth found are specifically in <strong>RTLLM v2.0</strong>.</li>
-</ul>
-</div>
 <div class="p1-entry"><h4 id="p1-rtllm-verified"><span class="p1-id">B026</span> RTLLM-verified</h4><p>This release checks the specifications for all 50 RTLLM v2.1 tasks against their reference implementations and tests, and publishes corrections. <a class="ref" href="https://chipagents.ai/research/open-rtl-benchmarks">Report</a> · <a class="ref" href="https://huggingface.co/datasets/chipagents/RTLLM-verified">Dataset</a></p></div>
 <div class="p1-track"><h5 id="p1-rtllm-fim"><span class="p1-id">B024</span> RTLLM-FIM</h5><p>CodeV removes code from RTLLM designs. The model reconstructs the missing portion with the rest of the design in view. <a class="ref" href="https://arxiv.org/html/2407.10424v5#S4.SS2">Paper</a></p></div>
 <p class="p1-related">Related evaluations · <a href="#p1-vhdlsuite-nyu-vhdlbench" class="p1-link">Shared VHDLSuite translation</a> · <a href="#p1-fu-et-al-multiple-hardware-representations" class="p1-link">Shared multi-representation evaluation</a> · <a href="#p1-c2veval" class="p1-link">Shared visual adaptation</a></p>
