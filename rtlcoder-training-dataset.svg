@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1840" viewBox="0 0 1280 1840" role="img" aria-labelledby="title desc"><title id="title">RTLCoder: Building and checking instruction–RTL pairs</title><desc id="desc">The original release contains 26,532 records. The extension reports 80K raw pairs and 7K verified samples. A released mux selects the wrong input on two of four control settings. A table compares training methods on VerilogEval and RTLLM.</desc>
+<rect x="0" y="0" width="1280" height="1840" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1840" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  RTLCODER</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="105" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">Building and checking instruction–RTL pairs</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">RTLCoder creates examples for supervised training. OpenLLM-RTL adds a formal check before a pair enters its verified subset.</text>
+<rect x="45" y="175" width="1190" height="132" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="225" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">26,532</text>
+<text x="65" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Original “27K” release</text>
+<text x="65" y="289" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">Records counted in Resyn27k.json</text>
+<text x="466" y="225" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">80K</text>
+<text x="466" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Expanded raw dataset</text>
+<text x="466" y="289" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">Instruction–code pairs reported</text>
+<text x="862" y="225" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">7K</text>
+<text x="862" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Verified subset</text>
+<text x="862" y="289" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">From the expanded dataset</text>
+<path d="M436 194 v94" stroke="#64817e" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M833 194 v94" stroke="#64817e" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="370" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="86" y="374" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a training pair is made</text>
+<rect x="45" y="397" width="380" height="113" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Generate a design brief</text>
+<text x="59" y="467" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Prompt GPT-3.5 with RTL keywords</text>
+<text x="59" y="493" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">or existing code. Vary the requirements.</text>
+<path d="M428 455 h19 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="450" y="397" width="380" height="113" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Generate the answer</text>
+<text x="464" y="467" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Prompt for Verilog that implements</text>
+<text x="464" y="493" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">the brief. Store the instruction and RTL.</text>
+<path d="M833 455 h19 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="855" y="397" width="380" height="113" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="869" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Filter the verified subset</text>
+<text x="869" y="467" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Check syntax. Generate assertions from</text>
+<text x="869" y="493" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">the brief and prove them against the RTL.</text>
+<text x="46" y="549" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">A pair enters the 7K subset when its checks pass. A requirement omitted from the assertions can still be violated.</text>
+<text x="46" y="612" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="86" y="616" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Read a released pair and test its behavior</text>
+<rect x="45" y="641" width="558" height="145" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="672" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  INSTRUCTION</text>
+<text x="61" y="706" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Ports + selection rule + coding constraints</text>
+<text x="61" y="741" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Record 651: choose b only when both selects are high.</text>
+<text x="61" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Otherwise choose a. Use a solution without an if statement.</text>
+<rect x="666" y="641" width="569" height="145" rx="12" fill="#173b40" stroke="none"/>
+<text x="682" y="672" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE  /  RESPONSE</text>
+<text x="682" y="706" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">One Verilog module</text>
+<text x="682" y="741" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">The released module selects b using this expression:</text>
+<text x="682" y="771" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">(sel_b2 &amp; ~sel_b1) ? b : a</text>
+<path d="M618 715 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="808" width="1190" height="175" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">SELECTS  (sel_b1, sel_b2)</text>
+<text x="500" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">00</text>
+<text x="680" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">01</text>
+<text x="860" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">10</text>
+<text x="1040" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">11</text>
+<path d="M65 864 H1211" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="899" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">EXPECTED  (a = 0, b = 1)</text>
+<text x="500" y="899" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">0</text>
+<text x="680" y="899" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">0</text>
+<text x="860" y="899" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">0</text>
+<text x="1040" y="899" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">1</text>
+<path d="M65 913 H1211" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="948" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">SIMULATED OUTPUT</text>
+<text x="500" y="948" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">0  ✓</text>
+<text x="680" y="948" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#ffd198">1  ×</text>
+<text x="860" y="948" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">0  ✓</text>
+<text x="1040" y="948" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#ffd198">0  ×</text>
+<text x="46" y="1019" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The inverted sel_b1 causes both failures. Using (sel_b1 &amp; sel_b2) as the selector satisfies the stated rule.</text>
+<text x="46" y="1050" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Local Icarus simulation of the original 27K file. A formal assertion for “both high selects b” would catch the 11 case.</text>
+<text x="46" y="1114" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="86" y="1118" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the training loss is used</text>
+<rect x="45" y="1141" width="567" height="147" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="630" y="1141" width="605" height="147" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1171" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DIRECT SUPERVISED TRAINING</text>
+<text x="63" y="1211" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">Ltoken = mean[−log P(target token)]</text>
+<text x="63" y="1246" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Predict each answer token from the instruction and prior tokens.</text>
+<text x="63" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">This is the training method for the 80K and 7K rows below.</text>
+<text x="649" y="1171" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">QUALITY-SCORED TRAINING  /  RELEASED SCRIPT</text>
+<text x="649" y="1211" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">L = Ltoken × (1 + w × Lrank)</text>
+<text x="649" y="1246" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">A syntax check and similarity scores rank candidate answers.</text>
+<text x="649" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Lrank penalizes too small a model-score gap for a preferred answer.</text>
+<text x="46" y="1324" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Training setup: 4 × 24 GB RTX 4090 GPUs, Adam at 0.00001, 2,048-token context, global batch of 256.</text>
+<text x="46" y="1388" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="86" y="1392" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Which training choice scored highest?</text>
+<text x="46" y="1427" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">OpenLLM-RTL, Table 5. VerilogEval estimates single-draft success; RTLLM v1.1 counts a design if any of five drafts passes.</text>
+<rect x="45" y="1450" width="1190" height="222" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1481" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MODEL / TRAINING DATA</text>
+<text x="502" y="1481" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MACHINE PASS@1</text>
+<text x="759" y="1481" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HUMAN PASS@1</text>
+<text x="994" y="1481" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM FUNCTIONAL</text>
+<text x="64" y="1520" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">DeepSeek · 27K, quality-scored</text>
+<text x="502" y="1520" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">61.2%</text>
+<text x="759" y="1520" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">41.6%</text>
+<text x="994" y="1520" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">48.3%</text>
+<path d="M63 1533 H1213" stroke="#b9cfc4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">DeepSeek · 50K raw, direct</text>
+<text x="502" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">62.6%</text>
+<text x="759" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">38.9%</text>
+<text x="994" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">55.2%</text>
+<path d="M63 1575 H1213" stroke="#b9cfc4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1604" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">DeepSeek · 80K raw, direct</text>
+<text x="502" y="1604" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">64.7%</text>
+<text x="759" y="1604" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">42.8%</text>
+<text x="994" y="1604" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">48.3%</text>
+<path d="M63 1617 H1213" stroke="#b9cfc4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">DeepSeek · 7K verified, direct</text>
+<text x="502" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">61.3%</text>
+<text x="759" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">38.9%</text>
+<text x="994" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">48.3%</text>
+<text x="46" y="1712" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">80K raw led these runs on single-draft VerilogEval. On Human pass@10, 7K verified reached 55.3% versus 51.8% for 50K raw.</text>
+<path d="M46 1753 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1109/TCAD.2024.3483089">
+<text x="46" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">RTLCoder paper ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTL-Coder/blob/b2847073be62d5f1d6d9b17bb247f0cfeb1ce642/dataset/Resyn27k.json">
+<text x="305" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Original training file ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTL-Coder/blob/b2847073be62d5f1d6d9b17bb247f0cfeb1ce642/train/mle_scoring.py#L179-L256">
+<text x="617" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training loss ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2503.15112v1#S5.T5">
+<text x="860" y="1798" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Filtering and benchmark scores ↗</text>
+</a>
+</svg>
