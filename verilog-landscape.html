@@ -1883,14 +1883,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="autobench-autobench-automatic-testbench-generation-and-evalu">AutoBench — "AutoBench: Automatic Testbench Generation and Evaluation Using LLMs for HDL Design"</h3>
-<ul>
-<li><strong>Ref:</strong> Ruidi Qiu, Grace Li Zhang, Rolf Drechsler, Ulf Schlichtmann, Bing Li (TU Munich / TU Darmstadt / Univ. Bremen, per TUM's portal listing). <strong>MLCAD 2024</strong>, DOI <a class="ref" href="https://doi.org/10.1145/3670474.3685956">10.1145/3670474.3685956</a>. <a class="ref" href="https://arxiv.org/abs/2407.03891">arXiv:2407.03891</a>. Code: <a class="ref" href="https://github.com/AutoBench/AutoBench">https://github.com/AutoBench/AutoBench</a></li>
-<li><strong>What it is:</strong> Both a testbench-generation framework and, importantly for evaluation methodology, an <strong>automated framework for judging testbench quality</strong> — i.e., machinery for auditing the oracles that benchmarks depend on.</li>
-<li><strong>Evaluation design.</strong> AutoBench combines Verilog stimulus with a Python checker. Eval1 checks the reference design. Eval2 compares the generated and reference testbenches’ verdicts on mutants from the reference RTL. Agreement also includes mutants both testbenches accept. <a class="ref" href="https://arxiv.org/html/2407.03891v1">AutoBench, §IV</a></li>
-<li><strong>Metrics:</strong> Testbench <strong>pass@1 ratio</strong> (fraction of generated testbenches that are usable/correct), plus the paper's own multi-dimensional testbench-quality assessment.</li>
-<li><strong>Headline numbers:</strong> <strong>57% improvement in testbench pass@1</strong> over baseline; <strong>3.36× higher pass@1 for sequential circuits</strong> than direct LLM generation.</li>
-<li><strong>Scope.</strong> The study covers 156 designs, including 75 sequential circuits. Eval2 depends on the chosen mutants and the reference testbench.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="autobench-hybrid-testbench-generation.svg?v=33eab28fdb">Open the full-size AutoBench figure and references</a></figcaption>
+<object data="autobench-hybrid-testbench-generation.svg?v=33eab28fdb" type="image/svg+xml" width="1280" height="1765" style="display:block;width:100%;height:auto;aspect-ratio:1280/1765" aria-label="AutoBench hybrid testbench generation, worked mux check, mutant verdict agreement and published results">
+<a href="autobench-hybrid-testbench-generation.svg?v=33eab28fdb">View the AutoBench walkthrough</a>
+</object>
+</figure>
 <h3 id="hwe-bench-hwe-bench-benchmarking-llm-agents-on-real-world-ha">HWE-Bench — "HWE-Bench: Benchmarking LLM Agents on Real-World Hardware Bug Repair Tasks"</h3>
 <ul>
 <li><strong>Ref:</strong> <a class="ref" href="https://arxiv.org/abs/2604.14709">arXiv:2604.14709</a> (17 Apr 2026). (Author list not exposed in the HTML section I read — <strong>authors unverified</strong>.)</li>
