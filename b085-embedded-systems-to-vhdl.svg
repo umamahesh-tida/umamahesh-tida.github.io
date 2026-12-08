@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">B085 Embedded Systems to VHDL — Generating VHDL for Embedded-System Components</title><desc id="desc">Liguori and colleagues compare VHDL text against expert references, then separately examine synthesis and circuit behavior. Dataset size, worked example, evaluation and results.</desc>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1880" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B085  /  Embedded Systems to VHDL</text>
+<text x="1233" y="43" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="44" y="112" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Generating VHDL for Embedded-System Components</text>
+<text x="46" y="157" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Liguori and colleagues compare VHDL text against expert references, then separately examine synthesis and circuit behavior.</text>
+<rect x="45" y="189" width="1188" height="118" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">2,972 NL–VHDL pairs</text>
+<text x="66" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">31 architectural categories</text>
+<path d="M443 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">2,364 training pairs</text>
+<text x="462" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">282 validation pairs</text>
+<path d="M839 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="858" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">326 test pairs</text>
+<text x="858" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Held-out descriptions and their targets</text>
+<text x="45" y="376" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="399" width="575" height="121" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="681" y="399" width="552" height="121" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 459 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="66" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">English description of a component or fragment</text>
+<text x="66" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Provide the requested interface or operation and its signal names.</text>
+<text x="703" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bdded1">OUTPUT TEMPLATE</text>
+<text x="703" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">The corresponding VHDL code</text>
+<text x="703" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d3e7df">Return a declaration, statement or larger component as requested.</text>
+<text x="45" y="590" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From prompt to evaluation</text>
+<rect x="45" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Fine-tune on pairs</text>
+<text x="63" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Train code models on the training split.</text>
+<text x="63" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Some runs add VHDL domain pretraining.</text>
+<rect x="445" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="505" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Generate held-out code</text>
+<text x="463" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Compare generated text to the reference.</text>
+<text x="463" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The public artifact contains all 326 outputs.</text>
+<rect x="845" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="905" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Test generalization</text>
+<text x="863" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">A separate VerilogEval-to-VHDL test uses</text>
+<text x="863" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GHDL and reference traces on 152 tasks.</text>
+<text x="45" y="817" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1232" y="815" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Public test output 96  /  CodeT5+ 770M</text>
+<text x="46" y="856" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">For illustration, the request is to drive out_signal with the NOR of data1 and data2. The public output and reference both read:</text>
+<rect x="45" y="879" width="588" height="135" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="62" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CodeT5+ output matches the reference</text>
+<text x="62" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">out_signal &lt;= data1 nor data2;</text>
+<text x="62" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">With one-bit inputs 0 and 0, the expected output is 1.</text>
+<rect x="645" y="879" width="588" height="135" rx="12" fill="#faecdc" stroke="none"/>
+<text x="662" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">Changing one operator alters behavior</text>
+<text x="662" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">out_signal &lt;= data1 or data2;</text>
+<text x="662" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">With the same inputs, OR produces 0. Exact match is also lost.</text>
+<text x="46" y="1052" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The input wording is reconstructed. Industrial confidentiality limits access to the original description–code pairs.</text>
+<text x="45" y="1131" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Training objective and text-based evaluation</text>
+<rect x="45" y="1153" width="1188" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="1198" text-anchor="start" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#fffefa">Supervised loss = −Σₜ log P(reference VHDL tokenₜ | description, earlier tokens)</text>
+<text x="68" y="1238" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d3e7df">The release scores exact token matches, normalized edit similarity, BLEU, ROUGE, METEOR and CrystalBLEU.</text>
+<text x="46" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Exact match ignores whitespace differences between tokens. Edit similarity gives partial credit to strings close to the reference.</text>
+<text x="46" y="1334" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Additional 1.3B–3B models used rank-8 LoRA on Apple M1 Max hardware. Functional tests use a separate task set.</text>
+<text x="45" y="1414" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Reported leaders depend on the evaluation set</text>
+<rect x="45" y="1439" width="388" height="134" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">51.2% exact match</text>
+<text x="61" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">CodeT5+ 770M · 167/326</text>
+<text x="61" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Recomputed on the released test outputs</text>
+<rect x="445" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">14.5% functional</text>
+<text x="461" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">DeepSeek-Coder 1.3B · 22/152</text>
+<text x="461" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Best on translated VerilogEval transfer</text>
+<rect x="845" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">48.7% synthesis</text>
+<text x="861" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">DeepSeek-Coder 1.3B · 74/152</text>
+<text x="861" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Same independent transfer set</text>
+<text x="46" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The paper identifies supervised CodeT5+ 770M as its strongest model on the industrial task. Its original setup had 6 GB VRAM.</text>
+<text x="46" y="1658" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">On the transfer set CodeT5+ instead passed 9/152 functional tests. A stronger in-domain text score need not transfer to simulation.</text>
+<text x="46" y="1696" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The public repository provides generated outputs, references and scoring code. The full supervised corpus is available by request.</text>
+<path d="M46 1807 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1016/j.sysarc.2026.104049">
+<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Journal paper ↗</text>
+</a>
+<a target="_blank" href="https://github.com/dessertlab/Natural-Language-to-VHDL-Generation-of-Embedded-System-Components">
+<text x="329" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Outputs and training ↗</text>
+</a>
+<a target="_blank" href="https://github.com/dessertlab/Natural-Language-to-VHDL-Generation-of-Embedded-System-Components/blob/main/scripts/output_similarity_metrics.py">
+<text x="627" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Metric definitions ↗</text>
+</a>
+<a target="_blank" href="https://github.com/dessertlab/Natural-Language-to-VHDL-Generation-of-Embedded-System-Components/tree/main/verilogeval_vhdl">
+<text x="923" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Transfer results ↗</text>
+</a>
+</svg>

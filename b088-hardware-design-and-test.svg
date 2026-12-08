@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">B088 Hardware Design and Test — Generating and Testing Hardware in Conversation</title><desc id="desc">Blocklove and colleagues test whether conversational models can write both the Verilog circuit and the testbench that judges it. Dataset size, worked example, evaluation and results.</desc>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1880" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B088  /  Hardware Design and Test</text>
+<text x="1233" y="43" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="44" y="112" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Generating and Testing Hardware in Conversation</text>
+<text x="46" y="157" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Blocklove and colleagues test whether conversational models can write both the Verilog circuit and the testbench that judges it.</text>
+<rect x="45" y="189" width="1188" height="118" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">8 circuits</text>
+<text x="66" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Registers, FSMs, converters and more</text>
+<path d="M443 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">3 conversations each</text>
+<text x="462" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">24 trials per fully evaluated ChatGPT model</text>
+<path d="M839 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="858" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">25 messages</text>
+<text x="858" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Conversation limit before a failure</text>
+<text x="45" y="376" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="399" width="575" height="121" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="681" y="399" width="552" height="121" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 459 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="66" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Circuit specification followed by a test request</text>
+<text x="66" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Request Verilog RTL and a matching self-checking testbench.</text>
+<text x="703" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bdded1">OUTPUT TEMPLATE</text>
+<text x="703" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">RTL + testbench + repair conversation</text>
+<text x="703" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d3e7df">The model revises either file using simulator or human feedback.</text>
+<text x="45" y="590" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From prompt to evaluation</text>
+<rect x="45" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Request the design</text>
+<text x="63" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Supply the circuit requirements. Ask for</text>
+<text x="63" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">the implementation and then its tests.</text>
+<rect x="445" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="505" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Simulate and repair</text>
+<text x="463" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Run Icarus Verilog. Return diagnostics.</text>
+<text x="463" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Escalate human hints if errors persist.</text>
+<rect x="845" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="905" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Check compliance</text>
+<text x="863" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Review whether outputs satisfy the spec,</text>
+<text x="863" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">including cases the generated tests miss.</text>
+<text x="45" y="817" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1232" y="815" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Published failure  /  Dice Roller, ChatGPT-4 trial T1</text>
+<text x="46" y="856" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The design should simulate rolls of a 4-, 6-, 8- or 20-sided die. Its generated testbench accepted a defective implementation.</text>
+<rect x="45" y="879" width="588" height="135" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="62" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">Observed sequence</text>
+<text x="62" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">first roll → 2   |   later rolls → 1</text>
+<text x="62" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The same behavior persisted regardless of the selected die.</text>
+<rect x="645" y="879" width="588" height="135" rx="12" fill="#faecdc" stroke="none"/>
+<text x="662" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">Two judgments on the same RTL</text>
+<text x="662" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">generated tests PASS  |  spec FAIL</text>
+<text x="662" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The generated testbench failed to check the required variation.</text>
+<text x="46" y="1052" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The example motivates an independent compliance check even when the model’s own testbench reports success.</text>
+<text x="45" y="1131" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Conversation outcome and compliance</text>
+<rect x="45" y="1153" width="1188" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="1198" text-anchor="start" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#fffefa">Compliant rate = conversations meeting the specification / 24 trials</text>
+<text x="68" y="1238" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d3e7df">A simulation pass requires the design and generated testbench to compile and run without a failing test case.</text>
+<text x="46" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The authors separately judge specification compliance. A user-written RTL fix or a conversation exceeding the cap counts as a failure.</text>
+<text x="46" y="1334" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The study prompts deployed models. It reports message counts and feedback levels rather than a model-training loss.</text>
+<text x="45" y="1414" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best verified outcomes in Table III</text>
+<rect x="45" y="1439" width="388" height="134" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">22/24</text>
+<text x="61" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">ChatGPT-4 · simulation success</text>
+<text x="61" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">91.7% passed the generated tests</text>
+<rect x="445" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">20/24</text>
+<text x="461" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">ChatGPT-4 · compliant outcomes</text>
+<text x="461" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">83.3% met the specification</text>
+<rect x="845" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">3/24</text>
+<text x="861" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">ChatGPT-3.5 · compliant outcomes</text>
+<text x="861" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">12.5% under the same trial protocol</text>
+<text x="46" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Two of ChatGPT-4’s simulator passes were noncompliant Dice Rollers. Human feedback was needed in 12 of its 24 conversations.</text>
+<text x="46" y="1658" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The authors fabricated first-trial designs with Tiny Tapeout 3. Hardware testing reproduced their simulated behavior.</text>
+<text x="46" y="1696" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">These are repeated, often human-assisted 2023 conversations. The paper reports Bard and HuggingChat could not complete screening.</text>
+<path d="M46 1807 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2405.02326">
+<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · procedure ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2405.02326#page=4">
+<text x="340" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results · Table III ↗</text>
+</a>
+<a target="_blank" href="https://zenodo.org/records/10947127">
+<text x="640" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Study archive ↗</text>
+</a>
+<a target="_blank" href="https://zenodo.org/records/7953725">
+<text x="944" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Original archive ↗</text>
+</a>
+</svg>
