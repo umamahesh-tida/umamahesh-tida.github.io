@@ -1963,13 +1963,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="craftrtl-craftrtl-high-quality-synthetic-data-generation-for">CraftRTL — "CraftRTL: High-quality Synthetic Data Generation for Verilog Code Models with Correct-by-Construction Non-Textual Representations and Targeted Code Repair"</h3>
-<ul>
-<li><strong>Ref:</strong> Mingjie Liu, Yun-Da Tsai, Wenfei Zhou, Haoxing Ren (<strong>NVIDIA</strong>). <a class="ref" href="https://arxiv.org/abs/2409.12993">arXiv:2409.12993</a>. <strong>ICLR 2025</strong> poster (<a class="ref" href="https://iclr.cc/virtual/2025/poster/30772">https://iclr.cc/virtual/2025/poster/30772</a>).</li>
-<li><strong>Construction — methodologically the most interesting dataset in the field:</strong> Total <strong>110.0K samples</strong>: <strong>80.1K</strong> LLM synthetic data (SDG), <strong>28.5K correct-by-construction (CC)</strong> non-textual-representation data — <strong>Karnaugh Maps 12.5K, FSM 8.0K, Waveforms 8.0K</strong> — and <strong>1.4K targeted repair</strong> data. The CC data is generated <em>algorithmically rather than by an LLM</em>: for Karnaugh maps, "randomly sample valid minterms and don't-cares" then derive the sum-of-products form; for FSMs, construct transition graphs "ensuring both meaningful and legally defined" specifications, guaranteeing state reachability and conformance to input bit widths, then emit the corresponding Verilog. The repair data is built by collecting <strong>error reports from various model checkpoints</strong> and <strong>injecting those errors into open-source code</strong>, producing repair pairs targeted at the model's actual failure modes.</li>
-<li><strong>Decontamination:</strong> deduplication plus an explicit decontamination procedure excluding entries duplicating benchmark representations, and syntax checks eliminating coding problems containing docstrings or solutions from Verilog benchmarks.</li>
-<li><strong>Headline results (CraftRTL Starcoder2-15B, pass@1):</strong> VerilogEval-Machine <strong>81.9%</strong>, VerilogEval-Human <strong>68.0%</strong>, RTLLM v1.1 functional <strong>49.0%</strong> — improvements of +3.8 / +10.9 / +6.6 pp over prior SOTA.</li>
-<li><strong>Significance for a proposal:</strong> "Correct-by-construction" data generation is the strongest existing answer to the functional-validity problem in synthetic HDL data, and the same idea reappears in LLM-FSM's benchmark construction.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="craftrtl-training-dataset.svg?v=b32cd11974">Open the full-size CraftRTL dataset figure and references</a></figcaption>
+<object data="craftrtl-training-dataset.svg?v=b32cd11974" type="image/svg+xml" width="1280" height="1880" style="display:block;width:100%;height:auto;aspect-ratio:1280/1880" aria-label="CraftRTL dataset sizes, training-pair construction, a simulated truth table, training loss and benchmark results">
+<a href="craftrtl-training-dataset.svg?v=b32cd11974">View the CraftRTL dataset walkthrough</a>
+</object>
+</figure>
 <h3 id="pyranet-pyranet-a-multi-layered-hierarchical-dataset-for-ver">PyraNet — "PyraNet: A Multi-Layered Hierarchical Dataset for Verilog"</h3>
 <ul>
 <li><strong>Ref:</strong> Bardia Nadimi et al. <a class="ref" href="https://arxiv.org/abs/2412.06947">arXiv:2412.06947</a>. IEEE Xplore doc <a class="ref" href="https://ieeexplore.ieee.org/document/11133406">11133406</a> (<strong>venue unverified</strong>). Data: <a class="ref" href="https://huggingface.co/datasets/bnadimi/PyraNet-Verilog">https://huggingface.co/datasets/bnadimi/PyraNet-Verilog</a></li>
