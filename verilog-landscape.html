@@ -1918,14 +1918,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="ic-rtl-introduced-by-evolve-evolve-evolutionary-search-for-l">IC-RTL (introduced by EvolVE) — "EvolVE: Evolutionary Search for LLM-based Verilog Generation and Optimization"</h3>
-<ul>
-<li><strong>Ref:</strong> <a class="ref" href="https://arxiv.org/abs/2601.18067">arXiv:2601.18067</a> (26 Jan 2026). Benchmark code: <a class="ref" href="https://github.com/weiber2002/ICRTL">https://github.com/weiber2002/ICRTL</a>. (Authors <strong>unverified</strong> — abstract only.)</li>
-<li><strong>What it is:</strong> Introduces <strong>IC-RTL</strong>, an industry-scale <em>optimization</em> benchmark derived from the <strong>National Integrated Circuit Contest</strong>, explicitly created "to address the lack of complex optimization benchmarks." Included here because it targets the PPA-optimization gap almost no other benchmark scores.</li>
-<li><strong>Construction/design:</strong> Problems derived from National IC Contest entries, with <strong>contest-participant reference implementations</strong> as the human baseline. Size <strong>unverified</strong>.</li>
-<li><strong>Metrics:</strong> Functional correctness plus the <strong>PPA product</strong> relative to the human contest reference.</li>
-<li><strong>Headline numbers:</strong> EvolVE reaches <strong>98.1% on VerilogEval v2 and 92% on RTLLM v2</strong> — a direct demonstration of saturation on the legacy benchmarks — while on IC-RTL it <strong>surpasses reference implementations authored by contest participants</strong>, reducing the PPA product by <strong>up to 66% (Huffman Coding)</strong> and <strong>17% geometric mean</strong> across all problems.</li>
-<li><strong>Limitations / critiques:</strong> New and not yet independently used; contest problems have a specific flavor; the framework and benchmark are co-released by the same authors.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="ic-rtl-evolve-optimization.svg?v=651d9c385c">Open the full-size IC-RTL and EvolVE figure and references</a></figcaption>
+<object data="ic-rtl-evolve-optimization.svg?v=651d9c385c" type="image/svg+xml" width="1280" height="1690" style="display:block;width:100%;height:auto;aspect-ratio:1280/1690" aria-label="IC-RTL dataset, EvolVE search and scoring, Huffman functional check, and power, latency, and area measurements">
+<a href="ic-rtl-evolve-optimization.svg?v=651d9c385c">View the IC-RTL optimization walkthrough</a>
+</object>
+</figure>
 <h3 id="benchmarking-llms-for-verilog-design-flows-end-to-end-toolch">Benchmarking LLMs for Verilog Design Flows (end-to-end toolchain suite)</h3>
 <ul>
 <li><strong>Ref:</strong> Angshuman Chakravertty, Rahul Koshti (<strong>School of Technology Management and Engineering, NMIMS Hyderabad</strong>), Buddhi Prakash Sharma (<strong>IIT Roorkee</strong>), Vinay Chamola (<strong>BITS Pilani</strong>). <a class="ref" href="https://arxiv.org/abs/2607.22759">arXiv:2607.22759</a> (23 Jul 2026).</li>
