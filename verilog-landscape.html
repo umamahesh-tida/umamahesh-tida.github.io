@@ -233,6 +233,11 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 .figure-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0;padding:9px 0;border-block:1px solid var(--rule);color:var(--mut);font:550 14px/1.35 system-ui,sans-serif}
 .figure-controls div{display:flex;gap:6px}
 .figure-controls button{border:1px solid var(--rule2);border-radius:5px;padding:6px 12px;background:var(--bg);color:var(--ink);font:500 13px/1.35 system-ui,sans-serif;cursor:pointer}
+.figure-seek{flex:1 0 100%;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.figure-seek label{display:flex;align-items:center;gap:8px}
+.figure-seek .figure-track{flex:1 1 190px}
+.figure-track input{flex:1;min-width:70px;width:100%;height:28px;accent-color:var(--acc2);cursor:pointer}
+.figure-seek input[type=number]{box-sizing:border-box;width:4.3em;padding:5px;border:1px solid var(--rule2);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
 .figure-controls button:disabled{opacity:.5;cursor:default}
 @media print{.figure-gallery [data-figure-entry][hidden]{display:block!important}.figure-controls{display:none}}
 </style>
@@ -14080,7 +14085,24 @@ EQY distinguishes strict equivalence from <strong>safe-replacement equivalence u
       actions.append(b);
       return b;
     }
-    return { nav, count, open: button('Show figures', 0), prev: button('Previous', -2), next: button('Next', 2) };
+    const seek = document.createElement('form');
+    seek.className = 'figure-seek';
+    seek.innerHTML = '<label class="figure-track">Browse figures <input type="range" min="1" step="1"></label>' +
+      '<label>Go to figure <input type="number" min="1" step="1" required></label><button type="submit">Go</button>';
+    const slider = seek.querySelector('input[type=range]');
+    const number = seek.querySelector('input[type=number]');
+    slider.max = number.max = String(gallery.entries.length);
+    slider.addEventListener('input', () => { number.value = slider.value; });
+    function jumpTo(value) {
+      navigate(gallery.entries[value - 1].dataset.figureEntry);
+    }
+    slider.addEventListener('change', () => jumpTo(slider.valueAsNumber));
+    seek.addEventListener('submit', event => {
+      event.preventDefault();
+      if (seek.reportValidity()) jumpTo(number.valueAsNumber);
+    });
+    nav.append(seek);
+    return { nav, count, seek, slider, number, open: button('Show figures', 0), prev: button('Previous', -2), next: button('Next', 2) };
   }
 
   function renderFigures(gallery, active) {
@@ -14092,6 +14114,8 @@ EQY distinguishes strict equivalence from <strong>safe-replacement equivalence u
     for (const controls of [gallery.top, gallery.bottom]) {
       controls.nav.hidden = !active && controls === gallery.bottom;
       controls.open.hidden = active;
+      controls.seek.hidden = !active;
+      controls.slider.value = controls.number.value = String(gallery.selected + 1);
       controls.prev.hidden = controls.next.hidden = !active;
       controls.prev.disabled = gallery.start === 0;
       controls.next.disabled = end === gallery.entries.length;
@@ -14099,10 +14123,11 @@ EQY distinguishes strict equivalence from <strong>safe-replacement equivalence u
     }
   }
 
-  function openFigurePage(gallery, start) {
+  function openFigurePage(gallery, start, selected = start) {
     const previous = sectionGalleries.get(gallery.chapter);
     if (previous !== gallery && previous) renderFigures(previous, false);
     gallery.start = start;
+    gallery.selected = selected;
     sectionGalleries.set(gallery.chapter, gallery);
     renderFigures(gallery, true);
   }
@@ -14110,13 +14135,13 @@ EQY distinguishes strict equivalence from <strong>safe-replacement equivalence u
   galleries.forEach(container => {
     const gallery = {
       entries: Array.from(container.children).filter(node => node.hasAttribute('data-figure-entry')),
-      chapter: container.closest('.part'), label: container.dataset.figureLabel, start: 0
+      chapter: container.closest('.part'), label: container.dataset.figureLabel, start: 0, selected: 0
     };
     gallery.top = makeFigureControls(gallery, false);
     gallery.bottom = makeFigureControls(gallery, true);
     container.prepend(gallery.top.nav);
     container.append(gallery.bottom.nav);
-    gallery.entries.forEach((entry, i) => pageStarts.set(entry, {gallery, start: i - i % 2}));
+    gallery.entries.forEach((entry, i) => pageStarts.set(entry, {gallery, start: i - i % 2, selected: i}));
     pageStarts.set(container, {gallery, start: 0});
     const heading = document.getElementById(container.dataset.partHeading);
     if (heading) pageStarts.set(heading, {gallery, start: 0});
@@ -14127,7 +14152,7 @@ EQY distinguishes strict equivalence from <strong>safe-replacement equivalence u
   function revealFigureTarget(target) {
     const page = pageStarts.get(target.closest('[data-figure-entry]') || target);
     if (!page) return target;
-    openFigurePage(page.gallery, page.start);
+    openFigurePage(page.gallery, page.start, page.selected);
     if (pagerDestination !== target.id) return target;
     pagerDestination = '';
     page.gallery.top.nav.focus({preventScroll: true});
