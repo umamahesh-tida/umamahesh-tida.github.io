@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1960" viewBox="0 0 1280 1960" role="img" aria-labelledby="title desc"><title id="title">ChipNeMo — How a chip-design model learns tools and answers engineers</title><desc id="desc">Four panels connect continued pretraining and answer-token alignment to inference. Retrieved API descriptions enter the prompt. A generated script executed on an illustrative layout counts three flip-flops inside the query rectangle. Python script results and greedy VerilogEval results have separate scales.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1960" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1960" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="39" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   CHIPNEMO</text>
+<text xml:space="preserve" x="1240" y="39" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="end">Liu et al.  ·  NVIDIA  ·  2024 revision</text>
+<text xml:space="preserve" x="40" y="99" fill="#15393c" font-family="Georgia, serif" font-size="49" font-weight="400" text-anchor="start">How ChipNeMo learns chip-design tools</text>
+<text xml:space="preserve" x="40" y="138" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Training changes the model. At inference, an engineer can add tool knowledge through retrieval.</text>
+<rect x="40" y="177" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="204" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="207" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Adapt LLaMA2 to chip-design language</text>
+<rect x="40" y="237" width="384" height="151" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="268" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAINING CORPUS</text>
+<text xml:space="preserve" x="60" y="311" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="start">24.1B tokens</text>
+<text xml:space="preserve" x="60" y="344" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Design source, docs, verification,</text>
+<text xml:space="preserve" x="60" y="373" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">bug records and public data.</text>
+<path d="M427 307 H461" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="470" y="237" width="379" height="151" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="490" y="268" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">BASE MODEL</text>
+<text xml:space="preserve" x="490" y="310" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="start">LLaMA2</text>
+<text xml:space="preserve" x="490" y="344" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">7B, 13B or 70B parameters</text>
+<text xml:space="preserve" x="490" y="373" fill="#d6e9df" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Vocabulary gains ≈9,000 tokens.</text>
+<path d="M853 307 H885" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="895" y="237" width="345" height="151" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="914" y="268" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">NEXT-TOKEN LOSS</text>
+<text xml:space="preserve" x="914" y="311" fill="#15393c" font-family="Menlo, monospace" font-size="26" font-weight="400" text-anchor="start">−log P(next token)</text>
+<text xml:space="preserve" x="914" y="344" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Score each target token</text>
+<text xml:space="preserve" x="914" y="373" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">given its preceding context.</text>
+<path d="M1069 391 V412 H660 V393" fill="none" stroke="#994b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#w)"/>
+<text xml:space="preserve" x="851" y="440" fill="#994b28" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Backpropagation updates model weights</text>
+<rect x="40" y="461" width="1200" height="72" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="60" y="490" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">23,200 steps  ·  ≈1 epoch  ·  Adam  ·  fixed learning rate 5 × 10⁻⁶</text>
+<text xml:space="preserve" x="60" y="519" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">70B continued pretraining used 128 A100 GPUs and an estimated 20,500 A100 GPU-hours.</text>
+<rect x="40" y="572" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="599" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="602" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Align the model with engineers’ requests</text>
+<text xml:space="preserve" x="40" y="647" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">1,430 expert examples</text>
+<text xml:space="preserve" x="355" y="647" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">302 design questions    +    480 scripting tasks    +    648 bug-analysis tasks</text>
+<rect x="40" y="673" width="383" height="93" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="704" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">USER PROMPT</text>
+<text xml:space="preserve" x="60" y="742" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Prompt tokens are masked.</text>
+<rect x="435" y="673" width="415" height="93" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="454" y="704" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">EXPERT ANSWER</text>
+<text xml:space="preserve" x="454" y="742" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Compute loss on answer tokens.</text>
+<path d="M853 720 H891" fill="none" stroke="#994b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#w)"/>
+<rect x="901" y="673" width="339" height="93" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="924" y="704" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAINING</text>
+<text xml:space="preserve" x="924" y="742" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Update ChipNeMo weights</text>
+<text xml:space="preserve" x="40" y="807" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Two alignment recipes</text>
+<text xml:space="preserve" x="322" y="807" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Supervised fine-tuning · 1 epoch</text>
+<text xml:space="preserve" x="718" y="807" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">SteerLM · 2 epochs · used below</text>
+<rect x="40" y="845" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="872" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="875" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Follow a flip-flop count from request to tool output</text>
+<rect x="40" y="905" width="460" height="80" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="934" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ENGINEER’S REQUEST</text>
+<text xml:space="preserve" x="60" y="966" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Count flip-flops in (0,0)–(100,100).</text>
+<rect x="40" y="998" width="460" height="80" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="60" y="1027" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">RETRIEVED CONTEXT</text>
+<text xml:space="preserve" x="60" y="1059" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">API docs for cell queries and filters</text>
+<path d="M503 945 H537 V987 H563" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<path d="M503 1038 H547 V1011 H563" fill="none" stroke="#275a7d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#b)" stroke-dasharray="7 5"/>
+<rect x="574" y="932" width="284" height="124" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="594" y="968" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ASSEMBLED PROMPT</text>
+<text xml:space="preserve" x="594" y="1010" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Request + API docs</text>
+<path d="M863 994 H897" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="907" y="932" width="333" height="124" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="928" y="969" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">FIXED WEIGHTS</text>
+<text xml:space="preserve" x="928" y="1011" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">ChipNeMo-70B-Steer</text>
+<path d="M1073 1059 V1096" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="633" y="1106" width="607" height="222" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="654" y="1137" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GENERATED PYTHON  /  ABBREVIATED</text>
+<text xml:space="preserve" x="654" y="1178" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Select cells in the requested rectangle.</text>
+<text xml:space="preserve" x="654" y="1212" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Keep cells with the flip-flop type.</text>
+<rect x="652" y="1233" width="565" height="71" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="665" y="1262" fill="#fffefa" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start">flops = cells.type(&quot;is_flop_cell&quot;)</text>
+<text xml:space="preserve" x="665" y="1292" fill="#fffefa" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start">print(flops.size())</text>
+<rect x="40" y="1106" width="535" height="222" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="59" y="1137" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TOOL RUN  /  ILLUSTRATIVE LAYOUT</text>
+<path d="M631 1213 H580" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<path d="M83 1182 H337 V1279 H83 Z" fill="none" stroke="#275a7d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text xml:space="preserve" x="290" y="1172" fill="#275a7d" font-family="Menlo, monospace" font-size="15" font-weight="400" text-anchor="start">(100,100)</text>
+<text xml:space="preserve" x="62" y="1304" fill="#275a7d" font-family="Menlo, monospace" font-size="15" font-weight="400" text-anchor="start">(0,0)</text>
+<rect x="97" y="1196" width="56" height="29" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="125" y="1216" fill="#fffefa" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle">FF</text>
+<rect x="187" y="1196" width="56" height="29" rx="3" fill="#e5e9e5" stroke="none"/>
+<text xml:space="preserve" x="215" y="1216" fill="#466164" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle">AND</text>
+<rect x="265" y="1200" width="56" height="29" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="293" y="1220" fill="#fffefa" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle">FF</text>
+<rect x="178" y="1240" width="56" height="29" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="206" y="1260" fill="#fffefa" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle">FF</text>
+<rect x="379" y="1192" width="56" height="29" rx="3" fill="#e5e9e5" stroke="none"/>
+<text xml:space="preserve" x="407" y="1212" fill="#466164" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle">FF</text>
+<text xml:space="preserve" x="367" y="1250" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Printed count</text>
+<text xml:space="preserve" x="406" y="1301" fill="#096b60" font-family="Georgia, serif" font-size="49" font-weight="700" text-anchor="middle">3</text>
+<rect x="40" y="1370" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1397" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1400" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Measure scripting and RTL generation</text>
+<text xml:space="preserve" x="40" y="1440" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Python scripts from ChipNeMo-70B-Steer</text>
+<rect x="40" y="1462" width="582" height="170" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1496" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">146 easy tasks</text>
+<text xml:space="preserve" x="60" y="1526" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Automatic pass@5 · at least one of five passes</text>
+<text xml:space="preserve" x="60" y="1566" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Without retrieval</text>
+<rect x="232" y="1552" width="280" height="14" rx="4" fill="#e7eeea" stroke="none"/>
+<rect x="232" y="1552" width="137.2" height="14" rx="4" fill="#6d8581" stroke="none"/>
+<text xml:space="preserve" x="605" y="1567" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">49%</text>
+<text xml:space="preserve" x="60" y="1606" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">With retrieval</text>
+<rect x="232" y="1592" width="280" height="14" rx="4" fill="#e7eeea" stroke="none"/>
+<rect x="232" y="1592" width="215.6" height="14" rx="4" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="605" y="1607" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">77%</text>
+<rect x="640" y="1462" width="600" height="170" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="660" y="1496" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">25 hard tasks</text>
+<text xml:space="preserve" x="660" y="1526" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Engineers rate one generated script · 0–10 scale</text>
+<text xml:space="preserve" x="660" y="1566" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Without retrieval</text>
+<rect x="832" y="1552" width="298" height="14" rx="4" fill="#e7eeea" stroke="none"/>
+<rect x="832" y="1552" width="107.28" height="14" rx="4" fill="#6d8581" stroke="none"/>
+<text xml:space="preserve" x="1223" y="1567" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">3.6/10</text>
+<text xml:space="preserve" x="660" y="1606" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">With retrieval</text>
+<rect x="832" y="1592" width="298" height="14" rx="4" fill="#e7eeea" stroke="none"/>
+<rect x="832" y="1592" width="68.53999999999999" height="14" rx="4" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="1223" y="1607" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">2.3/10</text>
+<rect x="40" y="1653" width="1200" height="126" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="61" y="1686" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">VERILOGEVAL  /  GREEDY PASS RATE</text>
+<text xml:space="preserve" x="61" y="1731" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">LLaMA2-70B → ChipNeMo-70B</text>
+<text xml:space="preserve" x="610" y="1690" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Machine prompts</text>
+<text xml:space="preserve" x="610" y="1741" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">51.0% → 53.8%</text>
+<text xml:space="preserve" x="929" y="1690" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Human prompts</text>
+<text xml:space="preserve" x="929" y="1741" fill="#994b28" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">30.8% → 27.6%</text>
+<text xml:space="preserve" x="40" y="1828" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Other evaluations</text>
+<text xml:space="preserve" x="259" y="1828" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">88 engineering questions answered with document retrieval  ·  30 bug reports analyzed</text>
+<path d="M40 1860 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="40" y="1898" fill="#15393c" font-family="Georgia, serif" font-size="22" font-weight="400" text-anchor="start">ChipNeMo: Domain-Adapted LLMs for Chip Design</text>
+<a href="https://arxiv.org/pdf/2311.00176#page=3" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="1934" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Training ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2311.00176#page=6" target="_blank" rel="noopener">
+<text xml:space="preserve" x="205" y="1934" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Hardware ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2311.00176#page=14" target="_blank" rel="noopener">
+<text xml:space="preserve" x="387" y="1934" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Alignment data ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2311.00176#page=22" target="_blank" rel="noopener">
+<text xml:space="preserve" x="616" y="1934" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Tool example ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2311.00176#page=21" target="_blank" rel="noopener">
+<text xml:space="preserve" x="822" y="1934" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Scripting scores ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2311.00176#page=16" target="_blank" rel="noopener">
+<text xml:space="preserve" x="1067" y="1934" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">VerilogEval ↗</text>
+</a>
+</svg>
