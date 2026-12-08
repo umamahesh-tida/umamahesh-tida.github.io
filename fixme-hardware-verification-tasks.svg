@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1470" viewBox="0 0 1280 1470" role="img" aria-labelledby="title desc"><title id="title">FIXME — Evaluating hardware verification tasks</title><desc id="desc">The original study has 180 tasks in six tracks. An illustrative testbench check shows a missed counter update, followed by track-specific scoring and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1470" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1470" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">PART II  /  FIXME</text>
+<text x="1235" y="39" fill="#446168" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text x="45" y="107" fill="#18383c" font-family="Georgia, serif" font-size="52" font-weight="400" text-anchor="start">Evaluating hardware verification tasks</text>
+<text x="45" y="148" fill="#446168" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">The requested engineering artifact determines how the answer is checked.</text>
+<rect x="45" y="177" width="1190" height="119" rx="12" fill="#173b40" stroke="none"/>
+<text x="70" y="232" fill="#fffefa" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">180 tasks</text>
+<text x="70" y="266" fill="#cce5dd" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">original study</text>
+<path d="M444 198 L444 274" fill="none" stroke="#567772" stroke-width="1"/>
+<text x="468" y="232" fill="#fffefa" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">6 tracks</text>
+<text x="468" y="266" fill="#cce5dd" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">30 tasks per track</text>
+<path d="M842 198 L842 274" fill="none" stroke="#567772" stroke-width="1"/>
+<text x="866" y="232" fill="#fffefa" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">3 levels</text>
+<text x="866" y="266" fill="#cce5dd" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">graded design complexity</text>
+<text x="45" y="348" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">01</text>
+<text x="88" y="351" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">What the model receives and returns</text>
+<rect x="45" y="373" width="586" height="120" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="402" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">INPUT TEMPLATE</text>
+<text x="63" y="436" fill="#18383c" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Task + specification + supplied artifacts</text>
+<text x="63" y="462" fill="#446168" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Depending on the task: RTL, interface, test or trace.</text>
+<text x="63" y="485" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">The prompt identifies the deliverable.</text>
+<rect x="648" y="373" width="586" height="120" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="666" y="402" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">OUTPUT TEMPLATE</text>
+<text x="666" y="436" fill="#18383c" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">The artifact requested by the track</text>
+<text x="666" y="462" fill="#446168" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Answer, reference model, test plan, testbench,</text>
+<text x="666" y="485" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">assertion or repaired design.</text>
+<text x="45" y="544" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">02</text>
+<text x="88" y="547" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">Choose the check that fits the task</text>
+<rect x="45" y="567" width="586" height="58" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="591" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Specification comprehension</text>
+<text x="59" y="613" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Compare choices with the answer key.</text>
+<rect x="648" y="567" width="586" height="58" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="662" y="591" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Reference model</text>
+<text x="662" y="613" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Check syntax and expected behavior.</text>
+<rect x="45" y="632" width="586" height="58" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="656" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Testcase design</text>
+<text x="59" y="678" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Score similarity to reference test ideas.</text>
+<rect x="648" y="632" width="586" height="58" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="662" y="656" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Testbench generation</text>
+<text x="662" y="678" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Simulate, then measure line and toggle coverage.</text>
+<rect x="45" y="697" width="586" height="58" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="721" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Assertion generation</text>
+<text x="59" y="743" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Check assertion syntax and behavior.</text>
+<rect x="648" y="697" width="586" height="58" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="662" y="721" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Debugging</text>
+<text x="662" y="743" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Run the simulation on the repaired design.</text>
+<text x="46" y="793" fill="#446168" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">For non-objective tasks, the study allows up to three feedback iterations using logs, errors or waveforms.</text>
+<text x="45" y="850" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">03</text>
+<text x="88" y="853" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">Worked check: a testbench for an enabled counter</text>
+<rect x="45" y="875" width="1190" height="143" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="910" fill="#cce5dd" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">DRIVE</text>
+<text x="65" y="951" fill="#fffefa" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">reset on edge 1</text>
+<text x="65" y="988" fill="#cce5dd" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Expected count = 0</text>
+<text x="462" y="910" fill="#cce5dd" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">DRIVE</text>
+<text x="462" y="951" fill="#fffefa" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">enable on edge 2</text>
+<text x="462" y="988" fill="#cce5dd" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Release reset. Expected count = 1.</text>
+<text x="859" y="910" fill="#cce5dd" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">OBSERVE</text>
+<text x="859" y="951" fill="#fffefa" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">count remains 0</text>
+<text x="859" y="988" fill="#cce5dd" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">A checker comparing 0 with 1 flags failure.</text>
+<text x="46" y="1059" fill="#446168" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">Illustrative task. Stimulus can execute a line while a missing comparison lets the wrong count go undetected.</text>
+<text x="46" y="1095" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">Pass rate = passing cases ÷ evaluated cases. Coverage is reported separately. Feedback changes the prompt;</text>
+<text x="46" y="1124" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">the original benchmark evaluates pretrained models at inference time.</text>
+<text x="45" y="1179" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">04</text>
+<text x="88" y="1182" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">Reported results by evaluation setting</text>
+<rect x="45" y="1204" width="586" height="143" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1235" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">ORIGINAL STUDY  /  SIX TRACKS</text>
+<text x="63" y="1280" fill="#18383c" font-family="Arial, sans-serif" font-size="39" font-weight="700" text-anchor="start">39.58%</text>
+<text x="63" y="1312" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="600" text-anchor="start">GPT-4o · best mean functional pass rate</text>
+<text x="63" y="1337" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Across six models in the paper.</text>
+<rect x="648" y="1204" width="586" height="143" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="666" y="1235" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">LATER REPOSITORY  /  TEXT TASKS</text>
+<text x="666" y="1280" fill="#18383c" font-family="Arial, sans-serif" font-size="39" font-weight="700" text-anchor="start">84.07%</text>
+<text x="666" y="1312" fill="#18383c" font-family="Arial, sans-serif" font-size="20" font-weight="600" text-anchor="start">GPT-5.6-Sol · overall pass@5</text>
+<text x="666" y="1337" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">427 recorded cases across five task families.</text>
+<text x="46" y="1387" fill="#446168" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">The two evaluations use different task sets and scoring rules. Compare models within the same setting.</text>
+<path d="M45 1417 L1235 1417" fill="none" stroke="#c6d5cd" stroke-width="2"/>
+<a href="https://arxiv.org/html/2507.04276v1#S3.SS6" target="_blank">
+<text x="47" y="1451" fill="#06695f" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Scoring protocol ↗</text>
+</a>
+<a href="https://arxiv.org/html/2507.04276v1#S4.SS2" target="_blank">
+<text x="371" y="1451" fill="#06695f" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Original results ↗</text>
+</a>
+<a href="https://github.com/ChatDesignVerification/FIXME#text-evaluation-results" target="_blank">
+<text x="719" y="1451" fill="#06695f" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Release and text evaluation ↗</text>
+</a>
+</svg>
