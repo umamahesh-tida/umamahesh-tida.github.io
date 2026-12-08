@@ -1956,12 +1956,12 @@ footer{margin:70px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:v
 </object>
 </figure>
 <h3 id="origen-dataset-origen-enhancing-rtl-code-generation-with-cod">OriGen dataset — "OriGen: Enhancing RTL Code Generation with Code-to-Code Augmentation and Self-Reflection"</h3>
-<ul>
-<li><strong>Ref:</strong> Cui, Yin, Zhou, Xiao, Sun, Xu, Guo, Song, Lin, Zhang et al. (<strong>PKU-Liang</strong>). <strong>ICCAD 2024</strong>, DOI <a class="ref" href="https://doi.org/10.1145/3676536.3676830">10.1145/3676536.3676830</a>. <a class="ref" href="https://arxiv.org/abs/2407.16237">arXiv:2407.16237</a>. Code: <a class="ref" href="https://github.com/pku-liang/OriGen">https://github.com/pku-liang/OriGen</a>. Three HF datasets: <code>origen_dataset_instruction</code>, <code>origen_dataset_debug</code>, <code>origen_dataset_description</code>.</li>
-<li><strong>Construction:</strong> <strong>Code-to-code augmentation</strong> — rather than generating code from synthetic instructions (the RTLCoder recipe, which inherits GPT's Verilog weaknesses), OriGen starts from <em>filtered real open-source RTL</em> (from the <strong>StarCoder2 training corpus and the VeriGen collection</strong>) and augments it into instruction–code pairs. Roughly <strong>180,000 samples</strong> are referenced in the dataset-scaling experiments (<strong>exact final training-set size unverified</strong>). A separate <strong>debug dataset</strong> is built from <strong>compiler feedback</strong> for a self-reflection/syntax-repair capability (<strong>size not stated in the paper — unverified</strong>).</li>
-<li><strong>Headline results:</strong> VerilogEval-Human pass@1 <strong>54.4%</strong> vs GPT-4 Turbo (2024-04-09) 54.2%; VerilogEval-Machine <strong>74.1%</strong> vs GPT-4 Turbo 58.6%; RTLLM pass@5 <strong>65.5%</strong>. Beats the previous best open-source model (RTLCoder at 41.6%) by <strong>12.8 pp</strong> on VerilogEval-Human, and outperforms GPT-4 by 19.9% on its self-reflection benchmark. Released as a LoRA adapter on DeepSeek Coder 7B, plus an <code>OriGen_Fix</code> variant.</li>
-<li><strong>Limitations:</strong> Real-code seeding improves distributional realism but does not verify functional correctness of the augmented pairs. Debug data derives from <em>compiler</em> feedback only, so it teaches syntax repair, not functional repair.</li>
-</ul>
+<figure class="overview-flow">
+<figcaption><a class="ref" href="origen-training-datasets.svg?v=2b65e1115f">Open the full-size OriGen dataset figure and references</a></figcaption>
+<object data="origen-training-datasets.svg?v=2b65e1115f" type="image/svg+xml" width="1280" height="1880" style="display:block;width:100%;height:auto;aspect-ratio:1280/1880" aria-label="OriGen dataset sizes, compiler-guided repair of a 64-bit shifter, adapter training and benchmark results">
+<a href="origen-training-datasets.svg?v=2b65e1115f">View the OriGen dataset walkthrough</a>
+</object>
+</figure>
 <h3 id="craftrtl-craftrtl-high-quality-synthetic-data-generation-for">CraftRTL — "CraftRTL: High-quality Synthetic Data Generation for Verilog Code Models with Correct-by-Construction Non-Textual Representations and Targeted Code Repair"</h3>
 <ul>
 <li><strong>Ref:</strong> Mingjie Liu, Yun-Da Tsai, Wenfei Zhou, Haoxing Ren (<strong>NVIDIA</strong>). <a class="ref" href="https://arxiv.org/abs/2409.12993">arXiv:2409.12993</a>. <strong>ICLR 2025</strong> poster (<a class="ref" href="https://iclr.cc/virtual/2025/poster/30772">https://iclr.cc/virtual/2025/poster/30772</a>).</li>

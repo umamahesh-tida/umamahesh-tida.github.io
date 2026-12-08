@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">OriGen: Learning to generate and repair Verilog</title><desc id="desc">Three public files contain 217,462 description rows, 222,075 instructions and 5,444 debugging records. A real shift module illustrates compiler-guided repair. The figure separates generation testbench results from compilation and functional repair rates.</desc>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1880" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  ORIGEN</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="57" font-weight="400" fill="#18383c">Learning to generate and repair Verilog</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">OriGen turns existing RTL into new training pairs. Failed compilations supply a second dataset that teaches a model how to repair code.</text>
+<rect x="45" y="175" width="1190" height="113" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#fffefa">217,462</text>
+<text x="65" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">Description → RTL records</text>
+<text x="471" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#fffefa">222,075</text>
+<text x="471" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">Instruction → RTL records</text>
+<text x="883" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#fffefa">5,444</text>
+<text x="883" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">Compiler-guided repair records</text>
+<path d="M433 196 v73" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M838 196 v73" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="322" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Release counts. The first two files share 123,605 distinct, identical RTL answers. Figure 7 studies training on up to 180,000 examples.</text>
+<text x="46" y="387" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="390" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a compiler run creates two kinds of training data</text>
+<rect x="45" y="414" width="380" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Filter open-source RTL</text>
+<text x="61" y="480" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Keep short modules with logic.</text>
+<text x="61" y="504" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Strip comments from seed code.</text>
+<path d="M428 465 h20 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="450" y="414" width="380" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="466" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Describe and regenerate</text>
+<text x="466" y="480" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Claude 3 Haiku describes the RTL,</text>
+<text x="466" y="504" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">then writes fresh code from that brief.</text>
+<path d="M833 465 h20 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="855" y="414" width="380" height="106" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="871" y="449" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Compile the new RTL</text>
+<text x="871" y="480" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Icarus Verilog returns a success</text>
+<text x="871" y="504" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">or a diagnostic for the failed draft.</text>
+<path d="M1045 521 v20 H321 v22 m-5 -7 5 7 5 -7 M1045 541 v22 m-5 -7 5 7 5 -7" stroke="#06695f" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="571" width="555" height="119" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="62" y="603" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">COMPILES  /  GENERATION PAIR</text>
+<text x="62" y="640" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Input: description or instruction</text>
+<text x="62" y="671" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Target: regenerated RTL that compiles.</text>
+<rect x="628" y="571" width="607" height="119" rx="12" fill="#faecdc" stroke="none"/>
+<text x="646" y="603" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">FAILS  /  REPAIR PAIR</text>
+<text x="646" y="640" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Input: task + failed RTL + compiler message</text>
+<text x="646" y="671" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Target: a compiling correction with the module header preserved.</text>
+<text x="46" y="726" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">During collection, Haiku revises failed drafts and Icarus recompiles them. Successful repairs supply before-and-after examples.</text>
+<text x="46" y="789" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="792" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Replay one repair</text>
+<text x="1234" y="790" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#06695f">Debug release  /  first record  /  Shift_Left</text>
+<text x="46" y="833" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">Requested behavior: shift a 64-bit input left by two positions. The output port is declared as a wire.</text>
+<rect x="45" y="857" width="570" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="888" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FAILED DRAFT  /  SIMPLIFIED EXCERPT</text>
+<text x="62" y="930" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">always @(data_in)</text>
+<text x="62" y="960" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">  data_out = data_in &lt;&lt; 2;</text>
+<text x="62" y="992" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#914917">Icarus rejects the procedural assignment to a wire.</text>
+<rect x="645" y="857" width="590" height="153" rx="12" fill="#173b40" stroke="none"/>
+<text x="662" y="888" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">RELEASED REPAIR</text>
+<text x="662" y="940" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">assign data_out = data_in &lt;&lt; 2;</text>
+<text x="662" y="980" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">A continuous assignment drives the same output wire.</text>
+<rect x="45" y="1029" width="1190" height="95" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1058" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LOCAL ICARUS REPLAY  /  64-BIT HEX</text>
+<text x="64" y="1099" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">0000000000000003 → 000000000000000C</text>
+<text x="668" y="1099" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">8000000000000001 → 0000000000000004</text>
+<text x="46" y="1161" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Both vectors pass, including overflow. The description specifies an always block; the repair achieves the shift with assign.</text>
+<text x="46" y="1227" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1230" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Train two adapters and use the compiler to choose between them</text>
+<rect x="45" y="1254" width="575" height="145" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="638" y="1254" width="597" height="145" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1284" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING  /  DEEPSEEK-CODER 7B + LORA</text>
+<text x="62" y="1322" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#18383c">L = mean[−log P(next target token)]</text>
+<text x="62" y="1355" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Gen learns to emit RTL. Continue training it on corrections for Fix.</text>
+<text x="62" y="1382" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Standard supervised objective; AdamW, batch 8, 3% warm-up.</text>
+<text x="655" y="1284" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INFERENCE  /  FIXED WEIGHTS</text>
+<text x="655" y="1322" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Gen drafts RTL → Icarus compiles it.</text>
+<text x="655" y="1355" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">On failure, Fix reads the task, code and diagnostic. Recompile</text>
+<text x="655" y="1382" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">the revision and retry up to the configured limit.</text>
+<text x="46" y="1460" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1463" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the published scores measure</text>
+<rect x="45" y="1485" width="594" height="168" rx="12" fill="#e1f1e8" stroke="none"/>
+<rect x="657" y="1485" width="578" height="168" rx="12" fill="#173b40" stroke="none"/>
+<text x="63" y="1516" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GENERATION  /  NO REPAIR  /  PAPER TABLE 1</text>
+<text x="63" y="1555" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">VerilogEval-Human  ·  pass@1</text>
+<text x="614" y="1555" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">54.4%</text>
+<text x="63" y="1594" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">VerilogEval-Machine  ·  pass@1</text>
+<text x="614" y="1594" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">74.1%</text>
+<text x="63" y="1633" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">RTLLM  ·  pass@5</text>
+<text x="614" y="1633" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">65.5%</text>
+<text x="675" y="1516" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">REPAIR  /  VERILOGFIXEVAL  /  PAPER TABLE 2</text>
+<text x="675" y="1556" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#fffefa">Compiles after one repair</text>
+<text x="1215" y="1556" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">89.1%</text>
+<text x="675" y="1598" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#fffefa">Passes functional tests</text>
+<text x="1215" y="1598" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">33.5%</text>
+<text x="675" y="1631" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">Best functional result in Table 2: Claude 3 Opus, 39.8%.</text>
+<text x="46" y="1694" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">pass@k estimates how often at least one of k drafts passes the task testbench. The generation study sampled 10 drafts per task.</text>
+<text x="46" y="1728" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Later update: the authors’ ASP-DAC 2025 tutorial reports 69.0% for OriGen on RTLLM pass@5.</text>
+<path d="M46 1770 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2407.16237v2#page=7">
+<text x="46" y="1822" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper and results ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/henryen/origen_dataset_description/tree/72fa3336add560715192617aed54ec1726e5ffc1">
+<text x="296" y="1822" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Description data ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/henryen/origen_dataset_instruction/tree/54b1f951c422e02c04672aa0604d5defd4569b58">
+<text x="520" y="1822" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Instructions ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/henryen/origen_dataset_debug/tree/60c970138dbcacae0e31201fff77ffc046f7f69e">
+<text x="724" y="1822" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Debug records ↗</text>
+</a>
+<a target="_blank" href="https://ericlyun.me/tutorial-aspdac2025/rsrc/tutorial-t2.pdf#page=63">
+<text x="969" y="1822" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">RTLLM update ↗</text>
+</a>
+</svg>
