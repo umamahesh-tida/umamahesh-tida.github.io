@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2000" viewBox="0 0 1280 2000" role="img" aria-labelledby="title desc"><title id="title">B019 ReChisel — How does a compiler error become a working circuit?</title><desc id="desc">ReChisel evaluates Chisel generation on 216 selected module specifications. A generator, compiler, simulator, inspector and reviewer form an inference-time repair loop. The released population-counter trace fixes an out-of-range bit index and passes all 215 simulation checks. Charts distinguish repair rounds from sampled attempts and give the paper’s reported functional pass rates.</desc>
+<rect x="0" y="0" width="1280" height="2000" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2000" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B019  /  ReChisel</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="104" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">From a compiler error to a working circuit</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">ReChisel writes Chisel from a specification. Compiler errors and failed simulation checks tell the model what to revise.</text>
+<rect x="45" y="176" width="1188" height="108" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="207" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="65" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#18383c">216 module specifications</text>
+<path d="M577 197 v65" stroke="#afcbbf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="220" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Selected from VerilogEval Spec-to-RTL, AutoChip’s HDLBits</text>
+<text x="600" y="250" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">and RTLLM. The public repository includes three example tasks.</text>
+<text x="45" y="353" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What goes in and what comes out</text>
+<rect x="45" y="376" width="553" height="149" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="407" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  WRITTEN SPECIFICATION</text>
+<text x="65" y="445" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">&lt;module name&gt; + &lt;port names and widths&gt;</text>
+<text x="65" y="479" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">&lt;behavior, clock and reset if required&gt;</text>
+<text x="65" y="509" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The testbench and reference serve the verifier.</text>
+<path d="M623 450 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="677" y="376" width="556" height="149" rx="12" fill="#173b40" stroke="none"/>
+<text x="697" y="407" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c5e3d7">OUTPUT TEMPLATE  /  CHISEL SOURCE</text>
+<text x="697" y="441" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">class &lt;name&gt; extends RawModule {</text>
+<text x="697" y="470" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">  &lt;port declarations and circuit logic&gt;</text>
+<text x="697" y="499" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">}</text>
+<text x="45" y="590" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">One run through the repair loop</text>
+<rect x="45" y="616" width="382" height="122" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="646" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  GENERATOR</text>
+<text x="61" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Draft Chisel</text>
+<text x="61" y="707" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Use the specification and</text>
+<text x="61" y="729" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">the latest revision plan.</text>
+<path d="M428 679 h15 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="447" y="616" width="382" height="122" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="646" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  COMPILER</text>
+<text x="463" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Emit Verilog</text>
+<text x="463" y="707" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">sbt elaborates Chisel. Icarus</text>
+<text x="463" y="729" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">compiles the emitted RTL.</text>
+<path d="M830 679 h15 m-5 -5 5 5 -5 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="849" y="616" width="382" height="122" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="865" y="646" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03  /  SIMULATOR</text>
+<text x="865" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Compare outputs</text>
+<text x="865" y="707" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Run the reference checks.</text>
+<text x="865" y="729" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">All checks pass → accept.</text>
+<path d="M640 741 v20 H380 v15 m-5 -6 5 6 5 -6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1030 741 v20 H914 v15 m-5 -6 5 6 5 -6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="124" y="780" width="1109" height="103" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="144" y="811" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ON FAILURE  /  INSPECTOR + REVIEWER</text>
+<text x="144" y="843" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Read the compiler location and message, or the failing stimulus with expected and observed outputs.</text>
+<text x="144" y="871" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Return the cause and a repair plan. If the same cause recurs at the same location, replan from before the cycle.</text>
+<path d="M122 832 H57 v-77 h156 v-14 m-5 6 5 -6 5 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="954" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked repair</text>
+<text x="1233" y="951" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Released run · GPT-4o mini · VerilogEval Prob030_popcount255</text>
+<text x="46" y="993" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">Count the ones in a 255-bit input. The count ranges from 0 to 255, so the output needs eight bits.</text>
+<rect x="45" y="1017" width="564" height="141" rx="12" fill="#faecdc" stroke="none"/>
+<text x="63" y="1047" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">FIRST DRAFT  /  ELABORATION FAILS</text>
+<text x="63" y="1091" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">out := PopCount(in).asUInt(8)</text>
+<text x="63" y="1130" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">This selects bit 8. An eight-bit value has indices 0–7.</text>
+<path d="M625 1090 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="678" y="1017" width="555" height="141" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="696" y="1047" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REPAIRED DRAFT  /  KEEP BITS 7 THROUGH 0</text>
+<text x="696" y="1091" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">out := PopCount(in)(7, 0)</text>
+<text x="696" y="1130" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The revised module emits Verilog successfully.</text>
+<rect x="45" y="1180" width="1188" height="104" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1212" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c5e3d7">ONE INPUT  /  ALL HIGHER BITS ZERO</text>
+<text x="65" y="1255" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">…0000 1011</text>
+<text x="293" y="1254" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#c5e3d7">→  three ones  →</text>
+<text x="512" y="1255" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">00000011</text>
+<path d="M751 1197 v69" stroke="#547378" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="780" y="1224" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#c5e3d7">Released testbench replay</text>
+<text x="780" y="1260" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">0 mismatches in 215 checks</text>
+<text x="45" y="1355" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What is optimized, and how is it scored?</text>
+<text x="46" y="1395" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The model weights stay fixed. Compiler and simulator feedback changes the next prompt. A run succeeds when its design passes.</text>
+<rect x="45" y="1421" width="584" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1451" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">n  /  REPAIR BUDGET WITHIN ONE RUN</text>
+<text x="63" y="1491" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">n = 0  →  first draft only</text>
+<text x="63" y="1528" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">n = 10  →  allow up to ten repair rounds.</text>
+<rect x="649" y="1421" width="584" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="667" y="1451" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">k  /  NUMBER OF RUNS TO CHOOSE FROM</text>
+<text x="667" y="1491" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">pass@k = 1 − C(10−c,k) / C(10,k)</text>
+<text x="667" y="1528" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">c = passing runs out of ten. C counts combinations.</text>
+<text x="46" y="1586" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Example with two passing runs out of ten: pass@1 = 20%. For five runs, pass@5 = 1 − 56/252 = 77.8%. Average across tasks.</text>
+<text x="45" y="1655" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported Chisel results</text>
+<text x="1233" y="1651" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Claude 3.5 Sonnet with ReChisel · Niu et al., Table III</text>
+<text x="65" y="1699" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">METRIC</text>
+<text x="317" y="1699" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FIRST DRAFT</text>
+<text x="545" y="1699" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">1 REPAIR</text>
+<text x="764" y="1699" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">5 REPAIRS</text>
+<text x="993" y="1699" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">10 REPAIRS</text>
+<rect x="45" y="1715" width="1188" height="38" rx="6" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="65" y="1742" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">pass@1</text>
+<text x="317" y="1742" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">33.33%</text>
+<text x="545" y="1742" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">63.38%</text>
+<text x="764" y="1742" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">80.28%</text>
+<text x="993" y="1742" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">84.98%</text>
+<rect x="45" y="1759" width="1188" height="38" rx="6" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1786" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">pass@5</text>
+<text x="317" y="1786" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">52.58%</text>
+<text x="545" y="1786" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">77.46%</text>
+<text x="764" y="1786" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">91.08%</text>
+<text x="993" y="1786" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">92.49%</text>
+<rect x="45" y="1803" width="1188" height="38" rx="6" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1830" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">pass@10</text>
+<text x="317" y="1830" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">59.62%</text>
+<text x="545" y="1830" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">83.10%</text>
+<text x="764" y="1830" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">92.02%</text>
+<text x="993" y="1830" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">93.43%</text>
+<text x="46" y="1883" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">On the same tasks, AutoChip generated Verilog directly with Sonnet and reached 91.08% pass@1 at ten rounds (Table IV).</text>
+<path d="M46 1910 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://ieeexplore.ieee.org/document/11132940/">
+<text x="46" y="1945" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">DAC 2025 paper ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2505.19734v1#S5">
+<text x="385" y="1945" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Evaluation and results ↗</text>
+</a>
+<a target="_blank" href="https://github.com/niujuxin/ReChisel/blob/39a80f5f00bd88e3fb054014417707ab1d081952/sample_result_by_rechisel_cli.json">
+<text x="810" y="1945" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Population-counter run ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2505.19734v1#S4">
+<text x="46" y="1980" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Repair and escape procedure ↗</text>
+</a>
+<a target="_blank" href="https://github.com/niujuxin/ReChisel/tree/39a80f5f00bd88e3fb054014417707ab1d081952/benchmarks">
+<text x="385" y="1980" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released examples ↗</text>
+</a>
+<a target="_blank" href="https://github.com/niujuxin/ReChisel/blob/39a80f5f00bd88e3fb054014417707ab1d081952/build.sbt">
+<text x="810" y="1980" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Compiler configuration ↗</text>
+</a>
+</svg>
