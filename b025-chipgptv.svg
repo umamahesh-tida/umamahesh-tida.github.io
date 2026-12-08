@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2325" viewBox="0 0 1280 2325" role="img" aria-labelledby="title desc"><title id="title">B025 ChipGPTV — Multimodal Verilog Generation and Completion</title><desc id="desc">33 released designs. Three prompt and output formats, a simulated edge-detector example, the dataset-selection objective, best-of-five score, next-token accuracy, fixed model weights and findings from three evaluations with different protocols.</desc>
+<rect x="0" y="0" width="1280" height="2325" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2325" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B025  /  ChipGPTV</text>
+<text x="1233" y="42" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="115" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Multimodal Verilog Generation and Completion</text>
+<text x="46" y="161" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">Can a model use a circuit diagram and a written specification to write RTL or continue an unfinished design?</text>
+<rect x="45" y="194" width="1188" height="128" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="266" text-anchor="start" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#fffefa">33</text>
+<text x="68" y="297" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#b1e0ce">DESIGNS</text>
+<path d="M252 218 v80" stroke="#547270" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="270" y="247" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">11  Arithmetic</text>
+<text x="270" y="280" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d1e8dc">Adders, dividers and multipliers</text>
+<path d="M578 218 v80" stroke="#547270" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="596" y="247" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">10  Digital logic</text>
+<text x="596" y="280" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d1e8dc">Counters, shifters and detectors</text>
+<path d="M898 218 v80" stroke="#547270" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="916" y="247" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">12  Advanced</text>
+<text x="916" y="280" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d1e8dc">State machines, arrays and pipelines</text>
+<text x="46" y="359" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The released driver lists 33 designs. The original full-generation results cover 32 rows. The token study uses 33 × 3 prompts.</text>
+<text x="45" y="430" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What goes in, and what comes out</text>
+<text x="46" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">For each design, vary the written detail (simple, medium or detailed). Compare text, diagram, or both together.</text>
+<rect x="45" y="493" width="1188" height="218" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="67" y="526" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TASK</text>
+<text x="360" y="526" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="875" y="526" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT TEMPLATE</text>
+<path d="M65 540 h1147" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="566" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Generate a module</text>
+<text x="360" y="566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Spec + interface and/or circuit diagram</text>
+<path d="M812 559 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="875" y="566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">Complete Verilog module</text>
+<path d="M65 596 h1147" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Complete partial RTL</text>
+<text x="360" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Design prompt + unfinished RTL prefix</text>
+<path d="M812 615 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="875" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">Verilog continuation</text>
+<path d="M65 652 h1147" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="678" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Predict the next token</text>
+<text x="360" y="678" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Design prompt + prefix ending at a cut</text>
+<path d="M812 671 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="875" y="678" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">One reference token</text>
+<text x="45" y="782" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="780" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">Released digital-logic task  /  edge_detect</text>
+<text x="46" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">At each rising clock edge, compare input a with its previous sample. Pulse rise or down for one clock when a changes.</text>
+<rect x="45" y="847" width="616" height="248" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="682" y="847" width="551" height="248" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="880" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT AND EXPECTED OUTPUT AFTER EACH CLOCK</text>
+<text x="68" y="915" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">Clock edge</text>
+<text x="280" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">1</text>
+<text x="369" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">2</text>
+<text x="458" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">3</text>
+<text x="547" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">4</text>
+<text x="68" y="954" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#18383c">Input a</text>
+<text x="280" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">0</text>
+<text x="369" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">1</text>
+<text x="458" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">1</text>
+<text x="547" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">0</text>
+<text x="68" y="993" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#18383c">Output rise</text>
+<text x="280" y="993" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#06695f">0</text>
+<rect x="352" y="970" width="47" height="31" rx="4" fill="#e1f1e8" stroke="none"/>
+<text x="369" y="993" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">1</text>
+<text x="458" y="993" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#06695f">0</text>
+<text x="547" y="993" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#06695f">0</text>
+<text x="68" y="1032" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#18383c">Output down</text>
+<text x="280" y="1032" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#06695f">0</text>
+<text x="369" y="1032" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#06695f">0</text>
+<text x="458" y="1032" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#06695f">0</text>
+<rect x="530" y="1009" width="47" height="31" rx="4" fill="#e1f1e8" stroke="none"/>
+<text x="547" y="1032" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">1</text>
+<text x="67" y="1073" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Previous input = 0 after reset. Values shown after sampling.</text>
+<text x="704" y="880" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2dfd1">CORRESPONDING RTL  /  ACTIVE CLOCK EDGE</text>
+<text x="705" y="930" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">rise &lt;=  a &amp; ~prev;</text>
+<text x="705" y="973" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">down &lt;= ~a &amp;  prev;</text>
+<text x="705" y="1016" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#fffefa">prev &lt;= a;</text>
+<text x="705" y="1068" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#d0e5da">Shown after reset is released. Reset clears all three registers.</text>
+<rect x="45" y="1112" width="1188" height="75" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="1144" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">Icarus Verilog 12 · released testbench</text>
+<text x="66" y="1171" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Released GPT-4V implementation passes. Swapping rise and down in the same RTL produces two failed checks.</text>
+<text x="45" y="1252" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What is optimized, and what is scored?</text>
+<rect x="45" y="1277" width="1188" height="83" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="1313" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">No model training loss</text>
+<text x="68" y="1342" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#d0e5da">The original ChipGPTV study prompts pretrained models with fixed weights. Test results grade the outputs.</text>
+<rect x="45" y="1380" width="1188" height="119" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="68" y="1413" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SELECTION  /  BEFORE INFERENCE</text>
+<text x="68" y="1467" text-anchor="start" font-family="Georgia, serif" font-size="29" font-weight="600" fill="#06695f">min over B   D(B ‖ Data)</text>
+<text x="510" y="1445" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Choose a benchmark B whose mix of designs resembles real designs.</text>
+<text x="510" y="1475" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">D measures the difference between the two distributions (Eq. 1).</text>
+<rect x="45" y="1518" width="1188" height="207" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="68" y="1551" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FULL-MODULE GENERATION  /  FIVE DRAFTS PER DESIGN</text>
+<text x="68" y="1594" text-anchor="start" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#06695f">Design score = max over drafts 1–5 (checks passed / total checks)</text>
+<text x="68" y="1634" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Example · 10 checks per draft</text>
+<rect x="375" y="1607" width="93" height="38" rx="5" fill="#faf9f4" stroke="#c6d5cd"/>
+<text x="389" y="1633" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">4/10</text>
+<rect x="483" y="1607" width="93" height="38" rx="5" fill="#faf9f4" stroke="#c6d5cd"/>
+<text x="497" y="1633" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">6/10</text>
+<rect x="591" y="1607" width="93" height="38" rx="5" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="605" y="1633" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#06695f">8/10</text>
+<rect x="699" y="1607" width="93" height="38" rx="5" fill="#faf9f4" stroke="#c6d5cd"/>
+<text x="713" y="1633" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">5/10</text>
+<rect x="807" y="1607" width="93" height="38" rx="5" fill="#faf9f4" stroke="#c6d5cd"/>
+<text x="821" y="1633" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#446168">7/10</text>
+<text x="930" y="1634" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">→   Score = 80%</text>
+<text x="68" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Benchmark score = mean of the design scores. Table 3 averages the best testbench pass fraction over 32 designs.</text>
+<rect x="45" y="1744" width="1188" height="140" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="68" y="1777" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">NEXT-TOKEN PREDICTION  /  ONE EXACT MATCH PER PROMPT</text>
+<text x="68" y="1820" text-anchor="start" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#06695f">Accuracy = number of exact token matches / number of prompts</text>
+<text x="68" y="1859" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">After always@(posedge the reference token is clk. The scorer compares whitespace-delimited tokens across 99 prompts.</text>
+<text x="45" y="1943" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by evaluation protocol</text>
+<rect x="45" y="1969" width="1188" height="90" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="1994" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ORIGINAL STUDY</text>
+<text x="64" y="2039" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">71.81%</text>
+<text x="307" y="2005" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GPT-4V · detailed text + diagram · best of five, mean testbench pass fraction</text>
+<text x="307" y="2037" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">GPT-4 text only: 46.88%. GPT-4V diagram only: 33.90%. GPT-4V next-token accuracy: 71.72%.</text>
+<rect x="45" y="2069" width="1188" height="90" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="2094" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REALBENCH STUDY</text>
+<text x="64" y="2139" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">40.9%</text>
+<text x="307" y="2105" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GPT-4o-V · best func@1 on the 33-design comparison</text>
+<text x="307" y="2137" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">DeepSeek-R1-671B led func@5 at 48.0%. Here a functional pass requires the whole testbench to pass.</text>
+<rect x="45" y="2169" width="1188" height="90" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="2194" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PATCHED HARNESS</text>
+<text x="64" y="2239" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">77.3%</text>
+<text x="307" y="2205" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">NemoSiliconMind · author-reported pass@1 on a revised suite</text>
+<text x="307" y="2237" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">Nemotron reads the spec, SiliconMind-V1 writes RTL. The team repaired 14 testbenches and validated 41 reference cases.</text>
+<a target="_blank" href="https://arxiv.org/html/2407.08473v1">
+<text x="46" y="2297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ChipGPTV · Eqs. 1–2 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/aichipdesign/chipgptv/blob/main/benchmark_exp/main.py">
+<text x="308" y="2297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released designs ↗</text>
+</a>
+<a target="_blank" href="https://github.com/aichipdesign/chipgptv/tree/main/benchmark/digital_circuit/edge_detect">
+<text x="503" y="2297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Edge-detector files ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2507.16200">
+<text x="717" y="2297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">RealBench · Table III ↗</text>
+</a>
+<a target="_blank" href="https://github.com/open-siliconmind/nemosiliconmind">
+<text x="943" y="2297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">NemoSiliconMind protocol ↗</text>
+</a>
+</svg>
