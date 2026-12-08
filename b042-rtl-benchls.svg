@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2208" viewBox="0 0 1280 2208" role="img" aria-labelledby="title desc"><title id="title">B042  /  RTL-BenchLS — RTL Generation, Completion and Debugging</title><desc id="desc">Direct tasks supply an instruction. Round-trip tasks ask a model to write the specification another stage must use.</desc>
+<rect x="0" y="0" width="1280" height="2208" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2208" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B042  /  RTL-BenchLS</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">RTL Generation, Completion and Debugging</text>
+<text x="46" y="151" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Direct tasks supply an instruction. Round-trip tasks ask a model to write the specification another stage must use.</text>
+<rect x="45" y="181" width="1188" height="142" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">DATASET SIZE</text>
+<text x="68" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">18,851</text>
+<text x="191" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">task cases</text>
+<text x="68" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">12 task formulations in the Dec 2026 release</text>
+<text x="460" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">705</text>
+<text x="583" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">direct modules</text>
+<text x="460" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">Generation · plus 50 direct project cases</text>
+<text x="852" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">9,696</text>
+<text x="975" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">round-trip modules</text>
+<text x="852" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">Generation · plus 72 round-trip project cases</text>
+<text x="45" y="397" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model sees and produces</text>
+<rect x="45" y="422" width="559" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Direct: spec, masked code or buggy RTL + issue</text>
+<text x="63" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Round trip: an initial context from which to derive a spec.</text>
+<rect x="674" y="422" width="559" height="116" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="692" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">OUTPUT TEMPLATE</text>
+<text x="692" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">Module RTL, project files, a filled region or a repair</text>
+<text x="692" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d4e7de">Round trip: first a spec, then RTL in a fresh context.</text>
+<path d="M623 481 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Select the task</text>
+<text x="62" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Choose module or project scope.</text>
+<text x="62" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Select generation, completion or debugging.</text>
+<rect x="446" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="506" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Construct the RTL</text>
+<text x="463" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">For round trips, pass the spec to stage 2.</text>
+<text x="463" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Keep hidden reference logic out of its context.</text>
+<rect x="847" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="907" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Check behavior</text>
+<text x="864" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Run the task’s tests or formal comparison.</text>
+<text x="864" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Grade module correctness or project testpoints.</text>
+<text x="45" y="755" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="752" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Paper Fig. 23  /  round-trip completion  /  8-bit add–subtract unit</text>
+<text x="46" y="793" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The missing block drives overflow. The reference compares the carry entering the sign bit with the carry leaving it.</text>
+<rect x="45" y="817" width="559" height="182" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STAGE 1  /  DESCRIBE THE MISSING LOGIC</text>
+<text x="63" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Use intermediate_carry[6] and carry.</text>
+<text x="63" y="920" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Output 1 when the two bits differ.</text>
+<text x="63" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Keep this rule for both add and subtract.</text>
+<rect x="675" y="817" width="559" height="182" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="693" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">STAGE 2  /  FILL FROM THE DESCRIPTION</text>
+<text x="693" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">assign overflow =</text>
+<text x="693" y="920" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">  intermediate_carry[6] ^ carry;</text>
+<text x="693" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">// Different carry bits set overflow.</text>
+<path d="M623 905 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="1021" width="1188" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1052" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WORKED BOOLEAN CHECK  /  TWO OF FOUR INPUT COMBINATIONS FOR THE MISSING BLOCK</text>
+<text x="67" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Carry into sign bit</text>
+<text x="371" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Carry out</text>
+<text x="670" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">XOR result</text>
+<text x="956" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">If draft used OR</text>
+<text x="67" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">1</text>
+<text x="371" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0</text>
+<text x="670" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">1</text>
+<text x="956" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">1</text>
+<text x="67" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">1</text>
+<text x="371" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">1</text>
+<text x="670" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0</text>
+<text x="956" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#914917">1  ×</text>
+<text x="46" y="1221" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The second row distinguishes XOR from OR. In the paper, DeepSeek-V3.2 and Mistral Large reconstructed the XOR formula.</text>
+<text x="46" y="1246" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">GPT-4o and Sonnet 4.5 generated a sign-based formula that failed on subtraction.</text>
+<text x="45" y="1293" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Scoring and cost</text>
+<rect x="45" y="1317" width="1188" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="68" y="1359" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">Module score = 1 for a functional pass, 0 for a failure. The paper repeats each task three times.</text>
+<text x="68" y="1397" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Project generation and completion score = passed testpoints / total testpoints per project. One full testbench is one testpoint.</text>
+<text x="68" y="1431" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">These are inference scores. Round-trip module results use 5 of 20 balanced slices. The authors evaluate the models with fixed weights.</text>
+<text x="45" y="1536" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results across the twelve settings</text>
+<text x="46" y="1574" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Each cell gives the highest score in Table 2 and the model that achieved it.</text>
+<rect x="45" y="1604" width="1188" height="370" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="67" y="1644" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PROTOCOL / SCOPE</text>
+<text x="360" y="1644" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GENERATION</text>
+<text x="659" y="1644" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">COMPLETION</text>
+<text x="961" y="1644" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DEBUGGING</text>
+<path d="M65 1662 h1145" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="1702" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Direct · module</text>
+<text x="360" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">74.2%</text>
+<text x="360" y="1717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.6 Sol</text>
+<text x="659" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">67.2%</text>
+<text x="659" y="1717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Claude Sonnet 4.5</text>
+<text x="961" y="1690" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">70.0%</text>
+<text x="961" y="1717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Claude Haiku 4.5</text>
+<path d="M65 1739 h1145" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="1779" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Direct · project</text>
+<text x="360" y="1767" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">21.7%</text>
+<text x="360" y="1794" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Claude Sonnet 4.5</text>
+<text x="659" y="1767" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">37.5%</text>
+<text x="659" y="1794" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.6 Sol</text>
+<text x="961" y="1767" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">37.6%</text>
+<text x="961" y="1794" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Claude Sonnet 4.5</text>
+<path d="M65 1816 h1145" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="1856" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Round trip · module</text>
+<text x="360" y="1844" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">44.0%</text>
+<text x="360" y="1871" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.6 Sol</text>
+<text x="659" y="1844" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">29.1%</text>
+<text x="659" y="1871" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.6 Sol</text>
+<text x="961" y="1844" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">74.1%</text>
+<text x="961" y="1871" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.6 Sol</text>
+<path d="M65 1893 h1145" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Round trip · project</text>
+<text x="360" y="1921" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">27.5%</text>
+<text x="360" y="1948" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.6 Sol</text>
+<text x="659" y="1921" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">26.2%</text>
+<text x="659" y="1948" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.6 Sol</text>
+<text x="961" y="1921" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#06695f">36.2%</text>
+<text x="961" y="1948" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Claude Sonnet 4.5</text>
+<text x="46" y="2018" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Project agents used Codex CLI for GPT and Claude Code for Claude. Direct project debugging averages three subtypes:</text>
+<text x="46" y="2048" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">nonfunctional changes checked against the developer patch, and functional fixes and mutant repairs checked by formal verification.</text>
+<text x="46" y="2078" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Round-trip project debugging checks the repaired RTL against the clean project by formal verification.</text>
+<path d="M46 2120 h1184" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2606.08976v2#S5.T2">
+<text x="46" y="2168" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Revised paper · Table 2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2606.08976v2#A5.SS1.p2.fig1">
+<text x="362" y="2168" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Overflow example ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTL-BenchLS/blob/main/benchmark/release.json">
+<text x="630" y="2168" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Release counts ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTL-BenchLS/blob/main/benchmark/workflow/README.md">
+<text x="837" y="2168" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Evaluation workflow ↗</text>
+</a>
+</svg>

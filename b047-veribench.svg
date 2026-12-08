@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1970" viewBox="0 0 1280 1970" role="img" aria-labelledby="title desc"><title id="title">B047 VeriBench — Generating RTL, Testbenches and Formal Assertions</title><desc id="desc">VeriBench asks how often a model can generate synthesizable Verilog and how well it can write the checks for a design. Dataset size, input and output, procedure, worked example, scoring, results and references.</desc>
+<rect x="0" y="0" width="1280" height="1970" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1970" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B047  /  VeriBench</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="111" text-anchor="start" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#18383c">Generating RTL, Testbenches and Formal Assertions</text>
+<text x="46" y="160" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">VeriBench asks how often a model can generate synthesizable Verilog and how well it can write the checks for a design.</text>
+<rect x="45" y="190" width="1188" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="265" text-anchor="start" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fffefa">33</text>
+<text x="238" y="240" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">designs in the Verilog synthesis track</text>
+<text x="238" y="273" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce3d9">Two separate evaluations cover 9 testbenches and 9 formal properties. The study compares 17 model variants.</text>
+<rect x="45" y="329" width="554" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="65" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Design behavior + requested artifact</text>
+<text x="65" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Specify the interface and ask for RTL, a test or a property.</text>
+<rect x="679" y="329" width="554" height="131" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="699" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bfe4d7">OUTPUT TEMPLATE</text>
+<text x="699" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#fffefa">Verilog module, testbench or assertion</text>
+<text x="699" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffefa">Each artifact is evaluated in its own track.</text>
+<path d="M626 397 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="526" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Three outputs for a hardware specification</text>
+<rect x="45" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="98" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate the RTL</text>
+<text x="60" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Ask for a module in a single attempt.</text>
+<text x="60" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Count designs accepted by synthesis.</text>
+<text x="60" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The headline RTL run uses no feedback.</text>
+<rect x="449" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="502" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate a testbench</text>
+<text x="464" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Ask for test code that drives the module</text>
+<text x="464" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">and checks the expected results. Count</text>
+<text x="464" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">the testbenches judged correct.</text>
+<rect x="853" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="868" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="906" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate a property</text>
+<text x="868" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Ask for an assertion that expresses a</text>
+<text x="868" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">behavioral requirement. Evaluate whether</text>
+<text x="868" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">the generated property is correct.</text>
+<text x="45" y="780" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="777" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Two-bit unsigned comparator  /  illustrative task</text>
+<text x="46" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Request gt = 1 only when a is greater than b. A draft emits “a &gt;= b”. Both comparisons describe synthesizable logic.</text>
+<rect x="45" y="849" width="1188" height="174" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">DRIVE a, b</text>
+<text x="453" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">TESTBENCH EXPECTATION</text>
+<text x="844" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">DRAFT OUTPUT</text>
+<text x="67" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">a = 3, b = 2</text>
+<text x="453" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">gt = 1</text>
+<text x="844" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">1  ✓</text>
+<text x="67" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">a = 2, b = 2</text>
+<text x="453" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">gt = 0</text>
+<text x="844" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">1  ✗</text>
+<rect x="45" y="1039" width="1188" height="65" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">Property: equal inputs imply gt = 0. Testing all 16 pairs finds four failures, one for each equal pair.</text>
+<text x="45" y="1175" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How each track is scored</text>
+<rect x="45" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SYNTHESIZABLE RTL</text>
+<text x="61" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">RTL rate = designs synthesized / 33</text>
+<text x="61" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">One accepted module counts once. Synthesis acceptance</text>
+<text x="61" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">does not establish that every output matches the spec.</text>
+<rect x="647" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERIFICATION ARTIFACTS</text>
+<text x="663" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Correct-artifact rate = correct / 9</text>
+<text x="663" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Compute a separate rate for tests and for properties.</text>
+<text x="663" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">The published one-shot comparison uses inference only.</text>
+<text x="46" y="1403" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">For selected designs, Vivado and Cadence Genus measure physical implementation costs such as power. These are downstream metrics.</text>
+<text x="45" y="1473" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Results reported by Agarwal et al. at ISCAS 2025</text>
+<rect x="45" y="1495" width="1188" height="88" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1519" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ONE-SHOT RTL SYNTHESIS</text>
+<text x="63" y="1561" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">22 / 33</text>
+<text x="410" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">ChatGPT-4 · 66.7% synthesized</text>
+<text x="410" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Llama 3 (8B) synthesized 20/33 (60.6%) under the same single-attempt protocol.</text>
+<rect x="45" y="1595" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1619" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TESTBENCH GENERATION</text>
+<text x="63" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">9 / 9</text>
+<text x="410" y="1631" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">ChatGPT-4 and Llama 3 (8B) · both 100%</text>
+<text x="410" y="1662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Each model produced nine testbenches judged correct by the study.</text>
+<rect x="45" y="1695" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1719" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FORMAL PROPERTIES</text>
+<text x="63" y="1761" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">9 / 9</text>
+<text x="410" y="1731" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">ChatGPT-4 · 100% correct</text>
+<text x="410" y="1762" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Llama 3 (8B) produced 7/9 correct properties (77.8%).</text>
+<text x="46" y="1851" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The Vivado sample favored ChatGPT-4 for power. The authors found no consistent winner in Genus. The comparator is a teaching example.</text>
+<path d="M46 1890 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1109/ISCAS56072.2025.11044004">
+<text x="46" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Agarwal et al. · ISCAS 2025 ↗</text>
+</a>
+<a target="_blank" href="https://epapers2.org/iscas2025/ESR/paper_details.php?paper_id=2748">
+<text x="449" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Conference record and results ↗</text>
+</a>
+<a target="_blank" href="https://agarwal-mihir.github.io/publications.html#veribench">
+<text x="887" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">First author’s summary ↗</text>
+</a>
+</svg>
