@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="2050" viewBox="0 0 1280 2050" role="img" aria-labelledby="t d"><title id="t">VeriSeek — Training a Verilog generator with structural feedback</title><desc id="d">Reordering independent blocks preserves the zero flag. Changing its comparison from zero to one still earns full reward under the paper’s cleaned-AST rule, yet two testbench inputs expose the error. A PPO loop updates LoRA adapters on DeepSeekCoder-6.7B; ModelSim supplies the reported benchmark scores.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2050" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2050" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   VERISEEK</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Wang et al.  ·  IEEE ICLAD 2025</text>
+<text x="40" y="106" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#173c3d" text-anchor="start">Training a Verilog generator with structural feedback</text>
+<rect x="40" y="156" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="181" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="184" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Reorder four independent blocks: the zero flag still works</text>
+<rect x="40" y="211" width="1200" height="68" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="63" y="253" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">Specification</text>
+<text x="246" y="254" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">On each rising clock edge, set flag to 1 if the 4-bit input is zero. Otherwise, clear it.</text>
+<text x="44" y="341" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Reference</text>
+<rect x="232" y="306" width="230" height="53" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="347" y="341" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#265b7d" text-anchor="middle">Parity</text>
+<rect x="481" y="306" width="230" height="53" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="596" y="341" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">Zero flag</text>
+<rect x="730" y="306" width="230" height="53" rx="6" fill="#efebf2" stroke="none"/>
+<text x="845" y="341" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#674e70" text-anchor="middle">Forward input</text>
+<rect x="979" y="306" width="230" height="53" rx="6" fill="#f3ecdb" stroke="none"/>
+<text x="1094" y="341" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#765c2d" text-anchor="middle">Register input</text>
+<text x="44" y="418" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Reordered</text>
+<rect x="232" y="383" width="230" height="53" rx="6" fill="#f3ecdb" stroke="none"/>
+<text x="347" y="418" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#765c2d" text-anchor="middle">Register input</text>
+<rect x="481" y="383" width="230" height="53" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="596" y="418" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">Zero flag</text>
+<rect x="730" y="383" width="230" height="53" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="845" y="418" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#265b7d" text-anchor="middle">Parity</text>
+<rect x="979" y="383" width="230" height="53" rx="6" fill="#efebf2" stroke="none"/>
+<text x="1094" y="418" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#674e70" text-anchor="middle">Forward input</text>
+<text x="44" y="484" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Read each row left to right as source order. Both modules compute the same four signals concurrently.</text>
+<rect x="40" y="534" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="559" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="562" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Change one literal: the structural reward misses a real fault</text>
+<rect x="40" y="589" width="590" height="94" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="622" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">REFERENCE COMPARISON</text>
+<text x="61" y="663" font-family="Menlo, monospace" font-size="28" font-weight="400" fill="#173c3d" text-anchor="start">data_in == 4&#x27;d0</text>
+<rect x="650" y="589" width="590" height="94" rx="12" fill="#faebe3" stroke="none"/>
+<text x="671" y="622" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">ILLUSTRATIVE FAULT</text>
+<text x="671" y="663" font-family="Menlo, monospace" font-size="28" font-weight="400" fill="#173c3d" text-anchor="start">data_in == 4&#x27;d1</text>
+<rect x="40" y="703" width="588" height="318" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="741" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TRAINING  /  CLEANED SYNTAX TREE</text>
+<text x="62" y="779" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Pyverilog parses both comparisons.</text>
+<rect x="229" y="801" width="209" height="39" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="272" y="827" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#265b7d" text-anchor="start">Equality</text>
+<path d="M 332 841 v 13 H 177 v 13" fill="none" stroke="#265b7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 332 854 H 489 v 13" fill="none" stroke="#265b7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="867" width="200" height="37" rx="5" fill="#f8f8f2" stroke="#c2d3cb"/>
+<text x="174" y="892" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Identifier</text>
+<rect x="391" y="867" width="200" height="37" rx="5" fill="#f8f8f2" stroke="#c2d3cb"/>
+<text x="491" y="892" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Integer literal</text>
+<text x="61" y="943" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Node types remain. Names and literal values are stripped.</text>
+<rect x="61" y="958" width="546" height="46" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="334" y="990" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">simAST = 1     →     reward = 10 / 10</text>
+<rect x="650" y="703" width="590" height="318" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="672" y="741" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TESTBENCH  /  FLAG AFTER THE RISING EDGE</text>
+<text x="717" y="792" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Input</text>
+<text x="866" y="792" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Expected</text>
+<text x="1018" y="792" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Faulty</text>
+<text x="1152" y="792" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Check</text>
+<rect x="670" y="811" width="551" height="47" rx="5" fill="#faebe3" stroke="none"/>
+<text x="717" y="842" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">0000</text>
+<text x="866" y="842" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<text x="1018" y="842" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="middle">0</text>
+<text x="1152" y="842" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="middle">FAIL</text>
+<rect x="670" y="866" width="551" height="47" rx="5" fill="#faebe3" stroke="none"/>
+<text x="717" y="897" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">0001</text>
+<text x="866" y="897" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<text x="1018" y="897" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="middle">1</text>
+<text x="1152" y="897" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="middle">FAIL</text>
+<text x="672" y="950" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">The faulty flag asserts for one instead of zero.</text>
+<text x="672" y="985" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Local simulation: 2 mismatches across 16 input values.</text>
+<text x="43" y="1061" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Reward rule: 10 × simAST for parsed RTL    ·    −5 for a code attempt that fails to parse    ·    −10 for no valid code</text>
+<rect x="40" y="1113" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1138" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1141" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Use the reward to update the generator during training</text>
+<rect x="40" y="1169" width="1200" height="105" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="63" y="1205" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CONTINUAL PRETRAINING  /  1 EPOCH</text>
+<text x="64" y="1248" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#173c3d" text-anchor="start">DeepSeekCoder-6.7B</text>
+<path d="M 340 1240 h 64" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="426" y="1247" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">≈50M VGen tokens + ≈10M C/C++ corpus tokens</text>
+<path d="M 950 1240 h 35" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="997" y="1247" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">VeriSeek PTwC</text>
+<rect x="40" y="1296" width="1200" height="221" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="63" y="1333" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">PPO POST-TRAINING  /  10 EPOCHS</text>
+<text x="64" y="1383" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">≈800 VeriCores pairs</text>
+<text x="64" y="1415" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Specification + reference RTL</text>
+<text x="452" y="1383" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Sample a draft</text>
+<text x="452" y="1415" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Policy generates RTL tokens</text>
+<text x="860" y="1383" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Score its tree</text>
+<text x="860" y="1415" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Compare with reference RTL</text>
+<path d="M 341 1375 h 77" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M 689 1375 h 128" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M 1070 1423 v 29 H 561 v -27" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="825" y="1491" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">PPO updates query and value LoRA adapters</text>
+<text x="43" y="1558" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Maximize expected structural reward minus a KL penalty for moving away from the pretrained policy.</text>
+<text x="43" y="1594" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">8 × NVIDIA A800 (80 GB)   ·   Pretraining: batch 32, peak LR 10⁻⁴   ·   PPO: batch 8, peak LR 10⁻⁵</text>
+<rect x="40" y="1644" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1669" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1672" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Check functional correctness with ModelSim</text>
+<rect x="40" y="1700" width="1200" height="205" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="64" y="1740" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">FUNCTIONAL PASS@1</text>
+<text x="672" y="1740" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">BEFORE PPO</text>
+<text x="982" y="1740" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">AFTER PPO</text>
+<rect x="43" y="1763" width="1194" height="60" rx="0" fill="#f8f8f2" stroke="none"/>
+<text x="63" y="1801" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">RTLLM 2.0</text>
+<text x="675" y="1801" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#496263" text-anchor="start">30.1%</text>
+<path d="M 826 1792 h 97" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="985" y="1801" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#096b60" text-anchor="start">31.9%</text>
+<rect x="43" y="1828" width="1194" height="60" rx="0" fill="#e4f2eb" stroke="none"/>
+<text x="63" y="1866" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval · filtered tasks</text>
+<text x="675" y="1866" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#496263" text-anchor="start">58.4%</text>
+<path d="M 826 1857 h 97" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="985" y="1866" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#096b60" text-anchor="start">61.6%</text>
+<text x="44" y="1948" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Pass@1 estimates how often one sampled design passes the testbench. The study sampled 20 designs per task.</text>
+<text x="44" y="1984" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">VerilogEval excludes hand-written tasks with non-prose specifications. The zero-flag edit in panel 2 is a worked example.</text>
+<a xlink:href="https://arxiv.org/pdf/2407.18271v4">
+<text x="44" y="2030" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#096b60" text-anchor="start">Source: Wang et al., VeriSeek (ICLAD 2025)  ·  Figs. 1–2  ·  Algorithm 1  ·  §IV-A/B  ·  Table I</text>
+</a></svg>
