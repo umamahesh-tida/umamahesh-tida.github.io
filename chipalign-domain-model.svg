@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1810" viewBox="0 0 1280 1810" role="img" aria-labelledby="t d"><title id="t">ChipAlign — Merging model weights for better chip-design answers</title><desc id="d">An engineer needs setup and hold slack for Ibex. LoRA adapts a copy of LLaMA3-8B-Instruct on OpenROAD questions. ChipAlign merges the original and EDA weights at 0.6 of the arc. The merged answer includes the missing path update. A table compares all three models on OpenROAD QA and IFEval.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1810" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1810" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   CHIPALIGN</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Deng, Bai &amp; Ren  ·  DAC 2025</text>
+<text x="40" y="109" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#173c3d" text-anchor="start">Merging model weights for better chip-design answers</text>
+<rect x="40" y="156" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="181" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="184" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Ask a question that needs the OpenROAD manual</text>
+<rect x="40" y="211" width="731" height="152" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="64" y="247" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ENGINEER  /  AFTER RUNNING IBEX FROM RTL TO GDS</text>
+<text x="64" y="300" font-family="Georgia, serif" font-size="29" font-weight="400" fill="#173c3d" text-anchor="start">“Where in the GUI can I see setup and hold</text>
+<text x="64" y="340" font-family="Georgia, serif" font-size="29" font-weight="400" fill="#173c3d" text-anchor="start">timing for individual paths?”</text>
+<rect x="786" y="211" width="454" height="152" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="810" y="247" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">CONTEXT SUPPLIED TO THE MODEL</text>
+<text x="810" y="291" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">OpenROAD GUI documentation</text>
+<text x="810" y="327" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Use its steps to answer the engineer.</text>
+<rect x="40" y="413" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="438" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="441" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train the EDA model and retain the instruction model</text>
+<rect x="40" y="468" width="1200" height="245" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="65" y="535" width="268" height="89" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="82" y="565" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">STARTING CHECKPOINT</text>
+<text x="82" y="602" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">LLaMA3-8B-Instruct</text>
+<path d="M 333 580 H 369 V 509 H 875" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="463" y="496" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#265b7d" text-anchor="start">Keep the original weights</text>
+<path d="M 369 580 V 633 H 440" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="450" y="558" width="388" height="127" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="470" y="591" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">LoRA  /  UPDATE ADAPTERS</text>
+<text x="470" y="627" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">≈2,000 OpenROAD triples</text>
+<text x="470" y="660" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Context + question → target answer</text>
+<path d="M 839 632 h 36" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="887" y="483" width="325" height="57" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="905" y="520" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#265b7d" text-anchor="start">LLaMA3-8B-Instruct</text>
+<rect x="887" y="605" width="325" height="57" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="905" y="642" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">LLaMA3-8B-EDA</text>
+<text x="48" y="754" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Rank 8  ·  α = 16  ·  20 epochs  ·  Learning rate 0.0002  ·  Batch size 1  ·  32 × A100 (80 GB each)</text>
+<rect x="40" y="810" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="835" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="838" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Merge the two sets of weights, one layer at a time</text>
+<rect x="40" y="865" width="650" height="261" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="705" y="865" width="535" height="261" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="64" y="901" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">NORMALIZED WEIGHTS  /  ONE LAYER</text>
+<path d="M 170.13 1054.16 A 244 244 0 0 1 409.88 961.16" fill="none" stroke="#096b60" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 409.88 961.16 A 244 244 0 0 1 559.87 1054.16" fill="none" stroke="#c2d3cb" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="170.13293554846052" cy="1054.1571343509002" r="10" fill="#265b7d" stroke="none" stroke-width="2"/>
+<circle cx="409.88412954950365" cy="961.1637748075087" r="10" fill="#096b60" stroke="none" stroke-width="2"/>
+<circle cx="559.8670644515395" cy="1054.1571343509002" r="10" fill="#99482e" stroke="none" stroke-width="2"/>
+<text x="170.13293554846052" y="1086" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="middle">Instruct</text>
+<text x="170.13293554846052" y="1112" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#265b7d" text-anchor="middle">λ = 0</text>
+<text x="559.8670644515395" y="1086" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="middle">EDA</text>
+<text x="559.8670644515395" y="1112" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#99482e" text-anchor="middle">λ = 1</text>
+<text x="409.88412954950365" y="941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">λ = 0.6</text>
+<text x="409.88412954950365" y="1004" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">ChipAlign</text>
+<text x="730" y="901" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">FROM TWO CHECKPOINTS TO ONE</text>
+<text x="730" y="943" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">1   Normalize each weight matrix.</text>
+<text x="730" y="982" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">2   Move 60% along the arc toward EDA.</text>
+<text x="730" y="1021" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">3   Restore scale using both original norms.</text>
+<rect x="730" y="1046" width="479" height="57" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="969" y="1083" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#096b60" text-anchor="middle">LLaMA3-8B-ChipAlign</text>
+<text x="48" y="1168" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Training-free merge  ·  No loss or gradient step  ·  About 10 min on a 48-core, 2.5 GHz CPU</text>
+<rect x="40" y="1223" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1248" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1251" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Check the Ibex answer, then score the full benchmark</text>
+<rect x="40" y="1279" width="438" height="183" rx="12" fill="#faebe3" stroke="none"/>
+<text x="63" y="1313" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">EDA ANSWER</text>
+<text x="63" y="1357" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Timing options → Setup or Hold</text>
+<text x="63" y="1396" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">It names the tabs but skips the step</text>
+<text x="63" y="1427" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">that refreshes the paths in the report.</text>
+<rect x="492" y="1279" width="748" height="183" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="515" y="1313" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CHIPALIGN ANSWER  /  SAME QUESTION AND CONTEXT</text>
+<text x="516" y="1363" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Timing icon</text>
+<text x="516" y="1395" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">Open report</text>
+<path d="M 641 1374 h 23" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="685" y="1363" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Paths</text>
+<text x="685" y="1395" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="start">Update</text>
+<path d="M 810 1374 h 23" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="874" y="1363" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Choose tab</text>
+<text x="874" y="1395" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">Setup / Hold</text>
+<path d="M 999 1374 h 23" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="1052" y="1363" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Read path</text>
+<text x="1052" y="1395" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">Time + slack</text>
+<text x="515" y="1435" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">The engineer can now display the paths and inspect their slack.</text>
+<text x="43" y="1506" font-family="Georgia, serif" font-size="28" font-weight="400" fill="#173c3d" text-anchor="start">How often does the improvement carry over?</text>
+<rect x="40" y="1525" width="1200" height="174" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="1560" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">MODEL  /  LLaMA3-8B</text>
+<text x="636" y="1555" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Reference context</text>
+<text x="636" y="1580" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#496263" text-anchor="middle">OpenROAD · ROUGE-L</text>
+<text x="880" y="1555" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Retrieved context</text>
+<text x="880" y="1580" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#496263" text-anchor="middle">OpenROAD · ROUGE-L</text>
+<text x="1111" y="1555" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Strict prompt pass</text>
+<text x="1111" y="1580" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#496263" text-anchor="middle">IFEval · accuracy</text>
+<rect x="42" y="1589" width="1196" height="35" rx="0" fill="#f8f8f2" stroke="none"/>
+<text x="63" y="1614" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Instruct</text>
+<text x="636" y="1614" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0.308</text>
+<text x="880" y="1614" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0.273</text>
+<text x="1111" y="1614" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">67.5%</text>
+<rect x="42" y="1625" width="1196" height="35" rx="0" fill="#fffefa" stroke="none"/>
+<text x="63" y="1650" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">EDA</text>
+<text x="636" y="1650" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0.342</text>
+<text x="880" y="1650" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0.294</text>
+<text x="1111" y="1650" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">60.0%</text>
+<rect x="42" y="1661" width="1196" height="35" rx="0" fill="#e4f2eb" stroke="none"/>
+<text x="63" y="1686" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">ChipAlign</text>
+<text x="636" y="1686" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0.383</text>
+<text x="880" y="1686" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0.325</text>
+<text x="1111" y="1686" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">69.9%</text>
+<text x="43" y="1733" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">90 OpenROAD questions score answer overlap with a reference. On 541 IFEval prompts, a strict pass</text>
+<text x="43" y="1761" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">requires the answer to satisfy every instruction in the prompt.</text>
+<a xlink:href="https://arxiv.org/pdf/2412.19819">
+<text x="43" y="1795" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#096b60" text-anchor="start">Source: Deng, Bai &amp; Ren, ChipAlign (DAC 2025)  ·  §III–IV, Figs. 3–5, Tables 1 &amp; 3</text>
+</a></svg>
