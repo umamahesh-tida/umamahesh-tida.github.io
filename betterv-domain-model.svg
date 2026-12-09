@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1980" viewBox="0 0 1280 1980" role="img" aria-labelledby="title desc"><title id="title">BetterV — How EDA feedback steers Verilog generation token by token</title><desc id="desc">The D latch illustrates generator training, EDA labels for finished designs, and discriminator-guided sampling. A two-token example uses illustrative probabilities. Reported VerilogEval accuracy, synthesis node reduction and proof runtime are shown separately.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1980" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1980" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="38" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   BETTERV</text>
+<text xml:space="preserve" x="1240" y="38" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="end">Pei et al.  ·  ICML 2024</text>
+<text xml:space="preserve" x="40" y="102" fill="#15393c" font-family="Georgia, serif" font-size="48" font-weight="400" text-anchor="start">How EDA feedback steers Verilog generation</text>
+<text xml:space="preserve" x="40" y="141" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Tools measure finished designs. A learned discriminator uses those measurements to guide the next token.</text>
+<rect x="40" y="176" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="203" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="206" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Teach the generator how a D latch behaves</text>
+<rect x="40" y="236" width="503" height="177" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="61" y="270" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">D LATCH  /  ACTIVE-LOW RESET</text>
+<text xml:space="preserve" x="60" y="309" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">rstn = 0</text>
+<text xml:space="preserve" x="310" y="309" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">clear q to 0</text>
+<text xml:space="preserve" x="60" y="347" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">rstn = 1, en = 1</text>
+<text xml:space="preserve" x="310" y="347" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">copy d to q</text>
+<text xml:space="preserve" x="60" y="385" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">rstn = 1, en = 0</text>
+<text xml:space="preserve" x="310" y="385" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">hold previous q</text>
+<path d="M547 321 H576" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="585" y="236" width="655" height="177" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="606" y="270" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAIN ON TWO TASKS</text>
+<text xml:space="preserve" x="607" y="312" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Translate</text>
+<text xml:space="preserve" x="764" y="312" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Verilog latch ↔ equivalent C function</text>
+<text xml:space="preserve" x="607" y="354" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Complete</text>
+<text xml:space="preserve" x="764" y="354" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Module header → complete Verilog</text>
+<text xml:space="preserve" x="606" y="392" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Filtered GitHub RTL · training corpus size unreported</text>
+<rect x="40" y="432" width="1200" height="84" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="61" y="466" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Generator loss = mean −log P(actual next token | preceding tokens)</text>
+<text xml:space="preserve" x="61" y="499" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Backpropagation updates the generator’s LoRA weights.  ·  4 epochs  ·  batch size 4</text>
+<rect x="40" y="556" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="583" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="586" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Use EDA measurements to teach a smaller discriminator</text>
+<text xml:space="preserve" x="40" y="631" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Sample multiple latch bodies from the same header at high temperature. Keep the ones that pass syntax checks.</text>
+<rect x="40" y="655" width="373" height="136" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="59" y="689" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">FINISHED RTL</text>
+<text xml:space="preserve" x="59" y="730" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Reference + rewrites</text>
+<text xml:space="preserve" x="59" y="765" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Measure each completed design.</text>
+<path d="M416 726 H448" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="458" y="655" width="367" height="136" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="478" y="689" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">YOSYS  /  SYNTHESIS</text>
+<text xml:space="preserve" x="478" y="730" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Count AIG nodes</text>
+<text xml:space="preserve" x="478" y="765" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">And-inverter graph after synthesis</text>
+<path d="M828 726 H858" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="870" y="655" width="370" height="136" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="890" y="689" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAINING LABEL</text>
+<text xml:space="preserve" x="890" y="729" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Fewer than reference? </text>
+<text xml:space="preserve" x="890" y="766" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Yes → desired     No → undesired</text>
+<text xml:space="preserve" x="40" y="827" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">For the verification task, label each rewrite by whether the SAT solver proves its assertions faster than the reference.</text>
+<rect x="40" y="853" width="1200" height="120" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="61" y="883" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DISCRIMINATOR LOSS</text>
+<text xml:space="preserve" x="61" y="927" fill="#15393c" font-family="Georgia, serif" font-size="31" font-weight="400" text-anchor="start">L = λ Lgen + (1 − λ) Lclass</text>
+<text xml:space="preserve" x="567" y="904" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Lgen predicts tokens given the label.</text>
+<text xml:space="preserve" x="567" y="941" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Lclass predicts the label from the complete RTL.</text>
+<text xml:space="preserve" x="40" y="1013" fill="#994b28" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Update discriminator weights  ·  3 epochs  ·  batch size 8</text>
+<text xml:space="preserve" x="40" y="1051" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Both models: 2 × Tesla V100S (32 GB each)  ·  LoRA rank 128  ·  Adam  ·  initial learning rate 9.65 × 10⁻⁶</text>
+<rect x="40" y="1090" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1117" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="1120" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Use both frozen models to choose the next token</text>
+<rect x="40" y="1152" width="1200" height="75" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="60" y="1182" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">PROMPT</text>
+<text xml:space="preserve" x="157" y="1183" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Rewrite the latch with fewer AIG nodes.</text>
+<text xml:space="preserve" x="60" y="1211" fill="#cfe8dd" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Generated prefix:</text>
+<text xml:space="preserve" x="249" y="1211" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">module d_latch</text>
+<text xml:space="preserve" x="40" y="1270" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Illustrative two-token calculation</text>
+<text xml:space="preserve" x="491" y="1270" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Guidance weight w = 1. The two candidates are already filtered.</text>
+<rect x="40" y="1292" width="1200" height="151" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="144" y="1329" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Next token</text>
+<text xml:space="preserve" x="402" y="1329" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Generator P</text>
+<text xml:space="preserve" x="675" y="1329" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">P(desired | prefix + token)</text>
+<text xml:space="preserve" x="892" y="1329" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Multiply</text>
+<text xml:space="preserve" x="1117" y="1329" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Normalize</text>
+<path d="M58 1344 H1222" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="144" y="1375" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="middle">(   ports</text>
+<text xml:space="preserve" x="402" y="1375" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="middle">0.40</text>
+<text xml:space="preserve" x="675" y="1375" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="middle">0.90</text>
+<text xml:space="preserve" x="892" y="1375" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="middle">0.36</text>
+<text xml:space="preserve" x="1117" y="1375" fill="#096b60" font-family="Menlo, monospace" font-size="24" font-weight="700" text-anchor="middle">75%</text>
+<path d="M58 1392 H1222" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="144" y="1423" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="middle">#   parameters</text>
+<text xml:space="preserve" x="402" y="1423" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="middle">0.60</text>
+<text xml:space="preserve" x="675" y="1423" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="middle">0.20</text>
+<text xml:space="preserve" x="892" y="1423" fill="#15393c" font-family="Menlo, monospace" font-size="24" font-weight="400" text-anchor="middle">0.12</text>
+<text xml:space="preserve" x="1117" y="1423" fill="#096b60" font-family="Menlo, monospace" font-size="24" font-weight="700" text-anchor="middle">25%</text>
+<text xml:space="preserve" x="40" y="1481" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Guided weight = generator probability × P(desired | extended prefix)ʷ.</text>
+<text xml:space="preserve" x="40" y="1518" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Sample a token, append it, and repeat. Here “(” becomes more likely; the tool measures node count on completed RTL.</text>
+<rect x="40" y="1557" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1584" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1587" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Measure correctness, synthesis size and verification time</text>
+<rect x="40" y="1616" width="672" height="186" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1650" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">VERILOGEVAL-HUMAN  /  CODELLAMA PASS@1</text>
+<text xml:space="preserve" x="147" y="1710" fill="#15393c" font-family="Georgia, serif" font-size="38" font-weight="700" text-anchor="middle">18.2%</text>
+<text xml:space="preserve" x="147" y="1745" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Base</text>
+<text xml:space="preserve" x="373" y="1710" fill="#15393c" font-family="Georgia, serif" font-size="38" font-weight="700" text-anchor="middle">40.0%</text>
+<text xml:space="preserve" x="373" y="1745" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Tuned</text>
+<text xml:space="preserve" x="602" y="1710" fill="#096b60" font-family="Georgia, serif" font-size="38" font-weight="700" text-anchor="middle">40.9%</text>
+<text xml:space="preserve" x="602" y="1745" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Tuned + guidance</text>
+<text xml:space="preserve" x="243" y="1706" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="middle">→</text>
+<text xml:space="preserve" x="473" y="1706" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="middle">→</text>
+<text xml:space="preserve" x="60" y="1780" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">20 completions per problem to estimate pass@k.</text>
+<rect x="730" y="1616" width="510" height="186" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="750" y="1650" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GUIDANCE VS. TUNED CODELLAMA</text>
+<text xml:space="preserve" x="750" y="1704" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="start">31.68%</text>
+<text xml:space="preserve" x="878" y="1704" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">fewer AIG nodes · 18 designs</text>
+<text xml:space="preserve" x="750" y="1763" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="start">13.99%</text>
+<text xml:space="preserve" x="878" y="1763" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">less SAT time · 5 designs</text>
+<text xml:space="preserve" x="40" y="1845" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Best reported pass@1</text>
+<text xml:space="preserve" x="301" y="1845" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Tuned CodeQwen alone: 68.1% Machine and 46.1% Human.</text>
+<path d="M40 1884 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/pdf/2402.03375#page=4" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="1937" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Latch &amp; training ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2402.03375#page=5" target="_blank" rel="noopener">
+<text xml:space="preserve" x="282" y="1937" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Guidance equation ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2402.03375#page=6" target="_blank" rel="noopener">
+<text xml:space="preserve" x="573" y="1937" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Hardware &amp; pass@1 ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2402.03375#page=7" target="_blank" rel="noopener">
+<text xml:space="preserve" x="891" y="1937" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">EDA results ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2402.03375#page=8" target="_blank" rel="noopener">
+<text xml:space="preserve" x="1082" y="1937" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Ablation ↗</text>
+</a>
+</svg>
