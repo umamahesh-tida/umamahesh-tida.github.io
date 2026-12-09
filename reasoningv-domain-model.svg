@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2130" viewBox="0 0 1280 2130" role="img" aria-labelledby="ti de"><title id="ti">ReasoningV chooses a reasoning budget before generating Verilog</title><desc id="de">A one-bit inverter and eight-entry FIFO illustrate direct and extended routes. A judge adapter selects one of three generation budgets and is disabled for generation. Two training stages, dataset counts, A100 hardware, and measured pass-at-one and token usage are shown.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2130" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2130" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   REASONINGV</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Qin et al.  ·  2025</text>
+<text x="40" y="107" font-family="Georgia, serif" font-size="44" font-weight="400" fill="#173c3d" text-anchor="start">Choosing a reasoning budget before generating Verilog</text>
+<rect x="40" y="150" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="175" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="178" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Build a training set and check the designs in simulation</text>
+<rect x="40" y="208" width="237" height="104" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="56" y="252" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#173c3d" text-anchor="start">≈690,000</text>
+<text x="56" y="290" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">PyraNet designs</text>
+<path d="M283 262 H318" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="327" y="208" width="255" height="104" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="343" y="252" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#173c3d" text-anchor="start">65,344</text>
+<text x="343" y="290" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">compilable candidates</text>
+<path d="M588 262 H626" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="635" y="208" width="252" height="104" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="651" y="252" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#173c3d" text-anchor="start">≈7,000</text>
+<text x="651" y="290" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">sent to simulation</text>
+<path d="M893 262 H933" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="942" y="208" width="298" height="104" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="958" y="252" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#096b60" text-anchor="start">5,334</text>
+<text x="958" y="290" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">passed their testbenches</text>
+<text x="40" y="351" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">DeepSeek-R1 helps produce explanations and testbenches. Icarus checks the RTL before a sample is retained.</text>
+<rect x="40" y="380" width="342" height="275" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="415" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">RELEASED TASK  /  INVERTER</text>
+<text x="62" y="453" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Invert one input bit.</text>
+<path d="M80 492 H128 M128 468 L128 516 L176 492 Z" fill="none" stroke="#265b7d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="492" r="7" fill="#fffefa" stroke="#265b7d" stroke-width="2"/>
+<path d="M192 492 H244" fill="none" stroke="#265b7d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="557" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">Input</text>
+<text x="189" y="557" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">Output</text>
+<text x="80" y="594" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">0</text>
+<text x="215" y="594" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">1</text>
+<text x="80" y="630" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">1</text>
+<text x="215" y="630" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">0</text>
+<rect x="403" y="380" width="837" height="275" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="423" y="415" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">RELEASED TASK  /  EIGHT-ENTRY FIFO WRITE CONTROLLER</text>
+<text x="423" y="453" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Start empty. Hold valid high and issue no reads.</text>
+<text x="742" y="496" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">6</text>
+<text x="865" y="496" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">7</text>
+<text x="988" y="496" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">8</text>
+<text x="1111" y="496" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">9</text>
+<text x="424" y="496" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">Rising edge</text>
+<text x="424" y="531" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">Write accepted</text>
+<rect x="696" y="509" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="742" y="531" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="819" y="509" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="865" y="531" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="942" y="509" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="988" y="531" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="1065" y="509" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="1111" y="531" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<text x="424" y="566" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">Pointer after edge</text>
+<rect x="696" y="544" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="742" y="566" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">6</text>
+<rect x="819" y="544" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="865" y="566" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">7</text>
+<rect x="942" y="544" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="988" y="566" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">8</text>
+<rect x="1065" y="544" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="1111" y="566" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">8</text>
+<text x="424" y="601" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">almost_full after edge</text>
+<rect x="696" y="579" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="742" y="601" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="819" y="579" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="865" y="601" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="942" y="579" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="988" y="601" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="1065" y="579" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="1111" y="601" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<text x="424" y="636" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">full after edge</text>
+<rect x="696" y="614" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="742" y="636" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<rect x="819" y="614" width="92" height="29" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="865" y="636" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<rect x="942" y="614" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="988" y="636" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="1065" y="614" width="92" height="29" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="1111" y="636" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="40" y="707" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="732" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="735" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train the generator in two stages</text>
+<text x="40" y="774" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Starting checkpoint: Qwen2.5-Coder-7B</text>
+<rect x="40" y="802" width="557" height="205" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="59" y="837" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">STAGE 1  /  ADAPT THE BASE</text>
+<text x="59" y="880" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#173c3d" text-anchor="start">80.7M trainable parameters</text>
+<text x="59" y="918" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Rank-32 LoRA updates 1.05% of the model.</text>
+<text x="59" y="956" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">220,000 OriGen examples</text>
+<text x="59" y="987" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">1 × A100 80 GB</text>
+<rect x="678" y="802" width="562" height="205" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="697" y="837" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">STAGE 2  /  TRAIN THE FULL MODEL</text>
+<text x="697" y="880" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#173c3d" text-anchor="start">7.7B trainable parameters</text>
+<text x="697" y="918" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Merge LoRA into Qwen, then update all weights.</text>
+<text x="697" y="956" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">5,334 ReasoningV examples</text>
+<text x="697" y="987" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">2 × A100 80 GB</text>
+<path d="M605 907 H667" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="41" y="1051" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Both stages: 5 epochs each  ·  learning rate 10⁻⁵  ·  next-token cross-entropy on target tokens.</text>
+<text x="41" y="1086" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Stage 1 learns RTL patterns. Stage 2 predicts an explanation followed by the RTL.</text>
+<rect x="40" y="1135" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1160" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1163" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Use the judge to choose a mode, then switch it off</text>
+<text x="40" y="1202" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">A separate Judge LoRA learns from 10,000 questions with difficulty labels supplied by DeepSeek-V3.</text>
+<rect x="40" y="1262" width="295" height="158" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="58" y="1297" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">JUDGE ADAPTER ON</text>
+<text x="58" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Read the specification.</text>
+<text x="58" y="1376" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Predict its difficulty.</text>
+<path d="M335 1343 H368 V1267 H403" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="412" y="1235" width="475" height="64" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="430" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Easy</text>
+<text x="530" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Direct RTL</text>
+<text x="867" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="end">512</text>
+<path d="M888 1267 H916 V1343" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M335 1343 H368 V1347 H403" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="412" y="1315" width="475" height="64" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="430" y="1355" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Medium</text>
+<text x="530" y="1355" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Standard reasoning</text>
+<text x="867" y="1355" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="end">1,280</text>
+<path d="M888 1347 H916 V1343" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M335 1343 H368 V1427 H403" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="412" y="1395" width="475" height="64" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="430" y="1435" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Hard</text>
+<text x="530" y="1435" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Extended reasoning</text>
+<text x="867" y="1435" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="end">4,096</text>
+<path d="M888 1427 H916 V1343" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M917 1343 H946" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="954" y="1262" width="286" height="158" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="971" y="1297" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">JUDGE ADAPTER OFF</text>
+<text x="971" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">ReasoningV generates</text>
+<text x="971" y="1373" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">RTL in the chosen mode.</text>
+<text x="412" y="1500" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Budgets shown above are maximum new tokens.</text>
+<rect x="40" y="1523" width="1200" height="75" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="61" y="1554" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265b7d" text-anchor="start">Illustrative routes</text>
+<text x="298" y="1554" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Inverter → Easy: one Boolean assignment.</text>
+<text x="298" y="1583" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">FIFO → Hard: check the full flag before accepting the next write.</text>
+<text x="42" y="1635" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">The paper reports aggregate routing performance. These two example labels illustrate the decision.</text>
+<rect x="40" y="1682" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1707" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1710" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">What does adaptive routing save, and what happens to accuracy?</text>
+<text x="40" y="1751" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Same trained generator   ·   always Hard → Adaptive   ·   pass@1 and mean generated tokens per task</text>
+<text x="60" y="1810" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Benchmark</text>
+<text x="446" y="1810" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Pass@1</text>
+<text x="757" y="1810" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Mean tokens</text>
+<text x="1080" y="1810" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#096b60" text-anchor="start">Tokens saved</text>
+<rect x="40" y="1827" width="1200" height="48" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="60" y="1859" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval-Human</text>
+<text x="446" y="1859" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">57.8% → 53.0%</text>
+<text x="757" y="1859" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">2,473 → 888</text>
+<text x="1106" y="1859" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">64%</text>
+<rect x="40" y="1882" width="1200" height="48" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="60" y="1914" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval-Machine</text>
+<text x="446" y="1914" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">73.6% → 73.6%</text>
+<text x="757" y="1914" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">1,725 → 424</text>
+<text x="1106" y="1914" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">75%</text>
+<rect x="40" y="1937" width="1200" height="48" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="60" y="1969" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">RTLLM</text>
+<text x="446" y="1969" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">44.6% → 45.4%</text>
+<text x="757" y="1969" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">3,940 → 859</text>
+<text x="1106" y="1969" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">78%</text>
+<text x="40" y="2034" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Machine keeps the same reported pass@1 using about one-quarter of the tokens. Human loses 4.8 percentage points.</text>
+<a href="https://arxiv.org/html/2504.14560v3">
+<text x="40" y="2096" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">Paper  ·  Sections III–IV, Tables IV and VII</text>
+</a>
+<a href="https://huggingface.co/datasets/GipAI/ReaoningV/blob/main/ReasoningV.jsonl">
+<text x="825" y="2096" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">Released inverter and FIFO examples</text>
+</a>
+</svg>
