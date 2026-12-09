@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1902" viewBox="0 0 1280 1902" role="img" aria-labelledby="title desc"><title id="title">SYMDIREC — Using symbolic logic to retrieve, assemble, and explain RTL</title><desc id="desc">The 8-bit ripple-carry adder illustrates retrieval using text and equations. For 0F plus 01, bit four receives a carry of one even though both local inputs are zero. A full-adder produces sum bit one. The reverse path retrieves descriptions of functional blocks and assembles a summary. The retriever is trained on approximately 50,500 RTL-IR pairs. On 156 Verilog and 202 VHDL tasks, SYMDIREC with GPT-4o reaches 80.5 and 63.4 percent pass at one.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1902" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1902" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   SYMDIREC</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="end">Vijayaraghavan et al.   ·   EACL 2026</text>
+<text x="40" y="107" font-family="Georgia, serif" font-size="40" font-weight="400" fill="#183a3d" text-anchor="start">Using symbolic logic to retrieve, assemble, and explain RTL</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#476164" text-anchor="start">Follow the carry in an eight-bit adder, from the specification to the code and back to a summary.</text>
+<rect x="40" y="190" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="215" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="105" y="218" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Divide the specification into logic the retriever can use</text>
+<rect x="40" y="244" width="1200" height="51" rx="9" fill="#183a3d" stroke="none"/>
+<text x="56" y="276" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#a9e1ce" text-anchor="start">INPUT</text>
+<text x="146" y="277" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="white" text-anchor="start">Build an eight-bit ripple-carry adder with no external carry input.</text>
+<rect x="40" y="317" width="135" height="72" rx="8" fill="#e8f1f6" stroke="#c7d7d3"/>
+<text x="108" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">Bit 0</text>
+<text x="108" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">half-adder</text>
+<path d="M176 353 L189 353" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="192" y="317" width="135" height="72" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="260" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">Bit 1</text>
+<text x="260" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">full-adder</text>
+<path d="M328 353 L341 353" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="344" y="317" width="135" height="72" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="412" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">Bit 2</text>
+<text x="412" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">full-adder</text>
+<path d="M480 353 L493 353" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="496" y="317" width="135" height="72" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="564" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">Bit 3</text>
+<text x="564" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">full-adder</text>
+<path d="M632 353 L645 353" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="648" y="317" width="135" height="72" rx="8" fill="#e3f2ec" stroke="#08685b"/>
+<text x="716" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">Bit 4</text>
+<text x="716" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">full-adder</text>
+<path d="M784 353 L797 353" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="800" y="317" width="135" height="72" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="868" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">Bit 5</text>
+<text x="868" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">full-adder</text>
+<path d="M936 353 L949 353" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="952" y="317" width="135" height="72" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="1020" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">Bit 6</text>
+<text x="1020" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">full-adder</text>
+<path d="M1088 353 L1101 353" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="1104" y="317" width="135" height="72" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="1172" y="344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">Bit 7</text>
+<text x="1172" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="middle">full-adder</text>
+<text x="40" y="426" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#295a79" text-anchor="start">Bit 0 starts the carry</text>
+<text x="40" y="461" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">s = a ^ b;  cout = a &amp; b</text>
+<text x="511" y="426" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Bits 1–7 consume the previous carry and produce the next</text>
+<text x="511" y="461" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">s = a ^ b ^ cin;  cout = (a &amp; b) | ((a ^ b) &amp; cin)</text>
+<rect x="40" y="501" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="526" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="105" y="529" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Retrieve candidate snippets, then select one for bit 4</text>
+<rect x="40" y="560" width="340" height="116" rx="9" fill="#e8f1f6" stroke="#c7d7d3"/>
+<text x="57" y="587" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#295a79" text-anchor="start">QUERY</text>
+<text x="57" y="625" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">“Produce bit 4 of the sum”</text>
+<text x="57" y="653" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">s = a ^ b ^ cin</text>
+<path d="M383 618 L414 618" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="422" y="560" width="342" height="116" rx="9" fill="#e3f2ec" stroke="#c7d7d3"/>
+<text x="439" y="587" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">RETRIEVER</text>
+<text x="439" y="625" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">Encode the text and equation.</text>
+<text x="439" y="653" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">Return the top 5 by cosine similarity.</text>
+<path d="M767 618 L798 618" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="807" y="560" width="433" height="116" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="824" y="587" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">GENERATOR</text>
+<text x="824" y="625" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">Score the five candidates for alignment</text>
+<text x="824" y="653" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">with the subgoal. Select the best match.</text>
+<rect x="40" y="694" width="1200" height="55" rx="8" fill="#183a3d" stroke="none"/>
+<text x="58" y="729" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="start">Candidate comparison</text>
+<text x="315" y="729" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#dce9ec" text-anchor="start">Half-adder: a ^ b</text>
+<text x="647" y="729" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ace2cd" text-anchor="start">Full-adder: a ^ b ^ cin</text>
+<text x="1219" y="729" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ace2cd" text-anchor="end">✓ fits bit 4</text>
+<rect x="40" y="770" width="1200" height="184" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="57" y="800" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">TRAIN THE RETRIEVER</text>
+<text x="306" y="800" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">≈50,500 RTL-IR pairs</text>
+<text x="60" y="839" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">8K</text>
+<text x="60" y="866" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">text → code</text>
+<text x="355" y="839" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">13.5K</text>
+<text x="355" y="866" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">equivalent code pairs</text>
+<text x="650" y="839" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">6.5K</text>
+<text x="650" y="866" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">code → summary</text>
+<text x="945" y="839" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">22.5K</text>
+<text x="945" y="866" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">partial → complete code</text>
+<path d="M60 880 H1220" fill="none" stroke="#c7d7d3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="908" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Ranking loss</text>
+<text x="222" y="908" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Train the encoders to rank the paired snippet above other snippets in the same batch.</text>
+<text x="60" y="938" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Hardware</text>
+<text x="222" y="938" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">2 NVIDIA V100 GPUs. GPT-4o or Llama-3-70B handles generation with fixed weights.</text>
+<rect x="40" y="992" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1017" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="105" y="1020" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Assemble the carry chain, then read the RTL in reverse</text>
+<rect x="40" y="1048" width="1200" height="153" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="58" y="1078" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">WORKED INPUT</text>
+<text x="58" y="1123" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#183a3d" text-anchor="start">0x0F + 0x01</text>
+<text x="58" y="1164" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#476164" text-anchor="start">00001111 + 00000001</text>
+<rect x="329" y="1066" width="226" height="116" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="341" y="1092" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b" text-anchor="start">Bit 0</text>
+<text x="341" y="1130" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">1 + 1 = 2</text>
+<text x="341" y="1162" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">sum 0, carry 1</text>
+<path d="M557 1121 L581 1121" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="589" y="1066" width="247" height="116" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="601" y="1092" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b" text-anchor="start">Bits 1–3</text>
+<text x="601" y="1130" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">1 + 0 + 1 = 2</text>
+<text x="601" y="1162" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">each passes carry 1</text>
+<path d="M838 1121 L862 1121" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="870" y="1066" width="351" height="116" rx="8" fill="white" stroke="#08685b"/>
+<text x="882" y="1092" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b" text-anchor="start">Bit 4</text>
+<text x="882" y="1130" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">0 + 0 + 1 = 1</text>
+<text x="882" y="1162" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">sum 1, outgoing carry 0</text>
+<rect x="40" y="1216" width="1200" height="54" rx="8" fill="#183a3d" stroke="none"/>
+<text x="58" y="1250" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="start">Sum = 00010000 (0x10)</text>
+<text x="462" y="1250" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">At bit 4, using a half-adder would drop the incoming 1 and yield 0.</text>
+<text x="40" y="1309" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">RTL → SUMMARY</text>
+<rect x="40" y="1326" width="259" height="74" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="52" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Parse the RTL</text>
+<text x="52" y="1383" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Split the syntax tree</text>
+<path d="M302 1363 L325 1363" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="332" y="1326" width="268" height="74" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="344" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Describe each block</text>
+<text x="344" y="1383" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Identify XOR and carry logic</text>
+<path d="M603 1363 L626 1363" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="633" y="1326" width="255" height="74" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="645" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Retrieve descriptions</text>
+<text x="645" y="1383" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Match intent and equations</text>
+<path d="M891 1363 L914 1363" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="921" y="1326" width="319" height="74" rx="8" fill="#e3f2ec" stroke="none"/>
+<text x="933" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Assemble the summary</text>
+<text x="933" y="1383" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Connect the stages in order</text>
+<text x="40" y="1440" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#295a79" text-anchor="start">Example summary</text>
+<text x="226" y="1440" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">“Bit 0 generates the first carry. Each higher bit adds its two inputs and the carry from the previous bit.”</text>
+<rect x="40" y="1482" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1507" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="105" y="1510" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Evaluate generated circuits and written summaries</text>
+<text x="40" y="1550" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#183a3d" text-anchor="start">Same generator, GPT-4o</text>
+<text x="338" y="1550" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476164" text-anchor="start">Compare vanilla RAG with a fine-tuned retriever (VRAG-FT) against SYMDIREC.</text>
+<rect x="40" y="1572" width="586" height="225" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="57" y="1603" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">RTL GENERATION</text>
+<text x="57" y="1634" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">pass@1  ·  passes the benchmark testbench</text>
+<text x="375" y="1670" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#476164" text-anchor="middle">VRAG-FT</text>
+<text x="548" y="1670" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="middle">SYMDIREC</text>
+<text x="57" y="1712" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Verilog · 156 tasks</text>
+<text x="375" y="1712" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#476164" text-anchor="middle">71.9%</text>
+<path d="M432 1705 L465 1705" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="548" y="1712" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="middle">80.5%</text>
+<text x="57" y="1761" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">VHDL · 202 tasks</text>
+<text x="375" y="1761" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#476164" text-anchor="middle">53.1%</text>
+<path d="M432 1754 L465 1754" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="548" y="1761" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="middle">63.4%</text>
+<rect x="650" y="1572" width="590" height="225" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="667" y="1603" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">RTL SUMMARIZATION</text>
+<text x="667" y="1634" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">ROUGE-L  ·  text overlap with the reference</text>
+<text x="985" y="1670" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#476164" text-anchor="middle">VRAG-FT</text>
+<text x="1162" y="1670" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="middle">SYMDIREC</text>
+<text x="667" y="1712" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Verilog</text>
+<text x="985" y="1712" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#476164" text-anchor="middle">57.0</text>
+<path d="M1042 1705 L1075 1705" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1162" y="1712" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="middle">62.5</text>
+<text x="667" y="1761" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">VHDL</text>
+<text x="985" y="1761" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#476164" text-anchor="middle">52.8</text>
+<path d="M1042 1754 L1075 1754" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1162" y="1761" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="middle">56.6</text>
+<text x="40" y="1834" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">Reported SYMDIREC scores are means over five runs. The worked addition illustrates the adder in Table 4.</text>
+<path d="M40 1851 H1240" fill="none" stroke="#c7d7d3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://aclanthology.org/2026.eacl-industry.66/" target="_blank">
+<text x="40" y="1881" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08685b" text-anchor="start">Vijayaraghavan et al. (2026)  ·  SYMDIREC  ·  Tables 1–2, 4 and Appendix D  ↗</text>
+</a></svg>
