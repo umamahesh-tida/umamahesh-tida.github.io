@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2280" viewBox="0 0 1280 2280" role="img" aria-labelledby="title desc"><title id="title">QiMeng-SALV — Learning from correct signals in faulty Verilog</title><desc id="desc">Two draft modules both fail. A rising-edge register in draft A matches out1, while draft B copies mid half a cycle early on a falling edge. The preference loss uses the code for out1 and its dependencies. On the same training mix, RTLLM v1.1 pass at one rises from 55.3 to 62.6 percent.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2280" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2280" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   QIMENG-SALV</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Zhang et al.  ·  NeurIPS 2025</text>
+<text x="40" y="107" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#173c3d" text-anchor="start">Learning from correct signals in faulty Verilog</text>
+<rect x="40" y="152" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="177" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="180" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train a generator and sample five drafts for each specification</text>
+<rect x="40" y="206" width="272" height="99" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="57" y="248" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">165K</text>
+<text x="57" y="283" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">CodeV examples</text>
+<path d="M317 254 H347" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="354" y="206" width="270" height="99" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="371" y="248" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">135K</text>
+<text x="371" y="283" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">compilable examples</text>
+<path d="M629 254 H659" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="666" y="206" width="304" height="99" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="683" y="248" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">Qwen2.5-Coder</text>
+<text x="683" y="283" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">7B Instruct · supervised tuning</text>
+<path d="M975 254 H1005" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="1012" y="206" width="228" height="99" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="1029" y="248" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">5 drafts</text>
+<text x="1029" y="283" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">per specification</text>
+<rect x="40" y="331" width="1200" height="84" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="364" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TRAINING TASK</text>
+<text x="245" y="365" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Generate a module from its specification.</text>
+<text x="245" y="396" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Apply the same random inputs to each draft and the reference RTL. Compare each output separately.</text>
+<rect x="40" y="457" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="482" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="485" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Two drafts fail the module test. Which output can still teach the model?</text>
+<text x="40" y="532" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">WORKED WAVEFORM   /   FIGURE 2 CIRCUIT, ILLUSTRATIVE INPUT</text>
+<text x="40" y="567" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Hold in = 0. Start with mid = out1 = 0. On a rising edge, mid captures ~in and out1 should capture the old mid.</text>
+<rect x="40" y="593" width="824" height="342" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="881" y="593" width="359" height="342" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="525" y="656" width="150" height="245" rx="0" fill="#fae9d8" stroke="none"/>
+<text x="375" y="638" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Rise 1</text>
+<path d="M375 647 V904" fill="none" stroke="#c2d3cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="525" y="638" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Fall</text>
+<path d="M525 647 V904" fill="none" stroke="#c2d3cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="675" y="638" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Rise 2</text>
+<path d="M675 647 V904" fill="none" stroke="#c2d3cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="60" y="686" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265b7d" text-anchor="start">clk</text>
+<path d="M280 687 H375 V669 H525 V687 H675 V669 H825 V687 H841" fill="none" stroke="#265b7d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="737" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265b7d" text-anchor="start">mid · both drafts</text>
+<path d="M280 738 H375 V720 H841" fill="none" stroke="#265b7d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="788" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="start">out1 · ref / A</text>
+<path d="M280 789 H675 V771 H841" fill="none" stroke="#096b60" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="839" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#99482e" text-anchor="start">out1 · B</text>
+<path d="M280 840 H525 V822 H841" fill="none" stroke="#99482e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="890" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">out2 · A / B</text>
+<path d="M280 891 H375 V873 H841" fill="none" stroke="#496263" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="923" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Both drafts compute out2 = in ^ mid. Its shared trace is shown above.</text>
+<text x="901" y="633" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SIMULATION OUTCOME</text>
+<text x="1072" y="680" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="middle">Draft A</text>
+<text x="1177" y="680" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="middle">Draft B</text>
+<text x="900" y="735" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">out1</text>
+<rect x="1034" y="711" width="76" height="33" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="1072" y="735" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="middle">Pass</text>
+<rect x="1139" y="711" width="76" height="33" rx="6" fill="#faebe3" stroke="none"/>
+<text x="1177" y="735" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#99482e" text-anchor="middle">Fail</text>
+<text x="900" y="787" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">out2</text>
+<rect x="1034" y="763" width="76" height="33" rx="6" fill="#faebe3" stroke="none"/>
+<text x="1072" y="787" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#99482e" text-anchor="middle">Fail</text>
+<rect x="1139" y="763" width="76" height="33" rx="6" fill="#faebe3" stroke="none"/>
+<text x="1177" y="787" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#99482e" text-anchor="middle">Fail</text>
+<text x="900" y="849" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Module</text>
+<rect x="1034" y="825" width="76" height="33" rx="6" fill="#faebe3" stroke="none"/>
+<text x="1072" y="849" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#99482e" text-anchor="middle">Fail</text>
+<rect x="1139" y="825" width="76" height="33" rx="6" fill="#faebe3" stroke="none"/>
+<text x="1177" y="849" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#99482e" text-anchor="middle">Fail</text>
+<path d="M900 811 H1220" fill="none" stroke="#c2d3cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="901" y="895" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">A signal passes if it matches the</text>
+<text x="901" y="919" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">reference on every sampled input.</text>
+<rect x="40" y="954" width="1200" height="65" rx="12" fill="#faebe3" stroke="none"/>
+<text x="60" y="996" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="start">At the falling edge, Draft B copies 1. The reference holds 0 until Rise 2. B is half a clock cycle early.</text>
+<rect x="40" y="1063" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1088" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1091" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Use only the code that drives the distinguishing output</text>
+<text x="40" y="1135" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Yosys traces out1 back through mid to in and clk. The highlighted token spans enter direct preference optimization (DPO).</text>
+<rect x="40" y="1163" width="587" height="219" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="56" y="1196" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DRAFT A   /   PREFERRED FOR out1</text>
+<rect x="52" y="1210" width="563" height="110" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="64" y="1240" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">reg mid;</text>
+<text x="64" y="1272" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">always @(posedge clk) mid  &lt;= ~in;</text>
+<text x="64" y="1304" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">always @(<tspan font-weight="700" text-decoration="underline">posedge</tspan> clk) out1 &lt;= mid;</text>
+<text x="64" y="1356" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#677775" text-anchor="start">assign out2 = in ^ mid;</text>
+<text x="600" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#496263" text-anchor="end">excluded</text>
+<rect x="653" y="1163" width="587" height="219" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="669" y="1196" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">DRAFT B   /   REJECTED FOR out1</text>
+<rect x="665" y="1210" width="563" height="110" rx="6" fill="#faebe3" stroke="none"/>
+<text x="677" y="1240" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#99482e" text-anchor="start">reg mid;</text>
+<text x="677" y="1272" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#99482e" text-anchor="start">always @(posedge clk) mid  &lt;= ~in;</text>
+<text x="677" y="1304" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#99482e" text-anchor="start">always @(<tspan font-weight="700" text-decoration="underline">negedge</tspan> clk) out1 &lt;= mid;</text>
+<text x="677" y="1356" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#677775" text-anchor="start">assign out2 = in ^ mid;</text>
+<text x="1213" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#496263" text-anchor="end">excluded</text>
+<rect x="40" y="1404" width="1200" height="110" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="60" y="1437" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DPO LOSS PER PAIR</text>
+<text x="60" y="1488" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#173c3d" text-anchor="start">L = −log σ(β(s<tspan dy="6" font-size="20">A</tspan><tspan dy="-6"> </tspan> − s<tspan dy="6" font-size="20">B</tspan><tspan dy="-6"> </tspan>))</text>
+<text x="460" y="1446" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Each s sums selected tokens’ log-probability ratios (model / frozen reference).</text>
+<text x="460" y="1485" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Minimizing L favors A’s clocked logic over B’s and updates Qwen’s LoRA adapters.</text>
+<text x="40" y="1554" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">PREFERENCE DATA   /   263K PAIRS WITH FULLY CORRECT PREFERRED DRAFTS + 110K WITH PARTIALLY CORRECT ONES</text>
+<rect x="40" y="1576" width="589" height="91" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="58" y="1611" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Supervised fine-tuning · all weights</text>
+<text x="58" y="1646" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">2 epochs  ·  4 × A100 80 GB  ·  ≈20 hours</text>
+<rect x="650" y="1576" width="590" height="91" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="668" y="1611" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Signal-aware DPO · LoRA adapters</text>
+<text x="668" y="1646" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">7,000 steps (≈1 epoch)  ·  8 × A100 40 GB  ·  ≈15 hours</text>
+<rect x="40" y="1715" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1740" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1743" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Test complete modules on held-out benchmark tasks</text>
+<rect x="40" y="1772" width="1200" height="184" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="1811" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">RTLLM v1.1   /   WHOLE-MODULE PASS@1   /   SAME PREFERENCE DATA</text>
+<text x="68" y="1876" font-family="Arial, Helvetica, sans-serif" font-size="53" font-weight="700" fill="#173c3d" text-anchor="start">55.3%</text>
+<text x="68" y="1920" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#496263" text-anchor="start">DPO on all tokens</text>
+<text x="539" y="1876" font-family="Arial, Helvetica, sans-serif" font-size="53" font-weight="700" fill="#173c3d" text-anchor="start">62.6%</text>
+<text x="539" y="1920" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#496263" text-anchor="start">DPO on selected tokens</text>
+<path d="M371 1860 H490" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M905 1828 V1930" fill="none" stroke="#c2d3cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="944" y="1871" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#096b60" text-anchor="start">+7.3</text>
+<text x="944" y="1914" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">percentage points</text>
+<text x="40" y="2002" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TRAINING STAGES   /   RTLLM v1.1 PASS@1</text>
+<text x="40" y="2041" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Base Qwen   30.1%     →     Supervised tuning   48.3%     →     Signal-aware DPO   62.6%</text>
+<text x="40" y="2100" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">REPORTED PASS@1   /   FINAL 7B MODEL</text>
+<rect x="40" y="2118" width="400" height="84" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="54" y="2149" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">VerilogEval v1 · Machine / Human</text>
+<text x="54" y="2183" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">81.4%  /  60.4%</text>
+<rect x="454" y="2118" width="460" height="84" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="468" y="2149" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">VerilogEval v2 · Spec / Completion · T = 0</text>
+<text x="468" y="2183" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">57.1%  /  62.2%</text>
+<rect x="928" y="2118" width="312" height="84" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="942" y="2149" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">RTLLM v2</text>
+<text x="942" y="2183" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">62.0%</text>
+<path d="M40 2226 H1240" fill="none" stroke="#c2d3cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/pdf/2510.19296#page=5">
+<text x="40" y="2258" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Paper · Figure 2 and Eq. 2</text>
+</a>
+<a href="https://arxiv.org/html/2510.19296v4#S4">
+<text x="400" y="2258" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Results · Tables 1–4</text>
+</a>
+<a href="https://arxiv.org/html/2510.19296v4#A1">
+<text x="708" y="2258" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Hardware · App. A</text>
+</a>
+<a href="https://github.com/QiMeng-IPRC/QiMeng-SALV">
+<text x="990" y="2258" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Authors’ code</text>
+</a>
+</svg>
