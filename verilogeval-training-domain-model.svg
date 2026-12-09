@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1810" viewBox="0 0 1280 1810" role="img" aria-labelledby="title desc"><title id="title">VerilogEval — How pairing descriptions with RTL changes CodeGen-2B</title><desc id="desc">Four panels follow a description–RTL pair through data construction, matched or shuffled fine-tuning, and simulation. Machine pass at one is 20.1 percent before fine-tuning, 35.9 with matched pairs, and 21.4 with shuffled pairs.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1810" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1810" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="45" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   VERILOGEVAL</text>
+<text x="1240" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Liu et al.   ·   2023</text>
+<text x="40" y="113" font-family="Georgia, serif" font-size="44" font-weight="400" fill="#193b3c" text-anchor="start">How pairing descriptions with RTL changes CodeGen-2B</text>
+<text x="40" y="154" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#456265" text-anchor="start">One Verilog-pretrained checkpoint, two ways to pair the training data, and a common simulation test.</text>
+<rect x="40" y="191" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="216" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="220" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Build a training pair from an existing Verilog module</text>
+<rect x="40" y="247" width="351" height="116" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="57" y="278" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">GITHUB RTL</text>
+<text x="57" y="316" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Filter standalone modules</text>
+<text x="57" y="346" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Remove near-duplicates.</text>
+<path d="M394 305 h26" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="427" y="247" width="346" height="116" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="444" y="278" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">GPT-3.5-TURBO</text>
+<text x="444" y="316" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Describe each module</text>
+<text x="444" y="346" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Pair its description with its RTL.</text>
+<path d="M776 305 h26" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="809" y="247" width="431" height="116" rx="10" fill="#193b3c" stroke="none"/>
+<text x="826" y="278" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#ace2ce" text-anchor="start">SUPERVISED TRAINING SET</text>
+<text x="826" y="316" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white" text-anchor="start">8,502 description–RTL pairs</text>
+<text x="826" y="346" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="white" text-anchor="start">11 MB of text and code.</text>
+<text x="40" y="405" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">Illustrative pair</text>
+<text x="218" y="405" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">“Raise y when both one-bit inputs are high.”</text>
+<text x="741" y="405" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="800" y="405" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#2a5b79" text-anchor="start">assign y = a &amp; b;</text>
+<rect x="40" y="452" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="477" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="481" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Start all three conditions from the same checkpoint</text>
+<rect x="40" y="506" width="1200" height="60" rx="9" fill="#193b3c" stroke="none"/>
+<text x="640" y="545" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="white" text-anchor="middle">codegen-2B-verilog   ·   already pretrained on Verilog</text>
+<path d="M640 569 V582 H234 V598" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M640 582 V598" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M640 582 H1040 V598" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="40" y="604" width="385" height="150" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="56" y="636" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">BEFORE FINE-TUNING</text>
+<text x="56" y="676" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Use the starting weights</text>
+<text x="56" y="710" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#2a5b79" text-anchor="start">No supervised update.</text>
+<text x="56" y="739" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#2a5b79" text-anchor="start">Evaluate the base checkpoint.</text>
+<rect x="447" y="604" width="386" height="150" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="463" y="636" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">CORRECT PAIRS</text>
+<text x="463" y="676" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Match intent to code</text>
+<text x="463" y="710" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#08685b" text-anchor="start">Both high  →  a &amp; b</text>
+<text x="463" y="739" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#08685b" text-anchor="start">Either high  →  a | b</text>
+<rect x="855" y="604" width="385" height="150" rx="10" fill="#fae8df" stroke="none"/>
+<text x="871" y="636" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#973d26" text-anchor="start">SHUFFLED PAIRS</text>
+<text x="871" y="676" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Swap the descriptions</text>
+<text x="871" y="710" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#973d26" text-anchor="start">Both high  →  a | b</text>
+<text x="871" y="739" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#973d26" text-anchor="start">Either high  →  a &amp; b</text>
+<text x="40" y="794" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Supervised loss</text>
+<text x="250" y="794" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a5b79" text-anchor="start">L = −Σ log pθ(next token | prefix)</text>
+<text x="40" y="830" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Adam raises the probability of the supplied targets. A swapped pair can teach OR for a request that means AND.</text>
+<rect x="40" y="851" width="1200" height="59" rx="8" fill="white" stroke="#ccdcd5"/>
+<text x="58" y="889" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">Training</text>
+<text x="183" y="889" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">5 epochs · Adam · learning rate 0.00002 · 1M tokens per effective batch · one DGX with 8 A100 GPUs</text>
+<rect x="40" y="953" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="978" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="982" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Check generated behavior on held-out tasks</text>
+<rect x="40" y="1010" width="739" height="182" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="59" y="1043" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">WORKED CHECK   /   BOTH INPUTS MUST BE HIGH</text>
+<text x="69" y="1084" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#456265" text-anchor="start">Inputs</text>
+<text x="240" y="1084" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#456265" text-anchor="start">Expected y</text>
+<text x="430" y="1084" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#456265" text-anchor="start">AND draft</text>
+<text x="605" y="1084" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#456265" text-anchor="start">OR draft</text>
+<path d="M61 1101 H758" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70" y="1136" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">0, 1</text>
+<text x="278" y="1136" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">0</text>
+<text x="448" y="1136" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">0  ✓</text>
+<text x="619" y="1136" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#973d26" text-anchor="start">1  ×</text>
+<text x="70" y="1173" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">1, 1</text>
+<text x="278" y="1173" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">1</text>
+<text x="448" y="1173" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">1  ✓</text>
+<text x="619" y="1173" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">1  ✓</text>
+<rect x="800" y="1010" width="440" height="182" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="818" y="1043" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">VERILOGEVAL-MACHINE</text>
+<text x="818" y="1082" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">143 tasks × 20 sampled designs</text>
+<text x="818" y="1116" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Temperature 0.8 · top-p 0.95</text>
+<text x="818" y="1150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Icarus simulates each candidate against</text>
+<text x="818" y="1176" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">the reference on the same test inputs.</text>
+<text x="40" y="1233" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">One mismatch fails that draft. Pass@k estimates the chance that at least one of k sampled designs passes.</text>
+<rect x="40" y="1280" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1305" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1309" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Compare functional pass rates on VerilogEval-Machine</text>
+<text x="40" y="1357" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">Table IV  ·  Percent of attempts or groups passing, averaged over tasks</text>
+<text x="55" y="1406" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#456265" text-anchor="start">Training condition</text>
+<text x="418" y="1406" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#456265" text-anchor="start">pass@1</text>
+<text x="829" y="1406" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#456265" text-anchor="start">pass@5</text>
+<text x="1043" y="1406" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#456265" text-anchor="start">pass@10</text>
+<rect x="40" y="1422" width="1200" height="56" rx="7" fill="#e8f1f6" stroke="none"/>
+<text x="55" y="1457" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Before fine-tuning</text>
+<rect x="418" y="1440" width="228" height="13" rx="5" fill="#d1dcd9" stroke="none"/>
+<rect x="418" y="1440" width="114.57000000000001" height="13" rx="5" fill="#2a5b79" stroke="none"/>
+<text x="663" y="1457" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#2a5b79" text-anchor="start">20.1%</text>
+<text x="837" y="1457" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">46.0%</text>
+<text x="1050" y="1457" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">55.9%</text>
+<rect x="40" y="1490" width="1200" height="56" rx="7" fill="#e3f2ec" stroke="none"/>
+<text x="55" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Correct pairs</text>
+<rect x="418" y="1508" width="228" height="13" rx="5" fill="#d1dcd9" stroke="none"/>
+<rect x="418" y="1508" width="204.63" height="13" rx="5" fill="#08685b" stroke="none"/>
+<text x="663" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#08685b" text-anchor="start">35.9%</text>
+<text x="837" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">59.0%</text>
+<text x="1050" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">65.7%</text>
+<rect x="40" y="1558" width="1200" height="56" rx="7" fill="#fae8df" stroke="none"/>
+<text x="55" y="1593" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Shuffled pairs</text>
+<rect x="418" y="1576" width="228" height="13" rx="5" fill="#d1dcd9" stroke="none"/>
+<rect x="418" y="1576" width="121.97999999999999" height="13" rx="5" fill="#973d26" stroke="none"/>
+<text x="663" y="1593" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#973d26" text-anchor="start">21.4%</text>
+<text x="837" y="1593" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">38.8%</text>
+<text x="1050" y="1593" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">46.1%</text>
+<rect x="40" y="1644" width="1200" height="75" rx="9" fill="#193b3c" stroke="none"/>
+<text x="59" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="start">pass@1 gain over base</text>
+<text x="417" y="1691" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#b8ecd7" text-anchor="start">+15.8 points with correct pairs</text>
+<text x="832" y="1691" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="start">+1.3 with shuffled pairs</text>
+<path d="M40 1751 H1240" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2309.07544v2#S3">
+<text x="40" y="1787" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#08685b" text-anchor="start">Liu et al. · VerilogEval · Sections II–III and Table IV · arXiv:2309.07544v2 ↗</text>
+</a></svg>
