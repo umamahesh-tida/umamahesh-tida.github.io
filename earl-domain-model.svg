@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2075" viewBox="0 0 1280 2075" role="img" aria-labelledby="title desc"><title id="title">EARL — Using token uncertainty to guide reinforcement learning for Verilog</title><desc id="desc">A Johnson counter clears on a falling reset between clock edges. Six illustrative drafts receive different rewards from compilation, interface checks and functional equivalence. The advantage scores each draft, while a per-draft entropy threshold selects the token positions contributing to the policy update. The figure includes training hardware, corpus reporting and the threshold sweep on VerilogEval and RTLLM.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="2075" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="2075" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   EARL</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="end">Shi et al.   ·   DAC 2026</text>
+<text x="40" y="110" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#183a3d" text-anchor="start">Using token uncertainty to guide Verilog training</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476164" text-anchor="start">The verifier scores a complete design. Entropy selects which generation steps carry that score into learning.</text>
+<rect x="40" y="187" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="212" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="105" y="215" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Train a starting model on checked RTL</text>
+<rect x="40" y="242" width="276" height="105" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="57" y="269" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">GPT-4</text>
+<text x="57" y="305" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">Create specification,</text>
+<text x="57" y="332" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">RTL and testbench.</text>
+<path d="M319 295 L349 295" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="358" y="242" width="327" height="105" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="375" y="269" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">FILTER THE TRIPLES</text>
+<text x="375" y="305" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">Compile, run the testbench,</text>
+<text x="375" y="332" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">then apply an LLM grader.</text>
+<path d="M688 295 L718 295" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="727" y="242" width="513" height="105" rx="10" fill="#183a3d" stroke="none"/>
+<text x="744" y="269" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#ace2cd" text-anchor="start">DEEPSEEK-CODER-7B</text>
+<text x="744" y="305" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="start">Supervised fine-tuning for 3 epochs</text>
+<text x="744" y="332" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="white" text-anchor="start">Cosine schedule · peak LR 5 × 10⁻⁵</text>
+<text x="40" y="385" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Hardware</text>
+<text x="195" y="385" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">4 × NVIDIA A100 (80 GB each)   ·   global batch 128   ·   15 SFT warm-up steps</text>
+<text x="40" y="419" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Data size</text>
+<text x="195" y="419" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476164" text-anchor="start">Training-triple count unreported. The entropy analysis examined over 210,000 generated tokens.</text>
+<rect x="40" y="458" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="483" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="105" y="486" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Score six drafts of one 64-bit Johnson counter</text>
+<rect x="40" y="513" width="1200" height="53" rx="8" fill="#183a3d" stroke="none"/>
+<text x="56" y="545" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#ace2cd" text-anchor="start">RESET RULE</text>
+<text x="207" y="547" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="white" text-anchor="start">When rst_n falls, clear Q immediately, even between rising clock edges.</text>
+<rect x="40" y="582" width="1200" height="230" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="554" y="613" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#476164" text-anchor="middle">Clock rises</text>
+<path d="M554 622 V794" stroke="#b5c9c2" stroke-dasharray="4 4"/>
+<text x="828" y="613" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b" text-anchor="middle">Reset falls</text>
+<path d="M828 622 V794" stroke="#b5c9c2" stroke-dasharray="4 4"/>
+<text x="1087" y="613" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#476164" text-anchor="middle">Clock rises</text>
+<path d="M1087 622 V794" stroke="#b5c9c2" stroke-dasharray="4 4"/>
+<text x="63" y="652" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#183a3d" text-anchor="start">clk</text>
+<text x="63" y="690" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#183a3d" text-anchor="start">rst_n</text>
+<path d="M353 652 H554 V633 H681 V652 H1087 V633 H1208" fill="none" stroke="#295a79" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M353 671 H828 V690 H1208" fill="none" stroke="#08685b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="63" y="734" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">A · asynchronous reset</text>
+<rect x="503" y="709" width="102" height="33" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="554" y="733" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">HIGH</text>
+<rect x="777" y="709" width="102" height="33" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="828" y="733" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">ZERO</text>
+<rect x="1036" y="709" width="102" height="33" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="1087" y="733" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">ZERO</text>
+<text x="63" y="779" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">B · clock-only reset</text>
+<rect x="503" y="754" width="102" height="33" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="554" y="778" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">HIGH</text>
+<rect x="777" y="754" width="102" height="33" rx="5" fill="#fbede4" stroke="none"/>
+<text x="828" y="778" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#97462c" text-anchor="middle">HIGH</text>
+<rect x="1036" y="754" width="102" height="33" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="1087" y="778" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">ZERO</text>
+<text x="40" y="843" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">HIGH = 0x8000000000000000.  ZERO = 0.  The two drafts compile and have identical ports.</text>
+<text x="40" y="887" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">SIX ILLUSTRATIVE DRAFTS</text>
+<text x="378" y="887" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Icarus syntax check   →   module and port check   →   Yosys EQY against reference RTL</text>
+<rect x="40" y="907" width="591" height="46" rx="6" fill="#e3f2ec" stroke="#c7d7d3"/>
+<text x="52" y="936" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b" text-anchor="start">A</text>
+<text x="85" y="936" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="start">Correct reset and shift</text>
+<text x="616" y="936" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#08685b" text-anchor="end">Equivalent · maximum</text>
+<rect x="649" y="907" width="591" height="46" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="661" y="936" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#97462c" text-anchor="start">B</text>
+<text x="694" y="936" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="start">Reset checked only on clock</text>
+<text x="1225" y="936" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#97462c" text-anchor="end">Behavior differs · reduced</text>
+<rect x="40" y="960" width="591" height="46" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="52" y="989" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#97462c" text-anchor="start">C</text>
+<text x="85" y="989" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="start">Missing closing parenthesis</text>
+<text x="616" y="989" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#97462c" text-anchor="end">Syntax error · zero</text>
+<rect x="649" y="960" width="591" height="46" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="661" y="989" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#97462c" text-anchor="start">D</text>
+<text x="694" y="989" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="start">Wrong output port width</text>
+<text x="1225" y="989" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#97462c" text-anchor="end">Interface mismatch · partial</text>
+<rect x="40" y="1013" width="591" height="46" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="52" y="1042" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#97462c" text-anchor="start">E</text>
+<text x="85" y="1042" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="start">Shift feedback uses the wrong bit</text>
+<text x="616" y="1042" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#97462c" text-anchor="end">Behavior differs · reduced</text>
+<rect x="649" y="1013" width="591" height="46" rx="6" fill="#e3f2ec" stroke="#c7d7d3"/>
+<text x="661" y="1042" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b" text-anchor="start">F</text>
+<text x="694" y="1042" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="start">Equivalent shift written another way</text>
+<text x="1225" y="1042" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#08685b" text-anchor="end">Equivalent · maximum</text>
+<rect x="40" y="1100" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1125" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="105" y="1128" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Combine each draft’s relative reward with its own entropy mask</text>
+<rect x="40" y="1157" width="551" height="135" rx="9" fill="#e8f1f6" stroke="none"/>
+<text x="57" y="1187" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#295a79" text-anchor="start">ONE ADVANTAGE PER DRAFT</text>
+<text x="57" y="1228" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Aᵢ = (Rᵢ − group mean) / group SD</text>
+<text x="57" y="1268" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Above-average rewards favor the sampled decisions.</text>
+<rect x="608" y="1157" width="632" height="135" rx="9" fill="#e3f2ec" stroke="none"/>
+<text x="625" y="1187" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">ONE ENTROPY VALUE PER POSITION</text>
+<text x="625" y="1228" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#183a3d" text-anchor="start">H(t) = −Σ p(v | prefix) log p(v | prefix)</text>
+<text x="625" y="1268" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Compute from all possible next tokens at this position.</text>
+<text x="40" y="1335" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#183a3d" text-anchor="start">Illustrative token positions in draft A</text>
+<text x="1240" y="1335" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b" text-anchor="end">Dark = contributes directly to the policy gradient</text>
+<rect x="40" y="1352" width="130" height="48" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="105.0" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#476164" text-anchor="middle">always</text>
+<rect x="180" y="1352" width="64" height="48" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="212.0" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#476164" text-anchor="middle">@</text>
+<rect x="254" y="1352" width="64" height="48" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="286.0" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#476164" text-anchor="middle">(</text>
+<rect x="328" y="1352" width="147" height="48" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="401.5" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#476164" text-anchor="middle">posedge</text>
+<rect x="485" y="1352" width="79" height="48" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="524.5" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#476164" text-anchor="middle">clk</text>
+<rect x="574" y="1352" width="64" height="48" rx="6" fill="#08685b" stroke="#c7d7d3"/>
+<text x="606.0" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="white" text-anchor="middle">or</text>
+<rect x="648" y="1352" width="147" height="48" rx="6" fill="#08685b" stroke="#c7d7d3"/>
+<text x="721.5" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="white" text-anchor="middle">negedge</text>
+<rect x="805" y="1352" width="113" height="48" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="861.5" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#476164" text-anchor="middle">rst_n</text>
+<rect x="928" y="1352" width="64" height="48" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="960.0" y="1383" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#476164" text-anchor="middle">)</text>
+<text x="40" y="1440" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#183a3d" text-anchor="start">For each complete draft, keep positions with H(t) at or above its 80th percentile (roughly the top fifth).</text>
+<rect x="40" y="1461" width="1200" height="87" rx="9" fill="#183a3d" stroke="none"/>
+<text x="57" y="1494" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#ace2cd" text-anchor="start">DAPO UPDATE</text>
+<text x="247" y="1494" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">Mask × clipped policy term using Aᵢ, with KL regularization inside the mask.</text>
+<text x="57" y="1528" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="white" text-anchor="start">Lower-entropy positions contribute zero directly. Shared model weights update at learning rate 1 × 10⁻⁶.</text>
+<rect x="40" y="1590" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1615" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="105" y="1618" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Compare the entropy thresholds on three benchmarks</text>
+<text x="40" y="1661" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476164" text-anchor="start">Evaluation: five completions per task. Scores below are percentages.</text>
+<text x="62" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Quantile</text>
+<text x="419" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">VerilogEval-Machine</text>
+<text x="740" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">VerilogEval-Human</text>
+<text x="1080" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="middle">RTLLM v1.1</text>
+<text x="62" y="1738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="start">within each draft</text>
+<text x="419" y="1738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="middle">143 tasks · pass@1</text>
+<text x="740" y="1738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="middle">156 tasks · pass@1</text>
+<text x="1080" y="1738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="middle">29 tasks · functional pass@5</text>
+<rect x="40" y="1753" width="1200" height="31" rx="3" fill="white" stroke="none"/>
+<text x="62" y="1776" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#183a3d" text-anchor="start">0.0  ·  all positions</text>
+<text x="419" y="1776" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">72.7</text>
+<text x="740" y="1776" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">48.8</text>
+<text x="1080" y="1776" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">62.0</text>
+<rect x="40" y="1785" width="1200" height="31" rx="3" fill="white" stroke="none"/>
+<text x="62" y="1808" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#183a3d" text-anchor="start">0.2</text>
+<text x="419" y="1808" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">70.5</text>
+<text x="740" y="1808" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">47.3</text>
+<text x="1080" y="1808" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">72.4</text>
+<rect x="40" y="1817" width="1200" height="31" rx="3" fill="white" stroke="none"/>
+<text x="62" y="1840" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#183a3d" text-anchor="start">0.4</text>
+<text x="419" y="1840" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">69.4</text>
+<text x="740" y="1840" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">47.6</text>
+<text x="1080" y="1840" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">65.5</text>
+<rect x="40" y="1849" width="1200" height="31" rx="3" fill="white" stroke="none"/>
+<text x="62" y="1872" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#183a3d" text-anchor="start">0.6</text>
+<text x="419" y="1872" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">67.8</text>
+<text x="740" y="1872" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">42.3</text>
+<text x="1080" y="1872" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">65.5</text>
+<rect x="40" y="1881" width="1200" height="31" rx="3" fill="#e3f2ec" stroke="none"/>
+<text x="62" y="1904" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">0.8  ·  EARL default</text>
+<text x="419" y="1904" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">72.9</text>
+<text x="740" y="1904" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">49.6</text>
+<text x="1080" y="1904" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">68.9</text>
+<rect x="40" y="1913" width="1200" height="31" rx="3" fill="white" stroke="none"/>
+<text x="62" y="1936" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#183a3d" text-anchor="start">0.9</text>
+<text x="419" y="1936" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">71.0</text>
+<text x="740" y="1936" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">45.6</text>
+<text x="1080" y="1936" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="middle">65.5</text>
+<text x="40" y="1984" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">At 0.8, RTLLM syntax pass@5 reached 100%. Functional pass@5 peaked at 72.4% with the 0.2 threshold.</text>
+<path d="M40 2011 H1240" fill="none" stroke="#c7d7d3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2511.12033v2" target="_blank">
+<text x="40" y="2048" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08685b" text-anchor="start">Shi et al.  ·  EARL  ·  Figures 3–4, equations 3–5 and Tables 1–2  ·  arXiv:2511.12033v2  ↗</text>
+</a></svg>
