@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1930" viewBox="0 0 1280 1930" role="img" aria-labelledby="title detail"><title id="title">DecoRTL — Choosing the next token during Verilog generation</title><desc id="detail">Four panels show a controller assignment, syntax-aware temperature, a five-token reranking in which WAIT overtakes IDLE, and measured functional accuracy and runtime. DecoRTL operates at inference time.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1930" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1930" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   DECORTL</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Akyash, Azar &amp; Kamali  ·  ICCAD 2025</text>
+<text x="40" y="105" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#173c3d" text-anchor="start">Choosing the next token during Verilog generation</text>
+<rect x="40" y="153" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="178" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="181" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Pause the controller at an unfinished state assignment</text>
+<rect x="40" y="210" width="435" height="145" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="245" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DESIGN PROMPT  /  FIG. 5</text>
+<text x="60" y="288" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#173c3d" text-anchor="start">Generate the state controller</text>
+<text x="60" y="325" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="start">for the ACORN encryption core.</text>
+<path d="M484 280 H545" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="555" y="210" width="685" height="145" rx="12" fill="#173c3d" stroke="none"/>
+<text x="579" y="245" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#b1decf" text-anchor="start">RTL GENERATED SO FAR</text>
+<text x="580" y="299" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#eef6f3" text-anchor="start">case (state)</text>
+<text x="580" y="332" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="white" text-anchor="start">  S1: state &lt;=</text>
+<rect x="810" y="308" width="2" height="28" rx="0" fill="#abe1b4" stroke="none"/>
+<text x="1215" y="328" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#c7e1d7" text-anchor="end">one token to choose</text>
+<rect x="40" y="374" width="379" height="91" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="57" y="410" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#265b7d" text-anchor="start">≈200K modules</text>
+<text x="57" y="445" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">open-source corpus for token patterns</text>
+<rect x="434" y="374" width="385" height="91" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="451" y="410" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#265b7d" text-anchor="start">40 prompts</text>
+<text x="451" y="445" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">VerilogEval token-entropy study</text>
+<rect x="835" y="374" width="405" height="91" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="852" y="410" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#265b7d" text-anchor="start">156 tasks</text>
+<text x="852" y="445" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">size of the VerilogEval-Human suite</text>
+<text x="40" y="508" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">DecoRTL changes decoding at inference time. Model weights stay fixed throughout generation.</text>
+<rect x="40" y="557" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="582" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="585" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Set the temperature for the next token</text>
+<text x="40" y="630" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Use the latest token as a clue to what comes next. The base temperature is 0.7.</text>
+<rect x="40" y="653" width="383" height="126" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="57" y="696" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#265b7d" text-anchor="start">0.6</text>
+<text x="134" y="693" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Structural</text>
+<text x="57" y="749" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Keywords and delimiters like end or ;</text>
+<rect x="443" y="653" width="375" height="126" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="460" y="696" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#496263" text-anchor="start">0.7</text>
+<text x="537" y="693" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Other</text>
+<text x="460" y="749" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Ordinary contexts use the base value.</text>
+<rect x="837" y="653" width="403" height="126" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="854" y="696" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#096b60" text-anchor="start">0.8</text>
+<text x="931" y="693" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">High-impact</text>
+<text x="854" y="749" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Operators like &lt;=, + or &amp;</text>
+<text x="40" y="828" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">A temperature change reshapes the probabilities. It preserves their order for a fixed set of model logits.</text>
+<text x="40" y="878" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TWO-CHOICE ILLUSTRATION</text>
+<text x="40" y="911" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Same logit gap of 0.6</text>
+<text x="383" y="877" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">T = 0.6</text>
+<rect x="383" y="896" width="197" height="13" rx="3" fill="#cddbd7" stroke="none"/>
+<rect x="383" y="896" width="143.81" height="13" rx="3" fill="#096b60" stroke="none"/>
+<text x="578" y="878" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="end">73%</text>
+<text x="685" y="877" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">T = 0.7</text>
+<rect x="685" y="896" width="197" height="13" rx="3" fill="#cddbd7" stroke="none"/>
+<rect x="685" y="896" width="137.9" height="13" rx="3" fill="#096b60" stroke="none"/>
+<text x="880" y="878" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="end">70%</text>
+<text x="985" y="877" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">T = 0.8</text>
+<rect x="985" y="896" width="197" height="13" rx="3" fill="#cddbd7" stroke="none"/>
+<rect x="985" y="896" width="133.96" height="13" rx="3" fill="#096b60" stroke="none"/>
+<text x="1180" y="878" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="end">68%</text>
+<text x="40" y="953" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Darker bars show the leading choice’s probability. The five-token reranking below can change the leader.</text>
+<rect x="40" y="1002" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1027" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1030" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Rerank five candidates and append the winner</text>
+<rect x="40" y="1060" width="602" height="350" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="1095" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">NEXT TOKEN  /  AUTHORS’ ILLUSTRATION</text>
+<text x="64" y="1136" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">Model probability</text>
+<text x="620" y="1136" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="end">Adjusted rank</text>
+<path d="M247 1176 C320 1176 347 1224 408 1224" fill="none" stroke="#265b7d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="247" cy="1176" r="4" fill="#265b7d" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="1224" r="4" fill="#265b7d" stroke="none" stroke-width="2"/>
+<text x="63" y="1182" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#265b7d" text-anchor="start">0.38</text>
+<text x="142" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">IDLE</text>
+<text x="443" y="1230" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#265b7d" text-anchor="start">2</text>
+<text x="482" y="1230" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">IDLE</text>
+<path d="M247 1224 C320 1224 347 1176 408 1176" fill="none" stroke="#096b60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="247" cy="1224" r="4" fill="#096b60" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="1176" r="4" fill="#096b60" stroke="none" stroke-width="2"/>
+<text x="63" y="1230" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#096b60" text-anchor="start">0.30</text>
+<text x="142" y="1230" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">WAIT</text>
+<text x="443" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">1</text>
+<text x="482" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">WAIT</text>
+<path d="M247 1272 C320 1272 347 1320 408 1320" fill="none" stroke="#677c7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="247" cy="1272" r="4" fill="#677c7a" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="1320" r="4" fill="#677c7a" stroke="none" stroke-width="2"/>
+<text x="63" y="1278" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#677c7a" text-anchor="start">0.10</text>
+<text x="142" y="1278" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#677c7a" text-anchor="start">S0</text>
+<text x="443" y="1326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#677c7a" text-anchor="start">4</text>
+<text x="482" y="1326" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#677c7a" text-anchor="start">S0</text>
+<path d="M247 1320 C320 1320 347 1368 408 1368" fill="none" stroke="#677c7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="247" cy="1320" r="4" fill="#677c7a" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="1368" r="4" fill="#677c7a" stroke="none" stroke-width="2"/>
+<text x="63" y="1326" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#677c7a" text-anchor="start">0.08</text>
+<text x="142" y="1326" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#677c7a" text-anchor="start">S1</text>
+<text x="443" y="1374" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#677c7a" text-anchor="start">5</text>
+<text x="482" y="1374" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#677c7a" text-anchor="start">S1</text>
+<path d="M247 1368 C320 1368 347 1272 408 1272" fill="none" stroke="#677c7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="247" cy="1368" r="4" fill="#677c7a" stroke="none" stroke-width="2"/>
+<circle cx="408" cy="1272" r="4" fill="#677c7a" stroke="none" stroke-width="2"/>
+<text x="63" y="1374" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#677c7a" text-anchor="start">0.08</text>
+<text x="142" y="1374" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#677c7a" text-anchor="start">READY</text>
+<text x="443" y="1278" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#677c7a" text-anchor="start">3</text>
+<text x="482" y="1278" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#677c7a" text-anchor="start">READY</text>
+<rect x="661" y="1060" width="579" height="350" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="682" y="1095" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INFERENCE SCORE   /   HIGHEST WINS</text>
+<text x="682" y="1147" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#173c3d" text-anchor="start">sᵢ = ln pᵢ − 0.5 (eᵢ · ē)</text>
+<text x="682" y="1190" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">pᵢ is the token probability. eᵢ is its unit embedding.</text>
+<text x="682" y="1224" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">ē is the mean of the five unit embeddings.</text>
+<text x="682" y="1272" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">IDLE starts ahead by ln(0.38 / 0.30) ≈ 0.24.</text>
+<text x="682" y="1310" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">WAIT wins when IDLE’s extra similarity penalty</text>
+<text x="682" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">exceeds that lead. The paper illustrates the ranks</text>
+<text x="682" y="1370" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">and leaves the individual penalties unspecified.</text>
+<rect x="40" y="1428" width="1200" height="60" rx="12" fill="#173c3d" stroke="none"/>
+<text x="62" y="1467" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="white" text-anchor="start">S1: state &lt;= WAIT</text>
+<text x="1212" y="1465" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#d4e9e1" text-anchor="end">Append WAIT, update the temperature, then repeat for the next token.</text>
+<rect x="40" y="1529" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1554" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1557" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Check the completed RTL and measure decoding cost</text>
+<rect x="40" y="1589" width="624" height="264" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="1624" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">VERILOGEVAL-HUMAN  /  CODELLAMA-7B</text>
+<text x="60" y="1655" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Functional pass@1</text>
+<text x="60" y="1692" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Baseline top-k</text>
+<rect x="270" y="1677" width="147.42" height="16" rx="3" fill="#7193a5" stroke="none"/>
+<text x="640" y="1692" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">18.2%</text>
+<text x="60" y="1730" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Temperature only</text>
+<rect x="270" y="1715" width="207.36" height="16" rx="3" fill="#7193a5" stroke="none"/>
+<text x="640" y="1730" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">25.6%</text>
+<text x="60" y="1768" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Reranking only</text>
+<rect x="270" y="1753" width="222.75" height="16" rx="3" fill="#7193a5" stroke="none"/>
+<text x="640" y="1768" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">27.5%</text>
+<text x="60" y="1806" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Both</text>
+<rect x="270" y="1791" width="259.2" height="16" rx="3" fill="#096b60" stroke="none"/>
+<text x="640" y="1806" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">32.0%</text>
+<text x="60" y="1838" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">With both enabled, 46.1% passed synthesis in Vivado.</text>
+<rect x="681" y="1589" width="559" height="264" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="701" y="1624" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">RUNTIME  /  QWEN2.5-CODER-14B</text>
+<text x="701" y="1676" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#173c3d" text-anchor="start">138.3 → 141.3 ms/token</text>
+<text x="701" y="1712" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Baseline → contrastive reranking, KV cache enabled.</text>
+<text x="701" y="1768" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#096b60" text-anchor="start">+2.2% time</text>
+<text x="965" y="1768" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="start">+0.5% peak memory</text>
+<text x="701" y="1811" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Peak GPU memory rose from 15,012 to 15,089 MB.</text>
+<text x="701" y="1839" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">GPU model unreported.</text>
+<path d="M40 1874 H1240" fill="none" stroke="#c2d3cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/pdf/2507.02226#page=5">
+<text x="40" y="1908" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">DecoRTL · Fig. 5</text>
+</a>
+<a href="https://arxiv.org/html/2507.02226#S4">
+<text x="290" y="1908" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Method · Algorithm 1</text>
+</a>
+<a href="https://arxiv.org/html/2507.02226#S5">
+<text x="589" y="1908" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Results · Tables VI–VIII</text>
+</a>
+<a href="https://research.nvidia.com/publication/2023-09_verilogeval-evaluating-large-language-models-verilog-code-generation">
+<text x="946" y="1908" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">VerilogEval benchmark</text>
+</a>
+</svg>
