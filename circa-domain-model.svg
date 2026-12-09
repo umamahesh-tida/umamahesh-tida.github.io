@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1960" viewBox="0 0 1280 1960" role="img" aria-labelledby="title desc"><title id="title">CirCA — Assigning training credit to Verilog logic blocks</title><desc id="desc">A modulo-12 counter wraps one count late. Three of four output checks pass. An illustrative group-relative advantage of +0.80 is scaled by three quarters for the implicated block, to +0.60. Training sizes, GPU setup, and generation, detection and localization results follow.</desc>
+<rect x="0" y="0" width="1280" height="1960" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1960" rx="0" fill="#08685b"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   CirCA</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Huang et al.   ·   EMNLP 2026</text>
+<text x="40" y="113" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Assigning training credit to Verilog logic blocks</text>
+<text x="40" y="157" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#456265" text-anchor="start">When a draft gets most outputs right, how much credit should its faulty logic receive?</text>
+<rect x="40" y="197" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="222" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="226" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Watch the modulo-12 counter miss its wrap</text>
+<text x="40" y="268" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Spec</text>
+<text x="110" y="268" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Count from 0 to 11, then wrap to 0. In this four-edge trace, reset is released and counting is enabled.</text>
+<text x="552" y="317" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#456265" text-anchor="middle">↑ EDGE 1</text>
+<text x="747" y="317" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#456265" text-anchor="middle">↑ EDGE 2</text>
+<text x="942" y="317" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#456265" text-anchor="middle">↑ EDGE 3</text>
+<text x="1137" y="317" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#456265" text-anchor="middle">↑ EDGE 4</text>
+<rect x="40" y="333" width="1200" height="72" rx="8" fill="#e8f1f6"/>
+<text x="60" y="364" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a5b79" text-anchor="start">Reference</text>
+<text x="60" y="391" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#456265" text-anchor="start">out == 4&#x27;d11</text>
+<text x="552" y="380" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#193b3c" text-anchor="middle">9</text>
+<text x="635" y="379" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="747" y="380" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#193b3c" text-anchor="middle">10</text>
+<text x="830" y="379" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="942" y="380" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#193b3c" text-anchor="middle">11</text>
+<text x="1025" y="379" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<rect x="1071" y="342" width="132" height="54" rx="8" fill="#08685b"/>
+<text x="1137" y="380" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="40" y="415" width="1200" height="72" rx="8" fill="#f3eee6"/>
+<text x="60" y="446" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#973d26" text-anchor="start">Injected mutation</text>
+<text x="60" y="473" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#456265" text-anchor="start">out == 4&#x27;d12</text>
+<text x="552" y="462" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#193b3c" text-anchor="middle">9</text>
+<text x="635" y="461" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="747" y="462" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#193b3c" text-anchor="middle">10</text>
+<text x="830" y="461" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="942" y="462" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#193b3c" text-anchor="middle">11</text>
+<text x="1025" y="461" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<rect x="1071" y="424" width="132" height="54" rx="8" fill="#973d26"/>
+<text x="1137" y="462" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="white" text-anchor="middle">12</text>
+<rect x="40" y="507" width="1200" height="66" rx="8" fill="#193b3c"/>
+<text x="62" y="548" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">1 mismatch / 4 edges</text>
+<text x="488" y="548" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#cfebdf" text-anchor="start">Output error rate = ¼</text>
+<text x="872" y="548" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="start">Draft reward = 1 − ¼ = ¾</text>
+<rect x="40" y="619" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="644" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="648" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Trace the failing output to its atomic logic block</text>
+<text x="40" y="692" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">CirCA follows the signals that drive out and compares the reference and draft blocks.</text>
+<rect x="40" y="721" width="290" height="125" rx="9" fill="#e8f1f6"/>
+<text x="56" y="751" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#2a5b79" text-anchor="start">TRIGGER</text>
+<text x="56" y="790" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Rising clock edge</text>
+<text x="56" y="825" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#456265" text-anchor="start">Reset is released.</text>
+<rect x="363" y="721" width="507" height="125" rx="9" fill="#fae8df"/>
+<text x="379" y="751" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#973d26" text-anchor="start">CONTROL CONTEXT</text>
+<text x="379" y="790" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Count enabled and at terminal count</text>
+<text x="379" y="825" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#2a5b79" text-anchor="start">Reference  out == 11</text>
+<text x="624" y="825" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#973d26" text-anchor="start">Draft  out == 12</text>
+<rect x="904" y="721" width="336" height="125" rx="9" fill="#e8f1f6"/>
+<text x="920" y="751" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#2a5b79" text-anchor="start">REGISTER UPDATE</text>
+<text x="920" y="790" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Write 0 to out</text>
+<text x="920" y="825" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#456265" text-anchor="start">Otherwise, increment when enabled.</text>
+<text x="333" y="795" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="871" y="795" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="40" y="891" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">At count 11, the draft’s guard is false. It increments to 12. The differing guard flags the wrap block (ALB 5).</text>
+<rect x="40" y="941" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="966" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="970" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Scale the credit on the tokens that belong to the faulty block</text>
+<rect x="40" y="1001" width="1200" height="101" rx="9" fill="#e8f1f6"/>
+<text x="60" y="1030" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">FIVE RTL DRAFTS PER PROMPT</text>
+<text x="60" y="1072" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">GRPO compares each draft’s reward with its peers. Suppose this draft earns advantage A = +0.80.</text>
+<text x="40" y="1149" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#456265" text-anchor="start">Token group</text>
+<text x="504" y="1149" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#456265" text-anchor="start">Credit calculation</text>
+<text x="1220" y="1149" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#456265" text-anchor="end">Token advantage</text>
+<rect x="40" y="1171" width="1200" height="77" rx="8" fill="#fae8df"/>
+<text x="60" y="1220" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#973d26" text-anchor="start">Faulty wrap block</text>
+<text x="504" y="1221" font-family="Menlo, monospace" font-size="29" font-weight="600" fill="#193b3c" text-anchor="start">(1 − ¼) × (+0.80)</text>
+<text x="1219" y="1222" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#973d26" text-anchor="end">= +0.60</text>
+<rect x="40" y="1256" width="1200" height="77" rx="8" fill="#e3f2ec"/>
+<text x="60" y="1305" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#08685b" text-anchor="start">Unflagged tokens</text>
+<text x="504" y="1306" font-family="Menlo, monospace" font-size="29" font-weight="600" fill="#193b3c" text-anchor="start">(1 − 0) × (+0.80)</text>
+<text x="1219" y="1307" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#08685b" text-anchor="end">= +0.80</text>
+<text x="40" y="1378" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">These token advantages weight the GRPO loss that updates Qwen2.5-Coder-7B. Negative advantages keep their value.</text>
+<rect x="40" y="1405" width="1200" height="88" rx="9" fill="#193b3c"/>
+<text x="60" y="1433" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bce9d8" text-anchor="start">SUPERVISED FINE-TUNING</text>
+<text x="60" y="1470" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="white" text-anchor="start">165K spec–RTL pairs · 2 epochs</text>
+<text x="467" y="1468" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#bce9d8" text-anchor="start">→</text>
+<text x="526" y="1433" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bce9d8" text-anchor="start">REINFORCEMENT LEARNING</text>
+<text x="526" y="1470" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="white" text-anchor="start">135K filtered samples · 1 epoch</text>
+<text x="962" y="1433" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bce9d8" text-anchor="start">BOTH STAGES</text>
+<text x="962" y="1470" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="white" text-anchor="start">4 × A100 · 80 GB each</text>
+<rect x="40" y="1538" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="1563" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1567" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Measure generation, fault detection, and fault localization</text>
+<rect x="40" y="1600" width="425" height="228" rx="9" fill="#e8f1f6"/>
+<text x="56" y="1639" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#193b3c" text-anchor="start">Generation</text>
+<text x="56" y="1671" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">RTLLM-v2 · functional pass@1</text>
+<rect x="478" y="1600" width="372" height="228" rx="9" fill="#e3f2ec"/>
+<text x="494" y="1639" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#193b3c" text-anchor="start">Detection</text>
+<text x="494" y="1671" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Injected faults exposed</text>
+<rect x="863" y="1600" width="377" height="228" rx="9" fill="#e3f2ec"/>
+<text x="879" y="1639" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#193b3c" text-anchor="start">Localization</text>
+<text x="879" y="1671" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Faulty regions identified</text>
+<text x="56" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Supervised only</text>
+<text x="448" y="1710" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#2a5b79" text-anchor="end">56.3%</text>
+<rect x="56" y="1718" width="392" height="5" rx="2" fill="#cfddd6"/>
+<rect x="56" y="1718" width="220.69599999999997" height="5" rx="2" fill="#2a5b79"/>
+<text x="56" y="1758" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">GRPO + guided stimuli</text>
+<text x="448" y="1758" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#2a5b79" text-anchor="end">63.7%</text>
+<rect x="56" y="1766" width="392" height="5" rx="2" fill="#cfddd6"/>
+<rect x="56" y="1766" width="249.704" height="5" rx="2" fill="#2a5b79"/>
+<text x="56" y="1806" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Full CirCA</text>
+<text x="448" y="1806" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="end">69.0%</text>
+<rect x="56" y="1814" width="392" height="5" rx="2" fill="#cfddd6"/>
+<rect x="56" y="1814" width="270.47999999999996" height="5" rx="2" fill="#08685b"/>
+<text x="494" y="1715" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Random stimuli</text>
+<text x="834" y="1715" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#2a5b79" text-anchor="end">39/50</text>
+<rect x="494" y="1723" width="340" height="5" rx="2" fill="#cfddd6"/>
+<rect x="494" y="1723" width="265.2" height="5" rx="2" fill="#2a5b79"/>
+<text x="494" y="1779" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Semantics-aware stimuli</text>
+<text x="834" y="1779" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="end">48/50</text>
+<rect x="494" y="1787" width="340" height="5" rx="2" fill="#cfddd6"/>
+<rect x="494" y="1787" width="326.4" height="5" rx="2" fill="#08685b"/>
+<text x="879" y="1715" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Line-level matching</text>
+<text x="1223" y="1715" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#2a5b79" text-anchor="end">33/50</text>
+<rect x="879" y="1723" width="344" height="5" rx="2" fill="#cfddd6"/>
+<rect x="879" y="1723" width="227.04000000000002" height="5" rx="2" fill="#2a5b79"/>
+<text x="879" y="1779" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Block-level matching</text>
+<text x="1223" y="1779" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="end">45/50</text>
+<rect x="879" y="1787" width="344" height="5" rx="2" fill="#cfddd6"/>
+<rect x="879" y="1787" width="309.6" height="5" rx="2" fill="#08685b"/>
+<text x="40" y="1867" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Detection and localization use one injected mutation per design across 50 RTLLM-v2 designs.</text>
+<rect x="40" y="1894" width="1200" height="2" rx="0" fill="#ccdcd5"/>
+<a href="https://aclanthology.org/2026.emnlp-main.1450.pdf" target="_blank">
+<text x="40" y="1933" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">Huang et al.  ·  EMNLP 2026  ·  §§3–4, Tables 4, 6–9 ↗</text>
+</a>
+<text x="1240" y="1933" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#456265" text-anchor="end">Counter mutation from Table 6. Trace and +0.80 advantage are illustrative.</text>
+</svg>
