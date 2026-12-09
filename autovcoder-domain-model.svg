@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2172" viewBox="0 0 1280 2172" role="img" aria-labelledby="title desc"><title id="title">AutoVCoder — Training a Verilog generator and its two retrievers</title><desc id="desc">Two rounds of LoRA training produce AutoVCoder-CodeQwen. Contrastive learning trains example and knowledge retrievers. Traffic-light record 8301 stays red at edge five. Benchmark bars show the added value of retrieval.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2172" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2172" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="42" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   AUTOVCODER</text>
+<text xml:space="preserve" x="1240" y="42" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="end">Gao et al.  ·  ICCD 2024</text>
+<text xml:space="preserve" x="40" y="106" fill="#15393c" font-family="Georgia, serif" font-size="48" font-weight="400" text-anchor="start">Training a Verilog generator and its two retrievers</text>
+<rect x="40" y="155" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="182" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="185" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Fine-tune CodeQwen in two rounds</text>
+<rect x="40" y="214" width="379" height="178" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="59" y="246" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ROUND 1   /   LEARN FROM RTL</text>
+<text xml:space="preserve" x="59" y="294" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">≈1M raw GitHub modules</text>
+<text xml:space="preserve" x="59" y="328" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">21.7% scored above 6.5</text>
+<text xml:space="preserve" x="59" y="362" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Train on retained RTL for 1 epoch.</text>
+<rect x="456" y="214" width="375" height="178" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="475" y="246" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ROUND 2   /   FOLLOW INSTRUCTIONS</text>
+<text xml:space="preserve" x="475" y="294" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">22,558 released records</text>
+<text xml:space="preserve" x="475" y="328" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Synthetic specification → RTL</text>
+<text xml:space="preserve" x="475" y="362" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Continue training for 3 epochs.</text>
+<rect x="868" y="214" width="372" height="178" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="887" y="246" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAINED GENERATOR</text>
+<text xml:space="preserve" x="887" y="294" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start">AutoVCoder-CodeQwen</text>
+<text xml:space="preserve" x="887" y="328" fill="#d5eadf" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Base: CodeQwen1.5-7B</text>
+<text xml:space="preserve" x="887" y="362" fill="#d5eadf" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Output: Verilog module</text>
+<path d="M421 302 H449" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<path d="M833 302 H861" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="40" y="415" width="1200" height="91" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="60" y="447" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GENERATOR LOSS</text>
+<text xml:space="preserve" x="272" y="449" fill="#15393c" font-family="Georgia, serif" font-size="24" font-weight="700" text-anchor="start">L = mean[−log P(target token | preceding tokens)]</text>
+<text xml:space="preserve" x="60" y="485" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Cross-entropy updates the LoRA adapters. Learning rate 0.0002. The authors used 3 NVIDIA A100 GPUs.</text>
+<text xml:space="preserve" x="40" y="544" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Data selection: ChatGPT-3.5 scored 15,000 modules to train the round-1 scorer and generated the round-2 tasks.</text>
+<rect x="40" y="593" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="620" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="623" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Teach both retrievers which passages improve the RTL</text>
+<rect x="40" y="653" width="731" height="182" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="686" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">LABEL A QUESTION–PASSAGE PAIR</text>
+<text xml:space="preserve" x="60" y="726" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Generate once from the question alone and once with a passage.</text>
+<rect x="61" y="752" width="33" height="34" rx="6" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="78" y="776" fill="#15393c" font-family="Menlo, monospace" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text xml:space="preserve" x="105" y="777" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Syntax fails</text>
+<rect x="263" y="752" width="33" height="34" rx="6" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="280" y="776" fill="#15393c" font-family="Menlo, monospace" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<text xml:space="preserve" x="307" y="777" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Compiles, tests fail</text>
+<rect x="552" y="752" width="33" height="34" rx="6" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="569" y="776" fill="#15393c" font-family="Menlo, monospace" font-size="20" font-weight="700" text-anchor="middle">2</text>
+<text xml:space="preserve" x="596" y="777" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Tests pass</text>
+<text xml:space="preserve" x="60" y="812" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Compare the two scores from Icarus Verilog.</text>
+<path d="M775 744 H810" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="821" y="653" width="419" height="182" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="840" y="686" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAINING LABEL</text>
+<text xml:space="preserve" x="840" y="729" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">1 → 2   Positive pair</text>
+<text xml:space="preserve" x="840" y="766" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">1 → 1   Negative pair</text>
+<text xml:space="preserve" x="840" y="810" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">A lower score is also negative.</text>
+<rect x="40" y="861" width="1200" height="94" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="60" y="894" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">≈200,000 LABELED PAIRS</text>
+<text xml:space="preserve" x="342" y="897" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">InfoNCE contrastive loss updates each FlagEmbedding retriever.</text>
+<text xml:space="preserve" x="60" y="934" fill="#d5eadf" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Rank helpful passages closer to the question. Train both retrievers for 3 epochs at learning rate 0.00001.</text>
+<path d="M640 958 V974 H332 V989" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<path d="M640 974 H940 V989" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="40" y="995" width="588" height="50" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="334" y="1027" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Example retriever · searches code demonstrations</text>
+<rect x="652" y="995" width="588" height="50" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="946" y="1027" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Knowledge retriever · searches RTL design guidance</text>
+<rect x="40" y="1084" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1111" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="1114" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Retrieve context for a traffic light, then check the timing</text>
+<text xml:space="preserve" x="40" y="1155" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Record #8301 asks for RED → GREEN → YELLOW → RED with phase lengths of 5, 3 and 2 time units.</text>
+<rect x="40" y="1180" width="645" height="128" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1209" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ILLUSTRATIVE RETRIEVED CONTENT</text>
+<text xml:space="preserve" x="60" y="1249" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">2 code examples</text>
+<text xml:space="preserve" x="277" y="1249" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">e.g., a clocked state machine</text>
+<text xml:space="preserve" x="60" y="1285" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">3 design passages</text>
+<text xml:space="preserve" x="277" y="1285" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">e.g., how to count a phase from zero</text>
+<path d="M689 1245 H731" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="741" y="1180" width="499" height="128" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="760" y="1209" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">INFERENCE  /  FIXED WEIGHTS</text>
+<text xml:space="preserve" x="760" y="1249" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Task + retrieved text → AutoVCoder</text>
+<text xml:space="preserve" x="760" y="1286" fill="#d5eadf" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">The generator produces a Verilog module.</text>
+<rect x="40" y="1336" width="1200" height="235" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1370" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">LOCAL SIMULATION  /  RELEASED RTL #8301</text>
+<text xml:space="preserve" x="1220" y="1370" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="end">1 time unit = 1 rising edge after reset</text>
+<text xml:space="preserve" x="62" y="1420" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">After edge</text>
+<text xml:space="preserve" x="62" y="1466" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">Specification</text>
+<text xml:space="preserve" x="62" y="1513" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">Released RTL</text>
+<text xml:space="preserve" x="325" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<rect x="281" y="1434" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="325" y="1461" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<rect x="281" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="325" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<text xml:space="preserve" x="425" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<rect x="381" y="1434" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="425" y="1461" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<rect x="381" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="425" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<text xml:space="preserve" x="525" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">2</text>
+<rect x="481" y="1434" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="525" y="1461" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<rect x="481" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="525" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<text xml:space="preserve" x="625" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">3</text>
+<rect x="581" y="1434" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="625" y="1461" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<rect x="581" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="625" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<text xml:space="preserve" x="725" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">4</text>
+<rect x="681" y="1434" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="725" y="1461" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<rect x="681" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="725" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<text xml:space="preserve" x="825" y="1420" fill="#994b28" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">5</text>
+<rect x="781" y="1434" width="88" height="40" rx="5" fill="#dfefe6" stroke="none"/>
+<text xml:space="preserve" x="825" y="1461" fill="#185744" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">GREEN</text>
+<rect x="781" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="825" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<rect x="778" y="1431" width="94" height="93" rx="6" fill="none" stroke="#994b28" stroke-width="3"/>
+<text xml:space="preserve" x="925" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">6</text>
+<rect x="881" y="1434" width="88" height="40" rx="5" fill="#dfefe6" stroke="none"/>
+<text xml:space="preserve" x="925" y="1461" fill="#185744" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">GREEN</text>
+<rect x="881" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="925" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<text xml:space="preserve" x="1025" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">7</text>
+<rect x="981" y="1434" width="88" height="40" rx="5" fill="#dfefe6" stroke="none"/>
+<text xml:space="preserve" x="1025" y="1461" fill="#185744" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">GREEN</text>
+<rect x="981" y="1481" width="88" height="40" rx="5" fill="#f6e5dd" stroke="none"/>
+<text xml:space="preserve" x="1025" y="1508" fill="#863f32" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">RED</text>
+<text xml:space="preserve" x="1125" y="1420" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">8</text>
+<rect x="1081" y="1434" width="88" height="40" rx="5" fill="#f7e9be" stroke="none"/>
+<text xml:space="preserve" x="1125" y="1461" fill="#6b4c0d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">YELLOW</text>
+<rect x="1081" y="1481" width="88" height="40" rx="5" fill="#dfefe6" stroke="none"/>
+<text xml:space="preserve" x="1125" y="1508" fill="#185744" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">GREEN</text>
+<text xml:space="preserve" x="60" y="1550" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">The released timer advances at count 7 in every state. GREEN first appears at edge 8, three edges late.</text>
+<text xml:space="preserve" x="40" y="1609" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">The trace tests the dataset answer. The retrieval examples above illustrate how an inference prompt could be built.</text>
+<rect x="40" y="1657" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1684" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1687" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Measure the gain from training and from retrieval</text>
+<rect x="40" y="1716" width="652" height="273" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1750" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">VERILOGEVAL-MACHINE  /  FUNCTIONAL PASS@1</text>
+<text xml:space="preserve" x="60" y="1801" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">CodeQwen base</text>
+<rect x="276" y="1786" width="280" height="16" rx="3" fill="#e8eeea" stroke="none"/>
+<rect x="276" y="1786" width="134.39999999999998" height="16" rx="3" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="660" y="1802" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">48.0%</text>
+<text xml:space="preserve" x="60" y="1848" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">After round 1</text>
+<rect x="276" y="1833" width="280" height="16" rx="3" fill="#e8eeea" stroke="none"/>
+<rect x="276" y="1833" width="164.92" height="16" rx="3" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="660" y="1849" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">58.9%</text>
+<text xml:space="preserve" x="60" y="1895" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">After both rounds</text>
+<rect x="276" y="1880" width="280" height="16" rx="3" fill="#e8eeea" stroke="none"/>
+<rect x="276" y="1880" width="187.04" height="16" rx="3" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="660" y="1896" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">66.8%</text>
+<text xml:space="preserve" x="60" y="1942" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">Add both retrievers</text>
+<rect x="276" y="1927" width="280" height="16" rx="3" fill="#e8eeea" stroke="none"/>
+<rect x="276" y="1927" width="192.35999999999999" height="16" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="660" y="1943" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="end">68.7%</text>
+<rect x="715" y="1716" width="525" height="273" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="737" y="1750" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">WHAT CHANGED WITH RETRIEVAL</text>
+<text xml:space="preserve" x="737" y="1797" fill="#15393c" font-family="Georgia, serif" font-size="31" font-weight="700" text-anchor="start">+1.9 percentage points</text>
+<text xml:space="preserve" x="737" y="1834" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Machine pass@1 after both training rounds.</text>
+<path d="M737 1856 H1215" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="737" y="1893" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">RTLLM v1.1 · pass@5</text>
+<text xml:space="preserve" x="737" y="1932" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">100% syntax   /   51.7% functional</text>
+<text xml:space="preserve" x="737" y="1967" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Same scores before and after retrieval.</text>
+<text xml:space="preserve" x="40" y="2028" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">VerilogEval-Human pass@1: Table III gives 48.3% with both retrievers. Table I lists 48.5% for AutoVCoder-CodeQwen.</text>
+<text xml:space="preserve" x="40" y="2065" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Evaluation used 10 drafts per task. Pass@k estimates the chance of at least one passing draft in k attempts.</text>
+<path d="M40 2100 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2407.18333v1#S3.SS2" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="2143" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Training method ↗</text>
+</a>
+<a href="https://arxiv.org/html/2407.18333v1#S3.SS3" target="_blank" rel="noopener">
+<text xml:space="preserve" x="303" y="2143" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Retrievers · Fig. 7 ↗</text>
+</a>
+<a href="https://github.com/sjtu-zhao-lab/AutoVCoder/tree/main/data/second_round/dataset" target="_blank" rel="noopener">
+<text xml:space="preserve" x="589" y="2143" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Released data · #8301 ↗</text>
+</a>
+<a href="https://arxiv.org/html/2407.18333v1#S4" target="_blank" rel="noopener">
+<text xml:space="preserve" x="934" y="2143" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Results · Tables I–III ↗</text>
+</a>
+</svg>
