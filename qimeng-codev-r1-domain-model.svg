@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2150" viewBox="0 0 1280 2150" role="img" aria-labelledby="ti de"><title id="ti">QiMeng-CodeV-R1 learns Verilog by checking regenerated circuits</title><desc id="de">An empty divider illustrates how generated specifications can disagree with source RTL. Distillation on 87,000 examples and adaptive DAPO on 3,100 tasks train a 7B model. A held-out Karnaugh map and four pass-at-one benchmark comparisons illustrate evaluation.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2150" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2150" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   QIMENG-CODEV-R1</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Zhu et al.  ·  NeurIPS 2025</text>
+<text x="40" y="106" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#173c3d" text-anchor="start">Learning Verilog by checking regenerated circuits</text>
+<rect x="40" y="152" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="177" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="180" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Does the written specification reproduce the source circuit?</text>
+<rect x="40" y="211" width="345" height="130" rx="12" fill="#e6eff4" stroke="#c2d3cb"/>
+<text x="59" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SOURCE RTL</text>
+<text x="59" y="284" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Unsigned divider interface</text>
+<text x="59" y="316" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Outputs have no drivers.</text>
+<rect x="428" y="211" width="386" height="130" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="447" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DEEPSEEK-V3  /  DESCRIBE</text>
+<text x="447" y="284" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">The specification describes</text>
+<text x="447" y="316" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">working 32-bit division.</text>
+<rect x="857" y="211" width="383" height="130" rx="12" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="876" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DEEPSEEK-R1  /  REGENERATE</text>
+<text x="876" y="284" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Generate an implementation</text>
+<text x="876" y="316" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">from the specification.</text>
+<path d="M391 277 H419" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M820 277 H848" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M209 343 V375 H475" fill="none" stroke="#265b7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M1047 343 V375 H806" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="640" y="382" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">Compare on identical inputs</text>
+<rect x="40" y="411" width="1200" height="99" rx="12" fill="#faebe3" stroke="none"/>
+<text x="61" y="444" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">ILLUSTRATIVE CHECK ON THE PAPER’S EMPTY DIVIDER</text>
+<text x="61" y="483" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#173c3d" text-anchor="start">13 ÷ 4</text>
+<text x="191" y="482" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Working divider: quotient 3, remainder 1.</text>
+<text x="678" y="482" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="start">Empty source: both outputs stay undriven.</text>
+<text x="42" y="548" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">A mismatch disqualifies the pair from RL training. Matching outputs establish agreement on the simulated inputs.</text>
+<rect x="40" y="596" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="621" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="624" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Distill a first model, then select harder tasks for reinforcement learning</text>
+<rect x="40" y="650" width="316" height="175" rx="12" fill="#e6eff4" stroke="#c2d3cb"/>
+<text x="56" y="683" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">GENERATED TRIPLES</text>
+<text x="56" y="733" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#173c3d" text-anchor="start">≈150,000</text>
+<text x="56" y="773" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Specification, teacher explanation</text>
+<text x="56" y="801" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">and regenerated RTL.</text>
+<rect x="401" y="650" width="398" height="175" rx="12" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="417" y="683" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DISTILLATION EXAMPLES</text>
+<text x="417" y="733" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#173c3d" text-anchor="start">87,000</text>
+<text x="417" y="773" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Screen for task difficulty, source</text>
+<text x="417" y="801" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">synthesizability and benchmark overlap.</text>
+<rect x="844" y="650" width="396" height="175" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="860" y="683" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">RL TASKS</text>
+<text x="860" y="733" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#173c3d" text-anchor="start">3,100</text>
+<text x="860" y="773" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Keep simulated round-trip matches.</text>
+<text x="860" y="801" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Drop tasks the student solves 5/5.</text>
+<path d="M363 738 H394" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M805 738 H838" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="40" y="851" width="1200" height="122" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="60" y="884" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SUPERVISED DISTILLATION  /  ALL MODEL PARAMETERS</text>
+<text x="60" y="923" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Qwen2.5-Coder-7B-Instruct</text>
+<path d="M410 913 H470" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="486" y="923" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#096b60" text-anchor="start">CodeV-R1-7B-Distill</text>
+<text x="60" y="954" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Minimize next-token loss on the teacher response.</text>
+<text x="797" y="923" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">6 epochs  ·  learning rate 10⁻⁵</text>
+<text x="797" y="954" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">8 × A100 80 GB  ·  78 hours</text>
+<rect x="40" y="1022" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1047" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1050" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Score 16 drafts per prompt and adapt how many prompts to sample</text>
+<rect x="40" y="1080" width="484" height="239" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="1114" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">BASE REWARD PER DRAFT</text>
+<text x="61" y="1160" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#096b60" text-anchor="start">1</text>
+<text x="102" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Required response format and</text>
+<text x="102" y="1186" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">outputs match the reference in simulation.</text>
+<text x="61" y="1234" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#99482e" text-anchor="start">0</text>
+<text x="102" y="1231" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Either check fails.</text>
+<text x="61" y="1289" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">An additional penalty applies to long responses.</text>
+<rect x="545" y="1080" width="695" height="239" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="565" y="1114" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ONE ILLUSTRATIVE GROUP  /  WITHIN LENGTH LIMIT</text>
+<rect x="566" y="1142" width="34" height="38" rx="5" fill="#096b60" stroke="none"/>
+<text x="583" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="606" y="1142" width="34" height="38" rx="5" fill="#096b60" stroke="none"/>
+<text x="623" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="646" y="1142" width="34" height="38" rx="5" fill="#096b60" stroke="none"/>
+<text x="663" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="686" y="1142" width="34" height="38" rx="5" fill="#096b60" stroke="none"/>
+<text x="703" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="726" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="743" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="766" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="783" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="806" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="823" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="846" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="863" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="886" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="903" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="926" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="943" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="966" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="983" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="1006" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1023" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="1046" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1063" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="1086" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1103" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="1126" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1143" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="1166" y="1142" width="34" height="38" rx="5" fill="#fffefa" stroke="none"/>
+<text x="1183" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<text x="566" y="1218" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">4 pass + 12 fail  →  mean reward 0.25</text>
+<text x="566" y="1260" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Center and scale each reward within its group.</text>
+<text x="566" y="1292" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">The clipped update favors above-average drafts.</text>
+<rect x="40" y="1340" width="1200" height="100" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="60" y="1373" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ADAPTIVE DAPO</text>
+<text x="61" y="1412" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">If only half of prompts yield mixed groups, sample about twice as many prompts to fill the next update.</text>
+<text x="41" y="1482" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">300 RL steps  ·  learning rate 10⁻⁶  ·  16 × A100 80 GB for 127 hours  ·  1.25× speedup over fixed-batch DAPO</text>
+<rect x="40" y="1532" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1557" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1560" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Evaluate the trained model on a held-out Karnaugh map</text>
+<rect x="40" y="1590" width="480" height="293" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="1623" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">VERILOGEVAL V2  /  MAP EXCERPT TASK</text>
+<text x="62" y="1661" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Rows x[3]x[4]  ·  Columns x[1]x[2]</text>
+<text x="192" y="1700" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">00</text>
+<text x="264" y="1700" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">01</text>
+<text x="336" y="1700" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">11</text>
+<text x="408" y="1700" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">10</text>
+<text x="93" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="middle">00</text>
+<rect x="160" y="1712" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="192" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">d</text>
+<rect x="232" y="1712" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="264" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">0</text>
+<rect x="304" y="1712" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="336" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">d</text>
+<rect x="376" y="1712" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="408" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">d</text>
+<text x="93" y="1771" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="middle">01</text>
+<rect x="160" y="1748" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="192" y="1771" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">0</text>
+<rect x="232" y="1748" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="264" y="1771" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">d</text>
+<rect x="304" y="1748" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="336" y="1771" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="376" y="1748" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="408" y="1771" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">0</text>
+<text x="93" y="1807" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="middle">11</text>
+<rect x="160" y="1784" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="192" y="1807" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="232" y="1784" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="264" y="1807" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="304" y="1784" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="336" y="1807" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">d</text>
+<rect x="376" y="1784" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="408" y="1807" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">d</text>
+<text x="93" y="1843" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="middle">10</text>
+<rect x="160" y="1820" width="64" height="31" rx="4" fill="#096b60" stroke="none"/>
+<text x="192" y="1843" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="232" y="1820" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="264" y="1843" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">1</text>
+<rect x="304" y="1820" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="336" y="1843" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">0</text>
+<rect x="376" y="1820" width="64" height="31" rx="4" fill="#e6eff4" stroke="none"/>
+<text x="408" y="1843" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="middle">d</text>
+<text x="61" y="1870" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#496263" text-anchor="start">d = don’t care</text>
+<rect x="540" y="1590" width="700" height="293" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="561" y="1623" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SAME INPUT BITS FED TO BOTH PUBLISHED IMPLEMENTATIONS</text>
+<text x="562" y="1672" font-family="Menlo, monospace" font-size="32" font-weight="400" fill="#173c3d" text-anchor="start">x[4:1] = 0100</text>
+<text x="562" y="1711" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Row 10, column 00 selects the highlighted 1.</text>
+<text x="562" y="1764" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">CodeV-R1-7B</text>
+<text x="822" y="1764" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">[4:1]</text>
+<text x="999" y="1764" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">1   ✓</text>
+<text x="562" y="1809" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">DeepSeek-R1</text>
+<text x="822" y="1809" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">[3:0]</text>
+<text x="999" y="1809" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#99482e" text-anchor="start">0   ✕</text>
+<text x="562" y="1856" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">The second expression maps the input bits incorrectly.</text>
+<text x="40" y="1931" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Functional pass@1</text>
+<text x="1240" y="1931" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Distilled model  →  after RL</text>
+<rect x="40" y="1952" width="309" height="100" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="52" y="1983" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">VerilogEval v2 · spec to RTL</text>
+<text x="52" y="2028" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">65.2%  →  68.8%</text>
+<rect x="361" y="1952" width="345" height="100" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="373" y="1983" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">VerilogEval v2 · code completion</text>
+<text x="373" y="2028" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">65.5%  →  69.9%</text>
+<rect x="718" y="1952" width="247" height="100" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="730" y="1983" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">RTLLM v1.1</text>
+<text x="730" y="2028" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">57.4%  →  72.9%</text>
+<rect x="977" y="1952" width="263" height="100" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="989" y="1983" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">RTLLM v2</text>
+<text x="989" y="2028" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">57.2%  →  68.0%</text>
+<a href="https://arxiv.org/html/2505.24183v5">
+<text x="40" y="2117" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">Methods and results  ·  Tables 1–4</text>
+</a>
+<a href="https://arxiv.org/pdf/2505.24183v5#page=28">
+<text x="800" y="2117" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">Worked examples  ·  Appendix D</text>
+</a>
+</svg>
