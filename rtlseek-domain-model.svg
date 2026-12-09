@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2008" viewBox="0 0 1280 2008" role="img" aria-labelledby="title detail"><title id="title">RTLSeek — Learning to generate multiple RTL implementations from one specification</title><desc id="detail">Two illustrative half-adder answers each contain two working modules. Renaming a wire gives one distinct structure and two diversity points. Using gates and a case table gives two structures and four points. Three stages train Qwen with LoRA. On RTLLM, 86 percent of tasks have a passing module within five answers, and 40 percent of individual generated modules pass.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2008" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2008" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   RTLSEEK</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Zhang, Chao et al.  ·  2026</text>
+<text x="40" y="106" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#173c3d" text-anchor="start">Learning to generate multiple RTL implementations from one specification</text>
+<rect x="40" y="152" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="177" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="180" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">One half-adder specification, two multi-module answers</text>
+<rect x="40" y="203" width="1200" height="66" rx="12" fill="#173c3d" stroke="none"/>
+<text x="60" y="244" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white" text-anchor="start">Prompt</text>
+<text x="177" y="244" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="white" text-anchor="start">Add two one-bit inputs. Return Sum and carry-out Cout. Give multiple implementations.</text>
+<rect x="40" y="287" width="590" height="170" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="58" y="318" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">ANSWER A  /  2 MODULES</text>
+<text x="58" y="353" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">One implementation written twice</text>
+<rect x="58" y="374" width="267" height="56" rx="8" fill="#e6eff4" stroke="none"/>
+<text x="191" y="408" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265b7d" text-anchor="middle">XOR / AND · wire p</text>
+<rect x="337" y="374" width="267" height="56" rx="8" fill="#e6eff4" stroke="none"/>
+<text x="470" y="408" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265b7d" text-anchor="middle">XOR / AND · wire q</text>
+<rect x="650" y="287" width="590" height="170" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="668" y="318" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ANSWER B  /  2 MODULES</text>
+<text x="668" y="353" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Two ways to implement the same behavior</text>
+<rect x="668" y="374" width="267" height="56" rx="8" fill="#e4f2eb" stroke="none"/>
+<text x="801" y="408" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="middle">XOR / AND gates</text>
+<rect x="947" y="374" width="267" height="56" rx="8" fill="#e4f2eb" stroke="none"/>
+<text x="1080" y="408" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="middle">Four-row case table</text>
+<text x="40" y="507" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ILLUSTRATIVE HALF ADDER  /  SIMULATED INPUTS A,B → OUTPUTS Cout,Sum</text>
+<rect x="40" y="527" width="285" height="60" rx="8" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="182" y="566" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#173c3d" text-anchor="middle">00 → 00</text>
+<rect x="345" y="527" width="285" height="60" rx="8" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="487" y="566" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#173c3d" text-anchor="middle">01 → 01</text>
+<rect x="650" y="527" width="285" height="60" rx="8" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="792" y="566" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#173c3d" text-anchor="middle">10 → 01</text>
+<rect x="955" y="527" width="285" height="60" rx="8" fill="#e4f2eb" stroke="none"/>
+<text x="1097" y="566" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#096b60" text-anchor="middle">11 → 10</text>
+<text x="40" y="627" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Every module passes all four input combinations. For 1 + 1, the sum bit clears and the carry bit rises.</text>
+<rect x="40" y="673" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="698" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="701" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Count passing structures to compute the diversity reward</text>
+<rect x="40" y="730" width="1200" height="81" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="61" y="765" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#265b7d" text-anchor="start">Pyverilog</text>
+<text x="198" y="765" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">checks syntax and compares abstract syntax trees (ASTs).</text>
+<text x="61" y="795" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">VCS</text>
+<text x="198" y="795" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">runs the testbench on each generated module during verified training.</text>
+<rect x="40" y="831" width="590" height="175" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="57" y="860" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">ANSWER A</text>
+<text x="57" y="901" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#173c3d" text-anchor="start">1 structure</text>
+<text x="57" y="935" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Renaming p to q leaves the AST structure intact.</text>
+<rect x="54" y="950" width="562" height="43" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="70" y="979" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265b7d" text-anchor="start">1 syntax + 1 functional</text>
+<text x="597" y="979" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#265b7d" text-anchor="end">Rdiv = 2</text>
+<rect x="650" y="831" width="590" height="175" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="667" y="860" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ANSWER B</text>
+<text x="667" y="901" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#173c3d" text-anchor="start">2 structures</text>
+<text x="667" y="935" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Gate logic and a case statement have different ASTs.</text>
+<rect x="664" y="950" width="562" height="43" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="680" y="979" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="start">2 syntax + 2 functional</text>
+<text x="1207" y="979" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="end">Rdiv = 4</text>
+<text x="40" y="1051" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#173c3d" text-anchor="start">Rtotal = Rsyn + Rfunc + Rdiv + Rcontext</text>
+<text x="40" y="1087" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Both answers earn Rsyn = 1 and Rfunc = 1. Rdiv counts distinct passing structures in each check.</text>
+<text x="40" y="1120" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">The context term scores response format and explanation length. The equation uses no measured PPA term.</text>
+<rect x="40" y="1168" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1193" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1196" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train Qwen in three stages, adding functional feedback last</text>
+<rect x="40" y="1226" width="362" height="163" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="55" y="1260" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">1   Supervised warm-up</text>
+<text x="55" y="1305" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#265b7d" text-anchor="start">5,167 pairs</text>
+<text x="55" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Specification + synthesis-passed RTL</text>
+<text x="55" y="1369" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Learn to write one module per answer.</text>
+<path d="M408 1312 H445" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="453" y="1226" width="362" height="163" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="468" y="1260" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">2   Diversity-oriented GRPO</text>
+<text x="468" y="1305" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#265b7d" text-anchor="start">3,570 prompts</text>
+<text x="468" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Descriptions without testbenches</text>
+<text x="468" y="1369" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Generate distinct, syntax-valid RTL.</text>
+<path d="M821 1312 H858" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="866" y="1226" width="374" height="163" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="881" y="1260" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">3   Multi-objective GRPO</text>
+<text x="881" y="1305" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#096b60" text-anchor="start">829 samples</text>
+<text x="881" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Specifications with testbenches</text>
+<text x="881" y="1369" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Reward both variety and test passes.</text>
+<rect x="40" y="1407" width="1200" height="114" rx="12" fill="#173c3d" stroke="none"/>
+<text x="60" y="1443" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#a5e1cd" text-anchor="start">QWEN2.5-7B-INSTRUCT-1M   →   RTLSEEK 7B</text>
+<text x="60" y="1475" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="white" text-anchor="start">GRPO compares answer rewards within a group. Its clipped objective updates LoRA adapters with a KL penalty.</text>
+<text x="60" y="1504" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#d2e6df" text-anchor="start">LoRA rank 4  ·  alpha 8  ·  dropout 0.1     |     Adam, learning rate 5 × 10⁻⁵     |     8 × NVIDIA A100, 40 GB each</text>
+<rect x="40" y="1568" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1593" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1596" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Measure answer success and module success on RTLLM v1.1</text>
+<rect x="40" y="1624" width="373" height="143" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="55" y="1680" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="700" fill="#096b60" text-anchor="start">76%</text>
+<text x="55" y="1714" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Functional pass@1</text>
+<text x="55" y="1748" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">At least one module in one answer passes.</text>
+<rect x="431" y="1624" width="380" height="143" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="446" y="1680" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="700" fill="#096b60" text-anchor="start">86%</text>
+<text x="446" y="1714" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Functional pass@5</text>
+<text x="446" y="1748" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">At least one module in five answers passes.</text>
+<rect x="830" y="1624" width="410" height="143" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="845" y="1680" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="700" fill="#265b7d" text-anchor="start">40%</text>
+<text x="845" y="1714" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Individual module success</text>
+<text x="845" y="1748" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Share of generated modules that pass.</text>
+<text x="40" y="1810" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DIVERSITY REWARD ABLATION   /   WITHOUT → WITH</text>
+<rect x="40" y="1833" width="373" height="97" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="55" y="1877" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">59% → 86%</text>
+<text x="55" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Functional pass@5</text>
+<rect x="431" y="1833" width="380" height="97" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="446" y="1877" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">35% → 40%</text>
+<text x="446" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Individual module success</text>
+<rect x="830" y="1833" width="410" height="97" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="845" y="1877" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">1.70 → 3.22</text>
+<text x="845" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Average modules per prompt</text>
+<path d="M40 1950 H1240" fill="none" stroke="#c2d3cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/pdf/2603.27630#page=4">
+<text x="40" y="1985" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Paper · Figure 4</text>
+</a>
+<a href="https://arxiv.org/pdf/2603.27630#page=5">
+<text x="335" y="1985" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Reward and hardware · §3–4</text>
+</a>
+<a href="https://arxiv.org/pdf/2603.27630#page=6">
+<text x="712" y="1985" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Metrics · §4.1.3</text>
+</a>
+<a href="https://arxiv.org/pdf/2603.27630#page=7">
+<text x="1000" y="1985" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Results · Tables 1–2</text>
+</a>
+</svg>
