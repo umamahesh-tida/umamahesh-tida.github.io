@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2147" viewBox="0 0 1280 2147" role="img" aria-labelledby="title desc"><title id="title">CodeV and CodeV-All — Learning to generate and complete HDL</title><desc id="desc">Follow a one-to-eight demultiplexer through dataset construction, full-parameter training and two example simulations. Paired bars compare generation and infilling scores.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2147" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2147" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="40" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   CODEV AND CODEV-ALL</text>
+<text xml:space="preserve" x="1240" y="40" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="end">Zhao et al.  ·  revised May 2025</text>
+<text xml:space="preserve" x="40" y="104" fill="#15393c" font-family="Georgia, serif" font-size="54" font-weight="400" text-anchor="start">Learning to generate and complete HDL</text>
+<rect x="40" y="152" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="179" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="182" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Turn an existing Verilog module into a training pair</text>
+<rect x="40" y="210" width="525" height="258" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="63" y="247" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ORIGINAL RTL  /  1-TO-8 DEMULTIPLEXER</text>
+<text xml:space="preserve" x="63" y="290" fill="#fffefa" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="start">di = 1</text>
+<path d="M154 282 H208" fill="none" stroke="#b8e2d1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="209" y="260" width="111" height="48" rx="10" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="264" y="292" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="middle">DEMUX</text>
+<path d="M264 349 V310" fill="none" stroke="#b8e2d1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="264" y="376" fill="#fffefa" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">sel = 3</text>
+<path d="M320 283 H492" fill="none" stroke="#b8e2d1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="350" y="319" fill="#b8e2d1" font-family="Menlo, monospace" font-size="19" font-weight="400" text-anchor="start">dout[7:0]</text>
+<rect x="68" y="397" width="50" height="47" rx="10" fill="#25494c" stroke="none"/>
+<text xml:space="preserve" x="93" y="430" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">0</text>
+<rect x="126" y="397" width="50" height="47" rx="10" fill="#25494c" stroke="none"/>
+<text xml:space="preserve" x="151" y="430" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">0</text>
+<rect x="184" y="397" width="50" height="47" rx="10" fill="#25494c" stroke="none"/>
+<text xml:space="preserve" x="209" y="430" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">0</text>
+<rect x="242" y="397" width="50" height="47" rx="10" fill="#25494c" stroke="none"/>
+<text xml:space="preserve" x="267" y="430" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">0</text>
+<rect x="300" y="397" width="50" height="47" rx="10" fill="#9be3c5" stroke="none"/>
+<text xml:space="preserve" x="325" y="430" fill="#15393c" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">1</text>
+<rect x="358" y="397" width="50" height="47" rx="10" fill="#25494c" stroke="none"/>
+<text xml:space="preserve" x="383" y="430" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">0</text>
+<rect x="416" y="397" width="50" height="47" rx="10" fill="#25494c" stroke="none"/>
+<text xml:space="preserve" x="441" y="430" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">0</text>
+<rect x="474" y="397" width="50" height="47" rx="10" fill="#25494c" stroke="none"/>
+<text xml:space="preserve" x="499" y="430" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="middle">0</text>
+<path d="M568 338 H602" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="614" y="210" width="626" height="258" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="637" y="247" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GPT-3.5 READS THE CODE</text>
+<text xml:space="preserve" x="637" y="287" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Detailed description</text>
+<text xml:space="preserve" x="637" y="318" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Each case places di in one bit and zeros the rest.</text>
+<path d="M640 341 H1214" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="637" y="377" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Short specification</text>
+<text xml:space="preserve" x="637" y="412" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start">Route the data input to output bit sel.</text>
+<text xml:space="preserve" x="637" y="443" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="start">Drive the other seven outputs low.</text>
+<rect x="40" y="481" width="1200" height="63" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="61" y="522" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Training pair</text>
+<text xml:space="preserve" x="258" y="522" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Input   short specification</text>
+<text xml:space="preserve" x="641" y="522" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" text-anchor="start">→</text>
+<text xml:space="preserve" x="706" y="522" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Target   original Verilog module</text>
+<text xml:space="preserve" x="41" y="580" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">The paper’s direct-summary example reversed the ports and called this circuit an 8-to-1 mux.</text>
+<rect x="40" y="622" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="649" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="652" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Fine-tune the same base model in two separate runs</text>
+<rect x="40" y="680" width="377" height="156" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="58" y="711" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAINING SETS</text>
+<text xml:space="preserve" x="58" y="749" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">CodeV-Verilog</text>
+<text xml:space="preserve" x="221" y="749" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">165.3K Verilog</text>
+<text xml:space="preserve" x="58" y="782" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">CodeV-All adds 18.7K Chisel</text>
+<text xml:space="preserve" x="58" y="815" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">184K total · 33.3% infilling</text>
+<path d="M421 754 H452" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="462" y="680" width="339" height="156" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="482" y="711" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">BASE MODEL FOR BOTH RUNS</text>
+<text xml:space="preserve" x="482" y="753" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Qwen2.5-Coder-7B</text>
+<text xml:space="preserve" x="482" y="793" fill="#b8e2d1" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Predict the next token.</text>
+<path d="M805 754 H838" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="849" y="680" width="391" height="156" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="869" y="711" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">NEXT-TOKEN LOSS</text>
+<text xml:space="preserve" x="869" y="753" fill="#15393c" font-family="Georgia, serif" font-size="21" font-weight="700" text-anchor="start">L = mean[−log p(correct token)]</text>
+<text xml:space="preserve" x="869" y="790" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Higher probability for the target</text>
+<text xml:space="preserve" x="869" y="817" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">token gives a smaller penalty.</text>
+<path d="M1035 839 V859 H630 V840" fill="none" stroke="#994b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#w)"/>
+<text xml:space="preserve" x="821" y="892" fill="#994b28" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Adafactor updates all model weights.</text>
+<text xml:space="preserve" x="40" y="936" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">3 epochs   ·   4 × A100 (80 GB each)   ·   batch 256   ·   initial learning rate 0.00005</text>
+<text xml:space="preserve" x="40" y="971" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">For infilling, train on prefix → suffix → missing span. All three contribute to the loss.</text>
+<path d="M640 982 V997 H336 V1016" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<path d="M640 997 H946 V1016" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="40" y="1023" width="592" height="149" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="60" y="1053" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">VERILOG TRAINING RUN</text>
+<a href="https://huggingface.co/yang-z/CodeV-QC-7B" target="_blank" rel="noopener">
+<text xml:space="preserve" x="60" y="1100" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" text-anchor="start">CodeV-Verilog-QC ↗</text>
+</a>
+<text xml:space="preserve" x="60" y="1143" fill="#d5eadf" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Generates Verilog from a specification.</text>
+<rect x="648" y="1023" width="592" height="149" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="668" y="1053" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">MIXED TRAINING RUN</text>
+<a href="https://huggingface.co/yang-z/CodeV-All-QC" target="_blank" rel="noopener">
+<text xml:space="preserve" x="668" y="1100" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" text-anchor="start">CodeV-All-QC ↗</text>
+</a>
+<text xml:space="preserve" x="668" y="1143" fill="#d5eadf" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Generates and fills gaps in Verilog or Chisel.</text>
+<text xml:space="preserve" x="40" y="1207" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Each box is a separately trained model. Select its name to open the released weights.</text>
+<g transform="translate(0,212)">
+<rect x="40" y="1014" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1041" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="1044" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Generate a module or fill a gap, then run the same test</text>
+<rect x="40" y="1073" width="583" height="174" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="59" y="1107" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GENERATION  /  BOTH TRAINED MODELS</text>
+<text xml:space="preserve" x="59" y="1143" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Input    Demux specification</text>
+<text xml:space="preserve" x="59" y="1179" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Output  Whole module, with this assignment</text>
+<text xml:space="preserve" x="59" y="1220" fill="#096b60" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">assign dout = {7&#x27;b0, di} &lt;&lt; sel;</text>
+<rect x="646" y="1073" width="594" height="174" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="666" y="1107" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">INFILLING  /  CODEV-ALL-QC</text>
+<text xml:space="preserve" x="666" y="1143" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Input    RTL around a missing case</text>
+<text xml:space="preserve" x="666" y="1179" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Output  Insert one line between cases 2 and 4</text>
+<text xml:space="preserve" x="666" y="1220" fill="#096b60" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">3: dout &lt;= {4&#x27;b0, di, 3&#x27;b0};</text>
+<path d="M330 1250 V1265 H945 V1250" fill="none" stroke="#096b60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M638 1265 V1284" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="40" y="1292" width="1200" height="146" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="60" y="1325" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TESTBENCH  /  HOLD sel = 3</text>
+<text xml:space="preserve" x="62" y="1370" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">di = 1</text>
+<text xml:space="preserve" x="182" y="1370" fill="#275a7d" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="start">→  00001000</text>
+<text xml:space="preserve" x="62" y="1407" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">di = 0</text>
+<text xml:space="preserve" x="182" y="1407" fill="#275a7d" font-family="Menlo, monospace" font-size="26" font-weight="700" text-anchor="start">→  00000000</text>
+<text xml:space="preserve" x="481" y="1361" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Bit 3 must follow di. An output stuck at 1 fails the second check.</text>
+<text xml:space="preserve" x="481" y="1402" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start">Both illustrative modules passed all 16 input combinations in simulation.</text>
+<rect x="40" y="1482" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1509" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1512" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Compare the reported functional pass@1 scores</text>
+<text xml:space="preserve" x="40" y="1550" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Qwen2.5-Coder-7B base · pass@1 averages the fraction of 20 drafts per task that pass simulation.</text>
+<rect x="40" y="1575" width="592" height="210" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="58" y="1607" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GENERATION  /  VERILOGEVAL</text>
+<text xml:space="preserve" x="58" y="1651" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Machine · CodeV-Verilog</text>
+<rect x="280" y="1636" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="280" y="1636" width="160.2" height="17" rx="3" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="613" y="1651" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">80.1%</text>
+<text xml:space="preserve" x="58" y="1686" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Machine · CodeV-All</text>
+<rect x="280" y="1671" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="280" y="1671" width="163.8" height="17" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="613" y="1686" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">81.9%</text>
+<text xml:space="preserve" x="58" y="1721" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Human · CodeV-Verilog</text>
+<rect x="280" y="1706" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="280" y="1706" width="118.4" height="17" rx="3" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="613" y="1721" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">59.2%</text>
+<text xml:space="preserve" x="58" y="1756" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Human · CodeV-All</text>
+<rect x="280" y="1741" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="280" y="1741" width="113.2" height="17" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="613" y="1756" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">56.6%</text>
+<rect x="648" y="1575" width="592" height="210" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="666" y="1607" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">INFILLING  /  VERILOGEVAL-FIM-HUMAN</text>
+<text xml:space="preserve" x="666" y="1651" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Single line · base</text>
+<rect x="888" y="1636" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="888" y="1636" width="134.4" height="17" rx="3" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="1221" y="1651" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">67.2%</text>
+<text xml:space="preserve" x="666" y="1686" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Single line · CodeV-All</text>
+<rect x="888" y="1671" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="888" y="1671" width="152.8" height="17" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="1221" y="1686" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">76.4%</text>
+<text xml:space="preserve" x="666" y="1721" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Multiple lines · base</text>
+<rect x="888" y="1706" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="888" y="1706" width="89.6" height="17" rx="3" fill="#275a7d" stroke="none"/>
+<text xml:space="preserve" x="1221" y="1721" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">44.8%</text>
+<text xml:space="preserve" x="666" y="1756" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Multiple lines · CodeV-All</text>
+<rect x="888" y="1741" width="200" height="17" rx="3" fill="#e6ece8" stroke="none"/>
+<rect x="888" y="1741" width="124.6" height="17" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="1221" y="1756" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end">62.3%</text>
+<text xml:space="preserve" x="40" y="1829" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Adding Chisel and infilling raised Machine generation pass@1 by 1.8 points and lowered Human by 2.6.</text>
+<path d="M40 1860 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2407.10424v5#S3.SS2" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="1902" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Demux · Figs. 3–4 ↗</text>
+</a>
+<a href="https://arxiv.org/html/2407.10424v5#S3.SS4" target="_blank" rel="noopener">
+<text xml:space="preserve" x="353" y="1902" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Data &amp; loss · Table II, Eq. 2 ↗</text>
+</a>
+<a href="https://arxiv.org/html/2407.10424v5#S5" target="_blank" rel="noopener">
+<text xml:space="preserve" x="745" y="1902" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Generation · Table III ↗</text>
+</a>
+<a href="https://arxiv.org/html/2407.10424v5#S5.SS3" target="_blank" rel="noopener">
+<text xml:space="preserve" x="1000" y="1902" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Infilling · Table VII ↗</text>
+</a>
+</g></svg>
