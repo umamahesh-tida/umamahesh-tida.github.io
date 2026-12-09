@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2100" viewBox="0 0 1280 2100" role="img" aria-labelledby="ti de"><title id="ti">VeriThoughts: choosing Verilog training targets with formal equivalence checks</title><desc id="de">A two-stage serial pipeline compares source and regenerated RTL. At matched 256-bit widths the regenerated module emits a pulse on edge 512 and the source on edge 513. The published 50-step bound is shorter than this witness. Supervised runs on this subset use different RTL targets and yield different pass-at-one scores.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2100" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2100" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   VERITHOUGHTS</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Yubeaton et al.  ·  NeurIPS 2025</text>
+<text x="40" y="113" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#173c3d" text-anchor="start">How Qwen2.5-7B-Instruct becomes a Verilog generator</text>
+<rect x="40" y="157" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="182" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="185" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">A generated specification loses two pipeline details</text>
+<rect x="40" y="215" width="322" height="162" rx="12" fill="#e6eff4" stroke="#c2d3cb"/>
+<text x="57" y="248" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SOURCE RTL</text>
+<text x="57" y="293" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">256 bits per stage</text>
+<text x="57" y="329" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Two fixed shift registers.</text>
+<text x="57" y="357" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Output has its own flip-flop.</text>
+<rect x="405" y="215" width="378" height="162" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="422" y="248" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">GEMINI  /  QUESTION</text>
+<text x="422" y="293" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Configurable stages</text>
+<text x="422" y="329" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">No default widths specified.</text>
+<text x="422" y="357" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Requests continuous output.</text>
+<rect x="826" y="215" width="414" height="162" rx="12" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="843" y="248" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DEEPSEEK-R1  /  RTL</text>
+<text x="843" y="293" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Defaults to 1 bit per stage</text>
+<text x="843" y="329" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Selects the second stage’s last bit</text>
+<text x="843" y="357" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">directly as the output.</text>
+<path d="M368 296 H397" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M789 296 H819" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="40" y="423" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Released training records</text>
+<text x="363" y="423" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">20,173 total</text>
+<text x="588" y="423" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">10,069 self-consistent</text>
+<text x="917" y="423" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="start">10,104 inconsistent</text>
+<rect x="40" y="480" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="505" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="508" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Match the widths. Does the output still arrive on the same edge?</text>
+<rect x="40" y="539" width="1200" height="386" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="578" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Controlled replay of Figure 6</text>
+<text x="62" y="615" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Set both stages to 256 bits. Start empty. Clock in one 1 at edge 1, then send zeros.</text>
+<rect x="69" y="642" width="140" height="56" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="139.0" y="677" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Serial input</text>
+<rect x="271" y="642" width="245" height="56" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="393.5" y="677" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Stage 1 · 256 bits</text>
+<rect x="591" y="642" width="245" height="56" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="713.5" y="677" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Stage 2 · 256 bits</text>
+<rect x="931" y="642" width="277" height="56" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="1069.5" y="677" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">Source output flip-flop</text>
+<path d="M217 671 H263" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M524 671 H583" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M844 671 H923" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M714 700 V716 H713" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="714" y="745" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#096b60" text-anchor="middle">Regenerated output taps this stage directly</text>
+<text x="502" y="785" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">511</text>
+<text x="681" y="785" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">512</text>
+<text x="859" y="785" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">513</text>
+<text x="1045" y="785" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">514</text>
+<text x="72" y="785" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">After rising edge</text>
+<text x="72" y="829" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">Source output</text>
+<rect x="426" y="803" width="152" height="36" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="502" y="828" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="605" y="803" width="152" height="36" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="681" y="828" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="783" y="803" width="152" height="36" rx="5" fill="#265b7d" stroke="none"/>
+<text x="859" y="828" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="969" y="803" width="152" height="36" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="1045" y="828" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<text x="72" y="881" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Regenerated output</text>
+<rect x="426" y="855" width="152" height="36" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="502" y="880" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="605" y="855" width="152" height="36" rx="5" fill="#096b60" stroke="none"/>
+<text x="681" y="880" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="783" y="855" width="152" height="36" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="859" y="880" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="969" y="855" width="152" height="36" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="1045" y="880" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#496263" text-anchor="middle">0</text>
+<rect x="40" y="941" width="1200" height="92" rx="12" fill="#faebe3" stroke="none"/>
+<text x="60" y="973" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">WHY THE VERIFICATION BOUND MATTERS</text>
+<text x="60" y="1009" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">The paper’s zero-initialized 50-step check cannot expose this matched-width delay. The replay runs 515 clocks.</text>
+<rect x="40" y="1082" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1107" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1110" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Which model learns, and which code becomes its target?</text>
+<text x="41" y="1151" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">The formal label groups training records. For inconsistent records, the authors compare two supervised targets.</text>
+<rect x="40" y="1176" width="589" height="115" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="60" y="1209" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SOURCE RTL TARGET</text>
+<text x="60" y="1246" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Learn the fixed widths and registered output.</text>
+<text x="60" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">The question has lost this timing requirement.</text>
+<rect x="651" y="1176" width="589" height="115" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="671" y="1209" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">REGENERATED RTL TARGET</text>
+<text x="671" y="1246" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Learn the direct output and chosen defaults.</text>
+<text x="671" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">The generated answer follows the new output wording.</text>
+<path d="M332 1291 V1316 H616" fill="none" stroke="#265b7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M946 1291 V1316 H616 V1336" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="40" y="1344" width="1200" height="155" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="1378" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">STUDENT CHECKPOINT  /  FULL SUPERVISED FINE-TUNING</text>
+<text x="61" y="1422" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#173c3d" text-anchor="start">Qwen2.5-7B-Instruct</text>
+<path d="M361 1414 H411" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="430" y="1422" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#096b60" text-anchor="start">VeriThoughts 7B variants</text>
+<text x="61" y="1468" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Next-token loss trains on RTL alone or on an explanation followed by RTL.</text>
+<text x="833" y="1420" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">3 epochs  ·  LR 8 × 10⁻⁵</text>
+<text x="833" y="1456" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">8 × A100 GPUs  ·  full fine-tuning</text>
+<text x="42" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">7B training time: 2–4 hours for instruction runs and 7–14 hours for reasoning runs.</text>
+<rect x="40" y="1584" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1609" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1612" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Compare training targets on two benchmarks</text>
+<text x="41" y="1654" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Pass@1 for independent 7B reasoning runs trained on the inconsistent subset.</text>
+<rect x="40" y="1678" width="587" height="211" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="58" y="1716" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">VeriThoughts</text>
+<text x="58" y="1748" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">291 held-out tasks  ·  formal check</text>
+<text x="58" y="1795" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="start">Source RTL</text>
+<rect x="237" y="1776" width="270" height="19" rx="4" fill="#eef0eb" stroke="none"/>
+<rect x="237" y="1776" width="137.70000000000002" height="19" rx="4" fill="#265b7d" stroke="none"/>
+<text x="518" y="1795" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">51.0%</text>
+<text x="58" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="start">Regenerated RTL</text>
+<rect x="237" y="1831" width="270" height="19" rx="4" fill="#eef0eb" stroke="none"/>
+<rect x="237" y="1831" width="223.56" height="19" rx="4" fill="#096b60" stroke="none"/>
+<text x="518" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">82.8%</text>
+<rect x="650" y="1678" width="590" height="211" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="668" y="1716" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval-Human v1</text>
+<text x="668" y="1748" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">156 tasks  ·  testbench simulation</text>
+<text x="668" y="1795" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="start">Source RTL</text>
+<rect x="847" y="1776" width="270" height="19" rx="4" fill="#eef0eb" stroke="none"/>
+<rect x="847" y="1776" width="100.44000000000001" height="19" rx="4" fill="#265b7d" stroke="none"/>
+<text x="1128" y="1795" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">37.2%</text>
+<text x="668" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="start">Regenerated RTL</text>
+<rect x="847" y="1831" width="270" height="19" rx="4" fill="#eef0eb" stroke="none"/>
+<rect x="847" y="1831" width="100.71" height="19" rx="4" fill="#096b60" stroke="none"/>
+<text x="1128" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">37.3%</text>
+<rect x="40" y="1914" width="1200" height="100" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="61" y="1947" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CONSISTENT SUBSET  /  FIX THE SOURCE RTL TARGET AND ADD AN EXPLANATION</text>
+<text x="61" y="1987" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Instruction → reasoning pass@1</text>
+<text x="463" y="1987" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">VeriThoughts   49.0% → 75.5%</text>
+<text x="854" y="1987" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="start">VerilogEval   21.9% → 34.6%</text>
+<a href="https://arxiv.org/html/2505.20302v3">
+<text x="40" y="2070" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">Paper  ·  pipeline case (Fig. 6), methods and Tables 3–6</text>
+</a>
+<a href="https://huggingface.co/collections/wilyub/verithoughts-datasets">
+<text x="790" y="2070" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">Released VeriThoughts training datasets</text>
+</a>
+</svg>
