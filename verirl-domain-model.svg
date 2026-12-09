@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2240" viewBox="0 0 1280 2240" role="img" aria-labelledby="title desc"><title id="title">VeriRL — Training a Verilog generator with testbench feedback</title><desc id="desc">A synchronous counter must keep five until the rising clock edge. A faulty draft clears early and passes three of ten tests. The repair passes ten. Separate panels trace how testbench scores train a reward model, how that model guides Qwen or DeepSeek, and how independent benchmark tests score the final generator.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2240" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2240" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   VERIRL</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Teng et al.  ·  ICCAD 2025</text>
+<text x="40" y="106" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#173c3d" text-anchor="start">Training a Verilog generator with testbench feedback</text>
+<rect x="40" y="151" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="176" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="179" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Build specifications with executable tests</text>
+<rect x="40" y="205" width="335" height="102" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="60" y="253" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#173c3d" text-anchor="start">700K+</text>
+<text x="60" y="286" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">PyraNet design problems</text>
+<path d="M384 256 H438" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="449" y="205" width="335" height="102" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="469" y="253" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#173c3d" text-anchor="start">≈53K</text>
+<text x="469" y="286" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">curated VeriBench tasks</text>
+<path d="M793 256 H847" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="858" y="205" width="382" height="102" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="878" y="253" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#173c3d" text-anchor="start">5–10</text>
+<text x="878" y="286" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">testbenches per task</text>
+<text x="40" y="346" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Filter duplicates and low-quality designs. GPT-4o-mini rewrites the specifications and generates tests.</text>
+<rect x="40" y="375" width="1200" height="95" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="411" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">WORKED TASK</text>
+<text x="245" y="412" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#173c3d" text-anchor="start">Four-bit counter with synchronous reset and enable</text>
+<text x="245" y="447" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">At each rising clock edge, reset clears the count. Otherwise, enable increments it or the count holds.</text>
+<rect x="40" y="512" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="537" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="540" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Use a reset between clock edges to expose the bug</text>
+<rect x="40" y="568" width="1200" height="320" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="606" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ILLUSTRATIVE TRACE   /   INITIAL COUNT = 5, ENABLE = 0</text>
+<rect x="626" y="650" width="239" height="210" rx="0" fill="#fbefde" stroke="none"/>
+<text x="626" y="646" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Reset rises</text>
+<path d="M626 653 V864" fill="none" stroke="#496263" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="865" y="646" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Clock rises</text>
+<path d="M865 653 V864" fill="none" stroke="#496263" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="62" y="691" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Clock</text>
+<text x="62" y="736" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Reset</text>
+<text x="62" y="793" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Original count</text>
+<text x="62" y="848" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Repaired count</text>
+<path d="M283 690 H385 V668 H507 V690 H865 V668 H1000 V690 H1209" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 734 H626 V712 H1209" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283 771 H618 L634 799 H1209 M283 799 H618 L634 771 H1209" fill="none" stroke="#99482e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="433" y="792" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#99482e" text-anchor="middle">5</text>
+<text x="746" y="792" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#99482e" text-anchor="middle">0</text>
+<text x="1047" y="792" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#99482e" text-anchor="middle">0</text>
+<path d="M283 826 H857 L873 854 H1209 M283 854 H857 L873 826 H1209" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="433" y="847" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">5</text>
+<text x="746" y="847" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">5</text>
+<text x="1047" y="847" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">0</text>
+<rect x="40" y="903" width="590" height="118" rx="12" fill="#faebe3" stroke="none"/>
+<text x="58" y="932" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">ORIGINAL</text>
+<text x="58" y="970" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">@(posedge clk or posedge rst)</text>
+<text x="58" y="1003" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Clears as soon as reset rises.</text>
+<text x="607" y="944" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#99482e" text-anchor="end">3/10</text>
+<rect x="650" y="903" width="590" height="118" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="668" y="932" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">REPAIRED</text>
+<text x="668" y="970" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">@(posedge clk)</text>
+<text x="668" y="1003" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Waits for the clock edge to clear.</text>
+<text x="1217" y="944" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#096b60" text-anchor="end">10/10</text>
+<text x="41" y="1068" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">HOW THE TRAINING PAIRS ARE BUILT</text>
+<text x="41" y="1104" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Sample 10 drafts per task. For scores below 0.2, use compiler or test feedback for up to two repair rounds.</text>
+<text x="41" y="1136" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Rescore each parent using its children’s mean. Pair two drafts if the higher score &gt; 0.8, the lower &gt; 0, and the gap &gt; 0.4.</text>
+<rect x="40" y="1177" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1202" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1205" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train the reward model, then use its scores to update the generator</text>
+<rect x="40" y="1235" width="508" height="268" rx="12" fill="#e6eff4" stroke="none"/>
+<rect x="624" y="1235" width="616" height="268" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="60" y="1270" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">REWARD MODEL   /   LEARN TO RANK</text>
+<text x="60" y="1308" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#173c3d" text-anchor="start">Qwen2.5-Coder-7B-Instruct</text>
+<text x="60" y="1344" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">≈240K preferred / rejected draft pairs</text>
+<text x="60" y="1382" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="start">L = −log σ(R₊ − R₋)</text>
+<text x="60" y="1417" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">R₊ scores the preferred draft. R₋ scores its rival.</text>
+<text x="60" y="1459" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Full fine-tuning  ·  1 epoch  ·  LR 10⁻⁵</text>
+<text x="60" y="1486" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">8 × A100  ·  ≈24 hours</text>
+<path d="M555 1368 H616" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="644" y="1270" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">GENERATOR   /   SAMPLE-WEIGHTED REINFORCE++</text>
+<text x="644" y="1308" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Qwen2.5-Coder-7B or DeepSeek-Coder-6.7B</text>
+<text x="644" y="1344" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Score 4 drafts per prompt with the reward model.</text>
+<text x="644" y="1382" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">L = β × KL penalty − α × clipped policy gain</text>
+<text x="644" y="1417" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Reward and draft probability set α and β for each update.</text>
+<text x="644" y="1447" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#096b60" text-anchor="start">Above-average reward favors generating similar drafts.</text>
+<text x="644" y="1476" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Instruct checkpoints  ·  1 RL episode  ·  LR 5 × 10⁻⁷</text>
+<text x="644" y="1498" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">8 × A100  ·  ≈6 hours for the reported RL run</text>
+<text x="40" y="1552" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">GENERATOR TRAINING SEQUENCE</text>
+<rect x="40" y="1574" width="285" height="83" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="53" y="1607" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Supervised warm-up</text>
+<text x="53" y="1637" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Several thousand examples</text>
+<path d="M329 1616 H360" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="367" y="1574" width="224" height="83" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="380" y="1607" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Weighted RL</text>
+<text x="380" y="1637" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">First checkpoint</text>
+<path d="M595 1616 H626" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="634" y="1574" width="315" height="83" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="647" y="1607" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Supervised fine-tuning</text>
+<text x="647" y="1637" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">39K samples passing &gt;80%</text>
+<path d="M953 1616 H984" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="990" y="1574" width="250" height="83" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="1003" y="1607" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Weighted RL</text>
+<text x="1003" y="1637" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Final VeriRL generator</text>
+<text x="41" y="1693" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">The RL prompts come from the bottom 40% of tasks ranked by pass rate and variance.</text>
+<rect x="40" y="1732" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1757" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1760" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Generate from the specification and score the RTL in simulation</text>
+<text x="40" y="1803" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Sample 20 designs per task. Pass@k estimates the chance that at least one of k designs passes the tests.</text>
+<rect x="40" y="1835" width="593" height="276" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="650" y="1835" width="590" height="276" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="1873" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">VERILOGEVAL-HUMAN  /  PASS@1</text>
+<text x="670" y="1873" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">VERIRL–QWEN 7B  /  FUNCTIONAL PASS RATES</text>
+<text x="60" y="1917" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">REINFORCE++</text>
+<rect x="222" y="1901" width="282" height="16" rx="4" fill="#ecf0eb" stroke="none"/>
+<rect x="222" y="1901" width="150.024" height="16" rx="4" fill="#59839a" stroke="none"/>
+<text x="608" y="1917" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">53.2%</text>
+<text x="60" y="1965" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Rescoring only</text>
+<rect x="222" y="1949" width="282" height="16" rx="4" fill="#ecf0eb" stroke="none"/>
+<rect x="222" y="1949" width="184.146" height="16" rx="4" fill="#59839a" stroke="none"/>
+<text x="608" y="1965" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">65.3%</text>
+<text x="60" y="2013" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Weighting only</text>
+<rect x="222" y="1997" width="282" height="16" rx="4" fill="#ecf0eb" stroke="none"/>
+<rect x="222" y="1997" width="182.454" height="16" rx="4" fill="#59839a" stroke="none"/>
+<text x="608" y="2013" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">64.7%</text>
+<text x="60" y="2061" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Both</text>
+<rect x="222" y="2045" width="282" height="16" rx="4" fill="#ecf0eb" stroke="none"/>
+<rect x="222" y="2045" width="195.426" height="16" rx="4" fill="#096b60" stroke="none"/>
+<text x="608" y="2061" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="end">69.3%</text>
+<text x="1018" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">pass@1</text>
+<text x="1153" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">pass@5</text>
+<text x="670" y="1951" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">VerilogEval-Human</text>
+<text x="1018" y="1951" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">69.3%</text>
+<text x="1153" y="1951" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">78.1%</text>
+<text x="670" y="1993" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">VerilogEval v2</text>
+<text x="1018" y="1993" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">67.2%</text>
+<text x="1153" y="1993" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">76.1%</text>
+<text x="670" y="2035" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">RTLLM v1.1</text>
+<text x="1018" y="2035" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">58.2%</text>
+<text x="1153" y="2035" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">66.0%</text>
+<text x="670" y="2077" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">RTLLM v2</text>
+<text x="1018" y="2077" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">63.3%</text>
+<text x="1153" y="2077" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">70.3%</text>
+<text x="40" y="2151" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Combining rescoring and sample weighting raised VerilogEval-Human pass@1 by 16.1 percentage points.</text>
+<path d="M40 2178 H1240" fill="none" stroke="#c2d3cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://ieeexplore.ieee.org/document/11241003">
+<text x="40" y="2210" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Teng et al.  ·  ICCAD 2025</text>
+</a>
+<a href="https://arxiv.org/pdf/2508.18462#page=12">
+<text x="357" y="2210" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Counter example  ·  Appendix A</text>
+</a>
+<a href="https://arxiv.org/html/2508.18462v1#S8">
+<text x="737" y="2210" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Training and results  ·  Tables II–IV</text>
+</a>
+</svg>
