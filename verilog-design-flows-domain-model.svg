@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1810" viewBox="0 0 1280 1810" role="img" aria-labelledby="title desc"><title id="title">Checking and repairing Verilog with tool feedback</title><desc id="desc">A turnstile fails to lock at cycle four. Simulation and formal comparison guide another generation attempt. Three fixed-weight models are compared across syntax, simulation and synthesis on fifty tasks.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1810" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1810" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="46" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   VERILOG DESIGN FLOWS</text>
+<text x="1240" y="46" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Chakravertty et al.   ·   2026</text>
+<text x="40" y="116" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Checking and repairing Verilog with tool feedback</text>
+<text x="40" y="157" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#456265" text-anchor="start">A turnstile should lock after a push. Can a model use the failing clock cycle to correct its RTL?</text>
+<rect x="40" y="198" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="223" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="227" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Specify the state transitions before generation</text>
+<rect x="40" y="254" width="590" height="166" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="62" y="287" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">INPUT TO THE MODEL</text>
+<text x="62" y="326" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Module name, ports and widths</text>
+<text x="62" y="361" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">Clock, reset and state-transition table</text>
+<text x="62" y="394" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#2a5b79" text-anchor="start">Requested output  →  Verilog-2001 module</text>
+<rect x="649" y="254" width="591" height="166" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="670" y="287" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">TURNSTILE SPECIFICATION</text>
+<rect x="682" y="320" width="165" height="52" rx="22" fill="white" stroke="#ccdcd5"/>
+<text x="764" y="354" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">LOCKED</text>
+<rect x="1042" y="320" width="165" height="52" rx="22" fill="white" stroke="#ccdcd5"/>
+<text x="1124" y="354" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">UNLOCKED</text>
+<path d="M852 333 H1034" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M1036 361 H853" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="944" y="325" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">coin</text>
+<text x="944" y="386" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">push</text>
+<text x="765" y="402" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#456265" text-anchor="middle">reset state</text>
+<rect x="40" y="437" width="1200" height="63" rx="8" fill="#193b3c" stroke="none"/>
+<text x="62" y="478" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="start">50 tasks</text>
+<text x="245" y="478" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="white" text-anchor="start">23 combinational     ·     14 sequential     ·     8 finite-state machines     ·     5 mixed</text>
+<rect x="40" y="540" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="565" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="569" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Locate the first mismatch on the clock trace</text>
+<rect x="40" y="596" width="1200" height="249" rx="9" fill="white" stroke="#ccdcd5"/>
+<rect x="790" y="604" width="426" height="231" rx="9" fill="#fae8df" stroke="none"/>
+<text x="388" y="646" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#456265" text-anchor="middle">RESET</text>
+<text x="650" y="646" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#456265" text-anchor="middle">COIN</text>
+<text x="1003" y="646" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#973d26" text-anchor="middle">CYCLE 4  ·  PUSH</text>
+<path d="M63 665 H1215" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="716" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Reference</text>
+<text x="388" y="716" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c" text-anchor="middle">LOCKED</text>
+<text x="650" y="716" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c" text-anchor="middle">UNLOCKED</text>
+<text x="1003" y="716" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b" text-anchor="middle">LOCKED</text>
+<text x="64" y="799" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Generated RTL</text>
+<text x="388" y="799" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c" text-anchor="middle">LOCKED</text>
+<text x="650" y="799" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c" text-anchor="middle">UNLOCKED</text>
+<text x="1003" y="799" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#973d26" text-anchor="middle">UNLOCKED</text>
+<path d="M63 751 H1215" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="885" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">On push from UNLOCKED</text>
+<text x="352" y="885" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#973d26" text-anchor="start">draft writes UNLOCKED</text>
+<text x="750" y="885" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">reference writes LOCKED</text>
+<rect x="40" y="935" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="960" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="964" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Return the tool findings to the model</text>
+<rect x="40" y="998" width="273" height="112" rx="9" fill="#e3f2ec" stroke="none"/>
+<text x="56" y="1029" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">GENERATE</text>
+<text x="56" y="1065" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Fixed model weights</text>
+<text x="56" y="1093" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Draft Verilog RTL</text>
+<path d="M317 1052 h28" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="350" y="998" width="247" height="112" rx="9" fill="#e8f1f6" stroke="none"/>
+<text x="366" y="1029" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">LINT</text>
+<text x="366" y="1065" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Verilator</text>
+<text x="366" y="1093" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Check the interface</text>
+<path d="M601 1052 h28" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="634" y="998" width="278" height="112" rx="9" fill="#e8f1f6" stroke="none"/>
+<text x="650" y="1029" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">SIMULATE</text>
+<text x="650" y="1065" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Icarus Verilog</text>
+<text x="650" y="1093" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Find cycle 4 in traces</text>
+<path d="M916 1052 h28" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="950" y="998" width="290" height="112" rx="9" fill="#e8f1f6" stroke="none"/>
+<text x="966" y="1029" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">COMPARE</text>
+<text x="966" y="1065" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Yosys equivalence</text>
+<text x="966" y="1093" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Confirm state mismatch</text>
+<path d="M1095 1112 V1140" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="351" y="1146" width="889" height="88" rx="9" fill="#193b3c" stroke="none"/>
+<text x="372" y="1177" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#a9dfc8" text-anchor="start">ILLUSTRATIVE REPAIR PROMPT</text>
+<text x="372" y="1214" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="white" text-anchor="start">Cycle 4, push asserted. Expected LOCKED. Observed UNLOCKED.</text>
+<path d="M347 1190 H175 V1115" fill="none" stroke="#08685b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="179" y="1222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b" text-anchor="middle">Regenerate RTL</text>
+<text x="40" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Repair outcome</text>
+<text x="250" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Later drafts repeated similar state-transition errors. A correct repair was still needed.</text>
+<text x="40" y="1317" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Inference setup</text>
+<text x="250" y="1317" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Apple Silicon · macOS · temperature 0 · 512-token limit · final phase capped at 6 iterations</text>
+<rect x="40" y="1371" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1396" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1400" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Score each final design three ways</text>
+<text x="40" y="1445" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">450 final runs = 50 tasks × 3 models × 3 repetitions. Yosys synthesis was run separately on the final RTL.</text>
+<text x="403" y="1490" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="start">Syntax valid</text>
+<text x="694" y="1490" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Simulation pass</text>
+<text x="984" y="1490" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#66548a" text-anchor="start">Synthesis pass</text>
+<text x="42" y="1533" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">TinyLlama-1.1B</text>
+<rect x="403" y="1519" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="403" y="1519" width="108.0" height="11" rx="5" fill="#2a5b79" stroke="none"/>
+<text x="552" y="1533" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a5b79" text-anchor="start">80.0%</text>
+<rect x="694" y="1519" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="694" y="1519" width="81.945" height="11" rx="5" fill="#08685b" stroke="none"/>
+<text x="843" y="1533" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">60.7%</text>
+<rect x="984" y="1519" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="984" y="1519" width="101.655" height="11" rx="5" fill="#66548a" stroke="none"/>
+<text x="1133" y="1533" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#66548a" text-anchor="start">75.3%</text>
+<text x="42" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Llama-3-8B-Instruct</text>
+<rect x="403" y="1574" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="403" y="1574" width="97.2" height="11" rx="5" fill="#2a5b79" stroke="none"/>
+<text x="552" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a5b79" text-anchor="start">72.0%</text>
+<rect x="694" y="1574" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="694" y="1574" width="80.055" height="11" rx="5" fill="#08685b" stroke="none"/>
+<text x="843" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">59.3%</text>
+<rect x="984" y="1574" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="984" y="1574" width="94.5" height="11" rx="5" fill="#66548a" stroke="none"/>
+<text x="1133" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#66548a" text-anchor="start">70.0%</text>
+<text x="42" y="1643" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">StarCoder2-7B</text>
+<rect x="403" y="1629" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="403" y="1629" width="80.055" height="11" rx="5" fill="#2a5b79" stroke="none"/>
+<text x="552" y="1643" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a5b79" text-anchor="start">59.3%</text>
+<rect x="694" y="1629" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="694" y="1629" width="47.655" height="11" rx="5" fill="#08685b" stroke="none"/>
+<text x="843" y="1643" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">35.3%</text>
+<rect x="984" y="1629" width="135" height="11" rx="5" fill="#dce5e1" stroke="none"/>
+<rect x="984" y="1629" width="73.845" height="11" rx="5" fill="#66548a" stroke="none"/>
+<text x="1133" y="1643" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#66548a" text-anchor="start">54.7%</text>
+<rect x="40" y="1667" width="1200" height="58" rx="8" fill="#193b3c" stroke="none"/>
+<text x="57" y="1705" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="start">Overall</text>
+<text x="403" y="1705" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">70.43%</text>
+<text x="694" y="1705" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">51.8%</text>
+<text x="984" y="1705" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">66.7%</text>
+<path d="M40 1751 H1240" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2607.22759v1">
+<text x="40" y="1788" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#08685b" text-anchor="start">Chakravertty et al. · Listing 1 and Tables II–III · arXiv:2607.22759 ↗</text>
+</a><a href="https://github.com/Angshuman1211/Benchmarking-Generative-AI-in-EDA-Workflows">
+<text x="1240" y="1788" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#08685b" text-anchor="end">Evaluation repository ↗</text>
+</a></svg>
