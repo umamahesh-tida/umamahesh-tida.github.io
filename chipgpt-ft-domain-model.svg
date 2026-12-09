@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1952" viewBox="0 0 1280 1952" role="img" aria-labelledby="title desc"><title id="title">ChipGPT-FT — Turning existing RTL into examples for generation and repair</title><desc id="desc">A two-bit counter is parsed to produce English training inputs. A corrupted shift register and Yosys diagnostic teach repair. SiliconCompiler scripts supply a third task. Supervised loss updates LoRA adapters. Reported data counts and separate generation, repair, and script scores are shown.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1952" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1952" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="39" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   CHIPGPT-FT</text>
+<text xml:space="preserve" x="1240" y="39" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="end">Chang et al.  ·  DAC 2024</text>
+<text xml:space="preserve" x="40" y="104" fill="#15393c" font-family="Georgia, serif" font-size="43" font-weight="400" text-anchor="start">Turning existing RTL into examples for generation and repair</text>
+<rect x="40" y="147" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="174" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="177" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Build a training pair from a two-bit counter</text>
+<rect x="40" y="205" width="513" height="196" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="60" y="237" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">COUNTER RTL  /  EXCERPT</text>
+<text xml:space="preserve" x="60" y="272" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">output reg [1:0] count;</text>
+<text xml:space="preserve" x="60" y="305" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">always @(posedge clk)</text>
+<text xml:space="preserve" x="60" y="338" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">  if (rst) count &lt;= 0;</text>
+<text xml:space="preserve" x="60" y="371" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">  else if (en) count &lt;= count + 1;</text>
+<path d="M557 289 H584" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="595" y="205" width="245" height="196" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="615" y="237" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ANTLR4 PARSER</text>
+<text xml:space="preserve" x="615" y="281" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Syntax tree</text>
+<text xml:space="preserve" x="615" y="324" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Port → width</text>
+<text xml:space="preserve" x="615" y="356" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Event → edge</text>
+<text xml:space="preserve" x="615" y="385" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Branch → action</text>
+<path d="M843 289 H869" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="879" y="205" width="361" height="196" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="899" y="237" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GENERATED DESCRIPTION</text>
+<text xml:space="preserve" x="899" y="276" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Two-bit count, rising edge:</text>
+<text xml:space="preserve" x="899" y="316" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Reset clears the count.</text>
+<text xml:space="preserve" x="899" y="348" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Otherwise, enable adds one.</text>
+<text xml:space="preserve" x="899" y="380" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">With neither, hold the count.</text>
+<path d="M1060 405 V428 H301 V405" fill="none" stroke="#275a7d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#b)"/>
+<text xml:space="preserve" x="655" y="466" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Training direction: give the description as input and use the original RTL as the target.</text>
+<text xml:space="preserve" x="40" y="508" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Earlier completion stage: use a code prefix to predict a token, a statement, or the rest of a module.</text>
+<rect x="40" y="553" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="580" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="583" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Pair real tool feedback with the code that fixes it</text>
+<rect x="40" y="614" width="675" height="150" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="648" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">REPAIR INPUT  /  THREE-BIT SHIFT REGISTER</text>
+<text xml:space="preserve" x="60" y="691" fill="#994b28" font-family="Menlo, monospace" font-size="27" font-weight="700" text-anchor="start">always @(posedge KEY0])</text>
+<text xml:space="preserve" x="60" y="736" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">Yosys diagnostic</text>
+<text xml:space="preserve" x="261" y="736" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">unexpected &#x27;]&#x27;</text>
+<path d="M720 691 H762" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="775" y="614" width="465" height="150" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="796" y="648" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TARGET  /  ORIGINAL RTL</text>
+<text xml:space="preserve" x="796" y="691" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="start">always @(posedge KEY[0])</text>
+<text xml:space="preserve" x="796" y="736" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Restore the missing opening bracket.</text>
+<rect x="40" y="784" width="1200" height="82" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="60" y="816" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">SCRIPT EXAMPLES</text>
+<text xml:space="preserve" x="263" y="816" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">GPT-3.5 describes 200 valid SiliconCompiler Python scripts.</text>
+<text xml:space="preserve" x="263" y="848" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Training input: generated request   →   Target: original script</text>
+<rect x="40" y="906" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="933" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="936" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Train LoRA adapters on the paired examples</text>
+<text xml:space="preserve" x="40" y="983" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">AUGMENTED DATA  /  TABLE 2</text>
+<rect x="40" y="1002" width="391" height="104" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="57" y="1049" fill="#096b60" font-family="Georgia, serif" font-size="34" font-weight="700" text-anchor="start">124K</text>
+<text xml:space="preserve" x="180" y="1046" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">RTL descriptions</text>
+<text xml:space="preserve" x="57" y="1084" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Description → Verilog</text>
+<rect x="449" y="1002" width="386" height="104" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="466" y="1049" fill="#096b60" font-family="Georgia, serif" font-size="34" font-weight="700" text-anchor="start">240K</text>
+<text xml:space="preserve" x="589" y="1046" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Debug examples</text>
+<text xml:space="preserve" x="466" y="1084" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Broken RTL → repaired RTL</text>
+<rect x="853" y="1002" width="387" height="104" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="870" y="1049" fill="#096b60" font-family="Georgia, serif" font-size="34" font-weight="700" text-anchor="start">200</text>
+<text xml:space="preserve" x="993" y="1046" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Script examples</text>
+<text xml:space="preserve" x="870" y="1084" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Request → Python script</text>
+<text xml:space="preserve" x="40" y="1143" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Completion records: 3.7M word-level · 2.388M statement-level · 400K module-level · 107K masked.</text>
+<text xml:space="preserve" x="40" y="1178" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">The text reports 3.671M entries; Table 2 rows sum to ≈6.96M. The paper leaves the difference unexplained.</text>
+<rect x="40" y="1210" width="456" height="140" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="60" y="1243" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">LLAMA 2  /  7B AND 13B</text>
+<text xml:space="preserve" x="60" y="1283" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Base weights frozen</text>
+<text xml:space="preserve" x="60" y="1324" fill="#b8e2d1" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Trainable LoRA adapters</text>
+<path d="M500 1254 H556" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="568" y="1210" width="672" height="140" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="588" y="1243" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">STANDARD SUPERVISED NEXT-TOKEN LOSS</text>
+<text xml:space="preserve" x="588" y="1282" fill="#15393c" font-family="Georgia, serif" font-size="27" font-weight="400" text-anchor="start">L = mean [−log P(correct token | context)]</text>
+<text xml:space="preserve" x="588" y="1323" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Compare token predictions with the training sequence.</text>
+<path d="M564 1320 H504" fill="none" stroke="#994b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#w)"/>
+<text xml:space="preserve" x="40" y="1386" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Backpropagation updates the adapters. The paper leaves the loss settings and epoch count unreported.</text>
+<text xml:space="preserve" x="40" y="1426" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">8 × NVIDIA A100 (40 GB each)   ·   ≈7 days of training   ·   2,048 positions</text>
+<rect x="40" y="1470" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1497" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1500" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Score the 13B model on generation, repair and scripting</text>
+<rect x="40" y="1530" width="464" height="262" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="57" y="1564" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GENERATION  /  BEST OF 5</text>
+<text xml:space="preserve" x="57" y="1615" fill="#15393c" font-family="Georgia, serif" font-size="32" font-weight="700" text-anchor="start">16 / 35 designs</text>
+<text xml:space="preserve" x="57" y="1650" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start">45.7%  ·  GPT-3.5 also solved 16/35</text>
+<rect x="520" y="1530" width="331" height="262" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="537" y="1564" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">REPAIR  /  BEST OF 5</text>
+<text xml:space="preserve" x="537" y="1615" fill="#15393c" font-family="Georgia, serif" font-size="32" font-weight="700" text-anchor="start">21 / 29 designs</text>
+<text xml:space="preserve" x="537" y="1650" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start">72.4% on RTLLM</text>
+<rect x="868" y="1530" width="372" height="262" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="885" y="1564" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">SCRIPTS  /  UP TO 10 TRIES</text>
+<text xml:space="preserve" x="885" y="1615" fill="#15393c" font-family="Georgia, serif" font-size="32" font-weight="700" text-anchor="start">1 or 2 attempts</text>
+<text xml:space="preserve" x="885" y="1650" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start">Until the script works</text>
+<text xml:space="preserve" x="57" y="1690" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Best draft passes the testbench.</text>
+<text xml:space="preserve" x="57" y="1718" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Thakur: 12/17   ·   RTLLM subset: 4/18</text>
+<text xml:space="preserve" x="57" y="1746" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Base 8/35 → completion only 9/35</text>
+<text xml:space="preserve" x="57" y="1774" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">→ full augmentation 16/35.</text>
+<text xml:space="preserve" x="537" y="1690" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Start from erroneous RTL.</text>
+<text xml:space="preserve" x="537" y="1718" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Count the design if one of</text>
+<text xml:space="preserve" x="537" y="1746" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">five repairs passes the full</text>
+<text xml:space="preserve" x="537" y="1774" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">functional testbench.</text>
+<text xml:space="preserve" x="885" y="1690" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Four categories: first attempt.</text>
+<text xml:space="preserve" x="885" y="1718" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Mixed task: second attempt.</text>
+<text xml:space="preserve" x="885" y="1746" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Check syntax and function in</text>
+<text xml:space="preserve" x="885" y="1774" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">the SiliconCompiler flow.</text>
+<text xml:space="preserve" x="40" y="1838" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Generation and repair scores count solved designs. Script scores count attempts to success.</text>
+<path d="M40 1871 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/pdf/2403.11202#page=3" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="1917" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Completion ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2403.11202#page=4" target="_blank" rel="noopener">
+<text xml:space="preserve" x="230" y="1917" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Counter &amp; repair ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2403.11202#page=4" target="_blank" rel="noopener">
+<text xml:space="preserve" x="478" y="1917" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Dataset counts ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2403.11202#page=5" target="_blank" rel="noopener">
+<text xml:space="preserve" x="717" y="1917" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Hardware &amp; scoring ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2403.11202#page=6" target="_blank" rel="noopener">
+<text xml:space="preserve" x="1005" y="1917" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Generation scores ↗</text>
+</a>
+</svg>
