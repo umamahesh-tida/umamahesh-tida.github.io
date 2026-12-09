@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1810" viewBox="0 0 1280 1810" role="img" aria-labelledby="title desc"><title id="title">VeriCoder learns to generate RTL from simulation-checked examples</title><desc id="desc">GPT-4o-mini repairs a three-input AND gate. Next-token loss updates LoRA adapters on Qwen. With training size held fixed, checked examples improve functional pass@5 on VerilogEval and RTLLM.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1810" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1810" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="45" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   VERICODER</text>
+<text x="1240" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Wei et al.  ·  2025</text>
+<text x="40" y="112" font-family="Georgia, serif" font-size="43" font-weight="400" fill="#173c3d" text-anchor="start">Learning to generate RTL from simulation-checked examples</text>
+<rect x="40" y="163" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="188" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="191" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">A three-input AND gate exposes a faulty training example</text>
+<rect x="40" y="216" width="1200" height="64" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="63" y="256" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="start">Specification</text>
+<text x="226" y="256" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Implement a combinational gate. Output y is 1 only when a, b and c are all 1.</text>
+<rect x="40" y="300" width="535" height="202" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="63" y="334" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ORIGINAL RTL  /  ORIGEN</text>
+<text x="65" y="365" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">always @* begin</text>
+<text x="65" y="393" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">  y &lt;= a;</text>
+<text x="65" y="421" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">  y &lt;= y &amp; c;</text>
+<text x="65" y="449" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">  y &lt;= y &amp; b;</text>
+<text x="65" y="477" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">end</text>
+<rect x="598" y="300" width="642" height="202" rx="12" fill="#faebe3" stroke="none"/>
+<text x="622" y="334" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">TEACHER-GENERATED TEST</text>
+<text x="624" y="370" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="start">a = 1</text>
+<path d="M685 365 H751" fill="none" stroke="#173c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="624" y="398" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="start">b = 1</text>
+<path d="M685 393 H751" fill="none" stroke="#173c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="624" y="426" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#173c3d" text-anchor="start">c = 1</text>
+<path d="M685 421 H751" fill="none" stroke="#173c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M751 347 H775 A46 46 0 0 1 775 439 H751 Z" fill="white" stroke="#173c3d" stroke-width="2.5"/>
+<path d="M821 393 H859" fill="none" stroke="#173c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="871" y="377" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Expected   y = 1</text>
+<text x="871" y="413" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="start">Observed   timeout</text>
+<text x="622" y="476" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">The original block reads y while scheduling writes to y.</text>
+<rect x="40" y="545" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="570" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="573" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">The teacher uses simulator feedback to repair the example</text>
+<rect x="40" y="600" width="350" height="139" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="633" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INPUT TO GPT-4o-mini</text>
+<text x="62" y="677" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Specification + failing RTL</text>
+<text x="62" y="712" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Test + simulator error</text>
+<path d="M398 672 H437" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="448" y="600" width="356" height="139" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="469" y="633" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TEACHER REPAIRS THE RTL</text>
+<text x="469" y="682" font-family="Menlo, monospace" font-size="27" font-weight="400" fill="#173c3d" text-anchor="start">y = a &amp; b &amp; c;</text>
+<text x="469" y="716" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">One blocking assignment</text>
+<path d="M813 672 H852" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="864" y="600" width="376" height="139" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="885" y="633" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SIMULATE AGAIN</text>
+<text x="885" y="679" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#096b60" text-anchor="start">111  →  y = 1  ✓</text>
+<text x="885" y="715" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Keep the passing triple.</text>
+<path d="M1050 741 V770 H216 V741" fill="none" stroke="#265b7d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="6 6"/>
+<text x="58" y="810" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">On failure, revise the RTL, the test, or both against the specification. Up to five attempts per example.</text>
+<rect x="40" y="832" width="1200" height="87" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="61" y="873" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#265b7d" text-anchor="start">217,462</text>
+<text x="61" y="901" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">OriGen specification–RTL pairs</text>
+<path d="M415 875 H496" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="535" y="873" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#096b60" text-anchor="start">125,777</text>
+<text x="535" y="901" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">retained triples, each with a specification, RTL and a passing test</text>
+<text x="44" y="956" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">One check has a blind spot. A constant 1 also passes 111. Trying 110 exposes it because y must be 0.</text>
+<rect x="40" y="999" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1024" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1027" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Next-token loss updates Qwen’s LoRA adapters</text>
+<rect x="40" y="1053" width="346" height="145" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="1086" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SUPERVISED EXAMPLE</text>
+<text x="61" y="1126" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Prompt   AND specification</text>
+<text x="61" y="1164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Target   repaired RTL</text>
+<path d="M395 1125 H425" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="436" y="1053" width="431" height="145" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="457" y="1086" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">QWEN2.5-14B-INSTRUCT</text>
+<text x="458" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Frozen base weights</text>
+<rect x="456" y="1142" width="299" height="40" rx="7" fill="#e4f2eb" stroke="none"/>
+<text x="470" y="1169" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="start">Trainable LoRA adapters</text>
+<path d="M877 1125 H908" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="920" y="1053" width="320" height="145" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="941" y="1086" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">NEXT-TOKEN LOSS</text>
+<text x="941" y="1122" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Score the probability of</text>
+<text x="941" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">each target RTL token.</text>
+<path d="M1083 1200 V1232 H606 V1186" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="43" y="1274" font-family="Georgia, serif" font-size="25" font-weight="400" fill="#173c3d" text-anchor="start">L = −Σₜ log p(target token t | specification, earlier target tokens)</text>
+<text x="43" y="1313" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">LoRA rank 16  ·  α = 32  ·  3 epochs  ·  batch 40  ·  learning rate 10⁻⁵  ·  GPU hardware unreported</text>
+<rect x="40" y="1357" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1382" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1385" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Does simulation-checked training data improve VeriCoder?</text>
+<text x="42" y="1427" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">New specification  →  VeriCoder generates RTL  →  expert benchmark tests score the drafts.</text>
+<text x="502" y="1489" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#496263" text-anchor="middle">Base Qwen</text>
+<text x="707" y="1489" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#496263" text-anchor="middle">Unchecked</text>
+<text x="916" y="1489" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">Checked</text>
+<text x="1134" y="1489" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#496263" text-anchor="middle">Gain¹</text>
+<rect x="40" y="1504" width="1200" height="48" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval v1 · functional</text>
+<text x="502" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">46.8%</text>
+<text x="707" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">53.5%</text>
+<text x="916" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">55.8%</text>
+<text x="1134" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">+2.3 pp</text>
+<rect x="40" y="1556" width="1200" height="48" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">RTLLM v1.1 · functional</text>
+<text x="502" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">41.4%</text>
+<text x="707" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">44.8%</text>
+<text x="916" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">48.3%</text>
+<text x="1134" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">+3.5 pp</text>
+<rect x="40" y="1608" width="1200" height="48" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="61" y="1640" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">RTLLM v1.1 · syntax</text>
+<text x="502" y="1640" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">69.0%</text>
+<text x="707" y="1640" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">75.9%</text>
+<text x="916" y="1640" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">79.3%</text>
+<text x="1134" y="1640" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">+3.4 pp</text>
+<text x="42" y="1698" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Pass@5 estimates the chance that at least one of five drafts passes the indicated check.</text>
+<text x="42" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">¹ Checked minus unchecked, in percentage points. Both fine-tuned runs used the same data size and settings.</text>
+<a href="https://arxiv.org/html/2504.15659v2">
+<text x="42" y="1783" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">Wei et al.  ·  VeriCoder  ·  arXiv:2504.15659v2  ·  Figures 2–3, Algorithm 1, Section IV and Table IV</text>
+</a></svg>
