@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1920" viewBox="0 0 1280 1920" role="img" aria-labelledby="ti de"><title id="ti">VeriReason trains a Verilog generator with testbench feedback</title><desc id="de">A published 16-bit adder test expects 0x10000 when both inputs are 0x8000. A missing carry produces zero. Illustrative drafts show the three reward branches, how eight rewards guide a GRPO update, and how Qwen2.5-Coder-7B performs after each training stage.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1920" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1920" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   VERIREASON</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Wang et al.  ·  GLSVLSI 2026</text>
+<text x="40" y="106" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#173c3d" text-anchor="start">Training a Verilog generator with testbench feedback</text>
+<rect x="40" y="149" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="174" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="177" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">A single carry bit decides whether this adder passes</text>
+<text x="40" y="218" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">The released task asks for the 17-bit sum of two unsigned 16-bit inputs using bitwise logic.</text>
+<rect x="40" y="243" width="540" height="225" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="61" y="279" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">RELEASED TEST VECTOR  /  ENTRY 1</text>
+<text x="62" y="327" font-family="Menlo, monospace" font-size="30" font-weight="400" fill="#173c3d" text-anchor="start">a = 0x8000</text>
+<text x="62" y="375" font-family="Menlo, monospace" font-size="30" font-weight="400" fill="#173c3d" text-anchor="start">b = 0x8000</text>
+<text x="62" y="433" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Both high bits are 1. Their sum carries into bit 16.</text>
+<rect x="600" y="243" width="640" height="225" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="622" y="279" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TESTBENCH COMPARISON</text>
+<text x="853" y="318" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#496263" text-anchor="middle">bit 16</text>
+<text x="899" y="318" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#496263" text-anchor="start">low 16 bits</text>
+<text x="622" y="365" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Expected</text>
+<rect x="828" y="335" width="50" height="40" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="853" y="365" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#096b60" text-anchor="middle">1</text>
+<text x="896" y="365" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">0000 0000 0000 0000</text>
+<text x="622" y="426" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="start">Carry dropped</text>
+<rect x="828" y="396" width="50" height="40" rx="6" fill="#faebe3" stroke="none"/>
+<text x="853" y="426" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#99482e" text-anchor="middle">0</text>
+<text x="896" y="426" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">0000 0000 0000 0000</text>
+<rect x="40" y="488" width="1200" height="75" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">26,500 RTLCoder examples</text>
+<text x="61" y="548" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">source corpus</text>
+<path d="M394 528 H452" fill="none" stroke="#096b60" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="482" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">1,892 retained tasks</text>
+<text x="482" y="548" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">1,149 hard + 743 easy</text>
+<text x="842" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">100+ test vectors per task</text>
+<text x="842" y="548" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">reference outputs saved for scoring</text>
+<rect x="40" y="607" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="632" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="635" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Score drafts from the same prompt</text>
+<text x="40" y="675" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Three illustrative outcomes under the published reward rule. Icarus Verilog checks each runnable draft.</text>
+<rect x="40" y="702" width="340" height="221" rx="12" fill="#faebe3" stroke="none"/>
+<text x="59" y="736" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">A   /   SYNTAX ERROR</text>
+<text x="59" y="782" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">The RTL fails to parse.</text>
+<text x="59" y="814" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">No simulation result.</text>
+<text x="59" y="873" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#99482e" text-anchor="start">0</text>
+<text x="59" y="904" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">reward</text>
+<rect x="398" y="702" width="443" height="221" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="417" y="736" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">B   /   CARRY DROPPED</text>
+<text x="417" y="782" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">RTL parses. The test expects 0x10000.</text>
+<text x="417" y="814" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">The draft returns 0x00000.</text>
+<text x="417" y="873" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#265b7d" text-anchor="start">0.1 + 0.7 = 0.8</text>
+<text x="417" y="904" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">illustrative AST similarity of 0.7</text>
+<rect x="859" y="702" width="381" height="221" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="878" y="736" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">C   /   ALL TESTS PASS</text>
+<text x="878" y="782" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">The carry reaches sum[16].</text>
+<text x="878" y="814" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Every tested output matches.</text>
+<text x="878" y="873" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#096b60" text-anchor="start">2.0</text>
+<text x="878" y="904" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">full reward</text>
+<text x="40" y="962" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">A runnable draft that fails a test earns 0.1 + its syntax-tree similarity to the reference (0 to 1).</text>
+<rect x="40" y="1005" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1030" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1033" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Use eight rewards to update Qwen2.5-Coder</text>
+<rect x="40" y="1059" width="412" height="182" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="60" y="1094" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">FIRST  /  SUPERVISED FINE-TUNING</text>
+<text x="60" y="1139" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Predict the example’s explanation</text>
+<text x="60" y="1171" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">and RTL from its specification.</text>
+<text x="60" y="1215" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="start">Loss: next-token cross-entropy</text>
+<path d="M459 1151 H486" fill="none" stroke="#096b60" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="496" y="1059" width="744" height="182" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="518" y="1094" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">THEN  /  SAMPLE EIGHT RTL DRAFTS FOR ONE SPECIFICATION</text>
+<rect x="518" y="1120" width="72" height="51" rx="6" fill="#faebe3" stroke="none"/>
+<text x="554" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#99482e" text-anchor="middle">0</text>
+<rect x="605" y="1120" width="72" height="51" rx="6" fill="#faebe3" stroke="none"/>
+<text x="641" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#99482e" text-anchor="middle">0</text>
+<rect x="692" y="1120" width="72" height="51" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="728" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="middle">0.8</text>
+<rect x="779" y="1120" width="72" height="51" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="815" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="middle">0.8</text>
+<rect x="866" y="1120" width="72" height="51" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="902" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="middle">0.8</text>
+<rect x="953" y="1120" width="72" height="51" rx="6" fill="#e6eff4" stroke="none"/>
+<text x="989" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="middle">0.8</text>
+<rect x="1040" y="1120" width="72" height="51" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="1076" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">2.0</text>
+<rect x="1127" y="1120" width="72" height="51" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="1163" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">2.0</text>
+<text x="518" y="1215" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Illustrative group mean = 0.9</text>
+<path d="M894 1243 V1263" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="40" y="1272" width="1200" height="113" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="62" y="1307" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">GRPO POLICY UPDATE</text>
+<text x="62" y="1355" font-family="Georgia, serif" font-size="26" font-weight="400" fill="#173c3d" text-anchor="start">Aᵢ = (Rᵢ − mean) / (std + δ)</text>
+<text x="481" y="1317" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Above the group mean, the update favors the sampled draft.</text>
+<text x="481" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Below it, the update discourages it. Clipping limits each step.</text>
+<text x="40" y="1423" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">RL temperature 0.5  ·  batch 16  ·  learning rate 10⁻⁶  ·  GPU model and epoch count unreported in preprint</text>
+<rect x="40" y="1469" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1494" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1497" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Measure the gain after each training stage</text>
+<text x="40" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">VerilogEval  ·  Qwen2.5-Coder-7B  ·  results reported in Table 2</text>
+<text x="528" y="1589" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#496263" text-anchor="middle">Base</text>
+<text x="720" y="1589" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#496263" text-anchor="middle">After SFT</text>
+<text x="916" y="1589" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#496263" text-anchor="middle">After GRPO</text>
+<text x="1138" y="1589" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#496263" text-anchor="middle">GRPO gain¹</text>
+<rect x="40" y="1605" width="1200" height="45" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="1635" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Machine   ·   pass@1</text>
+<text x="528" y="1635" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">52.7%</text>
+<text x="720" y="1635" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">63.4%</text>
+<text x="916" y="1635" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">69.8%</text>
+<text x="1138" y="1635" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">+6.4 pp</text>
+<rect x="40" y="1654" width="1200" height="45" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="1684" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Human     ·   pass@1</text>
+<text x="528" y="1684" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">23.9%</text>
+<text x="720" y="1684" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">43.4%</text>
+<text x="916" y="1684" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">47.9%</text>
+<text x="1138" y="1684" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">+4.5 pp</text>
+<rect x="40" y="1703" width="1200" height="45" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="61" y="1733" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Machine   ·   pass@5</text>
+<text x="528" y="1733" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">69.7%</text>
+<text x="720" y="1733" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">79.9%</text>
+<text x="916" y="1733" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">83.1%</text>
+<text x="1138" y="1733" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">+3.2 pp</text>
+<rect x="40" y="1752" width="1200" height="45" rx="5" fill="#e6eff4" stroke="none"/>
+<text x="61" y="1782" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Human     ·   pass@5</text>
+<text x="528" y="1782" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">41.1%</text>
+<text x="720" y="1782" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="middle">56.2%</text>
+<text x="916" y="1782" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">58.4%</text>
+<text x="1138" y="1782" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="middle">+2.2 pp</text>
+<text x="40" y="1840" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">¹ Percentage points above SFT. Pass@k estimates the chance that at least one of k generated drafts passes.</text>
+<a href="https://arxiv.org/pdf/2505.11849">
+<text x="40" y="1888" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">VeriReason paper  ·  Eqs. 1–2, Sections 3–4, Table 2</text>
+</a>
+<a href="https://huggingface.co/datasets/Nellyw888/VeriReason-RTL-Coder_7b_reasoning_tb_simple">
+<text x="758" y="1888" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">Released adder  ·  easy split, entry_1</text>
+</a>
+</svg>
