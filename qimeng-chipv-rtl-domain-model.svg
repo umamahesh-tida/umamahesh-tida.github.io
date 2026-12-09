@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1660" viewBox="0 0 1280 1660" role="img" aria-labelledby="title desc"><title id="title">QiMeng-ChipV-RTL — Generating and repairing IP-level Verilog</title><desc id="desc">Four panels trace section retrieval, fragment assembly, the E203 execution unit flush repair, and RealBench results. In an illustrative flush-only cycle the repaired exu_active changes from zero to one. The full Claude-based system passes 27 of 60 functional tests.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1660" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1660" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   QIMENG-CHIPV-RTL</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="end">Lyu et al.   ·   ICML 2026</text>
+<text x="40" y="105" font-family="Georgia, serif" font-size="51" font-weight="400" fill="#183a3d" text-anchor="start">Generating and repairing IP-level Verilog</text>
+<text x="41" y="147" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#476164" text-anchor="start">Follow one E203 execution-unit signal from the specification to a repaired RTL assignment.</text>
+<rect x="40" y="188" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="213" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="105" y="216" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Index the specification so agents can find the right section</text>
+<rect x="40" y="246" width="320" height="144" rx="12" fill="white" stroke="#c7d7d3"/>
+<rect x="65" y="278" width="48" height="64" rx="3" fill="#c2d7ce" stroke="#08685b"/>
+<rect x="70" y="273" width="48" height="64" rx="3" fill="#d8e8df" stroke="#08685b"/>
+<rect x="75" y="268" width="48" height="64" rx="3" fill="white" stroke="#08685b"/>
+<path d="M84 285 h26" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 295 h26" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 305 h26" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="145" y="291" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#183a3d" text-anchor="start">E203 design spec</text>
+<text x="145" y="324" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Split at section</text>
+<text x="145" y="350" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">headings.</text>
+<path d="M367 316 L405 316" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="415" y="246" width="470" height="144" rx="12" fill="#e8f1f6" stroke="none"/>
+<text x="435" y="276" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#295a79" text-anchor="start">TWO INDEX ENTRIES PER SECTION</text>
+<text x="435" y="315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#295a79" text-anchor="start">Intent</text>
+<text x="548" y="315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">What keeps execution active?</text>
+<text x="435" y="354" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#295a79" text-anchor="start">Identifiers</text>
+<text x="548" y="354" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">exu_active, pipe_flush_req</text>
+<path d="M891 316 L928 316" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="938" y="246" width="302" height="144" rx="12" fill="#e3f2ec" stroke="none"/>
+<text x="958" y="281" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Retriever</text>
+<text x="958" y="318" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Match the assignment</text>
+<text x="958" y="346" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">and return the original</text>
+<text x="958" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">section text.</text>
+<rect x="40" y="432" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="457" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="105" y="460" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Generate fragments under one shared module interface</text>
+<rect x="40" y="488" width="297" height="202" rx="12" fill="#183a3d" stroke="none"/>
+<text x="60" y="521" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#a8dccc" text-anchor="start">PLANNER</text>
+<text x="60" y="565" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">One RTL skeleton</text>
+<text x="60" y="604" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">Fix the port names and</text>
+<text x="60" y="632" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">interfaces. Assign each</text>
+<text x="60" y="660" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">code block to an agent.</text>
+<path d="M337 588 H356 V520 H376" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M337 588 H356 V588 H376" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M337 588 H356 V656 H376" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="386" y="488" width="466" height="58" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="405" y="512" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">Module header and ports</text>
+<text x="405" y="535" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Retrieve sections 0–8</text>
+<rect x="386" y="556" width="466" height="58" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="405" y="580" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">Internal signal declarations</text>
+<text x="405" y="603" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Retrieve sections 9–17</text>
+<rect x="386" y="624" width="466" height="58" rx="8" fill="white" stroke="#c7d7d3"/>
+<text x="405" y="648" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">Control logic</text>
+<text x="405" y="671" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Generate the exu_active assignment</text>
+<path d="M852 520 H878 V588" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M852 588 H878 V588" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M852 656 H878 V588" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M878 588 L907 588" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="918" y="488" width="322" height="202" rx="12" fill="#e3f2ec" stroke="none"/>
+<text x="938" y="521" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">MERGER</text>
+<text x="938" y="565" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#08685b" text-anchor="start">One RTL module</text>
+<text x="938" y="604" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Reconcile shared signals</text>
+<text x="938" y="632" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">and join the fragments</text>
+<text x="938" y="660" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">inside the skeleton.</text>
+<rect x="40" y="731" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="756" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="105" y="759" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Trace a failing output back to its driver</text>
+<text x="40" y="802" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476164" text-anchor="start">Illustrative input derived from the paper’s edit: only the pipeline flush is active.</text>
+<rect x="40" y="823" width="285" height="54" rx="7" fill="white" stroke="#c7d7d3"/>
+<text x="55" y="857" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">oitf_empty</text>
+<text x="305" y="859" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#183a3d" text-anchor="end">1</text>
+<rect x="343" y="823" width="260" height="54" rx="7" fill="white" stroke="#c7d7d3"/>
+<text x="358" y="857" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">i_valid</text>
+<text x="583" y="859" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#183a3d" text-anchor="end">0</text>
+<rect x="621" y="823" width="275" height="54" rx="7" fill="white" stroke="#c7d7d3"/>
+<text x="636" y="857" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">excp_active</text>
+<text x="876" y="859" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#183a3d" text-anchor="end">0</text>
+<rect x="914" y="823" width="326" height="54" rx="7" fill="#e3f2ec" stroke="#c7d7d3"/>
+<text x="929" y="857" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">pipe_flush_req</text>
+<text x="1220" y="859" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="end">1</text>
+<rect x="40" y="898" width="1200" height="165" rx="11" fill="#183a3d" stroke="none"/>
+<text x="62" y="934" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#fbcab0" text-anchor="start">Draft</text>
+<text x="213" y="934" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="white" text-anchor="start">exu_active = (~oitf_empty) | i_valid | excp_active</text>
+<text x="1209" y="934" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#fbcab0" text-anchor="end">0</text>
+<path d="M62 951 H1216" fill="none" stroke="#527172" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62" y="991" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#a8e7ce" text-anchor="start">Repair</text>
+<text x="213" y="991" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="white" text-anchor="start">exu_active = (~oitf_empty) | i_valid | excp_active</text>
+<text x="250" y="1027" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#a8e7ce" text-anchor="start">| pipe_flush_req</text>
+<text x="1209" y="1007" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#a8e7ce" text-anchor="end">1</text>
+<rect x="40" y="1089" width="249" height="70" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="53" y="1118" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">Testbench mismatch</text>
+<text x="53" y="1144" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Read waveform and log</text>
+<rect x="333" y="1089" width="248" height="70" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="346" y="1118" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">Trace the driver</text>
+<text x="346" y="1144" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Follow the syntax tree</text>
+<rect x="625" y="1089" width="263" height="70" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="638" y="1118" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">Retrieve and edit</text>
+<text x="638" y="1144" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Patch the relevant RTL</text>
+<rect x="932" y="1089" width="308" height="70" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="945" y="1118" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">Rerun the testbench</text>
+<text x="945" y="1144" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Check the whole module</text>
+<path d="M294 1123 L323 1123" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M587 1123 L615 1123" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M894 1123 L922 1123" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M1082 1160 V1181 H165 V1164" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="429" y="1168" width="418" height="26" rx="0" fill="#fafaf5" stroke="none"/>
+<text x="638" y="1187" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08685b" text-anchor="middle">Still failing? Repeat for up to 10 debug rounds.</text>
+<rect x="40" y="1224" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1249" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="105" y="1252" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Measure success on 60 RealBench module tasks</text>
+<text x="40" y="1290" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#183a3d" text-anchor="start">40 E203 CPU  +  14 SD-card controller  +  6 AES</text>
+<rect x="40" y="1314" width="530" height="247" rx="12" fill="#e3f2ec" stroke="none"/>
+<text x="60" y="1345" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">CLAUDE 3.7 SONNET  /  CHIPV-RTL</text>
+<text x="60" y="1412" font-family="Arial, Helvetica, sans-serif" font-size="51" font-weight="700" fill="#08685b" text-anchor="start">27/60</text>
+<text x="245" y="1387" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">pass the functional tests</text>
+<text x="245" y="1417" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">45.0% functional pass@1</text>
+<text x="60" y="1471" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#183a3d" text-anchor="start">45/60</text>
+<text x="245" y="1467" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">pass syntax checks (75.0%)</text>
+<path d="M60 1491 H550" fill="none" stroke="#b7d2c7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="1523" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">MAGE on the same model: 21.6% functional.</text>
+<text x="60" y="1548" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b" text-anchor="start">ChipV-RTL gains 23.4 percentage points.</text>
+<rect x="589" y="1314" width="651" height="247" rx="12" fill="white" stroke="#c7d7d3"/>
+<text x="609" y="1345" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">ABLATION  /  FUNCTIONAL PASS@1</text>
+<text x="609" y="1388" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Full system</text>
+<rect x="860" y="1372" width="270" height="17" rx="4" fill="#edf1ef" stroke="none"/>
+<rect x="860" y="1372" width="243.0" height="17" rx="4" fill="#08685b" stroke="none"/>
+<text x="1215" y="1389" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="end">45%</text>
+<text x="609" y="1430" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Remove index</text>
+<rect x="860" y="1414" width="270" height="17" rx="4" fill="#edf1ef" stroke="none"/>
+<rect x="860" y="1414" width="189.0" height="17" rx="4" fill="#719795" stroke="none"/>
+<text x="1215" y="1431" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="end">35%</text>
+<text x="609" y="1472" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Also remove debugging</text>
+<rect x="860" y="1456" width="270" height="17" rx="4" fill="#edf1ef" stroke="none"/>
+<rect x="860" y="1456" width="108.0" height="17" rx="4" fill="#719795" stroke="none"/>
+<text x="1215" y="1473" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="end">20%</text>
+<text x="609" y="1514" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Also remove planning</text>
+<rect x="860" y="1498" width="270" height="17" rx="4" fill="#edf1ef" stroke="none"/>
+<rect x="860" y="1498" width="108.0" height="17" rx="4" fill="#719795" stroke="none"/>
+<text x="1215" y="1515" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="end">20%</text>
+<text x="40" y="1598" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476164" text-anchor="start">Agents work at inference time. Simulation guides edits to the generated RTL; model weights stay fixed.</text>
+<path d="M40 1615 H1240" fill="none" stroke="#c7d7d3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="1644" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Source: Lyu et al., QiMeng-ChipV-RTL (2026)  ·  Appendix D, Tables 3–4  ·  arXiv:2602.00704v2</text>
+</svg>
