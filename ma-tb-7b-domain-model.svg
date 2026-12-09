@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1810" viewBox="0 0 1280 1810" role="img" aria-labelledby="title desc"><title id="title">MA-tb-7B — Using generated testbenches to build Verilog training data</title><desc id="desc">Two data paths use existing or generated testbenches. In an illustrative two-bit saturating counter, the fourth enabled edge leaves the output at three. A wrapping checker expects zero and falsely flags the design. Correcting the checker removes the mismatch. Separate panels compare training variants, the number of passing generated testbenches per 50 questions, and functional pass at one on refined VerilogEval v2.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1810" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1810" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   MA-tb-7B</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="end">Chen et al.   ·   2026</text>
+<text x="40" y="105" font-family="Georgia, serif" font-size="41" font-weight="400" fill="#183a3d" text-anchor="start">Using generated testbenches to build Verilog training data</text>
+<text x="40" y="148" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#476164" text-anchor="start">A two-bit counter shows how a mistaken expectation can flag correct RTL.</text>
+<rect x="40" y="180" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="205" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="105" y="208" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Build training examples from two starting points</text>
+<rect x="40" y="238" width="584" height="222" rx="12" fill="#e8f1f6" stroke="none"/>
+<rect x="643" y="238" width="597" height="222" rx="12" fill="#e3f2ec" stroke="none"/>
+<text x="59" y="269" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#295a79" text-anchor="start">A   /   EXISTING TESTBENCHES</text>
+<text x="662" y="269" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">B   /   GENERATE THE MISSING TESTBENCHES</text>
+<text x="59" y="309" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#183a3d" text-anchor="start">6,704 Pyra-tb examples</text>
+<text x="662" y="309" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#183a3d" text-anchor="start">PyraNet + DeepCircuitX</text>
+<text x="59" y="343" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">DeepSeek-R1 generates reasoning and RTL.</text>
+<text x="59" y="371" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Run each solution against its existing testbench.</text>
+<text x="59" y="414" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#295a79" text-anchor="start">1,386</text>
+<text x="59" y="442" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="start">passed</text>
+<text x="218" y="414" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#295a79" text-anchor="start">4,421</text>
+<text x="218" y="442" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="start">compiled, failed test</text>
+<text x="434" y="414" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#295a79" text-anchor="start">897</text>
+<text x="434" y="442" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="start">failed to compile</text>
+<text x="662" y="343" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">GPT-4.1 agents refine the specification and create</text>
+<text x="662" y="371" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">a testbench. Icarus compiles and simulates the RTL.</text>
+<text x="662" y="422" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#08685b" text-anchor="start">38K</text>
+<text x="750" y="421" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">training examples from this workflow</text>
+<rect x="40" y="499" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="524" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="105" y="527" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Fix the checker at the saturation boundary</text>
+<rect x="40" y="553" width="1200" height="59" rx="8" fill="#183a3d" stroke="none"/>
+<text x="58" y="589" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#abdcca" text-anchor="start">ILLUSTRATIVE SPEC</text>
+<text x="296" y="590" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="white" text-anchor="start">Reset to 0. Increment on enabled rising edges up to 3, then hold at 3.</text>
+<text x="40" y="656" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Simulation trace</text>
+<text x="270" y="656" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476164" text-anchor="start">Reset released, enable held high. Each column shows the value after the rising edge.</text>
+<text x="471" y="703" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#476164" text-anchor="middle">Reset</text>
+<text x="640" y="703" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#476164" text-anchor="middle">Edge 1</text>
+<text x="809" y="703" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#476164" text-anchor="middle">Edge 2</text>
+<text x="978" y="703" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#476164" text-anchor="middle">Edge 3</text>
+<text x="1147" y="703" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">Edge 4</text>
+<text x="40" y="748" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#183a3d" text-anchor="start">Counter output</text>
+<rect x="393" y="720" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="471" y="749" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">00</text>
+<rect x="562" y="720" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="640" y="749" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">01</text>
+<rect x="731" y="720" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="809" y="749" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">10</text>
+<rect x="900" y="720" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="978" y="749" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">11</text>
+<rect x="1069" y="720" width="155" height="42" rx="6" fill="#e3f2ec" stroke="#08685b"/>
+<text x="1147" y="749" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="middle">11</text>
+<text x="40" y="804" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#183a3d" text-anchor="start">Draft checker · wraps</text>
+<rect x="393" y="776" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="471" y="805" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">00</text>
+<rect x="562" y="776" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="640" y="805" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">01</text>
+<rect x="731" y="776" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="809" y="805" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">10</text>
+<rect x="900" y="776" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="978" y="805" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">11</text>
+<rect x="1069" y="776" width="155" height="42" rx="6" fill="#fbede4" stroke="#97462c"/>
+<text x="1147" y="805" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#97462c" text-anchor="middle">00</text>
+<text x="40" y="860" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#183a3d" text-anchor="start">Fixed checker · saturates</text>
+<rect x="393" y="832" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="471" y="861" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">00</text>
+<rect x="562" y="832" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="640" y="861" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">01</text>
+<rect x="731" y="832" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="809" y="861" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">10</text>
+<rect x="900" y="832" width="155" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="978" y="861" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#183a3d" text-anchor="middle">11</text>
+<rect x="1069" y="832" width="155" height="42" rx="6" fill="#e3f2ec" stroke="#08685b"/>
+<text x="1147" y="861" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="middle">11</text>
+<rect x="40" y="899" width="1200" height="58" rx="8" fill="#e3f2ec" stroke="none"/>
+<text x="59" y="935" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Checker repair</text>
+<text x="243" y="935" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Replace wraparound with expected_next = min(expected + 1, 3) on each enabled edge.</text>
+<text x="40" y="1002" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">Testbench generation order</text>
+<text x="40" y="1039" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#295a79" text-anchor="start">Original</text>
+<text x="225" y="1039" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Refine specification → generate testbench → simulate and retry</text>
+<text x="40" y="1076" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="start">Pregeneration</text>
+<text x="225" y="1076" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Generate testbench → simulate and retry → refine unresolved cases → regenerate and simulate</text>
+<rect x="40" y="1112" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1137" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="105" y="1140" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Fine-tune separate students from the same base model</text>
+<rect x="40" y="1170" width="333" height="145" rx="10" fill="#183a3d" stroke="none"/>
+<text x="56" y="1202" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#abdcca" text-anchor="start">BASE MODEL</text>
+<text x="56" y="1245" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white" text-anchor="start">Qwen-Coder-7B-Instruct</text>
+<text x="56" y="1282" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">Supervised fine-tuning</text>
+<path d="M390 1240 V1190 H415" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="426" y="1170" width="814" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="442" y="1198" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">A · Passing examples (1.3K)</text>
+<text x="856" y="1198" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">→  Pyra-tb-r-functional-7B</text>
+<path d="M373 1240 L414 1240" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="426" y="1220" width="814" height="42" rx="6" fill="white" stroke="#c7d7d3"/>
+<text x="442" y="1248" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">A · All examples (6.7K)</text>
+<text x="856" y="1248" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">→  Pyra-tb-r-all-7B</text>
+<path d="M390 1240 V1290 H415" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="426" y="1270" width="814" height="42" rx="6" fill="#e3f2ec" stroke="#c7d7d3"/>
+<text x="442" y="1298" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="start">B · Generated tests (38K)</text>
+<text x="856" y="1298" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">→  MA-tb-7B</text>
+<text x="40" y="1353" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Compute</text>
+<text x="190" y="1353" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">16 H100 GPUs for about 55 hours to generate the DeepSeek-R1 examples on path A.</text>
+<text x="40" y="1387" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Student training</text>
+<text x="235" y="1387" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">The paper gives no loss formula, epoch count, or fine-tuning time.</text>
+<rect x="40" y="1420" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1445" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="105" y="1448" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Read the two pass measures with their own denominators</text>
+<rect x="40" y="1478" width="584" height="239" rx="10" fill="white" stroke="#c7d7d3"/>
+<rect x="643" y="1478" width="597" height="239" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="58" y="1508" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#295a79" text-anchor="start">GENERATED TESTBENCHES</text>
+<text x="661" y="1508" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">GENERATED RTL</text>
+<text x="58" y="1541" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#183a3d" text-anchor="start">Passing cases per 50 questions</text>
+<text x="661" y="1541" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Functional pass@1 · refined VerilogEval v2</text>
+<text x="58" y="1572" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Mean across 3 runs</text>
+<text x="386" y="1573" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#476164" text-anchor="middle">Original</text>
+<text x="533" y="1573" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#08685b" text-anchor="middle">Pregen.</text>
+<text x="58" y="1612" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">PyraNet</text>
+<text x="386" y="1612" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">31.33</text>
+<path d="M435 1606 L467 1606" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="533" y="1612" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">38.00</text>
+<text x="58" y="1652" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">DeepCircuitX</text>
+<text x="386" y="1652" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">21.33</text>
+<path d="M435 1646 L467 1646" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="533" y="1652" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">34.00</text>
+<text x="58" y="1691" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">Fault-detection rate was not quantified.</text>
+<rect x="685" y="1615.0" width="83" height="48.0" rx="3" fill="#819f9e" stroke="none"/>
+<text x="727" y="1607.0" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="middle">40%</text>
+<text x="727" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">Base</text>
+<rect x="820" y="1615.0" width="83" height="48.0" rx="3" fill="#819f9e" stroke="none"/>
+<text x="862" y="1607.0" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="middle">40%</text>
+<text x="862" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">A · 1.3K</text>
+<rect x="955" y="1606.6" width="83" height="56.4" rx="3" fill="#819f9e" stroke="none"/>
+<text x="997" y="1598.6" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#183a3d" text-anchor="middle">47%</text>
+<text x="997" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">A · 6.7K</text>
+<rect x="1090" y="1581.4" width="83" height="81.6" rx="3" fill="#08685b" stroke="none"/>
+<text x="1132" y="1573.4" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">68%</text>
+<text x="1132" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#183a3d" text-anchor="middle">B · 38K</text>
+<text x="40" y="1752" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">Comparison on the same refined benchmark: CodeV-R1-7B-Distill reached 70% pass@1 with 87K training examples.</text>
+<path d="M40 1771 H1240" fill="none" stroke="#c7d7d3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2604.15388v1" target="_blank">
+<text x="40" y="1797" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#08685b" text-anchor="start">Chen et al.  ·  Figures 1–3 and Tables I–IV  ·  arXiv:2604.15388   ↗</text>
+</a></svg>
