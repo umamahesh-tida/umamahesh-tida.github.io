@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2100" viewBox="0 0 1280 2100" role="img" aria-labelledby="title desc"><title id="title">OpenLLM-RTL — Training Verilog models on assertion-checked data</title><desc id="desc">The RTLCoder-Data pipeline produces 80K raw and 7K checked pairs. In a width converter, a byte-order assertion detects a swapped word that passes timing. Separate DeepSeek-Direct runs compare data size and assertion filtering.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2100" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2100" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="43" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   OPENLLM-RTL  ·  RTLCODER-DATA</text>
+<text xml:space="preserve" x="1240" y="43" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="end">Liu et al.  ·  ICCAD 2024</text>
+<text xml:space="preserve" x="40" y="106" fill="#15393c" font-family="Georgia, serif" font-size="48" font-weight="400" text-anchor="start">Training Verilog models on assertion-checked data</text>
+<rect x="40" y="151" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="178" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="181" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Build instruction–RTL pairs and check their behavior</text>
+<rect x="40" y="209" width="577" height="183" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="62" y="242" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">SYNTHETIC TRAINING DATA</text>
+<text xml:space="preserve" x="62" y="283" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Design keywords + source Verilog</text>
+<text xml:space="preserve" x="62" y="320" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">GPT writes and varies design instructions.</text>
+<text xml:space="preserve" x="62" y="356" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">For each instruction, GPT writes candidate RTL.</text>
+<path d="M620 299 H649 V247 H676" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<path d="M649 299 V346 H676" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="685" y="209" width="555" height="77" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="706" y="256" fill="#275a7d" font-family="Georgia, serif" font-size="30" font-weight="700" text-anchor="start">80K raw</text>
+<text xml:space="preserve" x="867" y="254" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Instruction + candidate RTL</text>
+<rect x="685" y="305" width="555" height="87" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="706" y="357" fill="#096b60" font-family="Georgia, serif" font-size="30" font-weight="700" text-anchor="start">7K checked</text>
+<text xml:space="preserve" x="900" y="343" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Syntax check + formal check of</text>
+<text xml:space="preserve" x="900" y="372" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">assertions generated from the spec</text>
+<text xml:space="preserve" x="40" y="429" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">The checked set retains pairs that pass all generated properties. A missing property can let a faulty pair through.</text>
+<rect x="40" y="450" width="1200" height="60" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="58" y="487" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">COMPANION BENCHMARKS</text>
+<text xml:space="preserve" x="321" y="488" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">RTLLM 2.0 · 50 designs for RTL generation</text>
+<text xml:space="preserve" x="805" y="488" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">AssertEval · 18 for assertion generation</text>
+<rect x="40" y="557" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="584" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="587" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Catch two bytes arriving in the wrong output positions</text>
+<text xml:space="preserve" x="40" y="628" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">Width converter: the first accepted byte belongs in bits [15:8], the second in bits [7:0].</text>
+<rect x="40" y="659" width="1200" height="192" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="62" y="693" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">RISING EDGE</text>
+<text xml:space="preserve" x="415" y="693" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">1  /  FIRST BYTE</text>
+<text xml:space="preserve" x="715" y="693" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">2  /  IDLE</text>
+<text xml:space="preserve" x="1005" y="693" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">3  /  SECOND BYTE</text>
+<text xml:space="preserve" x="62" y="742" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Input accepted</text>
+<text xml:space="preserve" x="62" y="785" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">valid_out after edge</text>
+<text xml:space="preserve" x="62" y="829" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Reference output</text>
+<text xml:space="preserve" x="484" y="742" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">A5</text>
+<text xml:space="preserve" x="484" y="785" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">0</text>
+<text xml:space="preserve" x="484" y="829" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">—</text>
+<text xml:space="preserve" x="766" y="742" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">—</text>
+<text xml:space="preserve" x="766" y="785" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">0</text>
+<text xml:space="preserve" x="766" y="829" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">—</text>
+<text xml:space="preserve" x="1092" y="742" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">3C</text>
+<text xml:space="preserve" x="1092" y="785" fill="#15393c" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">1</text>
+<text xml:space="preserve" x="1092" y="829" fill="#096b60" font-family="Menlo, monospace" font-size="25" font-weight="700" text-anchor="middle">A53C</text>
+<path d="M61 704 H1217" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="869" width="577" height="120" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="61" y="900" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">REFERENCE  /  FIRST BYTE HIGH</text>
+<text xml:space="preserve" x="61" y="943" fill="#096b60" font-family="Menlo, monospace" font-size="27" font-weight="700" text-anchor="start">{first, second} → A53C</text>
+<text xml:space="preserve" x="61" y="974" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Timing passes  ·  byte order passes</text>
+<rect x="637" y="869" width="603" height="120" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="658" y="900" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DELIBERATELY SWAPPED  /  FIRST BYTE LOW</text>
+<text xml:space="preserve" x="658" y="943" fill="#994b28" font-family="Menlo, monospace" font-size="27" font-weight="700" text-anchor="start">{second, first} → 3CA5</text>
+<text xml:space="preserve" x="658" y="974" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Timing passes  ·  byte order fails</text>
+<rect x="40" y="1008" width="1200" height="66" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="61" y="1050" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">At valid_out = 1, check</text>
+<text xml:space="preserve" x="355" y="1050" fill="#b8e2d1" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start">data_out == {first_accepted_byte, second_accepted_byte}</text>
+<text xml:space="preserve" x="40" y="1110" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Local Icarus simulation of the released converter and a one-line swap. Dashes indicate idle input or invalid output.</text>
+<rect x="40" y="1156" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1183" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="1186" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Train DeepSeek-Direct on each dataset separately</text>
+<rect x="40" y="1216" width="340" height="111" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1249" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">START EACH RUN HERE</text>
+<text xml:space="preserve" x="60" y="1291" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">DeepSeek-Coder-6.7B-Instruct</text>
+<path d="M384 1272 H412" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="421" y="1216" width="380" height="111" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="442" y="1249" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">INSTRUCTION → TARGET RTL</text>
+<text xml:space="preserve" x="442" y="1291" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Predict the next reference token.</text>
+<path d="M806 1272 H835" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="845" y="1216" width="395" height="111" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="865" y="1249" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TRAINED MODEL</text>
+<text xml:space="preserve" x="865" y="1291" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="start">DeepSeek-Direct</text>
+<rect x="40" y="1350" width="1200" height="87" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="60" y="1381" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">SUPERVISED TRAINING LOSS</text>
+<text xml:space="preserve" x="373" y="1384" fill="#15393c" font-family="Georgia, serif" font-size="26" font-weight="700" text-anchor="start">L = meanₜ [−log pθ(yₜ | x, earlier RTL tokens)]</text>
+<text xml:space="preserve" x="60" y="1419" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">x is the instruction and yₜ is the next target RTL token. Adam updates the model weights to reduce this loss.</text>
+<path d="M1050 1347 V1331" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<text xml:space="preserve" x="40" y="1475" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">4 × RTX 4090 (24 GB each)   ·   learning rate 0.00001   ·   global batch 256   ·   context 2,048   ·   epochs unreported</text>
+<rect x="40" y="1523" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1550" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1553" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Compare 7K checked examples with larger raw datasets</text>
+<rect x="40" y="1584" width="617" height="360" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1618" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">VERILOGEVAL-MACHINE  /  PASS@1 (%)</text>
+<text xml:space="preserve" x="102" y="1887.0" fill="#466164" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="end">50</text>
+<path d="M124 1880.0 H606" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="102" y="1820.125" fill="#466164" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="end">55</text>
+<path d="M124 1813.125 H606" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="102" y="1753.25" fill="#466164" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="end">60</text>
+<path d="M124 1746.25 H606" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="102" y="1686.375" fill="#466164" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="end">65</text>
+<path d="M124 1679.375 H606" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M154.125 1830.5125 L286.675 1748.925 L425.25 1711.475 L606.0 1683.3875" fill="none" stroke="#275a7d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="154.125" cy="1830.5125" r="6" fill="#275a7d"/>
+<text xml:space="preserve" x="154.125" y="1818.5125" fill="#275a7d" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">53.7</text>
+<text xml:space="preserve" x="154.125" y="1908" fill="#466164" font-family="Menlo, monospace" font-size="18" font-weight="400" text-anchor="middle">5K</text>
+<circle cx="286.675" cy="1748.925" r="6" fill="#275a7d"/>
+<text xml:space="preserve" x="286.675" y="1736.925" fill="#275a7d" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">59.8</text>
+<text xml:space="preserve" x="286.675" y="1908" fill="#466164" font-family="Menlo, monospace" font-size="18" font-weight="400" text-anchor="middle">27K</text>
+<circle cx="425.25" cy="1711.475" r="6" fill="#275a7d"/>
+<text xml:space="preserve" x="425.25" y="1699.475" fill="#275a7d" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">62.6</text>
+<text xml:space="preserve" x="425.25" y="1908" fill="#466164" font-family="Menlo, monospace" font-size="18" font-weight="400" text-anchor="middle">50K</text>
+<circle cx="606.0" cy="1683.3875" r="6" fill="#275a7d"/>
+<text xml:space="preserve" x="606.0" y="1671.3875" fill="#275a7d" font-family="Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">64.7</text>
+<text xml:space="preserve" x="606.0" y="1908" fill="#466164" font-family="Menlo, monospace" font-size="18" font-weight="400" text-anchor="middle">80K</text>
+<path d="M166.175 1720.8625 l8 8 -8 8 -8 -8Z" fill="#096b60"/>
+<text xml:space="preserve" x="177.175" y="1698.8625" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">7K checked · 61.3</text>
+<text xml:space="preserve" x="365" y="1931" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Raw-data training pairs (blue line)</text>
+<rect x="679" y="1584" width="561" height="360" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="700" y="1618" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TABLE 5  /  CHECKED VS RAW (%)</text>
+<text xml:space="preserve" x="1035" y="1660" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle">7K checked</text>
+<text xml:space="preserve" x="1162" y="1660" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle">50K raw</text>
+<text xml:space="preserve" x="700" y="1708" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Machine pass@1</text>
+<text xml:space="preserve" x="1035" y="1708" fill="#096b60" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">61.3</text>
+<text xml:space="preserve" x="1162" y="1708" fill="#275a7d" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">62.6</text>
+<text xml:space="preserve" x="700" y="1754" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Human pass@1</text>
+<text xml:space="preserve" x="1035" y="1754" fill="#096b60" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">38.9</text>
+<text xml:space="preserve" x="1162" y="1754" fill="#275a7d" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">38.9</text>
+<text xml:space="preserve" x="700" y="1800" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">RTLLM v1.1 syntax¹</text>
+<text xml:space="preserve" x="1035" y="1800" fill="#096b60" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">100.0</text>
+<text xml:space="preserve" x="1162" y="1800" fill="#275a7d" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">89.7</text>
+<text xml:space="preserve" x="700" y="1846" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">RTLLM v1.1 function¹</text>
+<text xml:space="preserve" x="1035" y="1846" fill="#096b60" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">48.3</text>
+<text xml:space="preserve" x="1162" y="1846" fill="#275a7d" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">55.2</text>
+<text xml:space="preserve" x="700" y="1900" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">¹ Success if any of five drafts passes.</text>
+<text xml:space="preserve" x="700" y="1928" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">Across all 8 columns: 5 wins, 1 tie, 2 losses for 7K.</text>
+<rect x="40" y="1962" width="1200" height="63" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="61" y="2002" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">The 7K checked run took under 20% of the 50K raw run’s model-training time.</text>
+<path d="M40 2041 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://zhiyaoxie.com/files/ICCAD24_OpenLLM.pdf#page=6" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="2079" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Dataset flow · Fig. 3 ↗</text>
+</a>
+<a href="https://github.com/hkust-zhiyao/RTLLM/blob/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/width_8to16/verified_width_8to16.v" target="_blank" rel="noopener">
+<text xml:space="preserve" x="329" y="2079" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Width converter RTL ↗</text>
+</a>
+<a href="https://zhiyaoxie.com/files/ICCAD24_OpenLLM.pdf#page=6" target="_blank" rel="noopener">
+<text xml:space="preserve" x="640" y="2079" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Training setup · §5.1 ↗</text>
+</a>
+<a href="https://zhiyaoxie.com/files/ICCAD24_OpenLLM.pdf#page=8" target="_blank" rel="noopener">
+<text xml:space="preserve" x="951" y="2079" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Results · Table 5 ↗</text>
+</a>
+</svg>
