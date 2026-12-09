@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2130" viewBox="0 0 1280 2130" role="img" aria-labelledby="ti de"><title id="ti">hdl2v trains Qwen to generate Verilog from cross-language examples</title><desc id="de">The retained datasets total 46,201 pairs. In the IC4021 example the VHDL responds to a change on the data bus while parallel load is high, but the translated Verilog misses it. Rank-32 LoRA adapters tune Qwen2.5-Coder-32B-Instruct. Different mixtures lead on pass@1 and pass@10.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2130" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2130" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   hdl2v</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Hong et al.  ·  UC Berkeley  ·  2025</text>
+<text x="40" y="107" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#173c3d" text-anchor="start">Training Qwen to generate Verilog from other HDLs</text>
+<rect x="40" y="152" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="177" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="180" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Build training pairs from three source languages</text>
+<rect x="40" y="210" width="386" height="151" rx="12" fill="#e6eff4" stroke="#c2d3cb"/>
+<text x="57" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">VHDL   →   VERILOG</text>
+<text x="57" y="287" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#173c3d" text-anchor="start">8,626 retained</text>
+<text x="57" y="320" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">vhd2vl translates 8,974 entities.</text>
+<text x="57" y="345" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">348 lack the required module markers.</text>
+<rect x="444" y="210" width="387" height="151" rx="12" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="461" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CHISEL   →   VERILOG</text>
+<text x="461" y="287" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#173c3d" text-anchor="start">18,939 pairs</text>
+<text x="461" y="320" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Chipyard emits modules and annotations</text>
+<text x="461" y="345" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">that identify their Chisel source lines.</text>
+<rect x="849" y="210" width="391" height="151" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="866" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">PYMTL3   →   VERILOG</text>
+<text x="866" y="287" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#173c3d" text-anchor="start">18,636 pairs</text>
+<text x="866" y="320" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">Compile LLM-generated PyHDL-Eval</text>
+<text x="866" y="345" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">examples with VerilogTranslationPass.</text>
+<rect x="40" y="386" width="1200" height="83" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="424" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#173c3d" text-anchor="start">46,549</text>
+<text x="60" y="453" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">reported total before the VHDL filter</text>
+<path d="M474 428 H729" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="600" y="412" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">subtract 348</text>
+<text x="780" y="424" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#096b60" text-anchor="start">46,201</text>
+<text x="780" y="453" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">sum of the three retained counts</text>
+<rect x="40" y="517" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="542" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="545" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">A translated IC4021 shift register misses a parallel load</text>
+<rect x="40" y="576" width="1200" height="365" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="615" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Worked check</text>
+<text x="239" y="615" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Hold the clock low. Raise parallel load, then change the data while load stays high.</text>
+<rect x="859" y="651" width="346" height="267" rx="1" fill="#faebe3" stroke="none"/>
+<text x="544" y="653" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#496263" text-anchor="middle">Load asserted</text>
+<path d="M544 660 V915" fill="none" stroke="#c2d3cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="859" y="653" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#496263" text-anchor="middle">Data changes</text>
+<path d="M859 660 V915" fill="none" stroke="#c2d3cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="62" y="694" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Clock  cp</text>
+<text x="62" y="746" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Parallel load  pl</text>
+<text x="62" y="796" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Data bus  d</text>
+<text x="62" y="850" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">VHDL  ·  expected taps</text>
+<text x="62" y="902" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Verilog  ·  replayed taps</text>
+<path d="M309 695 H1205" fill="none" stroke="#173c3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309 749 H544 V727 H1205" fill="none" stroke="#173c3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309 778 H851 M309 804 H851" fill="none" stroke="#173c3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="584.0" y="798" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">0x20</text>
+<path d="M867 778 H1205 M867 804 H1205" fill="none" stroke="#173c3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1032.0" y="798" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">0x80</text>
+<path d="M851 778 L867 804 M851 804 L867 778" fill="none" stroke="#173c3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309 831 H536 M309 857 H536" fill="none" stroke="#265b7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426.5" y="851" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#265b7d" text-anchor="middle">000</text>
+<path d="M552 831 H851 M552 857 H851" fill="none" stroke="#265b7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="701.5" y="851" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#265b7d" text-anchor="middle">001</text>
+<path d="M867 831 H1205 M867 857 H1205" fill="none" stroke="#265b7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1032.0" y="851" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#265b7d" text-anchor="middle">100</text>
+<path d="M536 831 L552 857 M536 857 L552 831" fill="none" stroke="#265b7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M851 831 L867 857 M851 857 L867 831" fill="none" stroke="#265b7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309 883 H536 M309 909 H536" fill="none" stroke="#096b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426.5" y="903" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#096b60" text-anchor="middle">000</text>
+<path d="M552 883 H1205 M552 909 H1205" fill="none" stroke="#096b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="874.5" y="903" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#096b60" text-anchor="middle">001</text>
+<path d="M536 883 L552 909 M536 909 L552 883" fill="none" stroke="#096b60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="961" width="1200" height="114" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="61" y="994" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">WHY q7 q6 q5 DIVERGE</text>
+<text x="61" y="1030" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">VHDL wakes on any change to d. Verilog uses posedge d, which checks bit 0 of the bus.</text>
+<text x="61" y="1059" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Bit 0 stays 0 in both 0x20 and 0x80, so the translated register keeps 001. Replayed with Icarus Verilog.</text>
+<rect x="40" y="1125" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1150" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1153" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Fine-tune Qwen on the translated Verilog tokens</text>
+<rect x="40" y="1182" width="310" height="129" rx="12" fill="#e6eff4" stroke="#c2d3cb"/>
+<text x="56" y="1215" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TRAINING PROMPT</text>
+<text x="56" y="1257" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Translate this VHDL entity</text>
+<text x="56" y="1287" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">to Verilog.</text>
+<rect x="402" y="1182" width="441" height="129" rx="12" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="418" y="1215" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">QWEN2.5-CODER-32B-INSTRUCT</text>
+<text x="418" y="1257" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Frozen base weights W</text>
+<text x="418" y="1287" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Trainable rank-32 LoRA adapters</text>
+<rect x="895" y="1182" width="345" height="129" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="911" y="1215" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TARGET RESPONSE</text>
+<text x="911" y="1257" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Predict the next token of</text>
+<text x="911" y="1287" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">the tool-generated Verilog.</text>
+<path d="M355 1247 H392" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M849 1247 H887" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M1067 1314 V1344 H623 V1317" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="40" y="1392" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Next-token loss</text>
+<text x="250" y="1392" font-family="Georgia, serif" font-size="25" font-weight="400" fill="#173c3d" text-anchor="start">L = −mean log p(target token | prompt, preceding tokens)</text>
+<rect x="40" y="1417" width="1200" height="96" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="60" y="1455" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="start">4 NVIDIA L40S GPUs</text>
+<text x="378" y="1455" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">1 epoch   ·   batch 8   ·   learning rate 10⁻⁵   ·   FusedAdam   ·   ZeRO-3</text>
+<text x="60" y="1492" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">At evaluation, the input is a written hardware specification. A testbench scores the generated Verilog.</text>
+<rect x="40" y="1562" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1587" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1590" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Different mixtures lead on one attempt and on ten</text>
+<text x="40" y="1634" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">VerilogEval v2 spec-to-RTL  ·  156 tasks  ·  20 sampled drafts per task  ·  Figure 5 of the paper</text>
+<text x="59" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">32B model / training mixture</text>
+<text x="581" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#265b7d" text-anchor="start">Pass@1</text>
+<text x="930" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Pass@10</text>
+<rect x="40" y="1711" width="1200" height="48" rx="4" fill="#fffefa" stroke="none"/>
+<text x="59" y="1743" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Base Qwen</text>
+<rect x="548" y="1727" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="548" y="1727" width="78.05" height="13" rx="4" fill="#265b7d" stroke="none"/>
+<text x="743" y="1743" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#265b7d" text-anchor="start">44.6%</text>
+<rect x="897" y="1727" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="897" y="1727" width="102.89999999999999" height="13" rx="4" fill="#096b60" stroke="none"/>
+<text x="1092" y="1743" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#096b60" text-anchor="start">58.8%</text>
+<rect x="40" y="1767" width="1200" height="48" rx="4" fill="#edf2ed" stroke="none"/>
+<text x="59" y="1799" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">C + Verilog completion</text>
+<rect x="548" y="1783" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="548" y="1783" width="73.85000000000001" height="13" rx="4" fill="#265b7d" stroke="none"/>
+<text x="743" y="1799" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#265b7d" text-anchor="start">42.2%</text>
+<rect x="897" y="1783" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="897" y="1783" width="114.625" height="13" rx="4" fill="#096b60" stroke="none"/>
+<text x="1092" y="1799" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#096b60" text-anchor="start">65.5%</text>
+<rect x="40" y="1823" width="1200" height="48" rx="4" fill="#fffefa" stroke="none"/>
+<text x="59" y="1855" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Chisel + VHDL</text>
+<rect x="548" y="1839" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="548" y="1839" width="87.85000000000001" height="13" rx="4" fill="#265b7d" stroke="none"/>
+<text x="743" y="1855" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#265b7d" text-anchor="start">50.2%</text>
+<rect x="897" y="1839" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="897" y="1839" width="120.22500000000001" height="13" rx="4" fill="#096b60" stroke="none"/>
+<text x="1092" y="1855" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#096b60" text-anchor="start">68.7%</text>
+<rect x="40" y="1879" width="1200" height="48" rx="4" fill="#edf2ed" stroke="none"/>
+<text x="59" y="1911" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Chisel + VHDL + Verilog completion</text>
+<rect x="548" y="1895" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="548" y="1895" width="83.3" height="13" rx="4" fill="#265b7d" stroke="none"/>
+<text x="743" y="1911" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#265b7d" text-anchor="start">47.6%</text>
+<rect x="897" y="1895" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="897" y="1895" width="126.35000000000001" height="13" rx="4" fill="#096b60" stroke="none"/>
+<text x="1092" y="1911" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">72.2%</text>
+<rect x="40" y="1935" width="1200" height="48" rx="4" fill="#fffefa" stroke="none"/>
+<text x="59" y="1967" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">All three HDLs + Verilog completion</text>
+<rect x="548" y="1951" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="548" y="1951" width="79.45" height="13" rx="4" fill="#265b7d" stroke="none"/>
+<text x="743" y="1967" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#265b7d" text-anchor="start">45.4%</text>
+<rect x="897" y="1951" width="175" height="13" rx="4" fill="#dce4e1" stroke="none"/>
+<rect x="897" y="1951" width="116.20000000000002" height="13" rx="4" fill="#096b60" stroke="none"/>
+<text x="1092" y="1967" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#096b60" text-anchor="start">66.4%</text>
+<text x="40" y="2038" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Pass@k estimates the chance that at least one of k generated designs passes the task’s functional checks.</text>
+<a href="https://arxiv.org/pdf/2506.04544v2">
+<text x="40" y="2100" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">Hong et al.  ·  Methods, Tables I–II and Figure 5</text>
+</a>
+<a href="https://huggingface.co/datasets/hdl2v/vhdl-dataset/viewer/default/train?row=3">
+<text x="780" y="2100" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">Released IC4021 VHDL–Verilog pair  ·  row 3</text>
+</a>
+</svg>
