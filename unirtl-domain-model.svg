@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1850" viewBox="0 0 1280 1850" role="img" aria-labelledby="title desc"><title id="title">UniRTL — Learning RTL representations from code and circuit graphs</title><desc id="desc">An eight-bit addition wraps to zero. Hidden operators link code and graph during pretraining. Four model comparisons show the effect of adding graph information on retrieval and on area and delay prediction.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1850" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1850" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   UniRTL</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Liu et al.   ·   ICML 2026</text>
+<text x="40" y="108" font-family="Georgia, serif" font-size="43" font-weight="400" fill="#193b3c" text-anchor="start">Learning RTL representations from code and circuit graphs</text>
+<text x="40" y="149" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">UniRTL encodes a design as a vector for retrieving RTL and predicting post-synthesis area and delay.</text>
+<rect x="40" y="182" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="207" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="211" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Follow one addition through the eight-bit ALU</text>
+<rect x="40" y="240" width="1200" height="67" rx="9" fill="#193b3c" stroke="none"/>
+<text x="60" y="280" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#a9dfc8" text-anchor="start">FUNCTIONAL SUMMARY</text>
+<text x="301" y="281" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">Select an operation. Keep the low eight result bits. Raise the flag when all eight are zero.</text>
+<rect x="40" y="326" width="453" height="179" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="60" y="358" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">RTL  /  SIMPLIFIED NAMES</text>
+<text x="60" y="399" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="start">ADD = 3&#x27;b001</text>
+<text x="60" y="440" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">ADD: out = a + b;</text>
+<text x="60" y="481" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#614b83" text-anchor="start">assign zero = ~|out;</text>
+<rect x="510" y="326" width="730" height="179" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="530" y="358" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">CONTROL / DATA-FLOW GRAPH   ·   ADD PATH</text>
+<rect x="532" y="419" width="126" height="42" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="595.0" y="447" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#2a5b79" text-anchor="middle">FF, 01</text>
+<path d="M662 441 H691" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="697" y="419" width="87" height="42" rx="8" fill="#e3f2ec" stroke="none"/>
+<text x="740.5" y="447" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">ADD</text>
+<path d="M789 441 H815" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="822" y="419" width="112" height="42" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="878.0" y="447" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#2a5b79" text-anchor="middle">select</text>
+<path d="M938 441 H968" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="975" y="419" width="84" height="42" rx="8" fill="#e3f2ec" stroke="none"/>
+<text x="1017.0" y="447" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">00</text>
+<path d="M1062 441 H1088" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="1095" y="419" width="123" height="42" rx="8" fill="#eee9f5" stroke="none"/>
+<text x="1156.5" y="447" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#614b83" text-anchor="middle">zero = 1</text>
+<text x="878" y="389" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#2a5b79" text-anchor="middle">sel = 001</text>
+<path d="M878 394 V415" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="596" y="487" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#456265" text-anchor="middle">hex inputs</text>
+<text x="1017" y="487" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#456265" text-anchor="middle">8-bit out</text>
+<text x="40" y="543" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Worked check</text>
+<text x="208" y="543" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">255 + 1 = 256. The carry falls outside the eight-bit result, so out = 00000000 and ~|out = 1.</text>
+<rect x="40" y="591" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="616" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="620" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Train on the full corpus, then bring in the graphs</text>
+<rect x="40" y="650" width="545" height="131" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="60" y="682" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">132,008 RTL DESIGNS + SUMMARIES</text>
+<text x="60" y="724" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Align text and code in CodeBERT-base-mlm</text>
+<text x="60" y="759" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">5 epochs  ·  4 × NVIDIA L40  ·  AdamW LR 8 × 10⁻⁵</text>
+<rect x="695" y="650" width="545" height="131" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="715" y="682" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">38,888 DESIGNS CONVERT TO GRAPHS</text>
+<text x="715" y="724" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Pretrain the graph-aware tokenizer</text>
+<text x="715" y="759" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">2,000 epochs  ·  1 × L40  ·  AdamW LR 2 × 10⁻⁵</text>
+<path d="M591 712 H687" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="639" y="688" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#456265" text-anchor="middle">Yosys +</text>
+<text x="639" y="744" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#456265" text-anchor="middle">Stagira</text>
+<path d="M312 785 V800 H640 M968 785 V800 H640 V819" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="40" y="824" width="1200" height="69" rx="9" fill="#193b3c" stroke="none"/>
+<text x="60" y="866" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="start">Joint UniRTL encoder</text>
+<text x="372" y="866" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="white" text-anchor="start">Code + summary + graph   ·   300 epochs   ·   2 × L40   ·   AdamW LR 8 × 10⁻⁵</text>
+<rect x="40" y="934" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="959" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="963" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Hide an operator and learn it from the other view</text>
+<text x="40" y="1006" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Graph tokenizer loss</text>
+<text x="302" y="1006" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">½ × class-balanced focal loss for node types + ½ × cross-entropy for edge existence</text>
+<rect x="40" y="1030" width="590" height="160" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="60" y="1063" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">HIDE THE RTL TOKEN</text>
+<text x="60" y="1101" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">out = a [MASK] b</text>
+<text x="60" y="1137" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">Visible graph node  →  ADD</text>
+<text x="60" y="1171" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a5b79" text-anchor="start">Recover the RTL token  +</text>
+<rect x="650" y="1030" width="590" height="160" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="670" y="1063" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">HIDE THE GRAPH NODE</text>
+<text x="670" y="1101" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">a, b  →  [MASK]  →  select</text>
+<text x="670" y="1137" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">Visible RTL expression  →  a + b</text>
+<text x="670" y="1171" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Recover the node type  ADD</text>
+<rect x="40" y="1205" width="1200" height="85" rx="8" fill="white" stroke="#ccdcd5"/>
+<text x="60" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Encoder update</text>
+<text x="282" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Select 20% of text/code positions and 20% of graph nodes as prediction targets.</text>
+<text x="60" y="1272" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Errors on original token IDs and node types update the encoder. The masks above illustrate two possible cases.</text>
+<rect x="40" y="1330" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1355" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1359" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Measure what the graph adds</text>
+<text x="40" y="1401" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">UniRTL embedding</text>
+<text x="280" y="1401" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Retrieval uses cosine similarity. A regression head estimates area and delay from RTL.</text>
+<rect x="40" y="1430" width="589" height="295" rx="9" fill="white" stroke="#ccdcd5"/>
+<rect x="41" y="1431" width="587" height="60" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="59" y="1469" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2a5b79" text-anchor="start">Retrieve RTL</text>
+<text x="59" y="1525" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#456265" text-anchor="start">DOWNSTREAM SCORE</text>
+<text x="390" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#456265" text-anchor="middle">Code only</text>
+<text x="538" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="middle">Code + graph</text>
+<text x="59" y="1570" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Text-to-code search · F1</text>
+<text x="390" y="1570" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#456265" text-anchor="middle">0.644</text>
+<text x="462" y="1570" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">→</text>
+<text x="538" y="1570" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">0.662</text>
+<text x="59" y="1615" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Equivalent pairs · AP</text>
+<text x="390" y="1615" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#456265" text-anchor="middle">0.712</text>
+<text x="462" y="1615" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">→</text>
+<text x="538" y="1615" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">0.745</text>
+<path d="M58 1635 h553" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="59" y="1671" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">InfoNCE trains the retrieval embeddings.</text>
+<text x="59" y="1702" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">AP measures the ranking of labeled pairs.</text>
+<rect x="649" y="1430" width="591" height="295" rx="9" fill="white" stroke="#ccdcd5"/>
+<rect x="650" y="1431" width="589" height="60" rx="8" fill="#e3f2ec" stroke="none"/>
+<text x="668" y="1469" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#08685b" text-anchor="start">Predict synthesized area and delay</text>
+<text x="668" y="1525" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#456265" text-anchor="start">R² ON LOG TARGETS</text>
+<text x="999" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#456265" text-anchor="middle">Code only</text>
+<text x="1147" y="1525" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="middle">Code + graph</text>
+<text x="668" y="1570" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Area</text>
+<text x="999" y="1570" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#456265" text-anchor="middle">0.5173</text>
+<text x="1071" y="1570" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">→</text>
+<text x="1147" y="1570" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">0.7682</text>
+<text x="668" y="1615" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Delay</text>
+<text x="999" y="1615" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#456265" text-anchor="middle">0.3839</text>
+<text x="1071" y="1615" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">→</text>
+<text x="1147" y="1615" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">0.7832</text>
+<path d="M667 1635 h555" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="668" y="1671" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Log-cosh loss on 13,200 designs (80/20 split).</text>
+<text x="668" y="1702" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Yosys + ABC · SkyWater 130 nm · no netlist teacher.</text>
+<text x="40" y="1766" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Higher is better in each row. AP = average precision. R² measures the fit to synthesis-derived targets.</text>
+<path d="M40 1790 H1240" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2605.31040v1">
+<text x="40" y="1827" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#08685b" text-anchor="start">Liu et al. · UniRTL · Tables 1, 3–4 and Appendices B, D, H–I · arXiv:2605.31040 ↗</text>
+</a><a href="https://github.com/cure-lab/UniRTL">
+<text x="1240" y="1827" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#08685b" text-anchor="end">UniRTL repository ↗</text>
+</a></svg>
