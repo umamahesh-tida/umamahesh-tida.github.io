@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1610" viewBox="0 0 1280 1610" role="img" aria-labelledby="title desc"><title id="title">Teaching IBM Granite to explain processor VHDL</title><desc id="desc">Byte reordering illustrates the explanation task. Domain pretraining, weight merging and instruction tuning are compared. Experts rate the base at 43 percent and EPT2.2 at 69 percent. The calibrated judge rates them at 43 and 62 percent, with 67 percent for the merge and 71 percent after instruction tuning.</desc>
+<rect x="0" y="0" width="1280" height="1610" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1610" rx="0" fill="#08685b"/>
+<text x="40" y="41" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   IBM   /   2025</text>
+<text x="1240" y="41" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Nicolas Dupuis et al.</text>
+<text x="40" y="109" font-family="Georgia, serif" font-size="51" font-weight="400" fill="#193b3c" text-anchor="start">Teaching IBM Granite to explain processor VHDL</text>
+<rect x="40" y="153" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="177" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="105" y="181" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">What should an engineer learn from the explanation?</text>
+<text x="40" y="219" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">The prompt asks for an explanation of pcoc_byte_reord_b2l in fewer than 150 words.</text>
+<rect x="40" y="241" width="706" height="212" rx="7" fill="#193b3c"/>
+<text x="62" y="275" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3" text-anchor="start">BYTE ORDER   /   ILLUSTRATIVE HEX VALUES</text>
+<text x="64" y="334" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">Before</text>
+<rect x="196" y="300" width="110" height="52" rx="7" fill="#b5efd3"/>
+<text x="251" y="336" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">12</text>
+<rect x="327" y="300" width="110" height="52" rx="7" fill="#b3d9ef"/>
+<text x="382" y="336" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">34</text>
+<rect x="458" y="300" width="110" height="52" rx="7" fill="#ffe1a8"/>
+<text x="513" y="336" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">56</text>
+<rect x="589" y="300" width="110" height="52" rx="7" fill="#f9c9b5"/>
+<text x="644" y="336" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">78</text>
+<text x="64" y="414" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">After</text>
+<rect x="196" y="380" width="110" height="52" rx="7" fill="#f9c9b5"/>
+<text x="251" y="416" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">78</text>
+<rect x="327" y="380" width="110" height="52" rx="7" fill="#ffe1a8"/>
+<text x="382" y="416" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">56</text>
+<rect x="458" y="380" width="110" height="52" rx="7" fill="#b3d9ef"/>
+<text x="513" y="416" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">34</text>
+<rect x="589" y="380" width="110" height="52" rx="7" fill="#b5efd3"/>
+<text x="644" y="416" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#193b3c" text-anchor="middle">12</text>
+<rect x="762" y="241" width="478" height="212" rx="7" fill="#e1efe8"/>
+<text x="783" y="275" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">EXPLANATION OF THE INTENDED OPERATION</text>
+<text x="783" y="317" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c" text-anchor="start">Reverse the order of the bytes.</text>
+<text x="783" y="348" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c" text-anchor="start">Keep all eight bits of each byte</text>
+<text x="783" y="379" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c" text-anchor="start">in their original order.</text>
+<text x="783" y="424" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#08685b" text-anchor="start">The first byte, 0x12, becomes the last.</text>
+<rect x="40" y="491" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="515" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="105" y="519" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">Adapt Granite 20B to IBM’s design vocabulary</text>
+<text x="40" y="554" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">CURATED CORPUS   /   TOKEN COUNTS FROM TABLE I</text>
+<rect x="40" y="571" width="390" height="70" rx="7" fill="#e1efe8"/>
+<text x="57" y="617" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#08685b" text-anchor="start">162M</text>
+<text x="168" y="615" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">VHDL and variants</text>
+<rect x="445" y="571" width="390" height="70" rx="7" fill="#e1efe8"/>
+<text x="462" y="617" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#08685b" text-anchor="start">168M</text>
+<text x="573" y="615" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Other code</text>
+<rect x="850" y="571" width="390" height="70" rx="7" fill="#e1efe8"/>
+<text x="867" y="617" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#08685b" text-anchor="start">14.6M</text>
+<text x="978" y="615" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Documents</text>
+<text x="40" y="682" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Training mix</text>
+<rect x="209" y="654" width="410" height="42" rx="0" fill="#08685b"/>
+<text x="414.0" y="683" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">40% replay¹</text>
+<rect x="619" y="654" width="287" height="42" rx="0" fill="#285b7a"/>
+<text x="762.5" y="683" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">28% code</text>
+<rect x="906" y="654" width="334" height="42" rx="0" fill="#193b3c"/>
+<text x="1073.0" y="683" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">32% documents</text>
+<text x="40" y="731" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">¹ Replay samples earlier training data to help Granite retain its general capabilities.</text>
+<rect x="40" y="751" width="1200" height="90" rx="7" fill="#193b3c"/>
+<text x="59" y="781" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3" text-anchor="start">EXTENDED PRETRAINING   /   NEXT-TOKEN PREDICTION UPDATES GRANITE’S WEIGHTS</text>
+<text x="59" y="819" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#ffffff" text-anchor="start">1.76B tokens processed</text>
+<text x="478" y="819" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#ffffff" text-anchor="start">420 steps</text>
+<text x="789" y="819" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#ffffff" text-anchor="start">25 hours on 8 × H100</text>
+<rect x="40" y="881" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="905" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="105" y="909" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">Two ways to adapt the same pretrained checkpoint</text>
+<text x="640" y="957" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="middle">Granite checkpoint EPT2.2</text>
+<path d="M640 966 V980 M337 994 V980 H943 V994" fill="none" stroke="#08685b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="999" width="590" height="153" rx="7" fill="#e1efe8"/>
+<text x="57" y="1035" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#08685b" text-anchor="start">Merge model weights</text>
+<text x="57" y="1070" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Combine EPT2.2 with instruction-tuned base Granite</text>
+<text x="57" y="1097" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">by spherical interpolation of their weights (SLERP).</text>
+<text x="57" y="1133" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">10 minutes on 2 × L40S</text>
+<rect x="650" y="999" width="590" height="153" rx="7" fill="#e4eef4"/>
+<text x="667" y="1035" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#285b7a" text-anchor="start">Train on instructions</text>
+<text x="667" y="1070" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Continue from EPT2.2 with 1.1M instruction documents.</text>
+<text x="667" y="1097" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Update the weights over 20,000 steps (2.5 epochs).</text>
+<text x="667" y="1133" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a" text-anchor="start">18 hours on 32 × A100 (80 GiB each)</text>
+<rect x="40" y="1192" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1216" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="105" y="1220" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">Who rated the explanations, and how much did they improve?</text>
+<text x="40" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">80 explanation prompts. Experts rate correctness, completeness, compactness and consistency on a 1–5 scale.</text>
+<rect x="40" y="1282" width="1200" height="39" rx="4" fill="#193b3c"/>
+<text x="55" y="1309" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">Explanation rating</text>
+<text x="510" y="1309" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Base</text>
+<text x="715" y="1309" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">EPT2.2</text>
+<text x="937" y="1309" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Merged</text>
+<text x="1142" y="1309" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Instruction-tuned</text>
+<rect x="40" y="1327" width="1200" height="48" rx="4" fill="#e1efe8"/>
+<text x="55" y="1359" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Human experts</text>
+<text x="510" y="1360" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b" text-anchor="middle">43%</text>
+<text x="715" y="1360" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b" text-anchor="middle">69%</text>
+<text x="937" y="1360" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b" text-anchor="middle">—</text>
+<text x="1142" y="1360" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b" text-anchor="middle">—</text>
+<rect x="40" y="1382" width="1200" height="48" rx="4" fill="#e4eef4"/>
+<text x="55" y="1414" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a" text-anchor="start">Calibrated model judge</text>
+<text x="510" y="1415" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#285b7a" text-anchor="middle">43%</text>
+<text x="715" y="1415" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#285b7a" text-anchor="middle">62%</text>
+<text x="937" y="1415" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#285b7a" text-anchor="middle">67%</text>
+<text x="1142" y="1415" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#285b7a" text-anchor="middle">71%</text>
+<text x="40" y="1463" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Experts’ mean rose from 2.73 to 3.75 out of 5. Percent rating = 100 × (mean − 1) / 4.   — = unreported.</text>
+<rect x="40" y="1490" width="1200" height="62" rx="7" fill="#e1efe8"/>
+<text x="57" y="1529" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">263 multiple-choice questions</text>
+<text x="435" y="1529" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065" text-anchor="start">Accuracy</text>
+<text x="556" y="1529" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">34% base   →   36% pretrained   →   36% instruction-tuned</text>
+<a xlink:href="https://arxiv.org/html/2505.09610v1" target="_blank">
+<text x="40" y="1589" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Dupuis et al. (2025)  ·  Figure 2 and Tables I–III, VI ↗</text>
+</a>
+</svg>
