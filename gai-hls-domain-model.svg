@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1888" viewBox="0 0 1280 1888" role="img" aria-labelledby="title desc"><title id="title">Gai et al. — Training Code Llama to generate hardware with high-level synthesis</title><desc id="desc">An illustrative streaming multiplier should return 12 and 30. Reading stream A only once reuses 3 and returns 18 for the second pair. Test feedback prompts the model to move the read inside the loop. The figure shows QLoRA training on HLS programs, GPU hardware, pass at three results and separate FPGA synthesis estimates.</desc>
+<rect x="0" y="0" width="1280" height="1888" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1888" rx="0" fill="#08685b"/>
+<text xml:space="preserve" x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   ASP-DAC 2025</text>
+<text xml:space="preserve" x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Jiahao Gai et al.</text>
+<text xml:space="preserve" x="40" y="109" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#193b3c">Code Llama for high-level synthesis</text>
+<text xml:space="preserve" x="40" y="151" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" fill="#486065">Generate a C/C++ hardware design from its description, test it, then synthesize it to RTL.</text>
+<rect x="40" y="186" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="211" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text xml:space="preserve" x="105" y="215" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Read one value from each stream for every product</text>
+<text xml:space="preserve" x="40" y="253" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Input prompt  ·  Multiply corresponding 16-bit values from streams A and B and write the products in order.</text>
+<rect x="40" y="276" width="578" height="190" rx="8" fill="#193b3c"/>
+<text xml:space="preserve" x="60" y="305" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">STREAMING MULTIPLIER   /   HLS C++</text>
+<text xml:space="preserve" x="60" y="339" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#fff">for (int i = 0; i &lt; n; ++i) {</text>
+<text xml:space="preserve" x="60" y="365" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#fff">  auto a = A.read();</text>
+<text xml:space="preserve" x="60" y="391" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#fff">  auto b = B.read();</text>
+<text xml:space="preserve" x="60" y="417" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#fff">  out.write(a * b);</text>
+<text xml:space="preserve" x="60" y="443" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#fff">}</text>
+<rect x="638" y="276" width="602" height="190" rx="8" fill="#e1efe8"/>
+<text xml:space="preserve" x="656" y="305" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ILLUSTRATIVE INPUT AND EXPECTED OUTPUT</text>
+<text xml:space="preserve" x="827" y="341" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">READ 1</text>
+<text xml:space="preserve" x="1061" y="341" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">READ 2</text>
+<text xml:space="preserve" x="666" y="374" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">A</text>
+<text xml:space="preserve" x="827" y="374" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c">3</text>
+<text xml:space="preserve" x="1061" y="374" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c">5</text>
+<text xml:space="preserve" x="666" y="409" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">B</text>
+<text xml:space="preserve" x="827" y="409" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c">4</text>
+<text xml:space="preserve" x="1061" y="409" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c">6</text>
+<text xml:space="preserve" x="666" y="448" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">A × B</text>
+<text xml:space="preserve" x="827" y="448" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c">12</text>
+<text xml:space="preserve" x="1061" y="448" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c">30</text>
+<path d="M656 420 H1220" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="506" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="531" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text xml:space="preserve" x="105" y="535" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Train Code Llama on descriptions paired with HLS programs</text>
+<rect x="40" y="566" width="338" height="139" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="55" y="595" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">SOURCE DESIGNS</text>
+<text xml:space="preserve" x="55" y="635" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">52 designs</text>
+<text xml:space="preserve" x="55" y="664" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Collected from open repositories.</text>
+<text xml:space="preserve" x="55" y="691" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Design-level train/test split ≈ 4:1.</text>
+<rect x="416" y="566" width="373" height="139" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="431" y="595" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">DIRECTIVE VARIANTS</text>
+<text xml:space="preserve" x="431" y="635" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">Over 42,000 programs</text>
+<text xml:space="preserve" x="431" y="664" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Vary pipeline, parallel and tile</text>
+<text xml:space="preserve" x="431" y="691" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">directives. Filter invalid programs.</text>
+<rect x="829" y="566" width="411" height="139" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="844" y="595" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">SUPERVISED TRAINING PAIR</text>
+<text xml:space="preserve" x="844" y="635" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">Description → HLS code</text>
+<text xml:space="preserve" x="844" y="664" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">GPT-3.5 and GPT-4 describe each</text>
+<text xml:space="preserve" x="844" y="691" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">program. Its source is the target.</text>
+<path d="M383 635 H410 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M795 635 H823 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="722" width="1200" height="72" rx="7" fill="#e1efe8"/>
+<text xml:space="preserve" x="57" y="765" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b">Code Llama 7B</text>
+<path d="M243 758 H298 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="321" y="765" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c">Supervised QLoRA update</text>
+<path d="M648 758 H703 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="726" y="765" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b">HLS-tuned Code Llama 7B</text>
+<text xml:space="preserve" x="40" y="829" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">8-bit model loading   ·   4,096-token sequences   ·   micro-batch 4   ·   4 × NVIDIA L20 GPUs (48 GB each)</text>
+<text xml:space="preserve" x="40" y="863" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">The paper does not specify an epoch count or an exact training-loss formula.</text>
+<rect x="40" y="907" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="932" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text xml:space="preserve" x="105" y="936" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">A stale read compiles. The second product reveals the error.</text>
+<rect x="40" y="968" width="573" height="207" rx="7" fill="#fff2e7"/>
+<text xml:space="preserve" x="55" y="997" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">FAULTY DRAFT   /   A READ ONCE</text>
+<text xml:space="preserve" x="57" y="1031" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">auto a = A.read();</text>
+<text xml:space="preserve" x="57" y="1056" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">for (int i = 0; i &lt; n; ++i) {</text>
+<text xml:space="preserve" x="57" y="1081" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">  out.write(a * B.read());</text>
+<text xml:space="preserve" x="57" y="1106" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">}</text>
+<text xml:space="preserve" x="57" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#486065">3 × 4 = 12</text>
+<text xml:space="preserve" x="308" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#974c2c">3 × 6 = 18</text>
+<rect x="653" y="968" width="587" height="207" rx="7" fill="#e1efe8"/>
+<text xml:space="preserve" x="668" y="997" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">REVISED DRAFT   /   A READ EVERY ITERATION</text>
+<text xml:space="preserve" x="670" y="1031" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">for (int i = 0; i &lt; n; ++i) {</text>
+<text xml:space="preserve" x="670" y="1056" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">  auto a = A.read();</text>
+<text xml:space="preserve" x="670" y="1081" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">  out.write(a * B.read());</text>
+<text xml:space="preserve" x="670" y="1106" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#193b3c">}</text>
+<text xml:space="preserve" x="670" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#486065">3 × 4 = 12</text>
+<text xml:space="preserve" x="921" y="1155" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">5 × 6 = 30</text>
+<path d="M619 1065 H646 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="1192" width="1200" height="94" rx="8" fill="#193b3c"/>
+<text xml:space="preserve" x="59" y="1221" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">TEST FEEDBACK ADDED TO THE NEXT PROMPT</text>
+<text xml:space="preserve" x="59" y="1260" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#fff">output[1] expected 30, got 18</text>
+<text xml:space="preserve" x="635" y="1259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#baefd3">Move A.read() inside the loop to consume 5.</text>
+<text xml:space="preserve" x="40" y="1320" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Illustrative repair  ·  GCC checks syntax first. A unit test compares outputs with the reference program.</text>
+<rect x="40" y="1363" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="1388" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text xml:space="preserve" x="105" y="1392" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure syntax, functional correctness and synthesized hardware</text>
+<text xml:space="preserve" x="40" y="1429" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Pass@3 estimates the chance that at least one of three candidates passes the indicated check.</text>
+<rect x="40" y="1451" width="703" height="222" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="57" y="1480" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">MACHINEGEN   /   FIGURE 6</text>
+<text xml:space="preserve" x="57" y="1514" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#486065">Code Llama configuration</text>
+<text xml:space="preserve" x="460" y="1514" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#285b7a">Syntax</text>
+<text xml:space="preserve" x="564" y="1514" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b">Functional</text>
+<text xml:space="preserve" x="57" y="1557" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">Base model</text>
+<text xml:space="preserve" x="460" y="1557" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#285b7a">54.85%</text>
+<text xml:space="preserve" x="564" y="1557" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">0%</text>
+<text xml:space="preserve" x="57" y="1602" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">HLS-tuned</text>
+<text xml:space="preserve" x="460" y="1602" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#285b7a">88.44%</text>
+<text xml:space="preserve" x="564" y="1602" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">53.20%</text>
+<text xml:space="preserve" x="57" y="1647" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">HLS-tuned + structured prompt</text>
+<text xml:space="preserve" x="460" y="1647" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#285b7a">94.33%</text>
+<text xml:space="preserve" x="564" y="1647" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">61.45%</text>
+<rect x="760" y="1451" width="480" height="222" rx="7" fill="#e1efe8"/>
+<text xml:space="preserve" x="776" y="1480" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SEPARATE PROMPT COMPARISON   /   TABLE 3</text>
+<text xml:space="preserve" x="776" y="1515" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">Functional pass@3</text>
+<text xml:space="preserve" x="776" y="1562" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">MachineGen</text>
+<text xml:space="preserve" x="1219" y="1562" text-anchor="end" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">62.24%</text>
+<rect x="776" y="1572" width="440" height="9" rx="4" fill="#c9d8d0"/>
+<rect x="776" y="1572" width="273.85600000000005" height="9" rx="4" fill="#08685b"/>
+<text xml:space="preserve" x="776" y="1629" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">HumanRefine</text>
+<text xml:space="preserve" x="1219" y="1629" text-anchor="end" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">21.36%</text>
+<rect x="776" y="1639" width="440" height="9" rx="4" fill="#c9d8d0"/>
+<rect x="776" y="1639" width="93.98400000000001" height="9" rx="4" fill="#08685b"/>
+<rect x="40" y="1693" width="1200" height="104" rx="7" fill="#193b3c"/>
+<text xml:space="preserve" x="58" y="1722" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">FPGA SYNTHESIS   /   SEPARATE STENCIL2D KERNEL</text>
+<text xml:space="preserve" x="58" y="1764" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#fff">VCU118 at 200 MHz</text>
+<text xml:space="preserve" x="375" y="1764" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#baefd3">1.368 ms latency   ·   287 LUTs   ·   123 registers   ·   3 DSPs</text>
+<path d="M40 1828 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2502.13921" target="_blank">
+<text xml:space="preserve" x="40" y="1861" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Gai et al. · Figures 2, 4 and 6 · Tables 1 and 3 ↗</text>
+</a>
+<a xlink:href="https://doi.org/10.1145/3658617.3697616" target="_blank">
+<text xml:space="preserve" x="1052" y="1861" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">ASP-DAC paper ↗</text>
+</a>
+</svg>
