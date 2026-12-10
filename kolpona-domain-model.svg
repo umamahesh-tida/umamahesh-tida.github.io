@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1890" viewBox="0 0 1280 1890" role="img" aria-labelledby="title desc"><title id="title">Kolpona — Editing model weights and selecting generated RTL</title><desc id="desc">A synchronous reset pulse between clock edges distinguishes two candidate registers. A layer-19 neuron shifts next-token scores according to reset wording. Nine agents propose RTL, simulation groups designs, and the 4B system selects one. Stage results on 156 VerilogEval v2 tasks distinguish delivered pass@1 from the best-of-nine ceiling.</desc>
+<rect x="0" y="0" width="1280" height="1890" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1890" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   KOLPONA</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Farazi et al.   ·   2026 preprint</text>
+<text x="40" y="104" text-anchor="start" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#193b3c">Editing model weights and selecting generated RTL</text>
+<text x="40" y="147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065">Kolpona-mini uses reset wording to steer a token choice. Simulation makes the effect of that choice visible.</text>
+<rect x="40" y="186" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="211" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="215" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">When should the register clear?</text>
+<rect x="40" y="241" width="1200" height="50" rx="7" fill="#193b3c"/>
+<text x="59" y="274" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#fff">Worked example   ·   q starts at 1. A synchronous, active-high reset clears q on the next rising clock edge.</text>
+<rect x="40" y="307" width="1200" height="248" rx="8" fill="#fff"/>
+<rect x="640" y="346" width="184" height="178" rx="1" fill="#fff0dc"/>
+<text x="640" y="335" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#974c2c">Reset rises</text>
+<text x="825" y="335" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#285b7a">Clock rises</text>
+<path d="M640 348 V526" fill="none" stroke="#486065" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M824 348 V526" fill="none" stroke="#486065" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="59" y="372" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c">clk</text>
+<text x="59" y="420" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c">reset</text>
+<text x="59" y="468" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c">q  ·  synchronous</text>
+<text x="59" y="516" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c">q  ·  asynchronous</text>
+<path d="M348 377 H404 V357 H614 V377 H824 V357 H1034 V377 H1211" fill="none" stroke="#285b7a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M348 425 H640 V405 H1211" fill="none" stroke="#193b3c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M348 453 H824 V473 H1211" fill="none" stroke="#08685b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M348 501 H640 V521 H1211" fill="none" stroke="#974c2c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="733" y="449" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">1</text>
+<text x="733" y="515" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#974c2c">0</text>
+<text x="1083" y="468" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">0</text>
+<text x="59" y="545" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">The shaded interval separates two compilable drafts. Only the synchronous draft holds q high until the clock edge.</text>
+<rect x="40" y="590" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="615" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="619" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Edit the neuron at the sensitivity-list decision</text>
+<rect x="40" y="644" width="1200" height="56" rx="7" fill="#193b3c"/>
+<text x="57" y="678" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">GENERATION PREFIX</text>
+<text x="325" y="680" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="600" fill="#fff">always @(posedge clk</text>
+<text x="791" y="679" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#baefd3">Which token comes next?</text>
+<rect x="40" y="722" width="331" height="106" rx="7" fill="#e4eef4"/>
+<text x="56" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TRIGGER</text>
+<text x="56" y="782" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Detect this position</text>
+<text x="56" y="811" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Layer 19, neuron 1779</text>
+<rect x="418" y="722" width="323" height="106" rx="7" fill="#e1efe8"/>
+<text x="434" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">READ</text>
+<text x="434" y="782" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Read the reset wording</text>
+<text x="434" y="811" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">A signed signal in the hidden state</text>
+<rect x="788" y="722" width="452" height="106" rx="7" fill="#e4eef4"/>
+<text x="804" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">WRITE</text>
+<text x="804" y="782" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Shift next-token scores</text>
+<text x="804" y="811" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Sync favors “)”   ·   Async favors “or”</text>
+<path d="M378 778 H410 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M748 778 H780 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="869" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Practice pool</text>
+<text x="186" y="869" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">2,916 CodeV-R1 tasks + 10,824 OriGen tasks. Reference testbenches score trials with matching seeds.</text>
+<text x="40" y="905" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Closed-form edits</text>
+<text x="232" y="905" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Keep edits that remove the target error, introduce no new failure class and rescue more tasks than they lose.</text>
+<rect x="40" y="927" width="1200" height="56" rx="7" fill="#e1efe8"/>
+<text x="58" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">52 → 21 of 128</text>
+<text x="318" y="962" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">incorrect asynchronous resets on synchronous-reset prompts, before and after editing.</text>
+<rect x="40" y="1023" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1048" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1052" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Let nine agents propose RTL and select one design</text>
+<text x="40" y="1091" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Kolpona-mini on VerilogEval v2   ·   Each agent gets the specification, uses Icarus Verilog and can revise its draft.</text>
+<rect x="40" y="1115" width="265" height="111" rx="7" fill="#e4eef4"/>
+<text x="53" y="1144" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">PROPOSE</text>
+<text x="53" y="1180" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">9 independent seeds</text>
+<text x="53" y="1208" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Same edited 4B model</text>
+<path d="M310 1176 H339 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="346" y="1115" width="265" height="111" rx="7" fill="#e1efe8"/>
+<text x="359" y="1144" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SIMULATE</text>
+<text x="359" y="1180" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">Group matching traces</text>
+<text x="359" y="1208" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Start with the largest group</text>
+<path d="M616 1176 H645 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="652" y="1115" width="274" height="111" rx="7" fill="#e4eef4"/>
+<text x="665" y="1144" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">JUDGE</text>
+<text x="665" y="1180" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">Compare a short trace</text>
+<text x="665" y="1208" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Use the stated reset rule</text>
+<path d="M931 1176 H960 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="969" y="1115" width="271" height="111" rx="7" fill="#e1efe8"/>
+<text x="982" y="1144" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DELIVER</text>
+<text x="982" y="1180" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">Select one RTL design</text>
+<text x="982" y="1208" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Hidden testbench grades it</text>
+<rect x="40" y="1248" width="1200" height="77" rx="7" fill="#fff"/>
+<text x="58" y="1277" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b">Illustrative disagreement</text>
+<text x="326" y="1277" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Between reset and clock, Group A gives q = 1 and Group B gives q = 0.</text>
+<text x="58" y="1306" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">The specification favors A. Overturning the initial pick requires three unanimous behavior votes or a unanimous code comparison.</text>
+<text x="40" y="1364" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Hardware</text>
+<text x="164" y="1364" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">CPU for weight edits (minutes). H100 GPUs and an RTX 5090 for 4B diagnosis and paired tests.</text>
+<text x="164" y="1393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">The 27B system’s reported RTL results used one RTX 5090 with 32 GB.</text>
+<rect x="40" y="1425" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1450" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1454" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure which stage improved the delivered design</text>
+<text x="40" y="1494" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Qwen3.5-4B   ·   VerilogEval v2   ·   156 specification-to-RTL tasks   ·   reported pass@1</text>
+<text x="55" y="1542" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#193b3c">Unedited model</text>
+<rect x="402" y="1527" width="650" height="14" rx="4" fill="#e2e7e2"/>
+<rect x="402" y="1527" width="206.04999999999998" height="14" rx="4" fill="#285b7a"/>
+<text x="1090" y="1543" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#285b7a">31.7%</text>
+<text x="55" y="1584" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#193b3c">16 standalone neuron edits</text>
+<rect x="402" y="1569" width="650" height="14" rx="4" fill="#e2e7e2"/>
+<rect x="402" y="1569" width="360.09999999999997" height="14" rx="4" fill="#285b7a"/>
+<text x="1090" y="1585" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#285b7a">55.4%</text>
+<text x="55" y="1626" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#193b3c">One tool-using agent</text>
+<rect x="402" y="1611" width="650" height="14" rx="4" fill="#e2e7e2"/>
+<rect x="402" y="1611" width="406.25" height="14" rx="4" fill="#08685b"/>
+<text x="1090" y="1627" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">62.5%</text>
+<text x="55" y="1668" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#193b3c">Vote across agent traces</text>
+<rect x="402" y="1653" width="650" height="14" rx="4" fill="#e2e7e2"/>
+<rect x="402" y="1653" width="499.85" height="14" rx="4" fill="#08685b"/>
+<text x="1090" y="1669" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">76.9%</text>
+<rect x="40" y="1684" width="1200" height="38" rx="5" fill="#e1efe8"/>
+<text x="55" y="1710" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c">Full selector · one delivered RTL</text>
+<rect x="402" y="1695" width="650" height="14" rx="4" fill="#e2e7e2"/>
+<rect x="402" y="1695" width="504.4" height="14" rx="4" fill="#08685b"/>
+<text x="1090" y="1711" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">77.6%</text>
+<path d="M936 1517 V1723" fill="none" stroke="#486065" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="40" y="1766" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">At the dashed line, 82.1% had a passing draft among nine. For seven tasks the selector chose a failing draft instead.</text>
+<text x="40" y="1804" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Study limit</text>
+<text x="164" y="1804" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">The first benchmark run exposed the reset error, informing later edit rounds. Edits were screened on practice tasks.</text>
+<path d="M40 1831 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2611.33973" target="_blank">
+<text x="40" y="1865" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Farazi et al.  ·  Kolpona  ·  arXiv:2611.33973</text>
+</a>
+<text x="1240" y="1865" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Figs. 2, 5–6   /   Tables 1–4</text>
+</svg>
