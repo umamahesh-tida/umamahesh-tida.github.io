@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1850" viewBox="0 0 1280 1850" role="img" aria-labelledby="title desc"><title id="title">VeriLadder — Refining hardware specifications by rebuilding the RTL</title><desc id="desc">A formal counterexample shows that narrowing the sum of 255 and 128 to eight bits produces 127, while the reference saturates at 255. Correcting the specification yields five equivalent rebuilds out of five. A distinct variant returns 254 only on overflow. The final panel compares Qwen training results.</desc>
+<rect x="0" y="0" width="1280" height="1850" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1850" rx="0" fill="#08685b"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   VERILADDER</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Rajabi, Yang &amp; Patnaik   ·   2026</text>
+<text x="40" y="108" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#193b3c" text-anchor="start">Refining hardware specifications by rebuilding the RTL</text>
+<text x="40" y="150" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065" text-anchor="start">Can another model recover the circuit from its specification alone? An 8-bit adder puts the wording to the test.</text>
+<rect x="40" y="188" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="213" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="105" y="217" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Levels 1–2 · Establish what the reference circuit does</text>
+<rect x="40" y="248" width="1200" height="88" rx="9" fill="#193b3c"/>
+<text x="60" y="277" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">UNSIGNED INPUTS</text>
+<text x="60" y="319" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#ffffff" text-anchor="start">255 + 128</text>
+<text x="420" y="277" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">FULL SUM</text>
+<text x="420" y="319" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#ffffff" text-anchor="start">383</text>
+<text x="756" y="277" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">8-BIT OUTPUT</text>
+<text x="756" y="319" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#ffffff" text-anchor="start">255</text>
+<path d="M291 302 H382 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M600 302 H717 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="879" y="314" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#ffffff" text-anchor="start">Clamp sums above 255.</text>
+<rect x="40" y="352" width="592" height="94" rx="8" fill="#e1efe8"/>
+<text x="58" y="392" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#08685b" text-anchor="start">716,627</text>
+<text x="212" y="390" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">synthesis labels</text>
+<text x="58" y="427" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">26,076 RTLCoder + 690,551 PyraNet designs</text>
+<rect x="648" y="352" width="592" height="94" rx="8" fill="#e4eef4"/>
+<text x="666" y="392" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#285b7a" text-anchor="start">14,292</text>
+<text x="820" y="390" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">instructions graded</text>
+<text x="666" y="427" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Consistency, unambiguity, completeness, verifiability</text>
+<rect x="40" y="486" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="511" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="105" y="515" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Level 3 · Send the counterexample back to the spec writer</text>
+<rect x="40" y="550" width="332" height="82" rx="8" fill="#e4eef4"/>
+<text x="55" y="582" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Spec writer</text>
+<text x="55" y="613" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Uses the reference RTL</text>
+<rect x="440" y="550" width="338" height="82" rx="8" fill="#e4eef4"/>
+<text x="455" y="582" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Independent builder</text>
+<text x="455" y="613" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Reads only the spec · 5 drafts</text>
+<rect x="849" y="550" width="391" height="82" rx="8" fill="#e4eef4"/>
+<text x="864" y="582" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Equivalence checker</text>
+<text x="864" y="613" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Compares each draft to the reference</text>
+<path d="M380 592 H430 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M787 592 H840 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1050 634 V658 H203 V638 m-6 8 l6 -8 6 8" fill="none" stroke="#924927" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="408" y="642" width="474" height="35" rx="0" fill="#fafaf5"/>
+<text x="645" y="666" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#924927" text-anchor="middle">On mismatch, return the inputs and both outputs.</text>
+<rect x="40" y="694" width="571" height="171" rx="9" fill="#f9ebe0"/>
+<text x="58" y="724" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#924927" text-anchor="start">FIRST REWRITE</text>
+<text x="58" y="759" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Narrow the sum to 8 bits, then compare.</text>
+<text x="58" y="788" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">383 mod 256 = 127. Overflow is lost.</text>
+<rect x="58" y="809" width="26" height="26" rx="5" fill="#924927"/>
+<path d="M66 817 l10 10 m0 -10 l-10 10" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="93" y="809" width="26" height="26" rx="5" fill="#924927"/>
+<path d="M101 817 l10 10 m0 -10 l-10 10" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="128" y="809" width="26" height="26" rx="5" fill="#924927"/>
+<path d="M136 817 l10 10 m0 -10 l-10 10" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="163" y="809" width="26" height="26" rx="5" fill="#924927"/>
+<path d="M171 817 l10 10 m0 -10 l-10 10" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="198" y="809" width="26" height="26" rx="5" fill="#924927"/>
+<path d="M206 817 l10 10 m0 -10 l-10 10" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="248" y="832" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#924927" text-anchor="start">0/5 equivalent</text>
+<rect x="669" y="694" width="571" height="171" rx="9" fill="#e1efe8"/>
+<text x="687" y="724" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">REVISED SPEC</text>
+<text x="687" y="759" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Compare the full sum, then narrow.</text>
+<text x="687" y="788" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">383 exceeds 255, so the output is 255.</text>
+<rect x="687" y="809" width="26" height="26" rx="5" fill="#08685b"/>
+<path d="M692 822 l5 5 10 -11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="722" y="809" width="26" height="26" rx="5" fill="#08685b"/>
+<path d="M727 822 l5 5 10 -11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="757" y="809" width="26" height="26" rx="5" fill="#08685b"/>
+<path d="M762 822 l5 5 10 -11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="792" y="809" width="26" height="26" rx="5" fill="#08685b"/>
+<path d="M797 822 l5 5 10 -11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="827" y="809" width="26" height="26" rx="5" fill="#08685b"/>
+<path d="M832 822 l5 5 10 -11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="877" y="832" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">5/5 equivalent</text>
+<path d="M620 779 H660 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="905" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Acceptance needs one equivalent rebuild. For this adder, the formal check covers every input pair.</text>
+<text x="40" y="937" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Across designs, rebuildability rose from 26.1% to 78.2%. Sequential checks use a 20-cycle bound plus simulation.</text>
+<rect x="40" y="979" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1004" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="105" y="1008" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Levels 4–5 · Reword the rule or change one behavior</text>
+<text x="640" y="1058" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="middle">11,247 accepted refined specifications</text>
+<path d="M640 1070 V1082 M340 1100 V1082 H940 V1100" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="1102" width="589" height="133" rx="8" fill="#e1efe8"/>
+<text x="56" y="1130" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">PARAPHRASES</text>
+<text x="612" y="1131" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="end">32,393 verified</text>
+<text x="56" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">If sum ≤ 255, return sum. Otherwise return 255.</text>
+<text x="56" y="1209" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Rebuilds must match the original RTL.</text>
+<rect x="651" y="1102" width="589" height="133" rx="8" fill="#e4eef4"/>
+<text x="667" y="1130" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">ONE-FACT VARIANTS</text>
+<text x="1223" y="1131" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#285b7a" text-anchor="end">8,397 verified</text>
+<text x="667" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">If sum ≤ 255, return sum. Otherwise return 254.</text>
+<text x="667" y="1209" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Change the spec and RTL together.</text>
+<rect x="40" y="1254" width="1200" height="88" rx="8" fill="#193b3c"/>
+<text x="57" y="1282" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">VARIANT CHECK</text>
+<text x="57" y="1320" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">143 + 128 = 271</text>
+<path d="M328 1310 H378 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="399" y="1319" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#ffffff" text-anchor="start">Original  255</text>
+<text x="593" y="1319" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#baefd3" text-anchor="start">Variant  254</text>
+<text x="824" y="1289" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">5/5 rebuilds match the changed RTL.</text>
+<text x="824" y="1320" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">0/5 match the original.</text>
+<rect x="40" y="1383" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1408" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="105" y="1412" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Fine-tune Qwen and measure functional pass@1</text>
+<text x="40" y="1457" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Qwen2.5-Coder-7B-Instruct learns to generate RTL from the spec. Rank-16 LoRA updates the adapters for 3 epochs.</text>
+<text x="40" y="1489" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Training split: 11,247 accepted − 54 with undriven nets − 300 held out = 10,893 designs.</text>
+<text x="57" y="1536" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">GENERATOR TRAINING</text>
+<text x="748" y="1536" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">VERILOGEVAL V2</text>
+<text x="1025" y="1536" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">RTLLM V2</text>
+<rect x="40" y="1551" width="1200" height="37" rx="4" fill="#e4eef4"/>
+<text x="57" y="1577" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Base checkpoint</text>
+<text x="751" y="1578" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">31.7%</text>
+<text x="1027" y="1578" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">35.0%</text>
+<rect x="40" y="1592" width="1200" height="37" rx="4" fill="#edf1ed"/>
+<text x="57" y="1618" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Original instructions · 10,893 designs</text>
+<text x="751" y="1619" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">39.4%</text>
+<text x="1027" y="1619" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">31.2%</text>
+<rect x="40" y="1633" width="1200" height="37" rx="4" fill="#e1efe8"/>
+<text x="57" y="1659" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Refined specifications · same 10,893 designs</text>
+<text x="751" y="1660" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">44.7%</text>
+<text x="1027" y="1660" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">41.6%</text>
+<rect x="40" y="1674" width="1200" height="37" rx="4" fill="#193b3c"/>
+<text x="57" y="1700" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start">Released model · 3,248 additional designs</text>
+<text x="751" y="1701" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#baefd3" text-anchor="start">50.0%</text>
+<text x="1027" y="1701" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#baefd3" text-anchor="start">45.2%</text>
+<text x="40" y="1751" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Pass@1 estimates success for one draft from five samples per task. The released scores use the best temperature.</text>
+<text x="40" y="1781" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Averaging temperatures as for the base gives 47.8% on VerilogEval v2 and 41.0% on RTLLM v2.</text>
+<path d="M40 1807 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a xlink:href="https://arxiv.org/pdf/2611.28617" target="_blank">
+<text x="40" y="1835" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">VeriLadder · Figures 13, 18, 20 and Table 4</text>
+</a>
+<a xlink:href="https://huggingface.co/collections/saeidrajabi/veriladder" target="_blank">
+<text x="650" y="1835" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Released dataset and models</text>
+</a>
+</svg>
