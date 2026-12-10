@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1856" viewBox="0 0 1280 1856" role="img" aria-labelledby="title desc"><title id="title">Liu et al. — Where generated RTL fails before and after reinforcement learning</title><desc id="desc">A decimal counter counts to ten before clearing instead of wrapping from nine to zero. Two illustrative ten-draft evaluation groups show how a failed simulation is classified by whether any sibling draft passed. GRPO uses thirty-two drafts per training prompt. Both K2-Think variants improve their single-draft pass rates.</desc>
+<rect x="0" y="0" width="1280" height="1856" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1856" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   RTL ERROR ANALYSIS</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Guan-Ting Liu et al. · 2026</text>
+<text x="40" y="106" text-anchor="start" font-family="Georgia, serif" font-size="56" font-weight="400" fill="#193b3c">Where generated RTL fails</text>
+<text x="40" y="150" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Tracing a decimal counter through verification and reinforcement learning</text>
+<rect x="40" y="185" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="210" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="214" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Find the first wrong clock edge</text>
+<text x="40" y="254" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">The counter must advance from 0 to 9 and wrap to 0. Both drafts compile. Reset is inactive in this trace.</text>
+<rect x="40" y="277" width="1200" height="177" rx="8" fill="#193b3c"/>
+<text x="58" y="310" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">VALUE AFTER EACH RISING EDGE</text>
+<text x="537" y="312" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3">EDGE 1</text>
+<text x="720" y="312" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3">EDGE 2</text>
+<text x="903" y="312" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3">EDGE 3</text>
+<text x="1086" y="312" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3">EDGE 4</text>
+<text x="58" y="364" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">Clear when cnt == 9</text>
+<text x="537" y="361" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fff">8</text>
+<path d="M596 351 H649 m-8 -6 l8 6 -8 6" fill="none" stroke="#84a8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="720" y="361" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fff">9</text>
+<path d="M779 351 H832 m-8 -6 l8 6 -8 6" fill="none" stroke="#84a8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="856" y="328" width="94" height="45" rx="7" fill="#e1efe8"/>
+<text x="903" y="361" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#08685b">0</text>
+<path d="M962 351 H1015 m-8 -6 l8 6 -8 6" fill="none" stroke="#84a8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1086" y="361" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fff">1</text>
+<text x="58" y="426" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">Clear when cnt &gt;= 10</text>
+<text x="537" y="423" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fff">8</text>
+<path d="M596 413 H649 m-8 -6 l8 6 -8 6" fill="none" stroke="#84a8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="720" y="423" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fff">9</text>
+<path d="M779 413 H832 m-8 -6 l8 6 -8 6" fill="none" stroke="#84a8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="856" y="390" width="94" height="45" rx="7" fill="#ffe3c9"/>
+<text x="903" y="423" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#974c2c">10</text>
+<path d="M962 413 H1015 m-8 -6 l8 6 -8 6" fill="none" stroke="#84a8a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1086" y="423" text-anchor="middle" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fff">0</text>
+<text x="40" y="496" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">At edge 3 the old count is 9. The faulty condition is false, so the counter increments to 10 and wraps one clock late.</text>
+<rect x="40" y="541" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="566" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="570" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Classify a failed draft using ten attempts on the same task</text>
+<text x="40" y="608" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">Parse (L1)   →   Compile and check static constraints (L2)   →   Simulate against the testbench (L3)</text>
+<text x="40" y="648" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">The late-wrap draft reaches L3 and fails. Its label depends on the other nine attempts in the evaluation group.</text>
+<text x="40" y="693" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ILLUSTRATIVE GROUPS</text>
+<text x="342" y="693" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TEN INDEPENDENT DRAFTS</text>
+<text x="858" y="693" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">LABEL FOR DRAFT 1</text>
+<rect x="40" y="712" width="1200" height="74" rx="6" fill="#fff"/>
+<text x="55" y="745" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Draft 1</text>
+<text x="55" y="770" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">late wrap</text>
+<rect x="341" y="729" width="40" height="41" rx="5" fill="#974c2c"/>
+<text x="361" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fff">F</text>
+<rect x="389" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="409" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="437" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="457" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="485" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="505" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="533" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="553" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="581" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="601" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="629" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="649" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="677" y="729" width="40" height="41" rx="5" fill="#08685b"/>
+<text x="697" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fff">P</text>
+<rect x="725" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="745" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="773" y="729" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="793" y="757" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<text x="858" y="747" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">L3S</text>
+<text x="941" y="747" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">A sibling draft passed.</text>
+<rect x="40" y="801" width="1200" height="74" rx="6" fill="#fff"/>
+<text x="55" y="834" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Draft 1</text>
+<text x="55" y="859" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">late wrap</text>
+<rect x="341" y="818" width="40" height="41" rx="5" fill="#974c2c"/>
+<text x="361" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fff">F</text>
+<rect x="389" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="409" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="437" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="457" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="485" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="505" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="533" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="553" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="581" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="601" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="629" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="649" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="677" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="697" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="725" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="745" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<rect x="773" y="818" width="40" height="41" rx="5" fill="#f2e2d7"/>
+<text x="793" y="846" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">F</text>
+<text x="858" y="836" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#974c2c">L3U</text>
+<text x="941" y="836" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">No pass observed in ten.</text>
+<text x="40" y="910" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">P = testbench pass. F = functional failure in these examples. More samples could change an L3U label.</text>
+<rect x="40" y="956" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="981" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="985" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Reward each training draft and update K2-Think</text>
+<text x="40" y="1024" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Group Relative Policy Optimization (GRPO) samples 32 drafts for each training prompt from ScaleRTL.</text>
+<rect x="40" y="1046" width="1200" height="61" rx="7" fill="#193b3c"/>
+<text x="640" y="1086" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="600" fill="#fff">reward = 0.1 × valid response format + 1.0 × testbench pass</text>
+<rect x="40" y="1121" width="581" height="86" rx="6" fill="#fff2e7"/>
+<text x="54" y="1150" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">LATE WRAP</text>
+<text x="54" y="1185" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Valid format, fails at edge 3</text>
+<text x="609" y="1185" text-anchor="end" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">0.1 + 0 = 0.1</text>
+<rect x="642" y="1121" width="598" height="86" rx="6" fill="#e1efe8"/>
+<text x="656" y="1150" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">CORRECT WRAP</text>
+<text x="656" y="1185" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Valid format, passes all checks</text>
+<text x="1228" y="1185" text-anchor="end" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">0.1 + 1 = 1.1</text>
+<text x="40" y="1247" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">GRPO compares each score with its 32-draft group and favors higher-reward responses in the weight update.</text>
+<text x="40" y="1284" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">8 prompts × 32 drafts = 256 drafts per step</text>
+<text x="622" y="1284" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">494 + 516 steps = 258,560 training drafts in total</text>
+<text x="40" y="1320" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Training temperature 1.0 · learning rate 0.000001 · KL penalty 0.001 · training GPU configuration unreported</text>
+<rect x="40" y="1364" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1389" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1393" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure what changes after RTL training</text>
+<text x="40" y="1431" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">VerilogEval-Human v1 · 156 tasks × 10 drafts = 1,560 per model per evaluation · temperature 0.2</text>
+<text x="53" y="1478" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">MODEL</text>
+<text x="507" y="1478" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">PASS@1 BEFORE</text>
+<text x="786" y="1478" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">PASS@1 AFTER</text>
+<text x="1050" y="1478" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">GAIN</text>
+<rect x="40" y="1494" width="1200" height="51" rx="6" fill="#e4eef4"/>
+<text x="54" y="1528" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">K2-Think-SFT</text>
+<text x="265" y="1528" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">494 steps</text>
+<text x="507" y="1528" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="600" fill="#193b3c">64.5%</text>
+<path d="M659 1518 H730 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="786" y="1528" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b">71.8%</text>
+<text x="1050" y="1528" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+7.3 pp</text>
+<rect x="40" y="1554" width="1200" height="51" rx="6" fill="#e1efe8"/>
+<text x="54" y="1588" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">K2-Think</text>
+<text x="265" y="1588" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">516 steps</text>
+<text x="507" y="1588" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="600" fill="#193b3c">67.1%</text>
+<path d="M659 1578 H730 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="786" y="1588" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b">73.1%</text>
+<text x="1050" y="1588" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+6.0 pp</text>
+<text x="40" y="1662" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">K2-THINK  /  CHANGE AS A SHARE OF ALL EVALUATED DRAFTS</text>
+<rect x="40" y="1680" width="381" height="67" rx="6" fill="#e4eef4"/>
+<text x="53" y="1721" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Parse or compile failures</text>
+<text x="409" y="1722" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#285b7a">−8.6 pp</text>
+<rect x="442" y="1680" width="382" height="67" rx="6" fill="#fff2e7"/>
+<text x="455" y="1721" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Simulation failures</text>
+<text x="812" y="1722" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#974c2c">+2.6 pp</text>
+<rect x="845" y="1680" width="395" height="67" rx="6" fill="#e1efe8"/>
+<text x="858" y="1721" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Passing drafts</text>
+<text x="1228" y="1722" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">+6.0 pp</text>
+<text x="40" y="1780" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">More drafts reached simulation, where the testbench could expose errors such as the late wrap. pp = percentage points.</text>
+<path d="M40 1805 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/html/2606.19347v1" target="_blank">
+<text x="40" y="1833" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Liu et al. · Tables 1–3, Figure 3 ↗</text>
+</a>
+<text x="1240" y="1833" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Counter adapted from Table 2. Draft groups are illustrative.</text>
+</svg>
