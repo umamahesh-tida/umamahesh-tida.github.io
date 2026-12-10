@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1780" viewBox="0 0 1280 1780" role="img" aria-labelledby="title desc"><title id="title">QiMeng-CodeV-SVA — Translating hardware requirements into SystemVerilog assertions</title><desc id="desc">At a rising clock edge with reset inactive, ctrl_comp is zero, mux_out is three and term is four. The original implication passes vacuously. Two independent implications enforce equality in copy mode and detect the mismatch. Round-trip filtering rejects the pair. Training-set sizes, hardware, functional equivalence scores and the filter ablation follow.</desc>
+<rect x="0" y="0" width="1280" height="1780" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1780" rx="0" fill="#08685b"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   QIMENG-CODEV-SVA</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Wu et al.   ·   DAC 2026</text>
+<text x="40" y="108" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Teaching a model to write hardware assertions</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065" text-anchor="start">An assertion can pass on the RTL while missing a wrong output. A round trip through English exposes the gap.</text>
+<rect x="40" y="186" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="211" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="215" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">One clock edge exposes the missing copy check</text>
+<text x="40" y="251" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Requirement: copy mux_out when ctrl_comp is 0. When it is 1, return the two’s complement of mux_out.</text>
+<rect x="40" y="275" width="1200" height="104" rx="9" fill="#193b3c"/>
+<text x="59" y="307" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">ILLUSTRATIVE RISING EDGE</text>
+<text x="59" y="353" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#dae8e1" text-anchor="start">reset</text>
+<text x="137.5" y="357" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="white" text-anchor="start">0</text>
+<text x="249" y="353" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#dae8e1" text-anchor="start">ctrl_comp</text>
+<text x="375.9" y="357" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="white" text-anchor="start">0</text>
+<text x="477" y="353" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#dae8e1" text-anchor="start">mux_out</text>
+<text x="579.7" y="357" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="white" text-anchor="start">3</text>
+<text x="687" y="353" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#dae8e1" text-anchor="start">expected term</text>
+<text x="862.3" y="357" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="white" text-anchor="start">3</text>
+<text x="971" y="353" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#dae8e1" text-anchor="start">observed term</text>
+<text x="1146.3" y="357" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#ffc9a4" text-anchor="start">4</text>
+<text x="40" y="416" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">For readability: c = ctrl_comp, copy_ok checks term == mux_out, and neg_ok checks the two’s complement.</text>
+<rect x="40" y="440" width="592" height="152" rx="9" fill="#f9ebe0"/>
+<text x="57" y="471" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#924927" text-anchor="start">ORIGINAL ASSERTION</text>
+<text x="57" y="508" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c" text-anchor="start">c |-&gt; neg_ok and !c |-&gt; copy_ok</text>
+<text x="57" y="543" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">The leading implication starts with c = 0.</text>
+<text x="57" y="575" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#924927" text-anchor="start">PASS   No obligation to check the 4.</text>
+<rect x="648" y="440" width="592" height="152" rx="9" fill="#e1efe8"/>
+<text x="665" y="471" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">REGENERATED ASSERTION</text>
+<text x="665" y="508" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c" text-anchor="start">(c |-&gt; neg_ok) and (!c |-&gt; copy_ok)</text>
+<text x="665" y="543" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">The separate !c branch fires and checks 4 == 3.</text>
+<text x="665" y="575" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="start">FAIL   The checker catches the wrong output.</text>
+<text x="40" y="626" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">In the original, “and” binds more tightly than “|-&gt;”. Parentheses make each mode a separate obligation.</text>
+<rect x="40" y="672" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="697" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="701" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Filter training pairs by comparing the two assertions</text>
+<rect x="40" y="731" width="256" height="83" rx="7" fill="#e4eef4"/>
+<text x="55" y="768" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#285b7a" text-anchor="start">165K</text>
+<text x="55" y="798" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">source RTL designs</text>
+<path d="M302 772 H330 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="339" y="731" width="256" height="83" rx="7" fill="#e4eef4"/>
+<text x="354" y="768" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#285b7a" text-anchor="start">42K</text>
+<text x="354" y="798" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">with clock and reset</text>
+<path d="M601 772 H629 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="639" y="731" width="256" height="83" rx="7" fill="#e4eef4"/>
+<text x="654" y="768" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#285b7a" text-anchor="start">324K</text>
+<text x="654" y="798" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">proposed properties</text>
+<path d="M901 772 H929 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="939" y="731" width="298" height="83" rx="7" fill="#e4eef4"/>
+<text x="954" y="768" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#285b7a" text-anchor="start">159K</text>
+<text x="954" y="798" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">assertions proven on RTL</text>
+<rect x="40" y="833" width="1200" height="125" rx="8" fill="#193b3c"/>
+<text x="58" y="864" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">DEEPSEEK-V3.1 ROUND TRIP</text>
+<text x="59" y="905" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="start">Original assertion</text>
+<path d="M278 898 H345 m-7 -5 l7 5 -7 5" fill="none" stroke="#baefd3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="365" y="905" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="start">English requirement</text>
+<path d="M625 898 H691 m-7 -5 l7 5 -7 5" fill="none" stroke="#baefd3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="712" y="905" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="start">Regenerated assertion</text>
+<path d="M974 917 v18 H157 v-13 m-4 5 l4 -5 4 5" fill="none" stroke="#baefd3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="372" y="918" width="401" height="33" rx="0" fill="#193b3c"/>
+<text x="572" y="943" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#baefd3" text-anchor="middle">JasperGold compares their behavior</text>
+<text x="40" y="995" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#924927" text-anchor="start">Discard the pictured pair: one checker accepts 4 and one rejects it.</text>
+<text x="40" y="1031" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">105K pairs survive the equivalence check. In a 50-pair expert review, alignment rose from 68% to 96%.</text>
+<rect x="40" y="1074" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1099" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1103" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Train Qwen on verified examples</text>
+<rect x="40" y="1134" width="384" height="137" rx="8" fill="#e1efe8"/>
+<text x="58" y="1165" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">83K FINAL EXAMPLES</text>
+<text x="58" y="1199" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Filter errors and easy cases.</text>
+<text x="58" y="1226" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Keep DeepSeek-R1 explanations</text>
+<text x="58" y="1253" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">whose final SVA passes equivalence.</text>
+<path d="M435 1203 H470 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="1134" width="758" height="137" rx="8" fill="#e4eef4"/>
+<text x="500" y="1165" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">SUPERVISED FINE-TUNING</text>
+<text x="500" y="1200" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Input: RTL + English property</text>
+<text x="500" y="1231" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Target: teacher explanation + verified assertion</text>
+<text x="500" y="1258" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Next-token cross-entropy updates Qwen3-8B or Qwen3-14B.</text>
+<rect x="40" y="1288" width="1200" height="59" rx="8" fill="#193b3c"/>
+<text x="58" y="1326" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="white" text-anchor="start">2 epochs   ·   batch 128   ·   learning rate 0.00002</text>
+<text x="1220" y="1326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#baefd3" text-anchor="end">8 × H800 (80 GB each)   ·   8B: 8 h   ·   14B: 12 h</text>
+<rect x="40" y="1387" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1412" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1416" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Score one draft by formal equivalence to the reference</text>
+<text x="40" y="1454" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Func.@1 estimates the chance that one draft expresses the reference property, using 32 sampled drafts per task.</text>
+<rect x="40" y="1476" width="718" height="202" rx="8" fill="#e4eef4"/>
+<text x="58" y="1508" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">FVEVAL   /   BASE → FINE-TUNED</text>
+<text x="58" y="1548" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#193b3c" text-anchor="start">Model size</text>
+<text x="436" y="1548" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#193b3c" text-anchor="middle">Human · 73 cases</text>
+<text x="638" y="1548" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#193b3c" text-anchor="middle">Machine · 283 cases</text>
+<text x="58" y="1594" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#285b7a" text-anchor="start">8B</text>
+<text x="435" y="1594" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c" text-anchor="middle">32.3 → 72.0%</text>
+<text x="636" y="1594" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c" text-anchor="middle">46.1 → 83.5%</text>
+<text x="58" y="1641" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#285b7a" text-anchor="start">14B</text>
+<text x="435" y="1641" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c" text-anchor="middle">61.6 → 75.8%</text>
+<text x="636" y="1641" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#193b3c" text-anchor="middle">75.3 → 84.0%</text>
+<rect x="776" y="1476" width="464" height="202" rx="8" fill="#e1efe8"/>
+<text x="793" y="1508" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">8B ABLATION   /   HUMAN FUNC.@1</text>
+<text x="793" y="1546" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Before later refinements</text>
+<text x="793" y="1581" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">RTL proof only · 159K</text>
+<text x="1221" y="1581" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="end">51.2%</text>
+<text x="793" y="1615" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Add round trip · 105K</text>
+<text x="1221" y="1615" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="end">63.5%</text>
+<text x="793" y="1653" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">+12.3 percentage points</text>
+<path d="M40 1710 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/pdf/2603.14239">
+<text x="40" y="1746" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a" text-anchor="start">Wu et al.  ·  QiMeng-CodeV-SVA  ·  Figures 2–3 and Tables 2, 4</text>
+</a>
+<a href="https://huggingface.co/datasets/wyt2000/FVEval-Verified">
+<text x="1240" y="1746" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a" text-anchor="end">FVEval-Verified release ↗</text>
+</a></svg>
