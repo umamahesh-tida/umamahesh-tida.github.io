@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1672" viewBox="0 0 1280 1672" role="img" aria-labelledby="title desc"><title id="title">InCoder-32B-Thinking — Learning to predict RTL tool feedback</title><desc id="desc">A local Icarus test of UART byte 0x96 fails on the first data bit with a reversed shift and passes all ten frame bits after repair. Example world-model predictions are illustrative. A feedback predictor learns from individual executions. The 32B code model trains on complete repair histories. The figure reports training sizes, chip-design prediction fidelity, and benchmark results for both code models.</desc>
+<rect x="0" y="0" width="1280" height="1672" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1672" rx="0" fill="#08685b"/>
+<text xml:space="preserve" x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   APRIL 2026</text>
+<text xml:space="preserve" x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Jian Yang et al.</text>
+<text xml:space="preserve" x="40" y="111" text-anchor="start" font-family="Georgia, serif" font-size="64" font-weight="400" fill="#193b3c">InCoder-32B-Thinking</text>
+<text xml:space="preserve" x="40" y="158" text-anchor="start" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#486065">Learning to predict RTL tool feedback</text>
+<rect x="40" y="197" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="222" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text xml:space="preserve" x="105" y="226" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Record a UART repair with a real simulator</text>
+<text xml:space="preserve" x="40" y="271" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Send 0x96 least-significant bit first. The start bit is 0, the first data bit is 0, and the stop bit is 1.</text>
+<rect x="40" y="295" width="733" height="217" rx="8" fill="#193b3c"/>
+<text xml:space="preserve" x="57" y="325" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">0x96   /   FIRST THREE FRAME SLOTS</text>
+<text xml:space="preserve" x="391" y="360" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#baefd3">START</text>
+<text xml:space="preserve" x="516" y="360" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#baefd3">D0</text>
+<text xml:space="preserve" x="641" y="360" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#baefd3">D1</text>
+<rect x="458" y="370" width="117" height="123" rx="4" fill="#39595a"/>
+<text xml:space="preserve" x="59" y="408" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#baefd3">Expected TX</text>
+<text xml:space="preserve" x="392" y="428" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#baefd3">0</text>
+<text xml:space="preserve" x="517" y="428" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#baefd3">0</text>
+<text xml:space="preserve" x="642" y="428" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#baefd3">1</text>
+<path d="M318 390 H330 V408 H455 V408 H580 V390 H705" fill="none" stroke="#baefd3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="59" y="475" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#ffc8a6">Reversed TX</text>
+<text xml:space="preserve" x="392" y="495" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffc8a6">0</text>
+<text xml:space="preserve" x="517" y="495" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffc8a6">1</text>
+<text xml:space="preserve" x="642" y="495" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffc8a6">0</text>
+<path d="M318 457 H330 V475 H455 V457 H580 V475 H705" fill="none" stroke="#ffc8a6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="788" y="295" width="452" height="217" rx="8" fill="#e1efe8"/>
+<text xml:space="preserve" x="809" y="327" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ONE REPAIR   /   SAME TESTBENCH</text>
+<text xml:space="preserve" x="809" y="368" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c">Draft transmits bit 7 first.</text>
+<text xml:space="preserve" x="809" y="401" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">D0 mismatch → change the data path.</text>
+<text xml:space="preserve" x="809" y="448" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b">Repair transmits bit 0 first</text>
+<text xml:space="preserve" x="809" y="481" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">and shifts right after each bit.</text>
+<text xml:space="preserve" x="40" y="548" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">In the paper, DeepSeek-V3.2 drafts and revises code using real tool feedback for up to four correction rounds.</text>
+<rect x="40" y="591" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="616" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text xml:space="preserve" x="105" y="620" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Train the world model to predict what the tool will report</text>
+<text xml:space="preserve" x="40" y="660" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">One training example = test environment + RTL draft → observed tool status and diagnostic.</text>
+<rect x="40" y="683" width="202" height="124" rx="7" fill="#e1efe8"/>
+<text xml:space="preserve" x="54" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">UART VERSION</text>
+<rect x="255" y="683" width="462" height="124" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="269" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PREDICTED  /  ILLUSTRATIVE</text>
+<rect x="730" y="683" width="510" height="124" rx="7" fill="#e1efe8"/>
+<text xml:space="preserve" x="744" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ACTUAL  /  LOCAL ICARUS 12.0 RUN</text>
+<text xml:space="preserve" x="55" y="749" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Reversed</text>
+<text xml:space="preserve" x="270" y="749" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">FAIL · wrong first data bit</text>
+<text xml:space="preserve" x="746" y="749" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">FAIL · slot 1 expected 0, observed 1</text>
+<text xml:space="preserve" x="55" y="787" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Repaired</text>
+<text xml:space="preserve" x="270" y="787" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">PASS · frame matches</text>
+<text xml:space="preserve" x="746" y="787" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">PASS · 10/10 frame bits</text>
+<text xml:space="preserve" x="40" y="844" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">The predictions above illustrate the target output. Only the Icarus column was measured for this UART.</text>
+<rect x="40" y="865" width="1200" height="64" rx="8" fill="#193b3c"/>
+<text xml:space="preserve" x="58" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">PAPER’S CHIP-DESIGN EVALUATION</text>
+<text xml:space="preserve" x="58" y="915" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#fff">2,000 held-out execution turns</text>
+<text xml:space="preserve" x="501" y="904" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#baefd3">97.4%</text>
+<text xml:space="preserve" x="609" y="902" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">turn labels match</text>
+<text xml:space="preserve" x="820" y="904" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#baefd3">95.8%</text>
+<text xml:space="preserve" x="925" y="902" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">final verdicts match</text>
+<rect x="40" y="968" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="993" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text xml:space="preserve" x="105" y="997" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Train the code model on complete repair histories</text>
+<rect x="40" y="1025" width="510" height="54" rx="7" fill="#e1efe8"/>
+<text xml:space="preserve" x="56" y="1059" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">Real executions and repairs</text>
+<rect x="40" y="1092" width="510" height="54" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="56" y="1126" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">Repairs using predicted tool feedback</text>
+<path d="M556 1052 H594 V1119 H556 M594 1086 H641 m-8 -6 8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="653" y="1025" width="587" height="121" rx="8" fill="#193b3c"/>
+<text xml:space="preserve" x="671" y="1056" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">INCODER-32B-THINKING  /  CODE MODEL</text>
+<text xml:space="preserve" x="671" y="1095" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#fff">Learn to generate and revise RTL</text>
+<text xml:space="preserve" x="671" y="1124" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">from drafts, diagnostics and checked corrections.</text>
+<text xml:space="preserve" x="40" y="1182" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Real-tool audits check the predictor. The authors train on real and verified synthetic histories plus teacher data.</text>
+<rect x="40" y="1200" width="1200" height="55" rx="7" fill="#e1efe8"/>
+<text xml:space="preserve" x="57" y="1234" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">Thinking-data checkpoints</text>
+<text xml:space="preserve" x="361" y="1235" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">180M  →  360M  →  540M tokens</text>
+<text xml:space="preserve" x="793" y="1234" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">GPU count and epochs unreported for this stage.</text>
+<rect x="40" y="1293" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="1318" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text xml:space="preserve" x="105" y="1322" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Compare the two code models on RTL tasks</text>
+<rect x="40" y="1349" width="630" height="35" rx="4" fill="#193b3c"/>
+<text xml:space="preserve" x="52" y="1373" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#fff">Benchmark and measure</text>
+<rect x="674" y="1349" width="254" height="35" rx="4" fill="#193b3c"/>
+<text xml:space="preserve" x="686" y="1373" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#fff">InCoder-32B</text>
+<rect x="932" y="1349" width="308" height="35" rx="4" fill="#193b3c"/>
+<text xml:space="preserve" x="944" y="1373" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#fff">InCoder-32B-Thinking</text>
+<rect x="40" y="1389" width="1200" height="42" rx="4" fill="#e1efe8"/>
+<text xml:space="preserve" x="52" y="1417" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">VeriRepair · repairs passing the testbench</text>
+<text xml:space="preserve" x="692" y="1417" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">80.0%</text>
+<text xml:space="preserve" x="950" y="1417" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">83.3%</text>
+<text xml:space="preserve" x="1110" y="1417" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b">↑</text>
+<rect x="40" y="1435" width="1200" height="42" rx="4" fill="#e4eef4"/>
+<text xml:space="preserve" x="52" y="1463" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">RealBench · module functional pass@1</text>
+<text xml:space="preserve" x="692" y="1463" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">62.7%</text>
+<text xml:space="preserve" x="950" y="1463" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">63.1%</text>
+<text xml:space="preserve" x="1110" y="1463" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b">↑</text>
+<rect x="40" y="1481" width="1200" height="42" rx="4" fill="#e1efe8"/>
+<text xml:space="preserve" x="52" y="1509" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">RealBench · module functional pass@5</text>
+<text xml:space="preserve" x="692" y="1509" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">70.5%</text>
+<text xml:space="preserve" x="950" y="1509" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">69.8%</text>
+<text xml:space="preserve" x="1110" y="1509" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#974c2c">↓</text>
+<rect x="40" y="1527" width="1200" height="42" rx="4" fill="#e4eef4"/>
+<text xml:space="preserve" x="52" y="1555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">VeriScope · mean score out of 100</text>
+<text xml:space="preserve" x="692" y="1555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">80.7</text>
+<text xml:space="preserve" x="950" y="1555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">75.4</text>
+<text xml:space="preserve" x="1110" y="1555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#974c2c">↓</text>
+<path d="M40 1599 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/html/2604.03144v1" target="_blank">
+<text xml:space="preserve" x="40" y="1638" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Yang et al.  ↗  Technical report</text>
+</a>
+<text xml:space="preserve" x="405" y="1638" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Method · Fig. 4     Predictor · Fig. 5     Training size · Fig. 7     RTL results · Table 4</text>
+</svg>
