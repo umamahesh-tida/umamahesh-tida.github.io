@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1618" viewBox="0 0 1280 1618" role="img" aria-labelledby="title desc"><title id="title">PrivacyGen — Training a Verilog generator behind the firewall</title><desc id="desc">Nemotron labels a square-root module. Llama 3 adapters learn from descriptions paired with implementation steps and RTL. An illustrative simulation samples five for input twenty-seven when valid rises. Four comparisons show VerilogEval pass at one.</desc>
+<rect x="0" y="0" width="1280" height="1618" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1618" rx="0" fill="#08685b"/>
+<text x="40" y="44" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   GLSVLSI 2025</text>
+<text x="1240" y="44" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Shijie Li et al.</text>
+<text x="40" y="108" text-anchor="start" font-family="Georgia, serif" font-size="60" font-weight="400" fill="#193b3c">PrivacyGen</text>
+<text x="40" y="150" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Training a Verilog generator behind the firewall</text>
+<rect x="40" y="184" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="209" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="213" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Nemotron turns existing RTL into a training pair</text>
+<text x="40" y="256" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">68,567 unique designs</text>
+<path d="M334 246 H394 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="510" y="254" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#486065">Yosys preprocessing</text>
+<path d="M626 246 H682 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="704" y="256" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#08685b">25,199 labeled designs</text>
+<text x="1240" y="255" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">22,124,325 tokens</text>
+<rect x="40" y="282" width="350" height="184" rx="8" fill="#193b3c"/>
+<text x="59" y="313" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">LOCAL ANNOTATOR</text>
+<text x="59" y="351" text-anchor="start" font-family="Menlo, monospace" font-size="29" font-weight="600" fill="#fff">sqrt_pipelined</text>
+<text x="59" y="385" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#baefd3">Nemotron-4-340B-Instruct</text>
+<text x="59" y="418" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">reads the Verilog and labels</text>
+<text x="59" y="447" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">its function, ports and steps.</text>
+<path d="M397 375 H434 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="446" y="282" width="794" height="85" rx="8" fill="#e4eef4"/>
+<text x="465" y="312" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">INPUT   /   FUNCTION + PORTS</text>
+<text x="465" y="345" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Compute an integer square root. Read start and radicand. Return root and data_valid.</text>
+<rect x="446" y="378" width="794" height="88" rx="8" fill="#e1efe8"/>
+<text x="465" y="407" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TARGET   /   IMPLEMENTATION STEPS + PREPROCESSED RTL</text>
+<text x="465" y="442" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Describe the pipeline stages and how start propagates, then supply the module.</text>
+<rect x="40" y="502" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="527" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="531" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">LoRA teaches Llama 3 to generate the answer</text>
+<rect x="40" y="559" width="321" height="103" rx="7" fill="#e4eef4"/>
+<text x="55" y="587" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">PREDICT</text>
+<text x="55" y="619" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Llama 3 · 8B or 70B</text>
+<text x="55" y="646" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Predict the next answer token.</text>
+<rect x="406" y="559" width="356" height="103" rx="7" fill="#e1efe8"/>
+<text x="421" y="587" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">COMPARE</text>
+<text x="421" y="619" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Next-token cross-entropy</text>
+<text x="421" y="646" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Loss = mean of −log p(target token).</text>
+<rect x="807" y="559" width="433" height="103" rx="7" fill="#e4eef4"/>
+<text x="822" y="587" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">UPDATE</text>
+<text x="822" y="619" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Rank-8 LoRA adapters</text>
+<text x="822" y="646" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Update query and value projections.</text>
+<path d="M368 610 H399 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M769 610 H800 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1024 664 V679 H201 V664 m-5 7 5 -7 5 7" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="724" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c">3 epochs   ·   batch 96   ·   Adam at 0.0001   ·   3 × NVIDIA A100 (40 GB each)</text>
+<text x="40" y="760" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">The base weights stay fixed. The trained generators are PrivacyGen-8B (BF16) and PrivacyGen-70B (4-bit NF4 base).</text>
+<rect x="40" y="800" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="825" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="829" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Generate the module, then read its output when valid rises</text>
+<text x="40" y="871" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">Function + ports</text>
+<path d="M234 863 H289 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="312" y="871" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">PrivacyGen</text>
+<path d="M453 863 H508 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="531" y="871" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Generated RTL</text>
+<path d="M718 863 H772 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="795" y="871" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Simulate one transaction</text>
+<rect x="40" y="894" width="794" height="222" rx="8" fill="#193b3c"/>
+<text x="59" y="925" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ILLUSTRATIVE TRACE</text>
+<text x="62" y="984" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">start</text>
+<text x="62" y="1041" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">data_valid</text>
+<path d="M244 983 H288 V960 H370 V983 H798" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M244 1040 H623 V1017 H717 V1040 H798" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 987 V1071" fill="none" stroke="#93b2a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M623 1046 V1071" fill="none" stroke="#93b2a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="249" y="1092" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#fff">input = 27</text>
+<text x="589" y="1092" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#baefd3">root = 5</text>
+<text x="491" y="1012" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#cee0dc">pipeline delay</text>
+<rect x="851" y="894" width="389" height="222" rx="8" fill="#e1efe8"/>
+<text x="873" y="925" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">EXPECTED INTEGER ROOT</text>
+<text x="873" y="980" text-anchor="start" font-family="Georgia, serif" font-size="39" font-weight="700" fill="#08685b">5² ≤ 27 &lt; 6²</text>
+<text x="873" y="1024" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#193b3c">5² = 25 fits.</text>
+<text x="873" y="1059" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#193b3c">6² = 36 is too large.</text>
+<text x="873" y="1095" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">On data_valid, expect 5.</text>
+<rect x="40" y="1154" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1179" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1183" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Does fine-tuning improve functional pass@1?</text>
+<text x="40" y="1220" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">VerilogEval v1 · estimated chance that one generated design passes the testbench · 20 drafts per task</text>
+<rect x="40" y="1242" width="592" height="202" rx="8" fill="#e4eef4"/>
+<text x="58" y="1274" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">HUMAN</text>
+<text x="207" y="1274" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Llama 3  →  PrivacyGen</text>
+<text x="58" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c">8B</text>
+<text x="132" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">23.6%  →  35.8%</text>
+<rect x="132" y="1327" width="459" height="8" rx="3" fill="#d2dee4"/>
+<rect x="132" y="1327" width="164.32199999999997" height="8" rx="3" fill="#08685b"/>
+<rect x="132" y="1327" width="108.32400000000001" height="8" rx="3" fill="#79949c"/>
+<text x="58" y="1389" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c">70B</text>
+<text x="132" y="1389" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">41.2%  →  49.1%</text>
+<rect x="132" y="1399" width="459" height="8" rx="3" fill="#d2dee4"/>
+<rect x="132" y="1399" width="225.36900000000003" height="8" rx="3" fill="#08685b"/>
+<rect x="132" y="1399" width="189.10800000000003" height="8" rx="3" fill="#79949c"/>
+<rect x="648" y="1242" width="592" height="202" rx="8" fill="#e4eef4"/>
+<text x="666" y="1274" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">MACHINE</text>
+<text x="815" y="1274" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Llama 3  →  PrivacyGen</text>
+<text x="666" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c">8B</text>
+<text x="740" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">45.9%  →  60.6%</text>
+<rect x="740" y="1327" width="459" height="8" rx="3" fill="#d2dee4"/>
+<rect x="740" y="1327" width="278.154" height="8" rx="3" fill="#08685b"/>
+<rect x="740" y="1327" width="210.68099999999998" height="8" rx="3" fill="#79949c"/>
+<text x="666" y="1389" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c">70B</text>
+<text x="740" y="1389" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">65.5%  →  69.2%</text>
+<rect x="740" y="1399" width="459" height="8" rx="3" fill="#d2dee4"/>
+<rect x="740" y="1399" width="317.62800000000004" height="8" rx="3" fill="#08685b"/>
+<rect x="740" y="1399" width="300.645" height="8" rx="3" fill="#79949c"/>
+<rect x="40" y="1464" width="1200" height="82" rx="8" fill="#e1efe8"/>
+<text x="58" y="1494" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">PRIVACY BOUNDARY</text>
+<text x="58" y="1526" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Local labeling, training and inference. The authors report zero sensitive-data upload. Recovery from released RTL is untested.</text>
+<path d="M40 1569 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://doi.org/10.1145/3716368.3735172" target="_blank">
+<text x="40" y="1600" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Li et al. · GLSVLSI 2025 · Figures 2–6 and Tables 2, 3, 5 ↗</text>
+</a>
+</svg>
