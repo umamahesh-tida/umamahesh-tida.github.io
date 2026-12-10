@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1890" viewBox="0 0 1280 1890" role="img" aria-labelledby="title desc"><title id="title">VeriPrefer — Training a Verilog generator with testbench feedback</title><desc id="desc">Four panels use the serial audio encoder to show missed underrun coverage, a corrected reset check, two illustrative RTL drafts passing four and three of five checks, and functional pass@1 before and after direct preference optimization for Qwen2.5-Coder-14B.</desc>
+<rect x="0" y="0" width="1280" height="1890" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1890" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   VERIPREFER</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Ning Wang et al.   ·   2025</text>
+<text x="40" y="104" text-anchor="start" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#193b3c">Training a Verilog generator with testbench feedback</text>
+<text x="40" y="148" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065">A serial audio encoder shows how to check the testbench before using it to rank generated RTL.</text>
+<rect x="40" y="184" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="209" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="213" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Find the underrun path that the stimulus missed</text>
+<rect x="40" y="240" width="430" height="183" rx="9" fill="#193b3c"/>
+<text x="60" y="271" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">VCS LINE COVERAGE  /  REFERENCE RTL</text>
+<text x="60" y="327" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="700" fill="#fff">26 / 31</text>
+<text x="249" y="324" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">lines exercised</text>
+<rect x="60.0" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="72.4" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="84.8" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="97.2" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="109.6" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="122.0" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="134.4" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="146.8" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="159.2" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="171.60000000000002" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="184.0" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="196.4" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="208.8" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="221.20000000000002" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="233.6" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="246.0" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="258.4" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="270.8" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="283.20000000000005" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="295.6" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="308.0" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="320.40000000000003" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="332.8" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="345.2" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="357.6" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="370.0" y="351" width="9" height="18" rx="2" fill="#baefd3"/>
+<rect x="382.40000000000003" y="351" width="9" height="18" rx="2" fill="#a77e66"/>
+<rect x="394.8" y="351" width="9" height="18" rx="2" fill="#a77e66"/>
+<rect x="407.2" y="351" width="9" height="18" rx="2" fill="#a77e66"/>
+<rect x="419.6" y="351" width="9" height="18" rx="2" fill="#a77e66"/>
+<rect x="432.0" y="351" width="9" height="18" rx="2" fill="#a77e66"/>
+<text x="60" y="401" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">83.87% coverage  ·  5 lines missed</text>
+<rect x="491" y="240" width="749" height="82" rx="8" fill="#e1efe8"/>
+<text x="510" y="267" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SHIFT PATH  /  EXERCISED</text>
+<text x="510" y="301" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">When shifting is valid, shift the word and decrement the count.</text>
+<rect x="491" y="337" width="749" height="86" rx="8" fill="#fff2e7"/>
+<text x="510" y="365" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">UNDERRUN PATH  /  MISSED</text>
+<text x="510" y="402" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#974c2c">is_underrun &lt;= 1&#x27;b1;</text>
+<text x="863" y="401" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">This assignment never ran.</text>
+<text x="40" y="466" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Feed the coverage report back to GPT-4o to improve stimulus. A useful added test would exhaust the available data.</text>
+<rect x="40" y="503" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="528" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="532" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Fix the reset expectation using the reference RTL</text>
+<text x="40" y="572" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Assert reset for 10 ns, release it, then sample 10 ns later. Read the pair (i_ready, is_underrun).</text>
+<rect x="40" y="601" width="346" height="120" rx="8" fill="#fff2e7"/>
+<text x="58" y="630" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">DRAFT CHECKER</text>
+<text x="58" y="672" text-anchor="start" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#974c2c">(2&#x27;b01, 3&#x27;b100)</text>
+<text x="58" y="701" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Original expectation</text>
+<rect x="454" y="601" width="348" height="120" rx="8" fill="#e4eef4"/>
+<text x="472" y="630" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">REFERENCE OUTPUT</text>
+<text x="472" y="672" text-anchor="start" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#285b7a">(0, 0)</text>
+<text x="472" y="701" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Observed in simulation</text>
+<rect x="870" y="601" width="370" height="120" rx="8" fill="#e1efe8"/>
+<text x="888" y="630" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">CORRECTED CHECKER</text>
+<text x="888" y="672" text-anchor="start" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#08685b">(0, 0)</text>
+<text x="888" y="701" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">New expected values</text>
+<path d="M397 662 H441 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M815 662 H855 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="763" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Keep a testbench once its checks agree with the reference. The authors report these counts at each stage.</text>
+<rect x="40" y="786" width="247" height="87" rx="7" fill="#eff1eb"/>
+<text x="56" y="825" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#193b3c">692,238</text>
+<text x="56" y="855" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">PyraNet entries</text>
+<path d="M296 828 H333 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="343" y="786" width="244" height="87" rx="7" fill="#eff1eb"/>
+<text x="359" y="825" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#193b3c">86,672</text>
+<text x="359" y="855" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">supervised examples</text>
+<path d="M596 828 H633 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="643" y="786" width="252" height="87" rx="7" fill="#eff1eb"/>
+<text x="659" y="825" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#193b3c">8,291</text>
+<text x="659" y="855" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">designs over 50 lines</text>
+<path d="M904 828 H941 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="951" y="786" width="289" height="87" rx="7" fill="#eff1eb"/>
+<text x="967" y="825" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#193b3c">6,704</text>
+<text x="967" y="855" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">accepted testbenches</text>
+<rect x="40" y="910" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="935" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="939" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Rank two RTL drafts from the same encoder specification</text>
+<text x="40" y="979" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Illustrative pair. Both drafts compile and run the same five checks. The authors discard pairs with a compile failure.</text>
+<rect x="40" y="1002" width="1200" height="41" rx="5" fill="#193b3c"/>
+<text x="129" y="1029" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">RTL draft</text>
+<text x="365" y="1029" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">Reset</text>
+<text x="512" y="1029" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">Shift</text>
+<text x="648" y="1029" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">Underrun</text>
+<text x="805" y="1029" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">Case 4</text>
+<text x="965" y="1029" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">Case 5</text>
+<text x="1139" y="1029" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">Passed</text>
+<rect x="40" y="1050" width="1200" height="43" rx="5" fill="#e1efe8"/>
+<text x="58" y="1078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">A  ·  preferred</text>
+<circle cx="340" cy="1071" r="9" fill="#08685b"/>
+<path d="M335 1071 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="356" y="1078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">pass</text>
+<circle cx="487" cy="1071" r="9" fill="#08685b"/>
+<path d="M482 1071 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="503" y="1078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">pass</text>
+<circle cx="623" cy="1071" r="9" fill="#08685b"/>
+<path d="M618 1071 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="639" y="1078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">pass</text>
+<circle cx="780" cy="1071" r="9" fill="#08685b"/>
+<path d="M775 1071 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="796" y="1078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">pass</text>
+<circle cx="940" cy="1071" r="9" fill="#974c2c"/>
+<path d="M937 1068 l6 6 m0 -6 l-6 6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="956" y="1078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#974c2c">fail</text>
+<text x="1139" y="1080" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">4 / 5</text>
+<rect x="40" y="1099" width="1200" height="43" rx="5" fill="#fff"/>
+<text x="58" y="1127" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">B</text>
+<circle cx="340" cy="1120" r="9" fill="#08685b"/>
+<path d="M335 1120 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="356" y="1127" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">pass</text>
+<circle cx="487" cy="1120" r="9" fill="#08685b"/>
+<path d="M482 1120 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="503" y="1127" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">pass</text>
+<circle cx="623" cy="1120" r="9" fill="#974c2c"/>
+<path d="M620 1117 l6 6 m0 -6 l-6 6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="639" y="1127" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#974c2c">fail</text>
+<circle cx="780" cy="1120" r="9" fill="#08685b"/>
+<path d="M775 1120 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="796" y="1127" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">pass</text>
+<circle cx="940" cy="1120" r="9" fill="#974c2c"/>
+<path d="M937 1117 l6 6 m0 -6 l-6 6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="956" y="1127" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#974c2c">fail</text>
+<text x="1139" y="1129" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">3 / 5</text>
+<text x="40" y="1180" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">A wins because it also handles underrun. Both drafts still fail case 5. The label applies to the entire generated module.</text>
+<rect x="40" y="1203" width="1200" height="137" rx="8" fill="#193b3c"/>
+<text x="59" y="1230" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">DIRECT PREFERENCE OPTIMIZATION  /  2,267 PAIRS FOR QWEN2.5-CODER-14B</text>
+<text x="59" y="1273" text-anchor="start" font-family="Georgia, serif" font-size="29" font-weight="600" fill="#fff">Loss per pair = −log σ(0.1 × [s(A) − s(B)])</text>
+<text x="59" y="1304" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#fff">s(draft) = log P(draft | spec) for the trainable model minus the same log probability for the frozen SFT model.</text>
+<text x="59" y="1328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#baefd3">Minimizing this loss favors A over B relative to the frozen model.</text>
+<text x="40" y="1377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Supervised fine-tuning (SFT)</text>
+<text x="333" y="1377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Next-token loss  ·  3 epochs  ·  learning rate 0.00001</text>
+<text x="40" y="1410" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Preference training (DPO)</text>
+<text x="333" y="1410" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">10 epochs  ·  learning rate 0.000005  ·  AdamW in both stages  ·  8 × A100 (80 GB each)</text>
+<rect x="40" y="1452" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1477" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1481" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Test the aligned 14B model on held-out specifications</text>
+<text x="40" y="1520" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">At inference the model sees the specification alone. Functional pass@1 estimates the chance that one draft passes.</text>
+<rect x="40" y="1544" width="1200" height="47" rx="5" fill="#193b3c"/>
+<text x="56" y="1575" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Benchmark</text>
+<text x="545" y="1575" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">After SFT</text>
+<text x="733" y="1575" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">After DPO</text>
+<text x="898" y="1575" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#fff">Change in percentage points</text>
+<rect x="40" y="1597" width="1200" height="38" rx="4" fill="#fff"/>
+<text x="56" y="1623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">VerilogEval-Machine</text>
+<text x="545" y="1624" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">82.0%</text>
+<text x="733" y="1624" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">81.8%</text>
+<rect x="928.2" y="1609" width="14.8" height="14" rx="2" fill="#974c2c"/>
+<path d="M943 1603 v26" fill="none" stroke="#193b3c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1208" y="1623" text-anchor="end" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#974c2c">−0.2</text>
+<rect x="40" y="1638" width="1200" height="38" rx="4" fill="#eff2ec"/>
+<text x="56" y="1664" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">VerilogEval-Human</text>
+<text x="545" y="1665" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">61.1%</text>
+<text x="733" y="1665" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">61.9%</text>
+<rect x="943" y="1650" width="59.2" height="14" rx="2" fill="#08685b"/>
+<path d="M943 1644 v26" fill="none" stroke="#193b3c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1208" y="1664" text-anchor="end" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b">+0.8</text>
+<rect x="40" y="1679" width="1200" height="38" rx="4" fill="#fff"/>
+<text x="56" y="1705" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">RTLLM v1.1</text>
+<text x="545" y="1706" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">47.6%</text>
+<text x="733" y="1706" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">50.2%</text>
+<rect x="943" y="1691" width="192.4" height="14" rx="2" fill="#08685b"/>
+<path d="M943 1685 v26" fill="none" stroke="#193b3c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1208" y="1705" text-anchor="end" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b">+2.6</text>
+<rect x="40" y="1720" width="1200" height="38" rx="4" fill="#eff2ec"/>
+<text x="56" y="1746" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">VerilogEval v2</text>
+<text x="545" y="1747" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">57.9%</text>
+<text x="733" y="1747" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">58.6%</text>
+<rect x="943" y="1732" width="51.8" height="14" rx="2" fill="#08685b"/>
+<path d="M943 1726 v26" fill="none" stroke="#193b3c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1208" y="1746" text-anchor="end" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b">+0.7</text>
+<rect x="40" y="1761" width="1200" height="38" rx="4" fill="#fff"/>
+<text x="56" y="1787" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">RTLLM v2</text>
+<text x="545" y="1788" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">53.8%</text>
+<text x="733" y="1788" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">55.2%</text>
+<rect x="943" y="1773" width="103.6" height="14" rx="2" fill="#08685b"/>
+<path d="M943 1767 v26" fill="none" stroke="#193b3c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1208" y="1787" text-anchor="end" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b">+1.4</text>
+<text x="40" y="1830" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">RTLLM v1.1 reports two different checks for aligned Qwen: 90.5% syntax pass@1 and 50.2% functional pass@1.</text>
+<path d="M40 1846 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2504.15804" target="_blank">
+<text x="40" y="1874" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">Wang et al.  ·  Insights from Verification  ·  arXiv:2504.15804</text>
+</a>
+<text x="1240" y="1874" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Figs. 2–5   /   Eqs. 1–2   /   Tables I–IV</text>
+</svg>
