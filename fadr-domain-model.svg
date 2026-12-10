@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1828" viewBox="0 0 1280 1828" role="img" aria-labelledby="title desc"><title id="title">FADR — Teaching Qwen to compare and generate RTL</title><desc id="desc">Two counters start at nine. Only the asynchronous version clears immediately when reset rises between clock edges. Both correctly formatted answers pass parsing and receive two training points. An illustrative eight-draft group shows how GRPO compares scores. VerilogEval pass at ten improves on both sets, while Machine pass at one declines.</desc>
+<rect x="0" y="0" width="1280" height="1828" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1828" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   ICCAD 2025</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Fu et al.</text>
+<text x="40" y="108" text-anchor="start" font-family="Georgia, serif" font-size="60" font-weight="400" fill="#193b3c">FADR</text>
+<text x="40" y="150" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" fill="#486065">Teaching Qwen to compare and generate RTL</text>
+<rect x="40" y="187" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="212" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="216" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Which counter clears as soon as reset rises?</text>
+<text x="40" y="259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">Worked example · An active-high reset arrives between clock edges. Both counters start at 9.</text>
+<rect x="40" y="281" width="1200" height="265" rx="8" fill="#193b3c"/>
+<text x="62" y="312" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">SIGNAL</text>
+<text x="575" y="312" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">RESET RISES</text>
+<text x="897" y="312" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">NEXT CLOCK ↑</text>
+<path d="M628 321 V529" fill="none" stroke="#98b7ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M955 321 V529" fill="none" stroke="#98b7ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="66" y="363" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">clock</text>
+<text x="66" y="407" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">reset</text>
+<text x="66" y="460" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">A   async q</text>
+<text x="66" y="515" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">B   sync q</text>
+<path d="M300 336 H405 V359 H955 V336 H1208" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M300 404 H628 V380 H1208" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M300 438 H620 L636 466 H1208" fill="none" stroke="#a8c9dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M300 466 H620 L636 438 H1208" fill="none" stroke="#a8c9dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="425" y="460" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#fff">9</text>
+<text x="1084" y="460" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#fff">0</text>
+<path d="M300 492 H947 L963 520 H1208" fill="none" stroke="#a8c9dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M300 520 H947 L963 492 H1208" fill="none" stroke="#a8c9dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="425" y="514" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#fff">9</text>
+<text x="1084" y="514" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#fff">0</text>
+<text x="788" y="460" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#baefd3">0</text>
+<text x="788" y="514" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#ffcfad">9</text>
+<text x="40" y="582" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Only A clears at reset assertion. B holds 9 until the next rising clock edge.</text>
+<rect x="40" y="626" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="651" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="655" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Build the examples that teach Qwen the difference</text>
+<rect x="40" y="685" width="338" height="105" rx="8" fill="#e4eef4"/>
+<text x="55" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">RTL CORPUS</text>
+<text x="55" y="748" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#285b7a">48,969 designs</text>
+<text x="55" y="775" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Passed Verilator checks.</text>
+<rect x="396" y="685" width="406" height="105" rx="8" fill="#e1efe8"/>
+<text x="411" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TEACHER  ·  QwQ-32B</text>
+<text x="411" y="748" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#08685b">Compare related designs</text>
+<text x="411" y="775" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Pair counters with counters, for example.</text>
+<rect x="820" y="685" width="420" height="105" rx="8" fill="#e4eef4"/>
+<text x="835" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">SUPERVISED TRAINING SET</text>
+<text x="835" y="748" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#285b7a">11,590 examples</text>
+<text x="835" y="775" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Design reasoning + target RTL</text>
+<text x="40" y="827" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">The teacher compares signals, combinational logic, sequential logic, function and implementation strategy.</text>
+<text x="40" y="862" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">For these counters, the reset edge changes sequential logic. Qwen2.5 learns to predict the reasoning and RTL</text>
+<text x="40" y="891" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">by minimizing next-token loss. Supervised model sizes are 1.5B, 7B, 14B and 32B parameters.</text>
+<rect x="40" y="935" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="960" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="964" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Score eight drafts from the same prompt</text>
+<text x="40" y="1007" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">Group Relative Policy Optimization (GRPO) fine-tunes the 1.5B model. Each draft can earn two points.</text>
+<rect x="40" y="1027" width="1200" height="62" rx="7" fill="#193b3c"/>
+<text x="640" y="1067" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">Reward = 1 for correct response tags + 1 if the RTL in &lt;answer&gt; parses</text>
+<text x="40" y="1123" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ILLUSTRATIVE GROUP</text>
+<text x="1240" y="1123" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">A and B are the two counter drafts above.</text>
+<text x="58" y="1166" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Draft</text>
+<text x="58" y="1205" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Format point</text>
+<text x="58" y="1244" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Parser point</text>
+<text x="58" y="1290" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">Total reward</text>
+<rect x="252" y="1140" width="108" height="162" rx="6" fill="#e1efe8"/>
+<text x="306" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">A</text>
+<text x="306" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="306" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="306" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">2/2</text>
+<rect x="379" y="1140" width="108" height="162" rx="6" fill="#e1efe8"/>
+<text x="433" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">B</text>
+<text x="433" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="433" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="433" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">2/2</text>
+<rect x="506" y="1140" width="108" height="162" rx="6" fill="#e1efe8"/>
+<text x="560" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">C</text>
+<text x="560" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="560" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="560" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">2/2</text>
+<rect x="633" y="1140" width="108" height="162" rx="6" fill="#e4eef4"/>
+<text x="687" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">D</text>
+<text x="687" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="687" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="687" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">1/2</text>
+<rect x="760" y="1140" width="108" height="162" rx="6" fill="#e4eef4"/>
+<text x="814" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">E</text>
+<text x="814" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">1</text>
+<text x="814" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="814" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">1/2</text>
+<rect x="887" y="1140" width="108" height="162" rx="6" fill="#efece5"/>
+<text x="941" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">F</text>
+<text x="941" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="941" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="941" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">0/2</text>
+<rect x="1014" y="1140" width="108" height="162" rx="6" fill="#efece5"/>
+<text x="1068" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">G</text>
+<text x="1068" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="1068" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="1068" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">0/2</text>
+<rect x="1141" y="1140" width="108" height="162" rx="6" fill="#efece5"/>
+<text x="1195" y="1166" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">H</text>
+<text x="1195" y="1205" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="1195" y="1244" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#486065">0</text>
+<text x="1195" y="1290" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">0/2</text>
+<text x="40" y="1342" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Group mean = 1.0. GRPO favors A–C, gives D–E zero relative advantage, and downweights F–H.</text>
+<text x="40" y="1376" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">A and B both earn 2/2. The parser accepts both reset styles. Only a behavioral check distinguishes them.</text>
+<text x="40" y="1410" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Training ran for 1,000 steps on 7 AMD MI210 GPUs. One held the reference model and six optimized Qwen.</text>
+<rect x="40" y="1452" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1477" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1481" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure functional correctness with VerilogEval testbenches</text>
+<text x="40" y="1521" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Chance that at least one of k generated designs passes the tests. Each pair shows supervised training → GRPO.</text>
+<rect x="40" y="1544" width="589" height="142" rx="7" fill="#e4eef4"/>
+<text x="60" y="1580" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#193b3c">VerilogEval Human</text>
+<text x="60" y="1624" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="500" fill="#486065">pass@1</text>
+<text x="336" y="1624" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="500" fill="#193b3c">6.96%</text>
+<text x="388" y="1624" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#486065">→</text>
+<text x="573" y="1624" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#08685b">8.00%</text>
+<text x="60" y="1666" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="500" fill="#486065">pass@10</text>
+<text x="336" y="1666" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="500" fill="#193b3c">25.90%</text>
+<text x="388" y="1666" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#486065">→</text>
+<text x="573" y="1666" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#08685b">40.00%</text>
+<rect x="651" y="1544" width="589" height="142" rx="7" fill="#e1efe8"/>
+<text x="671" y="1580" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#193b3c">VerilogEval Machine</text>
+<text x="671" y="1624" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="500" fill="#486065">pass@1</text>
+<text x="947" y="1624" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="500" fill="#193b3c">8.18%</text>
+<text x="999" y="1624" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#486065">→</text>
+<text x="1184" y="1624" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#974c2c">6.00%</text>
+<text x="671" y="1666" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="500" fill="#486065">pass@10</text>
+<text x="947" y="1666" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="500" fill="#193b3c">39.00%</text>
+<text x="999" y="1666" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#486065">→</text>
+<text x="1184" y="1666" text-anchor="end" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#08685b">42.00%</text>
+<text x="40" y="1727" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">With ten attempts, success rises on both sets. With one attempt, success falls on Machine.</text>
+<path d="M40 1756 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://doi.org/10.1109/ICCAD66269.2025.11240942">
+<text x="40" y="1795" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b">Fu et al. · ICCAD 2025 · §III and Table II</text>
+</a>
+<text x="1240" y="1795" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Waveform and eight-draft scores are illustrative.</text>
+</svg>
