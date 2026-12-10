@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1930" viewBox="0 0 1280 1930" role="img" aria-labelledby="title desc"><title id="title">Pareto-optimal RTL generation — Learning to generate circuits with different PPA trade-offs</title><desc id="desc">Two illustrative adders pass the same checks. Relative to compact adder A, faster adder B adds a strip of normalized objective space with area 0.5 at unit power score, earning reward 1.5. Duplicating A adds zero and earns 1.0. A training loop, dataset funnel, hardware and results follow.</desc>
+<rect x="0" y="0" width="1280" height="1930" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1930" rx="0" fill="#08685b"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   PARETO-OPTIMAL RTL GENERATION</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Takeshita et al.   ·   2026</text>
+<text x="40" y="110" font-family="Georgia, serif" font-size="44" font-weight="400" fill="#193b3c" text-anchor="start">Learning to generate circuits with different PPA trade-offs</text>
+<text x="40" y="155" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#456265" text-anchor="start">Once a compact design is available, a faster design can give the engineer another useful choice.</text>
+<rect x="40" y="192" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="217" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="221" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Two adders meet the same specification</text>
+<rect x="40" y="249" width="1200" height="68" rx="9" fill="#193b3c"/>
+<text x="59" y="279" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bce9d8" text-anchor="start">8-BIT ADDER</text>
+<text x="229" y="291" font-family="Menlo, monospace" font-size="28" font-weight="650" fill="white" text-anchor="start">0xFF + 0x01</text>
+<text x="493" y="291" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" fill="#bce9d8" text-anchor="start">→</text>
+<text x="548" y="291" font-family="Menlo, monospace" font-size="27" font-weight="650" fill="white" text-anchor="start">carry = 1     sum = 0x00</text>
+<text x="40" y="352" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Icarus Verilog checks behavior. For passing RTL, Yosys and OpenROAD estimate power, delay, and area.</text>
+<rect x="40" y="378" width="593" height="90" rx="8" fill="#e8f1f6"/>
+<text x="57" y="407" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#2a5b79" text-anchor="start">ADDER A   /   COMPACT</text>
+<text x="57" y="446" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#193b3c" text-anchor="start">60 µm² area     ·     3 ns delay</text>
+<rect x="647" y="378" width="593" height="90" rx="8" fill="#e3f2ec"/>
+<text x="664" y="407" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">ADDER B   /   FAST</text>
+<text x="664" y="446" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#193b3c" text-anchor="start">90 µm² area     ·     2 ns delay</text>
+<text x="40" y="505" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Illustrative values. Reference area = 90 µm² and delay = 3 ns. Both adders match the reference power.</text>
+<rect x="40" y="549" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="574" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="578" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Pay for the trade-off that B adds to the existing set</text>
+<text x="40" y="620" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Score = reference ÷ candidate, so higher is better on each axis. Both power scores are 1.</text>
+<text x="64" y="666" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#456265" text-anchor="start">DELAY SCORE ↑</text>
+<rect x="128" y="784" width="342.0" height="174" rx="0" fill="#cadfeb"/>
+<rect x="128" y="697.0" width="228" height="87.0" rx="0" fill="#08685b"/>
+<path d="M128 697.0 H356 V958" stroke="#08685b" fill="none" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 784 H470.0 V958" stroke="#2a5b79" fill="none" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 672.6400000000001 V958 H527.0" stroke="#193b3c" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="128" y="986" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#456265" text-anchor="middle">0</text>
+<text x="356" y="986" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#456265" text-anchor="middle">1.0</text>
+<text x="116" y="791" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#456265" text-anchor="end">1.0</text>
+<text x="470.0" y="986" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#456265" text-anchor="middle">1.5</text>
+<text x="116" y="704.0" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#456265" text-anchor="end">1.5</text>
+<text x="242.0" y="745.72" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white" text-anchor="middle">B adds 0.5</text>
+<text x="296.72" y="874.48" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">A already covers 1.5</text>
+<circle cx="356" cy="697.0" r="7" fill="#08685b" stroke="white" stroke-width="2"/>
+<text x="371" y="695.0" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">B  (1, 1.5)</text>
+<circle cx="470.0" cy="784" r="7" fill="#2a5b79" stroke="white" stroke-width="2"/>
+<text x="482.0" y="789" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#2a5b79" text-anchor="start">A</text>
+<text x="314" y="1017" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#456265" text-anchor="start">AREA SCORE →</text>
+<rect x="590" y="657" width="650" height="155" rx="9" fill="#e3f2ec"/>
+<text x="610" y="689" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">B AFTER A</text>
+<text x="610" y="727" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">New strip = 1.0 wide × (1.5 − 1.0) high</text>
+<text x="610" y="780" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#08685b" text-anchor="start">1 pass + 0.5 new coverage = 1.5</text>
+<rect x="590" y="829" width="650" height="114" rx="9" fill="#e8f1f6"/>
+<text x="610" y="862" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#2a5b79" text-anchor="start">A DUPLICATE AFTER A</text>
+<text x="610" y="911" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#2a5b79" text-anchor="start">1 pass + 0 new coverage = 1.0</text>
+<text x="594" y="981" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#973d26" text-anchor="start">A draft that fails the testbench earns 0.</text>
+<text x="40" y="1058" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Hypervolume contribution (HVC) is the increase in covered volume when a candidate joins the set.</text>
+<rect x="40" y="1102" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="1127" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1131" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Use the reward to train the generator and build its next prompt</text>
+<rect x="40" y="1161" width="277" height="83" rx="8" fill="#e8f1f6"/>
+<text x="53" y="1194" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Prompt</text>
+<text x="53" y="1224" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Spec + prior RTL and PPA</text>
+<rect x="353" y="1161" width="219" height="83" rx="8" fill="#e8f1f6"/>
+<text x="366" y="1194" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Generate</text>
+<text x="366" y="1224" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Sample 8 RTL drafts</text>
+<rect x="608" y="1161" width="272" height="83" rx="8" fill="#e3f2ec"/>
+<text x="621" y="1194" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Score each draft</text>
+<text x="621" y="1224" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Testbench pass + HVC¹</text>
+<rect x="916" y="1161" width="324" height="83" rx="8" fill="#e3f2ec"/>
+<text x="929" y="1194" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Update model weights</text>
+<text x="929" y="1224" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">GRPO compares draft rewards</text>
+<text x="319" y="1211" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="574" y="1211" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="882" y="1211" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<path d="M742 1246 V1275 H176 V1247" stroke="#08685b" fill="none" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M169 1257 L176 1247 L183 1257" stroke="#08685b" fill="none" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="1257" width="424" height="32" rx="0" fill="#fafaf5"/>
+<text x="462" y="1280" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#08685b" text-anchor="middle">Append the highest-HVC draft and its PPA</text>
+<text x="40" y="1329" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Training tasks</text>
+<text x="206" y="1329" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">1,149 hard VeriReason problems   →   889 usable reference designs   →   78 with an area–delay trade-off</text>
+<text x="40" y="1366" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">The scalar-PPA baseline trained on 889 tasks. Sequential methods trained on the selected 78.</text>
+<rect x="40" y="1391" width="1200" height="69" rx="8" fill="#193b3c"/>
+<text x="60" y="1433" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="start">4 × H200 GPUs    ·    Learning rate 10⁻⁶    ·    Max steps: 15,000 (3B)  /  1,500 (7B)</text>
+<text x="40" y="1491" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#456265" text-anchor="start">¹ Passing drafts receive 1 + HVC. The paper reports clipping during training.</text>
+<rect x="40" y="1533" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="1558" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1562" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Compare the sets after ten generation iterations</text>
+<text x="40" y="1604" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Relative hypervolume on 45 of 50 RTLLM v2 tasks with successful verification and PPA estimation.</text>
+<rect x="40" y="1628" width="594" height="177" rx="9" fill="#e8f1f6"/>
+<text x="57" y="1664" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#193b3c" text-anchor="start">VeriReason-3B</text>
+<text x="57" y="1701" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Base</text>
+<rect x="254" y="1686" width="90.916" height="18" rx="3" fill="#7598a8"/>
+<text x="614" y="1703" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="end">19.1%</text>
+<text x="57" y="1742" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Single-objective PPA</text>
+<rect x="254" y="1727" width="85.68" height="18" rx="3" fill="#7598a8"/>
+<text x="614" y="1744" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="end">18.0%</text>
+<text x="57" y="1783" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c" text-anchor="start">Sequential HVC</text>
+<rect x="254" y="1768" width="154.224" height="18" rx="3" fill="#08685b"/>
+<text x="614" y="1785" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="end">32.4%</text>
+<rect x="646" y="1628" width="594" height="177" rx="9" fill="#e3f2ec"/>
+<text x="663" y="1664" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#193b3c" text-anchor="start">CodeV-R1-Distil-7B</text>
+<text x="663" y="1701" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Base</text>
+<rect x="860" y="1686" width="182.784" height="18" rx="3" fill="#7598a8"/>
+<text x="1220" y="1703" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="end">38.4%</text>
+<text x="663" y="1742" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Single-objective PPA</text>
+<rect x="860" y="1727" width="179.928" height="18" rx="3" fill="#7598a8"/>
+<text x="1220" y="1744" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="end">37.8%</text>
+<text x="663" y="1783" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c" text-anchor="start">Sequential HVC</text>
+<rect x="860" y="1768" width="205.632" height="18" rx="3" fill="#08685b"/>
+<text x="1220" y="1785" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="end">43.2%</text>
+<text x="40" y="1848" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">100% corresponds to the pooled reference frontier observed across methods and trials for each task.</text>
+<rect x="40" y="1874" width="1200" height="2" rx="0" fill="#ccdcd5"/>
+<a href="https://arxiv.org/html/2610.26904v1" target="_blank">
+<text x="40" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">Takeshita et al.  ·  arXiv:2610.26904  ·  Eqs. 2–5, Table 1 &amp; Appendix D ↗</text>
+</a>
+<text x="1240" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#456265" text-anchor="end">Adder measurements and geometry are illustrative.</text>
+</svg>
