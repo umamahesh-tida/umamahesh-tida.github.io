@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1758" viewBox="0 0 1280 1758" role="img" aria-labelledby="title desc"><title id="title">ChipExpert — Training Llama 3 to answer chip-design questions</title><desc id="desc">A hybrid compute-in-memory question illustrates analog computation near stored weights and the role of digital control. Three training stages produce ChipExpert-8B-Instruct. At inference, three retrieved passages enter the prompt. Expert ratings are shown for two advanced domains.</desc>
+<rect x="0" y="0" width="1280" height="1758" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1758" rx="0" fill="#08685b"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   CHIPEXPERT</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Xu et al.   ·   2024</text>
+<text x="40" y="104" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#193b3c" text-anchor="start">Training Llama 3 to answer chip-design questions</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065" text-anchor="start">A hybrid compute-in-memory question follows the path from domain training to a retrieval-assisted answer.</text>
+<rect x="40" y="188" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="213" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="217" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Ask what each part of a hybrid circuit contributes</text>
+<rect x="40" y="246" width="1200" height="66" rx="8" fill="#193b3c"/>
+<text x="58" y="287" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">QUESTION</text>
+<text x="199" y="289" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="500" fill="white" text-anchor="start">Why combine analog and digital circuits in compute-in-memory?</text>
+<rect x="40" y="330" width="590" height="144" rx="9" fill="#e1efe8"/>
+<rect x="648" y="330" width="592" height="144" rx="9" fill="#e4eef4"/>
+<path d="M66 369 h116" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 349 v100" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="78" y="363" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="78" y="384" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="78" y="405" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="78" y="426" width="12" height="12" rx="3" fill="#08685b"/>
+<path d="M66 390 h116" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 349 v100" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="102" y="363" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="102" y="384" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="102" y="405" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="102" y="426" width="12" height="12" rx="3" fill="#08685b"/>
+<path d="M66 411 h116" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 349 v100" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="126" y="363" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="126" y="384" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="126" y="405" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="126" y="426" width="12" height="12" rx="3" fill="#08685b"/>
+<path d="M66 432 h116" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 349 v100" fill="none" stroke="#08685b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="363" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="150" y="384" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="150" y="405" width="12" height="12" rx="3" fill="#08685b"/>
+<rect x="150" y="426" width="12" height="12" rx="3" fill="#08685b"/>
+<text x="209" y="362" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">ANALOG MEMORY ARRAY</text>
+<text x="209" y="400" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c" text-anchor="start">Multiply and sum in parallel</text>
+<text x="209" y="431" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">where the weights are stored.</text>
+<rect x="683" y="366" width="83" height="69" rx="7" fill="#285b7a"/>
+<rect x="695" y="379" width="59" height="43" rx="4" fill="#fff"/>
+<text x="724" y="407" font-family="Menlo, monospace" font-size="21" font-weight="650" fill="#285b7a" text-anchor="middle">01</text>
+<path d="M693 355 V365" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M693 436 V446" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M713 355 V365" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M713 436 V446" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M733 355 V365" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M733 436 V446" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M753 355 V365" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M753 436 V446" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M673 381 H682" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M767 381 H777" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M673 399 H682" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M767 399 H777" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M673 417 H682" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M767 417 H777" fill="none" stroke="#285b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="362" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">DIGITAL LOGIC</text>
+<text x="796" y="400" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c" text-anchor="start">Control the operation and handle</text>
+<text x="796" y="431" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">precision-sensitive arithmetic.</text>
+<text x="40" y="511" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="500" fill="#193b3c" text-anchor="start">Together they reduce data movement while preserving precision where the computation needs it.</text>
+<text x="40" y="542" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065" text-anchor="start">Visual paraphrase of the model’s published answer in Appendix A.2.</text>
+<rect x="40" y="583" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="608" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="612" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Update the weights in three stages</text>
+<text x="40" y="655" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#285b7a" text-anchor="start">Llama 3 8B</text>
+<path d="M194 647 H250 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="267" y="655" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">continued pretraining</text>
+<path d="M501 647 H548 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="565" y="655" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">instruction tuning</text>
+<path d="M753 647 H800 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="815" y="655" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">preference alignment</text>
+<path d="M1040 647 H1070 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1086" y="655" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">ChipExpert</text>
+<rect x="40" y="685" width="398" height="211" rx="8" fill="#e4eef4"/>
+<text x="57" y="714" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">LEARN IC LANGUAGE</text>
+<text x="57" y="754" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#193b3c" text-anchor="start">13.1B training tokens</text>
+<text x="57" y="790" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">2.8B domain tokens × 4 repeats,</text>
+<text x="57" y="817" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">plus 0.6B code and 1.3B Wiki.</text>
+<text x="57" y="844" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Predict the next token.</text>
+<text x="57" y="871" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">1 epoch · 25,512 steps · 7 days</text>
+<rect x="452" y="685" width="383" height="211" rx="8" fill="#e1efe8"/>
+<text x="469" y="714" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">LEARN TO ANSWER</text>
+<text x="469" y="754" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#193b3c" text-anchor="start">70,000+ QA pairs</text>
+<text x="469" y="790" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">IC-to-general mix: 8 to 1.</text>
+<text x="469" y="817" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Minimize cross-entropy on</text>
+<text x="469" y="844" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">reference answer tokens.</text>
+<text x="469" y="871" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">2 epochs of fine-tuning</text>
+<rect x="849" y="685" width="391" height="211" rx="8" fill="#e4eef4"/>
+<text x="866" y="714" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">ALIGN RESPONSES</text>
+<text x="866" y="754" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#193b3c" text-anchor="start">2 rounds of DPO</text>
+<text x="866" y="790" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">First use public preferences,</text>
+<text x="866" y="817" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">then safety-focused pairs.</text>
+<text x="866" y="844" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">QLoRA adapters learn to favor</text>
+<text x="866" y="871" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">the preferred response.</text>
+<rect x="40" y="911" width="1200" height="59" rx="8" fill="#193b3c"/>
+<text x="57" y="947" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">TRAINING HARDWARE</text>
+<text x="278" y="948" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="start">8 × Ascend 910B NPUs   ·   64 GB each</text>
+<text x="1220" y="948" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#baefd3" text-anchor="end">Output: ChipExpert-8B-Instruct</text>
+<rect x="40" y="1013" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1038" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1042" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Retrieve three passages when the user asks</text>
+<text x="40" y="1081" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Embed the question</text>
+<path d="M261 1073 H310 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="327" y="1081" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">search the IC knowledge base by vector similarity</text>
+<path d="M854 1073 H900 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="918" y="1081" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#08685b" text-anchor="start">return the top 3 passages</text>
+<text x="40" y="1121" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#486065" text-anchor="start">ILLUSTRATIVE PASSAGE CONTENT   /   THE PAPER DOES NOT IDENTIFY THE THREE RETRIEVED TEXTS</text>
+<rect x="40" y="1138" width="389" height="97" rx="7" fill="#e1efe8"/>
+<text x="55" y="1166" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">1   DATA MOVEMENT</text>
+<text x="55" y="1198" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Fetching weights repeatedly</text>
+<text x="55" y="1222" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">costs energy and time.</text>
+<rect x="445" y="1138" width="390" height="97" rx="7" fill="#e1efe8"/>
+<text x="460" y="1166" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">2   ANALOG COMPUTE</text>
+<text x="460" y="1198" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">A memory array can compute</text>
+<text x="460" y="1222" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">many products in parallel.</text>
+<rect x="851" y="1138" width="389" height="97" rx="7" fill="#e1efe8"/>
+<text x="866" y="1166" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">3   DIGITAL PRECISION</text>
+<text x="866" y="1198" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Digital logic provides control</text>
+<text x="866" y="1222" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">and precise arithmetic.</text>
+<path d="M235 1236 V1248" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640 1236 V1248" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1046 1236 V1248" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 1248 H1046" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640 1248 V1262 m-5 -7 l5 7 5 -7" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="1271" width="1200" height="78" rx="8" fill="#193b3c"/>
+<text x="58" y="1303" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">INFERENCE PROMPT</text>
+<text x="58" y="1331" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="white" text-anchor="start">Question + three passages</text>
+<path d="M382 1310 H452 m-7 -5 l7 5 -7 5" fill="none" stroke="#baefd3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="479" y="1318" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="white" text-anchor="start">ChipExpert-8B-Instruct</text>
+<path d="M776 1310 H846 m-7 -5 l7 5 -7 5" fill="none" stroke="#baefd3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="867" y="1318" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="white" text-anchor="start">Hybrid-circuit explanation</text>
+<rect x="40" y="1390" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1415" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1419" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Rate the explanation across advanced questions</text>
+<text x="40" y="1457" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">ChatICD-Bench</text>
+<text x="231" y="1457" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">622 public QA records. Experts rated accuracy, completeness and relevance on a 0–1 scale.</text>
+<rect x="40" y="1480" width="592" height="173" rx="8" fill="#edf1eb"/>
+<text x="57" y="1513" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c" text-anchor="start">Compute-in-memory</text>
+<text x="57" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">ChipExpert</text>
+<rect x="198" y="1531" width="320" height="12" rx="3" fill="#d5dfd9"/>
+<rect x="198" y="1531" width="252.8" height="12" rx="3" fill="#08685b"/>
+<text x="608" y="1547" font-family="Menlo, monospace" font-size="21" font-weight="650" fill="#08685b" text-anchor="end">0.79</text>
+<text x="57" y="1586" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">GPT-4</text>
+<rect x="198" y="1570" width="320" height="12" rx="3" fill="#d5dfd9"/>
+<rect x="198" y="1570" width="163.2" height="12" rx="3" fill="#285b7a"/>
+<text x="608" y="1586" font-family="Menlo, monospace" font-size="21" font-weight="650" fill="#285b7a" text-anchor="end">0.51</text>
+<text x="57" y="1625" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Llama 3 8B</text>
+<rect x="198" y="1609" width="320" height="12" rx="3" fill="#d5dfd9"/>
+<rect x="198" y="1609" width="67.2" height="12" rx="3" fill="#708382"/>
+<text x="608" y="1625" font-family="Menlo, monospace" font-size="21" font-weight="650" fill="#708382" text-anchor="end">0.21</text>
+<rect x="648" y="1480" width="592" height="173" rx="8" fill="#edf1eb"/>
+<text x="665" y="1513" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c" text-anchor="start">Electronic design automation (EDA)</text>
+<text x="665" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">ChipExpert</text>
+<rect x="806" y="1531" width="320" height="12" rx="3" fill="#d5dfd9"/>
+<rect x="806" y="1531" width="262.4" height="12" rx="3" fill="#08685b"/>
+<text x="1216" y="1547" font-family="Menlo, monospace" font-size="21" font-weight="650" fill="#08685b" text-anchor="end">0.82</text>
+<text x="665" y="1586" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">GPT-4</text>
+<rect x="806" y="1570" width="320" height="12" rx="3" fill="#d5dfd9"/>
+<rect x="806" y="1570" width="291.2" height="12" rx="3" fill="#285b7a"/>
+<text x="1216" y="1586" font-family="Menlo, monospace" font-size="21" font-weight="650" fill="#285b7a" text-anchor="end">0.91</text>
+<text x="665" y="1625" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Llama 3 8B</text>
+<rect x="806" y="1609" width="320" height="12" rx="3" fill="#d5dfd9"/>
+<rect x="806" y="1609" width="249.60000000000002" height="12" rx="3" fill="#708382"/>
+<text x="1216" y="1625" font-family="Menlo, monospace" font-size="21" font-weight="650" fill="#708382" text-anchor="end">0.78</text>
+<text x="40" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Figure 7 reports domain-level ratings. The individual hybrid-memory answer has no published score.</text>
+<path d="M40 1710 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/pdf/2408.00804">
+<text x="40" y="1740" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a" text-anchor="start">Xu et al.  ·  ChipExpert  ·  Table 1, Figures 5 and 7, Appendix A.2</text>
+</a>
+<a href="https://huggingface.co/datasets/China-NCTIEDA/ChatICD-Bench">
+<text x="1240" y="1740" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a" text-anchor="end">ChatICD-Bench public release ↗</text>
+</a></svg>
