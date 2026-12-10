@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1778" viewBox="0 0 1280 1778" role="img" aria-labelledby="title desc"><title id="title">VERT — Training language models to generate assertions from RTL</title><desc id="desc">Six selector comparisons feed one error flag. With only the round-key comparison high, three GPT-4o checks stay silent while the VERT-tuned DeepSeek property detects a flag stuck low. VERT contains 20,000 training examples. On OpenTitan ADC CTRL, tuning DeepSeek improves functional correctness from zero to 31 of 32 generated assertions.</desc>
+<rect x="0" y="0" width="1280" height="1778" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1778" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   ACM TODAES</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Anand Menon et al.</text>
+<text x="40" y="109" text-anchor="start" font-family="Georgia, serif" font-size="60" font-weight="400" fill="#193b3c">VERT</text>
+<text x="40" y="151" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Training language models to generate assertions from RTL</text>
+<rect x="40" y="184" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="209" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="213" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Six comparisons drive one error flag</text>
+<text x="40" y="251" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">Each selector is compared with its reference. In this example, only the round-key selector differs.</text>
+<rect x="40" y="275" width="1200" height="232" rx="8" fill="#193b3c"/>
+<text x="60" y="303" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">RTL INPUT   /   SELECTOR MISMATCHES</text>
+<rect x="60" y="329" width="180" height="38" rx="5" fill="#2b5050"/>
+<text x="71" y="355" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#fff">state</text>
+<text x="229" y="355" text-anchor="end" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#d6e5df">0</text>
+<rect x="60" y="380" width="180" height="38" rx="5" fill="#2b5050"/>
+<text x="71" y="406" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#fff">add_rk</text>
+<text x="229" y="406" text-anchor="end" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#d6e5df">0</text>
+<rect x="60" y="431" width="180" height="38" rx="5" fill="#2b5050"/>
+<text x="71" y="457" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#fff">key_full</text>
+<text x="229" y="457" text-anchor="end" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#d6e5df">0</text>
+<rect x="268" y="329" width="180" height="38" rx="5" fill="#2b5050"/>
+<text x="279" y="355" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#fff">key_dec</text>
+<text x="437" y="355" text-anchor="end" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#d6e5df">0</text>
+<rect x="268" y="380" width="180" height="38" rx="5" fill="#2b5050"/>
+<text x="279" y="406" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#fff">key_words</text>
+<text x="437" y="406" text-anchor="end" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#d6e5df">0</text>
+<rect x="268" y="431" width="180" height="38" rx="5" fill="#08685b"/>
+<text x="279" y="457" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#fff">round_key</text>
+<text x="437" y="457" text-anchor="end" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#baefd3">1</text>
+<path d="M491 339 H568" fill="none" stroke="#95b1aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M491 363 H568" fill="none" stroke="#95b1aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M491 387 H568" fill="none" stroke="#95b1aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M491 411 H568" fill="none" stroke="#95b1aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M491 435 H568" fill="none" stroke="#95b1aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M491 459 H568" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M555 324 Q601 398 555 474 Q651 469 708 399 Q647 331 555 324 Z" fill="#2b5050" stroke="#baefd3" stroke-width="3"/>
+<text x="628" y="407" text-anchor="middle" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#baefd3">OR</text>
+<path d="M709 399 H767 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="794" y="354" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">EXPECTED OUTPUT</text>
+<text x="794" y="401" text-anchor="start" font-family="Menlo, monospace" font-size="38" font-weight="700" fill="#fff">mr_err = 1</text>
+<text x="794" y="444" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#fff">One mismatch is enough.</text>
+<text x="60" y="490" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#baefd3">round_key_sel_o != mr_round_key_sel[i]</text>
+<text x="40" y="548" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">Worked fault: suppose the RTL leaves mr_err at 0. Which generated checker reports the error?</text>
+<rect x="40" y="568" width="580" height="134" rx="7" fill="#fff2e7"/>
+<text x="57" y="597" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">GPT-4o   /   THREE CHECKS</text>
+<text x="57" y="631" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Tests key_full, key_dec and key_words.</text>
+<text x="57" y="660" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">All three comparisons are 0.</text>
+<text x="57" y="688" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#974c2c">No check fires. The fault is missed.</text>
+<rect x="637" y="568" width="603" height="134" rx="7" fill="#e1efe8"/>
+<text x="654" y="597" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">VERT-TUNED DEEPSEEK   /   ONE CHECK</text>
+<text x="654" y="631" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Tests the OR of all six mismatches.</text>
+<text x="654" y="660" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">round_key = 1 activates the check for mr_err = 1.</text>
+<text x="654" y="688" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">The check fails and exposes the fault.</text>
+<rect x="40" y="745" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="770" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="774" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Build a dataset of RTL snippets paired with assertions</text>
+<rect x="40" y="801" width="338" height="104" rx="7" fill="#e4eef4"/>
+<text x="54" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">1  /  COLLECT SIGNALS</text>
+<text x="54" y="865" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Extract HDL variable names.</text>
+<text x="54" y="892" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Add synthetic names and clean the list.</text>
+<rect x="412" y="801" width="363" height="104" rx="7" fill="#e4eef4"/>
+<text x="426" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">2  /  CONSTRUCT RTL</text>
+<text x="426" y="865" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Choose a branch condition,</text>
+<text x="426" y="892" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">an assignment and a timing rule.</text>
+<rect x="809" y="801" width="431" height="104" rx="7" fill="#e4eef4"/>
+<text x="823" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">3  /  DERIVE THE TARGET</text>
+<text x="823" y="865" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Use that same branch and timing rule</text>
+<text x="823" y="892" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">to build the matching assertion.</text>
+<path d="M383 853 H407 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M780 853 H804 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="950" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#08685b">20,000 training examples</text>
+<text x="448" y="949" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c">52% if/else    ·    28% case    ·    20% combined</text>
+<text x="40" y="988" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Half synchronous, half asynchronous. Each training pair maps a code snippet to the property it should check.</text>
+<rect x="40" y="1031" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1056" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1060" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Fine-tune two assertion generators on VERT</text>
+<rect x="40" y="1087" width="324" height="46" rx="7" fill="#e4eef4"/>
+<text x="55" y="1118" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">DeepSeek Coder 6.7B</text>
+<path d="M374 1110 H421 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="430" y="1087" width="306" height="46" rx="7" fill="#e1efe8"/>
+<text x="583" y="1118" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">Train LoRA adapters</text>
+<path d="M748 1110 H799 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="810" y="1087" width="430" height="46" rx="7" fill="#193b3c"/>
+<text x="825" y="1118" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#fff">VERT-tuned DeepSeek Coder</text>
+<rect x="40" y="1144" width="324" height="46" rx="7" fill="#e4eef4"/>
+<text x="55" y="1175" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">Llama 3.1 8B</text>
+<path d="M374 1167 H421 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="430" y="1144" width="306" height="46" rx="7" fill="#e1efe8"/>
+<text x="583" y="1175" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">Train LoRA adapters</text>
+<path d="M748 1167 H799 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="810" y="1144" width="430" height="46" rx="7" fill="#193b3c"/>
+<text x="825" y="1175" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#fff">VERT-tuned Llama 3.1</text>
+<text x="40" y="1222" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">LoRA updates query, key, value, output and gate projections. The authors report 4–6% trainable parameters.</text>
+<text x="40" y="1259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">Rank 256  ·  alpha 256  ·  3 epochs  ·  batch 64  ·  learning rate 0.0001  ·  BF16</text>
+<text x="40" y="1295" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">4 × NVIDIA A100 (80 GB each) on a DGX server. The paper leaves the exact training loss unspecified.</text>
+<rect x="40" y="1340" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1365" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1369" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Count the assertions that compile and catch faults</text>
+<text x="40" y="1407" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">OpenTitan ADC controller  ·  32 assertions generated per DeepSeek model  ·  Each square represents one assertion.</text>
+<text x="53" y="1454" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">MODEL</text>
+<text x="348" y="1454" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SYNTACTICALLY CORRECT</text>
+<text x="804" y="1454" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FUNCTIONALLY CORRECT</text>
+<rect x="40" y="1472" width="1200" height="58" rx="6" fill="#edf2ef"/>
+<text x="54" y="1508" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">Base DeepSeek</text>
+<rect x="348" y="1487" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="360" y="1487" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="372" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="384" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="396" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="408" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="420" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="432" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="444" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="456" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="468" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="480" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="492" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="504" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="516" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="528" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="348" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="360" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="372" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="384" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="396" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="408" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="420" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="432" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="444" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="456" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="468" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="480" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="492" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="504" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="516" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="528" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<text x="558" y="1508" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">2/32</text>
+<rect x="804" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="816" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="828" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="840" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="852" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="864" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="876" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="888" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="900" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="912" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="924" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="936" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="948" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="960" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="972" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="984" y="1487" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="804" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="816" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="828" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="840" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="852" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="864" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="876" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="888" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="900" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="912" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="924" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="936" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="948" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="960" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="972" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<rect x="984" y="1502" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<text x="1014" y="1508" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#486065">0/32</text>
+<rect x="40" y="1540" width="1200" height="58" rx="6" fill="#e1efe8"/>
+<text x="54" y="1576" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">VERT-tuned DeepSeek</text>
+<rect x="348" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="360" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="372" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="384" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="396" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="408" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="420" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="432" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="444" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="456" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="468" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="480" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="492" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="504" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="516" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="528" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="348" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="360" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="372" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="384" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="396" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="408" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="420" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="432" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="444" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="456" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="468" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="480" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="492" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="504" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="516" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="528" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<text x="558" y="1576" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">32/32</text>
+<rect x="804" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="816" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="828" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="840" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="852" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="864" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="876" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="888" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="900" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="912" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="924" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="936" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="948" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="960" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="972" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="984" y="1555" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="804" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="816" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="828" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="840" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="852" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="864" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="876" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="888" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="900" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="912" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="924" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="936" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="948" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="960" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="972" y="1570" width="10" height="11" rx="2" fill="#08685b"/>
+<rect x="984" y="1570" width="10" height="11" rx="2" fill="#c0cdc8"/>
+<text x="1014" y="1576" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">31/32</text>
+<text x="40" y="1644" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">All 32 tuned assertions compiled. Of those, 31 (96.88%) detected the targeted faults under the study’s checks.</text>
+<text x="40" y="1683" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">The authors used JasperGold to check mutations and Vivado simulation for asynchronous-reset cases.</text>
+<path d="M40 1719 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2503.08923" target="_blank">
+<text x="40" y="1754" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Menon et al. · Textbox 5.4 and Tables 2–3 ↗</text>
+</a>
+<a xlink:href="https://github.com/AnandMenon12/VERT" target="_blank">
+<text x="1036" y="1754" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">VERT dataset ↗</text>
+</a>
+</svg>
