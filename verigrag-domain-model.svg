@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1720" viewBox="0 0 1280 1720" role="img" aria-labelledby="title desc"><title id="title">VeriGRAG — Generating Verilog with retrieved circuit structure</title><desc id="desc">Reset goes low between clock edges while q stays high. At the next rising edge q clears. A retrieved data-path graph is projected to 96 soft-prompt vectors for a code model. Training objectives, hardware and controlled functional scores follow.</desc>
+<rect x="0" y="0" width="1280" height="1720" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1720" rx="0" fill="#08685b"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   VERIGRAG</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065" text-anchor="end">Zhao et al.   ·   revised 2026</text>
+<text x="40" y="109" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#193b3c" text-anchor="start">Generating Verilog with retrieved circuit structure</text>
+<text x="40" y="152" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065" text-anchor="start">VeriGRAG gives a code model two inputs: the written specification and a learned circuit representation.</text>
+<rect x="40" y="188" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="213" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="217" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Read the specification on a clock edge</text>
+<text x="40" y="254" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#193b3c" text-anchor="start">On each rising edge, clear q if rst_n is low. Otherwise, copy d into q.</text>
+<rect x="40" y="275" width="755" height="218" rx="10" fill="#193b3c"/>
+<text x="60" y="325" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="white" text-anchor="start">clk</text>
+<text x="60" y="367" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="white" text-anchor="start">rst_n</text>
+<text x="60" y="407" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="white" text-anchor="start">d</text>
+<text x="60" y="450" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="white" text-anchor="start">q</text>
+<path d="M359 299 V462" fill="none" stroke="#f1bb8f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M455 299 V462" fill="none" stroke="#9fe6c4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M148 330 H207 V308 H269 V330 H455 V308 H518 V330 H704 V308 H753" fill="none" stroke="#c9d8d5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M148 351 H359 V374 H753" fill="none" stroke="#f1bb8f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M148 395 H753" fill="none" stroke="#c9d8d5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M148 434 H455 V456 H753" fill="none" stroke="#9fe6c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="359" y="482" font-family="Menlo, monospace" font-size="16" font-weight="600" fill="#ffd4b1" text-anchor="middle">reset falls</text>
+<text x="455" y="293" font-family="Menlo, monospace" font-size="16" font-weight="600" fill="#b5f5d4" text-anchor="middle">rising edge</text>
+<text x="817" y="306" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#9c492b" text-anchor="start">Between edges</text>
+<text x="817" y="337" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Reset falls. q holds its previous 1.</text>
+<text x="817" y="383" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">At the next rising edge</text>
+<text x="817" y="414" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Reset is still low. q clears to 0,</text>
+<text x="817" y="443" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">even though d is 1.</text>
+<text x="40" y="522" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065" text-anchor="start">Illustrative waveform for the synchronous, active-low reset in the paper’s Figure 3.</text>
+<rect x="40" y="559" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="584" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="588" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Retrieve a graph for the specification</text>
+<rect x="40" y="615" width="350" height="153" rx="9" fill="#e4eef4"/>
+<text x="58" y="644" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">TRAINING CORPUS</text>
+<text x="58" y="693" font-family="Georgia, serif" font-size="42" font-weight="600" fill="#193b3c" text-anchor="start">276,627</text>
+<text x="58" y="725" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">filtered description–RTL examples</text>
+<text x="58" y="752" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065" text-anchor="start">from OriGen and PyraNet</text>
+<path d="M399 689 H425 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="435" y="615" width="394" height="153" rx="9" fill="#e1efe8"/>
+<text x="452" y="644" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">YOSYS DATA-PATH GRAPH</text>
+<text x="458" y="682" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#193b3c" text-anchor="start">d</text>
+<path d="M522 677 H547 L566 687.95" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="458" y="711" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#193b3c" text-anchor="start">rst_n</text>
+<path d="M522 706 H547 L566 701.0" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="458" y="740" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#193b3c" text-anchor="start">clk</text>
+<path d="M522 735 H547 L566 714.05" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="566" y="669" width="145" height="61" rx="6" fill="#fff"/>
+<text x="639" y="706" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c" text-anchor="middle">register</text>
+<path d="M711 699 H758 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="768" y="706" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#193b3c" text-anchor="start">q</text>
+<path d="M838 689 H861 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="871" y="615" width="369" height="153" rx="9" fill="#e4eef4"/>
+<text x="888" y="644" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">GRAPH INDEX</text>
+<text x="888" y="685" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">GNN encodes each graph.</text>
+<text x="888" y="720" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">FAISS indexes the vectors</text>
+<text x="888" y="747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">for similarity search.</text>
+<rect x="40" y="787" width="1200" height="56" rx="7" fill="#193b3c"/>
+<text x="58" y="823" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="white" text-anchor="start">New specification</text>
+<text x="285" y="823" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#a5dec9" text-anchor="start">→</text>
+<text x="330" y="823" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="white" text-anchor="start">text encoder</text>
+<text x="493" y="823" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#a5dec9" text-anchor="start">→</text>
+<text x="536" y="823" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="white" text-anchor="start">search index</text>
+<text x="700" y="823" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#a5dec9" text-anchor="start">→</text>
+<text x="745" y="823" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="white" text-anchor="start">retrieve the closest graph embedding</text>
+<rect x="40" y="879" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="904" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="908" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Turn the graph into a soft prompt</text>
+<rect x="40" y="940" width="1200" height="67" rx="8" fill="#e1efe8"/>
+<text x="58" y="981" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Graph</text>
+<path d="M132 973 H164 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="177" y="981" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">VeriFormer</text>
+<path d="M311 973 H344 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="358" y="981" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">project 96 queries</text>
+<path d="M567 973 H600 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="617" y="966.5" width="5" height="13" rx="2" fill="#08685b"/>
+<rect x="625" y="962.0" width="5" height="22" rx="2" fill="#08685b"/>
+<rect x="633" y="964.5" width="5" height="17" rx="2" fill="#08685b"/>
+<rect x="641" y="960.5" width="5" height="25" rx="2" fill="#08685b"/>
+<rect x="649" y="965.5" width="5" height="15" rx="2" fill="#08685b"/>
+<text x="669" y="981" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">+ spec tokens</text>
+<path d="M839 973 H875 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="890" y="981" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">code model</text>
+<path d="M1023 973 H1060 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1074" y="981" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Verilog</text>
+<text x="40" y="1040" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Each projected query is a vector with the same width as a model token embedding.</text>
+<rect x="40" y="1060" width="590" height="197" rx="9" fill="#e4eef4"/>
+<text x="57" y="1090" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">GRAPH ENCODER &amp; RETRIEVER</text>
+<text x="57" y="1123" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Graph encoder learns with InfoNCE:</text>
+<text x="57" y="1151" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">pull two views of the same circuit closer.</text>
+<text x="57" y="1184" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Teacher learns matches for 15 epochs. Student</text>
+<text x="57" y="1211" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">learns for 100 with InfoNCE + mean squared</text>
+<text x="57" y="1238" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">error against the frozen teacher’s output.</text>
+<rect x="646" y="1060" width="594" height="197" rx="9" fill="#e1efe8"/>
+<text x="664" y="1090" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">VERIFORMER &amp; PROJECTION</text>
+<text x="664" y="1123" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">3 epochs · align graphs with code</text>
+<text x="664" y="1151" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Contrastive loss, match classification, token loss.</text>
+<text x="664" y="1184" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">1 epoch · train with the code model frozen</text>
+<text x="664" y="1212" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#08685b" text-anchor="start">L = next-token loss + α × KL(Z ∥ G)</text>
+<text x="664" y="1239" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c" text-anchor="start">Z = token distribution; G = soft-prompt distribution.*</text>
+<text x="40" y="1291" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">Code model training</text>
+<text x="254" y="1291" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">LoRA adapters  ·  4 epochs  ·  8 × NVIDIA H100 (80 GB each)  ·  batch 128</text>
+<rect x="40" y="1330" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1355" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1359" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Check the emitted RTL and measure the retrieval gain</text>
+<rect x="40" y="1390" width="442" height="226" rx="8" fill="#193b3c"/>
+<text x="58" y="1418" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#a5dec9" text-anchor="start">FLIP-FLOP CHECK</text>
+<text x="59" y="1452" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="white" text-anchor="start">always @(posedge clk)</text>
+<text x="59" y="1482" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="white" text-anchor="start">  if (!rst_n) q &lt;= 1&#x27;b0;</text>
+<text x="59" y="1512" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="white" text-anchor="start">  else        q &lt;= d;</text>
+<text x="59" y="1554" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#def0e7" text-anchor="start">Adding a falling-reset edge would clear</text>
+<text x="59" y="1581" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#def0e7" text-anchor="start">q early and fail the waveform check.</text>
+<text x="504" y="1408" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">FUNCTIONAL PASS RATE (%)  ·  QWEN2.5-CODER-7B</text>
+<text x="914" y="1442" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="middle">v1 Human</text>
+<text x="1045" y="1442" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="middle">v2</text>
+<text x="1172" y="1442" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="middle">v2</text>
+<text x="914" y="1467" font-family="Menlo, monospace" font-size="17" font-weight="500" fill="#486065" text-anchor="middle">pass@1</text>
+<text x="1045" y="1467" font-family="Menlo, monospace" font-size="17" font-weight="500" fill="#486065" text-anchor="middle">pass@1</text>
+<text x="1172" y="1467" font-family="Menlo, monospace" font-size="17" font-weight="500" fill="#486065" text-anchor="middle">pass@5</text>
+<rect x="504" y="1477" width="736" height="38" rx="4" fill="#f1f3ed"/>
+<text x="515" y="1504" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Retrieved text</text>
+<text x="914" y="1504" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c" text-anchor="middle">53.8</text>
+<text x="1045" y="1504" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c" text-anchor="middle">58.2</text>
+<text x="1172" y="1504" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c" text-anchor="middle">65.3</text>
+<rect x="504" y="1517" width="736" height="38" rx="4" fill="#f1f3ed"/>
+<text x="515" y="1544" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Graph soft prompt</text>
+<text x="914" y="1544" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c" text-anchor="middle">56.0</text>
+<text x="1045" y="1544" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c" text-anchor="middle">60.4</text>
+<text x="1172" y="1544" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c" text-anchor="middle">65.5</text>
+<rect x="504" y="1557" width="736" height="38" rx="4" fill="#e1efe8"/>
+<text x="515" y="1584" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c" text-anchor="start">Graph + distilled retriever</text>
+<text x="914" y="1584" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">56.4</text>
+<text x="1045" y="1584" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">60.4</text>
+<text x="1172" y="1584" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">66.8</text>
+<text x="504" y="1623" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#08685b" text-anchor="start">On v2, distillation adds 1.3 points at five attempts.</text>
+<path d="M40 1647 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="40" y="1674" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065" text-anchor="start">*KL compares normalized values across embedding dimensions for sampled token vectors and projected graph vectors.</text>
+<a href="https://arxiv.org/pdf/2510.15914v2">
+<text x="40" y="1702" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a" text-anchor="start">Zhao et al.  ·  VeriGRAG  ·  arXiv:2510.15914v2  ·  Figures 2–5, Equations 3–5, Tables 3–4</text>
+</a></svg>
