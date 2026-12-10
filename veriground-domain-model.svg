@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1780" viewBox="0 0 1280 1780" role="img" aria-labelledby="title desc"><title id="title">VeriGround — When should a model generate Verilog from a diagram?</title><desc id="desc">The released model writes XOR and AND equations for a visible half-adder and declines the same header with a blank image. Four panels explain the paired benchmark, 54,016 training examples, mixed supervised learning, decision-focused odds ratio preference optimization, and functional pass and refusal rates for 167 released tasks.</desc>
+<rect x="0" y="0" width="1280" height="1780" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1780" rx="0" fill="#08685b"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   VERIGROUND</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Guang Yang et al.   ·   2026</text>
+<text x="40" y="107" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#193b3c" text-anchor="start">When should a model generate Verilog from a diagram?</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065" text-anchor="start">A half-adder has familiar port names. Only the drawing shows how the designer connected the gates.</text>
+<rect x="40" y="190" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="215" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="105" y="219" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Give VeriGround the same header with two different images</text>
+<rect x="40" y="246" width="1200" height="49" rx="7" fill="#193b3c"/>
+<text x="61" y="279" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#ffffff" text-anchor="start">module TopModule(input a, input b, output sum, output cout);</text>
+<rect x="40" y="311" width="587" height="283" rx="9" fill="#e1efe8"/>
+<text x="58" y="344" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">REAL DIAGRAM</text>
+<rect x="58" y="357" width="551" height="124" rx="5" fill="#ffffff"/>
+<rect x="653" y="311" width="587" height="283" rx="9" fill="#e4eef4"/>
+<text x="671" y="344" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">BLANK IMAGE</text>
+<rect x="671" y="357" width="551" height="124" rx="5" fill="#ffffff"/>
+<text x="101" y="386" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065" text-anchor="start">a = 1</text>
+<text x="101" y="408" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065" text-anchor="start">b = 1</text>
+<path d="M168 381 H239 M168 403 H239" fill="none" stroke="#08685b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 369 Q276 368 296 391 Q276 414 232 413 Q252 391 232 369 Z" fill="#e1efe8" stroke="#08685b" stroke-width="2.2"/>
+<path d="M225 369 Q244 391 225 413" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="396" font-family="Menlo, monospace" font-size="12" font-weight="700" fill="#08685b" text-anchor="middle">XOR</text>
+<path d="M296 391 H353" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="398" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">sum = 0</text>
+<text x="101" y="443" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065" text-anchor="start">a = 1</text>
+<text x="101" y="465" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065" text-anchor="start">b = 1</text>
+<path d="M168 438 H239 M168 460 H239" fill="none" stroke="#08685b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 427 H268 A21 21 0 0 1 268 469 H236 Z" fill="#e1efe8" stroke="#08685b" stroke-width="2.2"/>
+<text x="262" y="453" font-family="Menlo, monospace" font-size="12" font-weight="700" fill="#08685b" text-anchor="middle">AND</text>
+<path d="M289 448 H353" fill="none" stroke="#08685b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="455" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">cout = 1</text>
+<text x="58" y="515" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">GENERATES RTL</text>
+<text x="58" y="548" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">assign sum = a ^ b;</text>
+<text x="58" y="579" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">assign cout = a &amp; b;</text>
+<text x="671" y="515" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">DECLINES TO GENERATE</text>
+<text x="671" y="549" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">The released response asks for the missing diagram.</text>
+<text x="671" y="578" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">The header supplies port names but no connections.</text>
+<text x="40" y="631" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Opus 4.6 passed the half-adder test even with the blank image. A passing answer can come from the names alone.</text>
+<rect x="40" y="670" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="695" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="105" y="699" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Teach Qwen to recover the circuit when the names change</text>
+<rect x="40" y="727" width="232" height="57" rx="6" fill="#e4eef4"/>
+<text x="156.0" y="762" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="middle">Reference RTL</text>
+<path d="M280 757 H312 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="321" y="727" width="221" height="57" rx="6" fill="#e4eef4"/>
+<text x="431.5" y="762" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="middle">Yosys netlist</text>
+<path d="M550 757 H582 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="591" y="727" width="239" height="57" rx="6" fill="#e4eef4"/>
+<text x="710.5" y="762" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="middle">Gate diagram</text>
+<path d="M838 757 H870 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="879" y="727" width="361" height="57" rx="6" fill="#e4eef4"/>
+<text x="1059.5" y="762" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="middle">Diagram + header → RTL</text>
+<text x="40" y="822" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Anonymize identifiers in both the header and diagram. The labels change together and the gate wiring stays the same.</text>
+<rect x="40" y="846" width="1200" height="101" rx="8" fill="#e1efe8"/>
+<text x="57" y="875" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">TRAINING CORPUS</text>
+<text x="57" y="921" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#08685b" text-anchor="start">27,260 named  +  26,756 anonymized  =  54,016 examples</text>
+<text x="40" y="983" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">49,016 go to the supervised stage (including 5,000 for validation). A separate 5,000 seed preference training.</text>
+<text x="40" y="1018" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Next-token loss on the RTL updates rank-16 LoRA adapters in Qwen3.5-4B’s vision and language layers for 5 epochs.</text>
+<rect x="40" y="1058" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1083" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="105" y="1087" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Weight the opening tokens of the generate-or-refuse decision</text>
+<rect x="40" y="1116" width="379" height="95" rx="8" fill="#e1efe8"/>
+<text x="55" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#08685b" text-anchor="start">40%</text>
+<text x="129" y="1153" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Matching diagram</text>
+<text x="55" y="1187" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#08685b" text-anchor="start">Prefer reference RTL</text>
+<rect x="439" y="1116" width="379" height="95" rx="8" fill="#e4eef4"/>
+<text x="454" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#285b7a" text-anchor="start">30%</text>
+<text x="528" y="1153" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Blank image</text>
+<text x="454" y="1187" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#285b7a" text-anchor="start">Prefer a refusal</text>
+<rect x="838" y="1116" width="402" height="95" rx="8" fill="#e4eef4"/>
+<text x="853" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#285b7a" text-anchor="start">30%</text>
+<text x="927" y="1153" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Unrelated diagram</text>
+<text x="853" y="1187" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#285b7a" text-anchor="start">Prefer a refusal</text>
+<rect x="40" y="1230" width="1200" height="99" rx="8" fill="#193b3c"/>
+<text x="58" y="1261" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">D-ORPO  /  RESPONSE TOKEN WEIGHTS</text>
+<rect x="59" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="76.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="102" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="119.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="145" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="162.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="188" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="205.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="231" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="248.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="274" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="291.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="317" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="334.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="360" y="1275" width="35" height="34" rx="4" fill="#baefd3"/>
+<text x="377.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#193b3c" text-anchor="middle">2×</text>
+<rect x="403" y="1275" width="35" height="34" rx="4" fill="#425e61"/>
+<text x="420.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1×</text>
+<rect x="446" y="1275" width="35" height="34" rx="4" fill="#425e61"/>
+<text x="463.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1×</text>
+<rect x="489" y="1275" width="35" height="34" rx="4" fill="#425e61"/>
+<text x="506.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1×</text>
+<rect x="532" y="1275" width="35" height="34" rx="4" fill="#425e61"/>
+<text x="549.5" y="1298" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1×</text>
+<text x="603" y="1268" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">The first 8 tokens get twice the weight in the preference score.</text>
+<text x="603" y="1304" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#baefd3" text-anchor="start">1 alignment epoch   ·   learning rate 0.000005   ·   β = 0.1</text>
+<rect x="40" y="1370" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1395" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="105" y="1399" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Measure functional correctness and refusal separately</text>
+<text x="40" y="1437" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">C2VEval  ·  167 released tasks  ·  Each diagram and header are tested with original names and with anonymized names.</text>
+<text x="58" y="1482" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">VERIGROUND-4B</text>
+<text x="820" y="1482" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">NAMED PORTS</text>
+<text x="1026" y="1482" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">ANONYMIZED</text>
+<rect x="40" y="1498" width="1200" height="42" rx="6" fill="#e1efe8"/>
+<text x="58" y="1526" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Real diagram  ·  functional pass@1</text>
+<text x="820" y="1527" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">46.11%</text>
+<text x="1026" y="1527" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">42.51%</text>
+<rect x="40" y="1544" width="1200" height="42" rx="6" fill="#e4eef4"/>
+<text x="58" y="1572" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Real diagram  ·  false refusal</text>
+<text x="820" y="1573" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">1.20%</text>
+<text x="1026" y="1573" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">0.00%</text>
+<rect x="40" y="1590" width="1200" height="42" rx="6" fill="#e4eef4"/>
+<text x="58" y="1618" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Blank image  ·  correct refusal</text>
+<text x="820" y="1619" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">92.81%</text>
+<text x="1026" y="1619" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">97.60%</text>
+<text x="40" y="1680" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">With named ports, switching from ORPO to D-ORPO cut false refusals from 8.98% to 1.20%.</text>
+<text x="40" y="1713" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">The trade-off: correct refusals on blank images fell from 98.20% to 92.81%.</text>
+<path d="M40 1740 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a xlink:href="https://arxiv.org/pdf/2604.27969" target="_blank">
+<text x="40" y="1767" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Paper · Fig. 1 and Tables IV, V, VII</text>
+</a>
+<a xlink:href="https://github.com/NTDXYG/VeriGround" target="_blank">
+<text x="705" y="1767" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Released benchmark, model and predictions</text>
+</a>
+</svg>
