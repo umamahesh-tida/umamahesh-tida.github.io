@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1970" viewBox="0 0 1280 1970" role="img" aria-labelledby="title desc"><title id="title">AutoC2V — Generating Verilog from C++ for latency or resource use</title><desc id="desc">A vector multiply-add must store 13 at index 63 by completion. Four illustrative RTL drafts demonstrate the functional gate and the objective-dependent reward. Two training stages and measured synthesis and functional pass rates explain the results on 59 held-out kernels.</desc>
+<rect x="0" y="0" width="1280" height="1970" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1970" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   AUTOC2V</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Guanqi Lyu et al.   ·   2026</text>
+<text x="40" y="103" text-anchor="start" font-family="Georgia, serif" font-size="44" font-weight="400" fill="#193b3c">Generating Verilog from C++ for latency or resource use</text>
+<text x="40" y="145" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065">The prompt chooses the hardware objective. The C++ kernel defines the answer every design must return.</text>
+<rect x="40" y="180" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="205" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="209" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">One vector operation, two ways to build the hardware</text>
+<rect x="40" y="235" width="1200" height="58" rx="7" fill="#193b3c"/>
+<text x="60" y="271" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">for (int i = 0; i &lt; 64; ++i)  c[i] = a[i] * b[i] + c[i];</text>
+<rect x="40" y="310" width="590" height="145" rx="8" fill="#e4eef4"/>
+<text x="58" y="340" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">RESOURCE OBJECTIVE</text>
+<text x="60" y="385" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#193b3c">i, i+1, …</text>
+<path d="M205 378 H266 m-9 -6 l9 6 -9 6" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="282" y="357" width="138" height="42" rx="7" fill="#fff"/>
+<text x="351" y="386" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">×  then  +</text>
+<path d="M435 378 H488 m-9 -6 l9 6 -9 6" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="505" y="385" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#285b7a">c[i]</text>
+<text x="58" y="433" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Reuse one multiply-add lane across indices.</text>
+<rect x="650" y="310" width="590" height="145" rx="8" fill="#e1efe8"/>
+<text x="668" y="340" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">LATENCY OBJECTIVE</text>
+<text x="684" y="369" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#193b3c">i</text>
+<path d="M741 362 H790 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="804" y="351" width="122" height="25" rx="4" fill="#fff"/>
+<text x="865" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#08685b">×  then  +</text>
+<path d="M943 362 H991 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1009" y="369" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">c[i]</text>
+<text x="684" y="398" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#193b3c">i+1</text>
+<path d="M741 391 H790 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="804" y="380" width="122" height="25" rx="4" fill="#fff"/>
+<text x="865" y="399" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#08685b">×  then  +</text>
+<path d="M943 391 H991 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1009" y="398" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">c[i+1]</text>
+<text x="668" y="433" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Process two indices together if memory can feed both.</text>
+<rect x="40" y="472" width="1200" height="100" rx="8" fill="#f2ede2"/>
+<text x="60" y="500" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">LAST WRITE  /  ILLUSTRATIVE INPUT</text>
+<text x="60" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c">i = 63</text>
+<path d="M185 534 H243 m-9 -6 l9 6 -9 6" fill="none" stroke="#974c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="402" y="542" text-anchor="middle" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c">3 × 4 + 1 = 13</text>
+<path d="M566 534 H619 m-9 -6 l9 6 -9 6" fill="none" stroke="#974c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="642" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">store 13 in c[63]</text>
+<path d="M912 534 H966 m-9 -6 l9 6 -9 6" fill="none" stroke="#974c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="988" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">signal done</text>
+<rect x="40" y="608" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="633" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="637" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Turn synthesis runs into examples for supervised training</text>
+<rect x="40" y="665" width="308" height="96" rx="8" fill="#e4eef4"/>
+<text x="56" y="706" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#193b3c">201 C++ regions</text>
+<text x="56" y="739" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Independently synthesizable</text>
+<rect x="397" y="665" width="382" height="96" rx="8" fill="#e1efe8"/>
+<text x="413" y="706" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#193b3c">Vary HLS directives</text>
+<text x="413" y="739" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Pipeline, unroll, partition arrays</text>
+<rect x="827" y="665" width="413" height="96" rx="8" fill="#e4eef4"/>
+<text x="843" y="706" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#193b3c">34,078 design samples</text>
+<text x="843" y="739" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">C++, objective, RTL and tool metrics</text>
+<path d="M355 713 H387 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M786 713 H816 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="782" width="1200" height="103" rx="8" fill="#193b3c"/>
+<text x="60" y="811" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">SUPERVISED FINE-TUNING</text>
+<text x="60" y="847" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#fff">C++ + objective → Qwen3-Coder-30B-A3B-Instruct → complete Verilog hierarchy</text>
+<text x="60" y="874" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">Next-token loss on the synthesis-generated RTL updates the model’s LoRA adapters.</text>
+<text x="40" y="920" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Rank 8   ·   alpha 32   ·   learning rate 0.0001   ·   6 × NVIDIA A800 (80 GB each)   ·   about 2 days</text>
+<rect x="40" y="962" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="987" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="991" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Score four drafts from one prompt and update the generator</text>
+<text x="40" y="1026" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Simulate each draft against C++ outputs. Any failed check earns zero. Score passing drafts with predicted utilities.</text>
+<text x="40" y="1061" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Illustrative drafts and utilities. Each training prompt selects one objective; both columns show how the ranking changes.</text>
+<rect x="40" y="1082" width="1200" height="75" rx="7" fill="#193b3c"/>
+<text x="55" y="1127" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff">Candidate RTL</text>
+<text x="435" y="1113" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#fff">Functional check</text>
+<text x="435" y="1139" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#baefd3">at completion</text>
+<text x="618" y="1113" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#fff">Latency</text>
+<text x="618" y="1139" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#baefd3">utility L</text>
+<text x="773" y="1113" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#fff">Resources</text>
+<text x="773" y="1139" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#baefd3">utility R</text>
+<text x="956" y="1113" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#fff">Latency reward</text>
+<text x="956" y="1139" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#baefd3">0.8 L + 0.2 R</text>
+<text x="1134" y="1113" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#fff">Resource reward</text>
+<text x="1134" y="1139" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#baefd3">0.2 L + 0.8 R</text>
+<rect x="40" y="1162" width="1200" height="43" rx="4" fill="#fff2e7"/>
+<text x="55" y="1190" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">A   Done before last write</text>
+<text x="435" y="1190" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#974c2c">c[63] = 1  ·  fail</text>
+<text x="618" y="1190" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#974c2c">—</text>
+<text x="773" y="1190" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#974c2c">—</text>
+<text x="956" y="1190" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#974c2c">0.00</text>
+<text x="1134" y="1190" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#974c2c">0.00</text>
+<rect x="40" y="1208" width="1200" height="43" rx="4" fill="#fff"/>
+<text x="55" y="1236" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">B   Parallel lanes</text>
+<text x="435" y="1236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#193b3c">Pass</text>
+<text x="618" y="1236" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#193b3c">0.90</text>
+<text x="773" y="1236" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#193b3c">0.30</text>
+<rect x="909" y="1213" width="94" height="33" rx="6" fill="#08685b"/>
+<text x="956" y="1236" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#fff">0.78</text>
+<text x="1134" y="1236" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#193b3c">0.42</text>
+<rect x="40" y="1254" width="1200" height="43" rx="4" fill="#eff4ef"/>
+<text x="55" y="1282" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">C   Shared lane</text>
+<text x="435" y="1282" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#193b3c">Pass</text>
+<text x="618" y="1282" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#193b3c">0.40</text>
+<text x="773" y="1282" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#193b3c">0.90</text>
+<text x="956" y="1282" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#193b3c">0.50</text>
+<rect x="1087" y="1259" width="94" height="33" rx="6" fill="#08685b"/>
+<text x="1134" y="1282" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#fff">0.80</text>
+<rect x="40" y="1300" width="1200" height="43" rx="4" fill="#fff"/>
+<text x="55" y="1328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">D   Balanced pipeline</text>
+<text x="435" y="1328" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#193b3c">Pass</text>
+<text x="618" y="1328" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#193b3c">0.60</text>
+<text x="773" y="1328" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#193b3c">0.60</text>
+<text x="956" y="1328" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#193b3c">0.60</text>
+<text x="1134" y="1328" text-anchor="middle" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#193b3c">0.60</text>
+<text x="40" y="1375" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">The predictor learns latency and DSP, BRAM, LUT and flip-flop use from tool data. A utility of 0.5 matches the baseline.</text>
+<rect x="40" y="1397" width="1200" height="87" rx="8" fill="#e1efe8"/>
+<text x="60" y="1432" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">GRPO uses each reward relative to its group to raise the likelihood of higher-scoring drafts.</text>
+<text x="60" y="1464" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">3 epochs   ·   learning rate 1.5 × 10⁻⁶   ·   16 A800s generate drafts + 16 update the policy   ·   about 1.5 days</text>
+<rect x="40" y="1521" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1546" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1550" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Test on 59 held-out kernels and measure the hardware</text>
+<text x="40" y="1590" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">One draft per kernel per objective. Reported pass rates average the latency and resource prompts.</text>
+<rect x="40" y="1616" width="693" height="238" rx="8" fill="#fff"/>
+<text x="58" y="1646" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TRAINING CONFIGURATION</text>
+<text x="488" y="1646" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#486065">Synthesis@1</text>
+<text x="638" y="1646" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Functional@1</text>
+<text x="58" y="1691" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Base Qwen</text>
+<text x="488" y="1691" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">6.8%</text>
+<text x="638" y="1691" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">0.0%</text>
+<text x="58" y="1737" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Supervised training</text>
+<text x="488" y="1737" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">70.3%</text>
+<text x="638" y="1737" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">22.0%</text>
+<text x="58" y="1783" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">GRPO without the functional gate</text>
+<text x="488" y="1783" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">76.3%</text>
+<text x="638" y="1783" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">27.1%</text>
+<rect x="50" y="1802" width="672" height="38" rx="5" fill="#e1efe8"/>
+<text x="58" y="1829" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c">AutoC2V with the functional gate</text>
+<text x="488" y="1829" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#486065">80.5%</text>
+<text x="638" y="1829" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">66.9%</text>
+<rect x="754" y="1616" width="486" height="238" rx="8" fill="#e4eef4"/>
+<text x="774" y="1646" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">HELD-OUT HARDWARE MEASUREMENTS</text>
+<text x="774" y="1685" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Simulate start → done at 10 ns per cycle.</text>
+<text x="774" y="1717" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Read FPGA usage from Vivado 2023.2 synthesis.</text>
+<text x="774" y="1761" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c">Mean score among passing AutoC2V outputs</text>
+<text x="774" y="1804" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#285b7a">Latency  0.7442</text>
+<text x="774" y="1835" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#285b7a">Resource 0.5973</text>
+<text x="40" y="1890" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Training uses a predictor for each passing draft. Final scores use simulated latency and synthesized resource counts.</text>
+<path d="M40 1918 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2611.10824" target="_blank">
+<text x="40" y="1950" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">Lyu et al.  ·  AutoC2V  ·  arXiv:2611.10824</text>
+</a>
+<text x="1240" y="1950" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Fig. 2–4   /   Eqs. 6–15   /   Tables I and III</text>
+</svg>
