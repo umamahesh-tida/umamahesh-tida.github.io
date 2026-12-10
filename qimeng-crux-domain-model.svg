@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="2024" viewBox="0 0 1280 2024" role="img" aria-labelledby="title desc"><title id="title">QiMeng-CRUX — Teaching Qwen to express design intent and generate RTL</title><desc id="desc">An active-high synchronous reset leaves q at hex A5 until the falling edge loads hex 34. Five illustrative drafts show how likelihood of reference code and simulated RTL output matches earn distinct rewards. A final chart compares supervised training with GRPO on three benchmark tasks.</desc>
+<rect x="0" y="0" width="1280" height="2024" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="2024" rx="0" fill="#08685b"/>
+<text x="40" y="44" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   AAAI 2026</text>
+<text x="1240" y="44" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Lei Huang et al.</text>
+<text x="40" y="112" text-anchor="start" font-family="Georgia, serif" font-size="59" font-weight="400" fill="#193b3c">QiMeng-CRUX</text>
+<text x="40" y="155" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" fill="#486065">Teaching Qwen to express design intent and generate RTL</text>
+<rect x="40" y="190" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="215" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="219" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Read the reset rule from the waveform</text>
+<text x="40" y="260" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">dff8p · Store eight bits on each falling clock edge. When reset is high at that edge, load 0x34.</text>
+<rect x="40" y="283" width="1200" height="227" rx="8" fill="#193b3c"/>
+<text x="60" y="316" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">WORKED TRACE</text>
+<text x="572" y="317" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#baefd3">①  reset rises</text>
+<text x="920" y="317" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#baefd3">②  clock falls</text>
+<path d="M572 328 V498" fill="none" stroke="#91aca4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M920 328 V498" fill="none" stroke="#91aca4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="63" y="365" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">clk</text>
+<text x="63" y="415" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">reset</text>
+<text x="63" y="473" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">q [7:0]</text>
+<path d="M250 346 H920 V372 H1200" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M250 415 H572 V389 H1200" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M250 446 H912 L928 478 H1200" fill="none" stroke="#b5d1e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M250 478 H912 L928 446 H1200" fill="none" stroke="#b5d1e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="412" y="469" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#fff">0xA5</text>
+<text x="744" y="469" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#fff">0xA5</text>
+<text x="1064" y="469" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#baefd3">0x34</text>
+<text x="40" y="552" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">①  Reset rises between edges. q holds its old value.</text>
+<text x="661" y="552" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">②  The falling edge samples reset = 1.</text>
+<rect x="40" y="598" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="623" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="627" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Turn the prompt into CRUX, then Verilog</text>
+<rect x="40" y="653" width="612" height="147" rx="7" fill="#e1efe8"/>
+<text x="56" y="683" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">STRUCTURED DESCRIPTION  /  WORKED EXAMPLE</text>
+<text x="56" y="718" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b">Interface</text>
+<text x="237" y="718" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">clk, reset, d[7:0] → q[7:0]</text>
+<text x="56" y="748" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b">Core function</text>
+<text x="237" y="748" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Capture d on the falling edge.</text>
+<text x="56" y="778" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b">Key consideration</text>
+<text x="237" y="778" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Synchronous reset loads 0x34.</text>
+<path d="M657 728 H692 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="700" y="653" width="540" height="147" rx="7" fill="#193b3c"/>
+<text x="717" y="683" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">GENERATED RTL  /  REGISTER BODY</text>
+<text x="718" y="720" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fff">always @(negedge clk)</text>
+<text x="718" y="750" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fff">  if (reset) q &lt;= 8&#x27;h34;</text>
+<text x="718" y="780" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fff">  else       q &lt;= d;</text>
+<text x="40" y="843" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">≈165K CodeV examples</text>
+<text x="381" y="843" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065">40K easy  +  18K non-text  +  107K standard examples</text>
+<text x="40" y="878" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">RealSpec varies the wording and interface detail. Each training target pairs a structured description with RTL.</text>
+<text x="40" y="911" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#285b7a">Next-token loss updates Qwen2.5-Coder-7B-Instruct on both outputs. Two epochs · 30 h · 4 × A100 (80 GB).</text>
+<rect x="40" y="957" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="982" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="986" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Score five drafts from one prompt</text>
+<text x="40" y="1027" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Qwen samples five (CRUX, RTL) pairs. Each pair earns separate scores for its description and its implementation.</text>
+<rect x="40" y="1048" width="588" height="97" rx="7" fill="#e4eef4"/>
+<text x="55" y="1076" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">CRUX REWARD  /  REFERENCE TOKEN LIKELIHOOD</text>
+<text x="55" y="1106" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Given the prompt and draft CRUX, how probable</text>
+<text x="55" y="1132" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">are the reference RTL tokens? Use their geometric mean.</text>
+<rect x="643" y="1048" width="597" height="97" rx="7" fill="#e1efe8"/>
+<text x="659" y="1076" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">RTL REWARD  /  OUTPUT AGREEMENT</text>
+<text x="659" y="1106" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Drive the same inputs into draft and reference RTL.</text>
+<text x="659" y="1132" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Here, score the two sampled q values in panel 1.</text>
+<text x="40" y="1190" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ILLUSTRATIVE SCORES</text>
+<text x="1240" y="1190" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">All five have valid format and compile. q values are hexadecimal.</text>
+<text x="55" y="1230" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">DRAFT</text>
+<text x="158" y="1230" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">RTL BEHAVIOR</text>
+<text x="482" y="1230" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">q ① / ②</text>
+<text x="678" y="1230" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">CRUX</text>
+<text x="826" y="1230" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">RTL MATCH</text>
+<text x="1045" y="1230" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">TOTAL / 14</text>
+<rect x="40" y="1243" width="1200" height="41" rx="4" fill="#e1efe8"/>
+<text x="55" y="1272" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">A</text>
+<text x="158" y="1272" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#08685b">Correct reset</text>
+<text x="482" y="1272" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#08685b">A5 / 34</text>
+<text x="678" y="1272" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#08685b">0.90</text>
+<text x="826" y="1272" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#08685b">2/2</text>
+<text x="1045" y="1272" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">13.6</text>
+<rect x="40" y="1288" width="1200" height="41" rx="4" fill="#e4eef4"/>
+<text x="55" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">B</text>
+<text x="158" y="1317" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Correct RTL, vaguer CRUX</text>
+<text x="482" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">A5 / 34</text>
+<text x="678" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">0.55</text>
+<text x="826" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">2/2</text>
+<text x="1045" y="1317" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">12.2</text>
+<rect x="40" y="1333" width="1200" height="41" rx="4" fill="#f0eee7"/>
+<text x="55" y="1362" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">C</text>
+<text x="158" y="1362" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Resets immediately</text>
+<text x="482" y="1362" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">34 / 34</text>
+<text x="678" y="1362" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">0.80</text>
+<text x="826" y="1362" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">1/2</text>
+<text x="1045" y="1362" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">9.2</text>
+<rect x="40" y="1378" width="1200" height="41" rx="4" fill="#f0eee7"/>
+<text x="55" y="1407" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">D</text>
+<text x="158" y="1407" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Loads zero at edge</text>
+<text x="482" y="1407" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">A5 / 00</text>
+<text x="678" y="1407" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">0.90</text>
+<text x="826" y="1407" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">1/2</text>
+<text x="1045" y="1407" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">9.6</text>
+<rect x="40" y="1423" width="1200" height="41" rx="4" fill="#f0eee7"/>
+<text x="55" y="1452" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">E</text>
+<text x="158" y="1452" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Ties q to zero</text>
+<text x="482" y="1452" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">00 / 00</text>
+<text x="678" y="1452" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">0.40</text>
+<text x="826" y="1452" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c">0/2</text>
+<text x="1045" y="1452" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">3.6</text>
+<text x="40" y="1511" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">A earns 0.5 (format) + 1.5 (compile) + 4 × 0.90 + 8 × 1 = 13.6. B passes both checks, but earns 12.2.</text>
+<text x="40" y="1548" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">After 0.1 epoch, weights for format / compile / CRUX / RTL shift from (1, 3, 4, 6) to (0.5, 1.5, 4, 8).</text>
+<text x="40" y="1584" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#285b7a">GRPO updates Qwen using scores relative to the five-draft group. One epoch · 36 h · 4 × A100 (80 GB).</text>
+<rect x="40" y="1633" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1658" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1662" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure functional pass@1 after each training stage</text>
+<text x="50" y="1714" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">BENCHMARK</text>
+<text x="612" y="1714" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">AFTER SFT</text>
+<text x="827" y="1714" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FULL GRPO</text>
+<text x="1068" y="1714" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">GAIN</text>
+<rect x="40" y="1727" width="1200" height="41" rx="4" fill="#e4eef4"/>
+<text x="55" y="1756" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">VerilogEval-v2 · spec-to-RTL</text>
+<text x="612" y="1756" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#193b3c">59.6%</text>
+<path d="M734 1747 H780 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="827" y="1756" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">64.7%</text>
+<text x="1068" y="1756" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+5.1 pp</text>
+<rect x="40" y="1772" width="1200" height="41" rx="4" fill="#e1efe8"/>
+<text x="55" y="1801" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">VerilogEval-v2 · code completion</text>
+<text x="612" y="1801" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#193b3c">64.7%</text>
+<path d="M734 1792 H780 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="827" y="1801" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">68.0%</text>
+<text x="1068" y="1801" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+3.3 pp</text>
+<rect x="40" y="1817" width="1200" height="41" rx="4" fill="#e4eef4"/>
+<text x="55" y="1846" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">RTLLM-v2</text>
+<text x="612" y="1846" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#193b3c">52.3%</text>
+<path d="M734 1837 H780 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="827" y="1846" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">63.8%</text>
+<text x="1068" y="1846" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+11.5 pp</text>
+<text x="40" y="1902" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Spec-to-RTL ablation · Removing the CRUX reward gives 62.8%, versus 64.7% with it (+1.9 points).</text>
+<text x="40" y="1939" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">VerilogEval-v2 uses greedy decoding. RTLLM-v2 uses 20 samples per task and the best of three temperatures.</text>
+<path d="M40 1964 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/html/2511.20099v4" target="_blank">
+<text x="40" y="2000" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Huang et al. · Eq. 1, Tables 2, 3 and 5, dff8p appendix ↗</text>
+</a>
+<a xlink:href="https://huggingface.co/Taskii/QiMeng-CRUX-V" target="_blank">
+<text x="1013" y="2000" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Released checkpoint ↗</text>
+</a>
+</svg>
