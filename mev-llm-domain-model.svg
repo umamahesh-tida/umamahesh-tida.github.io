@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1430" viewBox="0 0 1280 1430" role="img" aria-labelledby="title desc"><title id="title">MEV-LLM — Routing a Verilog request to a generator trained for its complexity</title><desc id="desc">Routing a Verilog request to a generator trained for its complexity. Four panels show the inputs, specialization method, worked check and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1430" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="9" height="1430" rx="0" fill="#08685b"/>
+<text x="40" y="40" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS    /    2024</text>
+<text x="1240" y="40" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#476168" text-anchor="end">arXiv 2404.08029</text>
+<text x="40" y="102" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#173b3d" text-anchor="start">MEV-LLM</text>
+<text x="40" y="151" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#476168" text-anchor="start">Routing a Verilog request to a generator trained for its complexity</text>
+<rect x="40" y="194" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="218" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">01</text>
+<text x="104" y="222" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Give each training design a description and a complexity label</text>
+<text x="40" y="264" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173b3d" text-anchor="start">31,104 GitHub entries. GPT-3.5-Turbo describes the RTL using code and README context, then assigns a tier.</text>
+<rect x="40.0" y="291" width="290.25" height="105" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="319" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">BASIC</text>
+<text x="56.0" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Wires and gates</text>
+<rect x="343.25" y="291" width="290.25" height="105" rx="8" fill="#e2edf4"/>
+<text x="359.25" y="319" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">INTERMEDIATE</text>
+<text x="359.25" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Muxes and adders</text>
+<rect x="646.5" y="291" width="290.25" height="105" rx="8" fill="#e1efe8"/>
+<text x="662.5" y="319" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">ADVANCED</text>
+<text x="662.5" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Sequential logic, FSMs</text>
+<rect x="949.75" y="291" width="290.25" height="105" rx="8" fill="#e2edf4"/>
+<text x="965.75" y="319" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">EXPERT</text>
+<text x="965.75" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Composite designs</text>
+<rect x="40" y="437" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="461" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">02</text>
+<text x="104" y="465" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Train one classifier and four generators for each base model</text>
+<rect x="40.0" y="497" width="593.5" height="147" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="525" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">ALL FOUR TIERS → CLASSIFIER</text>
+<text x="56.0" y="562" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Input: description</text>
+<text x="56.0" y="592" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Target: complexity tier</text>
+<text x="56.0" y="622" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Learns which weights to load.</text>
+<rect x="646.5" y="497" width="593.5" height="147" rx="8" fill="#e2edf4"/>
+<text x="662.5" y="525" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">ONE TIER → ONE GENERATOR</text>
+<text x="662.5" y="562" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Input: description from that tier</text>
+<text x="662.5" y="592" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Target: corresponding Verilog</text>
+<text x="662.5" y="622" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Four separate sets of fine-tuned weights.</text>
+<text x="40" y="685" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173b3d" text-anchor="start">Single-generator baseline: one copy of the same base learns from all description–RTL pairs pooled together.</text>
+<text x="40" y="718" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">CodeGen-16B training: 3 A100 + 2 A40 GPUs. CodeGen runs tested 1, 5 and 10 epochs at a learning rate of 5 × 10⁻⁵.</text>
+<rect x="40" y="761" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="785" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">03</text>
+<text x="104" y="789" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Follow a new request through the router</text>
+<rect x="40" y="820" width="1200" height="83" rx="8" fill="#173b3d"/>
+<text x="59" y="848" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3" text-anchor="start">ILLUSTRATIVE REQUEST   /   2:1 MULTIPLEXER</text>
+<text x="59" y="883" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#fff" text-anchor="start">“Select a when sel is 0 and b when sel is 1.”</text>
+<rect x="40.0" y="922" width="391.3333333333333" height="104" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="950" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">1   CLASSIFY</text>
+<text x="56.0" y="987" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Description → intermediate</text>
+<rect x="444.3333333333333" y="922" width="391.3333333333333" height="104" rx="8" fill="#e2edf4"/>
+<text x="460.3333333333333" y="950" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">2   LOAD</text>
+<text x="460.3333333333333" y="987" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Activate the mux/adder tier</text>
+<rect x="848.6666666666666" y="922" width="391.3333333333333" height="104" rx="8" fill="#e1efe8"/>
+<text x="864.6666666666666" y="950" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">3   GENERATE</text>
+<text x="864.6666666666666" y="987" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">assign y = sel ? b : a;</text>
+<text x="40" y="1062" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173b3d" text-anchor="start">Worked check: for a = 0 and b = 1, changing sel from 0 to 1 must change y from 0 to 1.</text>
+<rect x="40" y="1103" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="1127" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">04</text>
+<text x="104" y="1131" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Compare CodeGen-16B with and without routing</text>
+<rect x="40" y="1162" width="1200" height="41" rx="4" fill="#173b3d"/>
+<text x="55" y="1190" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">VerilogEval v1 · functional pass@1</text>
+<text x="510" y="1190" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Single generator</text>
+<text x="780" y="1190" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Routed experts</text>
+<text x="1042" y="1190" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Gain</text>
+<rect x="40" y="1208" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="1236" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">Machine · 143 tasks</text>
+<text x="510" y="1236" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">47.5%</text>
+<text x="780" y="1236" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">60.8%</text>
+<text x="1042" y="1236" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">+13.3 points</text>
+<rect x="40" y="1253" width="1200" height="40" rx="4" fill="#e2edf4"/>
+<text x="55" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">Human · 156 tasks</text>
+<text x="510" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">32.7%</text>
+<text x="780" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">47.4%</text>
+<text x="1042" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">+14.7 points</text>
+<text x="40" y="1344" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">Same prompts, 15 generated samples per task. The scores include both routing and the selected generator.</text>
+<a xlink:href="https://arxiv.org/abs/2404.08029" target="_blank">
+<text x="40" y="1393" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Nadimi &amp; Zheng  ·  Figure 1 and Tables I–II  ↗</text>
+</a>
+</svg>

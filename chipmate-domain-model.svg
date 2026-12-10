@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1430" viewBox="0 0 1280 1430" role="img" aria-labelledby="title desc"><title id="title">ChipMATE — Training an RTL generator and a Python reference-model agent together</title><desc id="desc">Training an RTL generator and a Python reference-model agent together. Four panels show the inputs, specialization method, worked check and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1430" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="9" height="1430" rx="0" fill="#08685b"/>
+<text x="40" y="40" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS    /    2026</text>
+<text x="1240" y="40" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#476168" text-anchor="end">arXiv 2605.12857</text>
+<text x="40" y="102" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#173b3d" text-anchor="start">ChipMATE</text>
+<text x="40" y="151" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#476168" text-anchor="start">Training an RTL generator and a Python reference-model agent together</text>
+<rect x="40" y="194" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="218" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">01</text>
+<text x="104" y="222" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Give two agents one specification and independent training data</text>
+<rect x="40.0" y="259" width="593.5" height="136" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="287" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">VERILOG AGENT</text>
+<text x="56.0" y="324" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">87K QiMeng-CodeV-R1 samples</text>
+<text x="56.0" y="354" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Specification → clocked RTL</text>
+<rect x="646.5" y="259" width="593.5" height="136" rx="8" fill="#e2edf4"/>
+<text x="662.5" y="287" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">PYTHON AGENT</text>
+<text x="662.5" y="324" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">64.4K reference-model samples</text>
+<text x="662.5" y="354" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Specification → executable reference model</text>
+<text x="40" y="434" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173b3d" text-anchor="start">Both start from Qwen3.5 (4B or 9B). Each trains separately with supervised learning for 6 epochs, then GRPO for 300 steps.</text>
+<rect x="40" y="476" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="500" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">02</text>
+<text x="104" y="504" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Reward correct repairs as well as agreement</text>
+<rect x="40" y="536" width="1200" height="108" rx="8" fill="#173b3d"/>
+<text x="59" y="564" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3" text-anchor="start">JOINT TRAINING   /   X-GRPO   /   200 ADDITIONAL STEPS</text>
+<text x="59" y="599" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#fff" text-anchor="start">Agent reward = 10 × local reward + 0.2 × correct-fix bonus + 0.5 × team match</text>
+<text x="59" y="627" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#baefd3" text-anchor="start">Score K × K candidate pairs per turn. A shared wrong answer earns no correct-fix bonus.</text>
+<text x="40" y="686" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173b3d" text-anchor="start">Full-parameter updates. The 4B run uses 8 H100 GPUs; the 9B run uses 16 H200 GPUs.</text>
+<rect x="40" y="748" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="772" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">03</text>
+<text x="104" y="776" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Use the first divergent cycle to guide a revision</text>
+<rect x="40.0" y="812" width="391.3333333333333" height="145" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="840" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">SPEC   /   ILLUSTRATION</text>
+<text x="56.0" y="877" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">An enabled register must hold</text>
+<text x="56.0" y="907" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">when en = 0. Start with q = 1.</text>
+<rect x="444.3333333333333" y="812" width="391.3333333333333" height="145" rx="8" fill="#e2edf4"/>
+<text x="460.3333333333333" y="840" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">NEXT EDGE   /   d = 0, en = 0</text>
+<text x="460.3333333333333" y="877" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">RTL draft loads d → 0</text>
+<text x="460.3333333333333" y="907" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Python model holds q → 1</text>
+<rect x="848.6666666666666" y="812" width="391.3333333333333" height="145" rx="8" fill="#e1efe8"/>
+<text x="864.6666666666666" y="840" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">REPAIR</text>
+<text x="864.6666666666666" y="877" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">RTL adds the enable guard.</text>
+<text x="864.6666666666666" y="907" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Both now return 1 at this edge.</text>
+<text x="40" y="995" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173b3d" text-anchor="start">Icarus and Python compare outputs on 1,000 random stimuli. Each agent sees diagnostics and revises its own code.</text>
+<text x="40" y="1025" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">Keep a revision only when overall agreement improves. Agreement on tested inputs alone can miss a shared error.</text>
+<rect x="40" y="1083" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="1107" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">04</text>
+<text x="104" y="1111" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Compare the base model, trained RTL agent and collaborating pair</text>
+<rect x="40" y="1143" width="1200" height="41" rx="4" fill="#173b3d"/>
+<text x="55" y="1171" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">VerilogEval v2 · pass@1</text>
+<text x="437" y="1171" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Qwen3.5 base</text>
+<text x="707" y="1171" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">RTL agent alone</text>
+<text x="997" y="1171" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Two agents</text>
+<rect x="40" y="1189" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="1217" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">4B</text>
+<text x="437" y="1217" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">41.7%</text>
+<text x="707" y="1217" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">67.4%</text>
+<text x="997" y="1217" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">75.0%</text>
+<rect x="40" y="1234" width="1200" height="40" rx="4" fill="#e2edf4"/>
+<text x="55" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">9B</text>
+<text x="437" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">48.5%</text>
+<text x="707" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">75.3%</text>
+<text x="997" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">80.1%</text>
+<text x="40" y="1333" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">The reported pass@1 uses benchmark verification. The two-agent run includes cross-checking at inference.</text>
+<a xlink:href="https://arxiv.org/abs/2605.12857" target="_blank">
+<text x="40" y="1393" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Yu et al.  ·  Sections 2–3 and Table 1  ↗</text>
+</a>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1430" viewBox="0 0 1280 1430" role="img" aria-labelledby="title desc"><title id="title">ScaleRTL — Separating the value of training from extra reasoning at inference</title><desc id="desc">Separating the value of training from extra reasoning at inference. Four panels show the inputs, specialization method, worked check and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1430" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="9" height="1430" rx="0" fill="#08685b"/>
+<text x="40" y="40" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS    /    2025</text>
+<text x="1240" y="40" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#476168" text-anchor="end">arXiv 2506.05566</text>
+<text x="40" y="102" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#173b3d" text-anchor="start">ScaleRTL</text>
+<text x="40" y="151" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#476168" text-anchor="start">Separating the value of training from extra reasoning at inference</text>
+<rect x="40" y="194" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="218" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">01</text>
+<text x="104" y="222" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Turn existing RTL into worked training examples</text>
+<rect x="40.0" y="258" width="391.3333333333333" height="137" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="286" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">CURATE</text>
+<text x="56.0" y="323" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">62K filtered RTL scripts</text>
+<rect x="444.3333333333333" y="258" width="391.3333333333333" height="137" rx="8" fill="#e2edf4"/>
+<text x="460.3333333333333" y="286" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">DESCRIBE</text>
+<text x="460.3333333333333" y="323" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">DeepSeek-R1 derives a</text>
+<text x="460.3333333333333" y="353" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">specification from each script.</text>
+<rect x="848.6666666666666" y="258" width="391.3333333333333" height="137" rx="8" fill="#e1efe8"/>
+<text x="864.6666666666666" y="286" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">SOLVE</text>
+<text x="864.6666666666666" y="323" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">From the specification, generate</text>
+<text x="864.6666666666666" y="353" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">a reasoning trace and RTL.</text>
+<text x="40" y="431" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173b3d" text-anchor="start">The resulting 62K triples contain about 3.5 billion tokens. The specification is the input; reasoning and code are targets.</text>
+<rect x="40" y="476" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="500" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">02</text>
+<text x="104" y="504" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Update the model once, then vary inference compute</text>
+<rect x="40.0" y="539" width="593.5" height="153" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="567" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">TRAINING   /   SCALERTL-32B</text>
+<text x="56.0" y="604" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Fine-tune DeepSeek-R1-Distill-Qwen-32B.</text>
+<text x="56.0" y="634" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Minimize next-token loss on the trace and code.</text>
+<text x="56.0" y="664" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">5 epochs · 32 nodes × 8 A100 GPUs.</text>
+<rect x="646.5" y="539" width="593.5" height="153" rx="8" fill="#e2edf4"/>
+<text x="662.5" y="567" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">INFERENCE   /   SCALERTL†-32B</text>
+<text x="662.5" y="604" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Keep the weights fixed. At the end of reasoning,</text>
+<text x="662.5" y="634" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">insert a corrective prompt and continue.</text>
+<text x="662.5" y="664" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Token limits: 16,384 → 32,768 → 49,152.</text>
+<rect x="40" y="739" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="763" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">03</text>
+<text x="104" y="767" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Check when a three-byte PS/2 message is complete</text>
+<rect x="40" y="801" width="1200" height="41" rx="4" fill="#173b3d"/>
+<text x="55" y="829" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Cycle in worked example</text>
+<text x="509" y="829" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Byte 1</text>
+<text x="674" y="829" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Byte 2</text>
+<text x="839" y="829" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Byte 3</text>
+<text x="1004" y="829" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Next cycle</text>
+<rect x="40" y="847" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="875" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">Required done</text>
+<text x="509" y="875" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">0</text>
+<text x="674" y="875" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">0</text>
+<text x="839" y="875" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">1</text>
+<text x="1004" y="875" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">0</text>
+<rect x="40" y="892" width="1200" height="40" rx="4" fill="#e2edf4"/>
+<text x="55" y="920" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">Initial draft · one cycle late</text>
+<text x="509" y="920" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">0</text>
+<text x="674" y="920" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">0</text>
+<text x="839" y="920" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">0</text>
+<text x="1004" y="920" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">1</text>
+<rect x="40" y="937" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="965" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">After reflection</text>
+<text x="509" y="965" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">0</text>
+<text x="674" y="965" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">0</text>
+<text x="839" y="965" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">1</text>
+<text x="1004" y="965" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">0</text>
+<text x="40" y="1021" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">Figure 4: the first draft registers the flag too late. Reflection moves the assertion to receipt of the third byte.</text>
+<rect x="40" y="1079" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="1103" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">04</text>
+<text x="104" y="1107" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Compare three stages using functional pass@1</text>
+<rect x="40" y="1139" width="1200" height="41" rx="4" fill="#173b3d"/>
+<text x="55" y="1167" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Benchmark</text>
+<text x="482" y="1167" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Distilled base</text>
+<text x="740" y="1167" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">ScaleRTL</text>
+<text x="990" y="1167" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">ScaleRTL†</text>
+<rect x="40" y="1185" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">VerilogEval-Machine</text>
+<text x="482" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">55.2%</text>
+<text x="740" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">80.0%</text>
+<text x="990" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">83.2%</text>
+<rect x="40" y="1230" width="1200" height="40" rx="4" fill="#e2edf4"/>
+<text x="55" y="1258" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">VerilogEval-Human</text>
+<text x="482" y="1258" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">45.5%</text>
+<text x="740" y="1258" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">76.3%</text>
+<text x="990" y="1258" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">80.4%</text>
+<rect x="40" y="1275" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="1303" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">RTLLM v1.1</text>
+<text x="482" y="1303" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">35.8%</text>
+<text x="740" y="1303" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">55.5%</text>
+<text x="990" y="1303" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">60.7%</text>
+<text x="40" y="1352" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">On VerilogEval-Human, fine-tuning adds 30.8 percentage points; extra inference adds another 4.1.</text>
+<a xlink:href="https://arxiv.org/abs/2506.05566" target="_blank">
+<text x="40" y="1393" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Deng et al.  ·  Tables 1–2 and Figure 4  ↗</text>
+</a>
+</svg>

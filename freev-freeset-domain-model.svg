@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1430" viewBox="0 0 1280 1430" role="img" aria-labelledby="title desc"><title id="title">FreeV / FreeSet — Tracing training data provenance and measuring code similarity</title><desc id="desc">Tracing training data provenance and measuring code similarity. Four panels show the inputs, specialization method, worked check and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1430" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="9" height="1430" rx="0" fill="#08685b"/>
+<text x="40" y="40" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS    /    2025</text>
+<text x="1240" y="40" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#476168" text-anchor="end">arXiv 2505.06096</text>
+<text x="40" y="102" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#173b3d" text-anchor="start">FreeV / FreeSet</text>
+<text x="40" y="151" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#476168" text-anchor="start">Tracing training data provenance and measuring code similarity</text>
+<rect x="40" y="194" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="218" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">01</text>
+<text x="104" y="222" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Filter at both the repository and file levels</text>
+<rect x="40.0" y="261" width="391.3333333333333" height="130" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="289" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">COLLECT</text>
+<text x="56.0" y="326" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Over 1.3M Verilog files</text>
+<text x="56.0" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">from GitHub</text>
+<rect x="444.3333333333333" y="261" width="391.3333333333333" height="130" rx="8" fill="#e2edf4"/>
+<text x="460.3333333333333" y="289" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">CHECK REPOSITORIES</text>
+<text x="460.3333333333333" y="326" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">608,180 files remain after</text>
+<text x="460.3333333333333" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">the repository license filter.</text>
+<rect x="848.6666666666666" y="261" width="391.3333333333333" height="130" rx="8" fill="#e1efe8"/>
+<text x="864.6666666666666" y="289" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">CHECK FILES</text>
+<text x="864.6666666666666" y="326" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Deduplicate and screen syntax</text>
+<text x="864.6666666666666" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">and file-header notices.</text>
+<text x="40" y="427" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173b3d" text-anchor="start">Illustrative decision: a repository passes the license filter, but an individual file marked proprietary is excluded.</text>
+<rect x="40" y="475" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="499" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">02</text>
+<text x="104" y="503" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Continue training Llama on the retained Verilog</text>
+<rect x="40" y="535" width="1200" height="108" rx="8" fill="#173b3d"/>
+<text x="59" y="563" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3" text-anchor="start">FREESET   →   LLAMA-3.1-8B-INSTRUCT   →   FREEV</text>
+<text x="59" y="598" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#fff" text-anchor="start">222,624 rows   ·   16.5 GB   ·   one epoch on one 40 GB A100</text>
+<text x="59" y="626" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#baefd3" text-anchor="start">4-bit QLoRA, rank 8. The adapters learn to predict the next code token from preceding tokens.</text>
+<rect x="40" y="709" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="733" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">03</text>
+<text x="104" y="737" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Test functional behavior and resemblance separately</text>
+<rect x="40.0" y="773" width="593.5" height="193" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="801" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">FUNCTIONAL TEST   /   VERILOGEVAL-HUMAN</text>
+<text x="56.0" y="838" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Specification + module interface → generated RTL.</text>
+<text x="56.0" y="868" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Run the benchmark testbench against each draft.</text>
+<text x="56.0" y="898" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Pass@k estimates the chance of at least one</text>
+<text x="56.0" y="928" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">passing draft in k attempts.</text>
+<rect x="646.5" y="773" width="593.5" height="193" rx="8" fill="#e2edf4"/>
+<text x="662.5" y="801" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">SIMILARITY PROBE   /   100 PROMPTS</text>
+<text x="662.5" y="838" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Supply the first 20% of a file, up to 64 words.</text>
+<text x="662.5" y="868" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Compare the completion with the reference corpus.</text>
+<text x="662.5" y="898" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Cosine similarity ≥ 0.8 triggers a flag.</text>
+<text x="662.5" y="928" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Illustration: 0.79 clears it; 0.81 triggers it.</text>
+<text x="40" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">A flag measures resemblance on this probe. The study does not establish a legal verdict or guarantee IP protection.</text>
+<rect x="40" y="1069" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="1093" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">04</text>
+<text x="104" y="1097" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">What changed relative to the same quantized base?</text>
+<rect x="40" y="1130" width="1200" height="41" rx="4" fill="#173b3d"/>
+<text x="55" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Model</text>
+<text x="367" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Human pass@1</text>
+<text x="577" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Human pass@5</text>
+<text x="791" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Human pass@10</text>
+<text x="1023" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Probe flagged</text>
+<rect x="40" y="1176" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="1204" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">Llama-3.1-8B-Instruct</text>
+<text x="367" y="1204" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">14.8%</text>
+<text x="577" y="1204" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">23.0%</text>
+<text x="791" y="1204" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">25.9%</text>
+<text x="1023" y="1204" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">2%</text>
+<rect x="40" y="1221" width="1200" height="40" rx="4" fill="#e2edf4"/>
+<text x="55" y="1249" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">FreeV-Llama3.1</text>
+<text x="367" y="1249" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">15.5%</text>
+<text x="577" y="1249" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">30.9%</text>
+<text x="791" y="1249" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">36.0%</text>
+<text x="1023" y="1249" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">3%</text>
+<text x="40" y="1327" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476168" text-anchor="start">FreeV improves functional scores and flags one more of the 100 prefixes than its base model.</text>
+<a xlink:href="https://arxiv.org/abs/2505.06096" target="_blank">
+<text x="40" y="1393" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Free and Fair Hardware  ·  Sections III–IV, Table II and Figure 3  ↗</text>
+</a>
+</svg>

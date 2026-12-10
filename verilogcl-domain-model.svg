@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1430" viewBox="0 0 1280 1430" role="img" aria-labelledby="title desc"><title id="title">VerilogCL — Learning which small RTL changes alter behavior</title><desc id="desc">Learning which small RTL changes alter behavior. Four panels show the inputs, specialization method, worked check and reported results.</desc>
+<rect x="0" y="0" width="1280" height="1430" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="9" height="1430" rx="0" fill="#08685b"/>
+<text x="40" y="40" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS    /    2026</text>
+<text x="1240" y="40" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#476168" text-anchor="end">arXiv 2604.18162</text>
+<text x="40" y="102" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#173b3d" text-anchor="start">VerilogCL</text>
+<text x="40" y="151" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#476168" text-anchor="start">Learning which small RTL changes alter behavior</text>
+<rect x="40" y="194" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="218" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">01</text>
+<text x="104" y="222" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Build three versions of one circuit</text>
+<text x="40" y="262" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">About 3,000 training triplets span 15 module categories. Below is an illustrative one-bit AND gate.</text>
+<rect x="40.0" y="287" width="391.3333333333333" height="123" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="315" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">ANCHOR  /  VERIFIED</text>
+<text x="56.0" y="352" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">y = a &amp; b</text>
+<text x="56.0" y="382" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Inputs 1, 0 → output 0</text>
+<rect x="444.3333333333333" y="287" width="391.3333333333333" height="123" rx="8" fill="#e2edf4"/>
+<text x="460.3333333333333" y="315" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">POSITIVE  /  EQUIVALENT</text>
+<text x="460.3333333333333" y="352" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">y = b &amp; a</text>
+<text x="460.3333333333333" y="382" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Inputs 1, 0 → output 0</text>
+<rect x="848.6666666666666" y="287" width="391.3333333333333" height="123" rx="8" fill="#e1efe8"/>
+<text x="864.6666666666666" y="315" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">NEGATIVE  /  ONE EDIT</text>
+<text x="864.6666666666666" y="352" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">y = a | b</text>
+<text x="864.6666666666666" y="382" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Inputs 1, 0 → output 1</text>
+<rect x="40" y="438" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="462" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">02</text>
+<text x="104" y="466" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Train the generator to distinguish the two edits</text>
+<rect x="40" y="500" width="1200" height="108" rx="8" fill="#173b3d"/>
+<text x="59" y="528" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3" text-anchor="start">TRIPLET LOSS   /   a = ANCHOR, p = POSITIVE, n = NEGATIVE</text>
+<text x="59" y="563" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#fff" text-anchor="start">L = max(0, distance(a,p) − distance(a,n) + margin)</text>
+<text x="59" y="591" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#baefd3" text-anchor="start">The loss shrinks when the equivalent implementation is closer to the anchor than the faulty one by the margin.</text>
+<text x="40" y="651" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">DeepSeek-Coder-7B-Instruct-v1.5 · attention LoRA rank 32 · 10 epochs · AdamW · 1 NVIDIA A30.</text>
+<text x="40" y="687" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">Yosys checks positive variants. Compilation failures or simulation mismatches supply the negative labels.</text>
+<rect x="40" y="753" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="777" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">03</text>
+<text x="104" y="781" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">Screen each new statement while the model writes RTL</text>
+<rect x="40.0" y="819" width="391.3333333333333" height="144" rx="8" fill="#e1efe8"/>
+<text x="56.0" y="847" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">1   OBSERVE</text>
+<text x="56.0" y="884" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">At a statement boundary, read</text>
+<text x="56.0" y="914" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">hidden states and token scores.</text>
+<rect x="444.3333333333333" y="819" width="391.3333333333333" height="144" rx="8" fill="#e2edf4"/>
+<text x="460.3333333333333" y="847" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">2   ESTIMATE VALIDITY</text>
+<text x="460.3333333333333" y="884" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">A separate classifier learns</text>
+<text x="460.3333333333333" y="914" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">from binary cross-entropy.</text>
+<rect x="848.6666666666666" y="819" width="391.3333333333333" height="144" rx="8" fill="#e1efe8"/>
+<text x="864.6666666666666" y="847" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">3   ACT</text>
+<text x="864.6666666666666" y="884" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">Low score → resample the local</text>
+<text x="864.6666666666666" y="914" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">continuation once. Else continue.</text>
+<text x="40" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">A simulator still checks the completed design. The classifier predicts local risk during generation.</text>
+<rect x="40" y="1084" width="48" height="34" rx="5" fill="#08685b"/>
+<text x="64" y="1108" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">04</text>
+<text x="104" y="1112" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#173b3d" text-anchor="start">How much do training and screening each contribute?</text>
+<rect x="40" y="1145" width="1200" height="41" rx="4" fill="#173b3d"/>
+<text x="55" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Functional pass@1</text>
+<text x="400" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Base</text>
+<text x="560" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Contrastive only</text>
+<text x="800" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Screen only</text>
+<text x="1008" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Both</text>
+<rect x="40" y="1191" width="1200" height="40" rx="4" fill="#e1efe8"/>
+<text x="55" y="1219" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">VerilogEval-Human</text>
+<text x="400" y="1219" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">31.7%</text>
+<text x="560" y="1219" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">39.6%</text>
+<text x="800" y="1219" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">35.6%</text>
+<text x="1008" y="1219" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">55.3%</text>
+<rect x="40" y="1236" width="1200" height="40" rx="4" fill="#e2edf4"/>
+<text x="55" y="1264" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173b3d" text-anchor="start">VerilogEval-Machine</text>
+<text x="400" y="1264" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">55.7%</text>
+<text x="560" y="1264" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">71.2%</text>
+<text x="800" y="1264" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173b3d" text-anchor="start">67.7%</text>
+<text x="1008" y="1264" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">74.5%</text>
+<text x="40" y="1336" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476168" text-anchor="start">Ten candidates per prompt. Validity-classifier F1 on its validation set rose from 79.96% to 92.58%.</text>
+<a xlink:href="https://arxiv.org/abs/2604.18162" target="_blank">
+<text x="40" y="1393" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Tan et al.  ·  Algorithm 1 and Tables 4–5  ↗</text>
+</a>
+</svg>
