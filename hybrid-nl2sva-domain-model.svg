@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1838" viewBox="0 0 1280 1838" role="img" aria-labelledby="title desc"><title id="title">Hybrid-NL2SVA — Turning timing requirements into SystemVerilog assertions</title><desc id="desc">A Wishbone bus acknowledges BURST1 at clock t and must be in BURST2 at t+1. Overlapping implication checks too soon. Guided fine-tuning and two-path retrieval give Qwen 167 functional matches among 229 assertions.</desc>
+<rect x="0" y="0" width="1280" height="1838" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1838" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   MLCAD 2025</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Weihua Xiao et al.</text>
+<text x="40" y="109" text-anchor="start" font-family="Georgia, serif" font-size="60" font-weight="400" fill="#193b3c">Hybrid-NL2SVA</text>
+<text x="40" y="151" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Turning timing requirements into SystemVerilog assertions</text>
+<rect x="40" y="184" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="209" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="213" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Which clock edge should the Wishbone checker inspect?</text>
+<text x="40" y="255" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">If an acknowledgment arrives in WB_BURST1, the bus must be in WB_BURST2 at the next rising edge.</text>
+<rect x="40" y="279" width="1200" height="220" rx="8" fill="#193b3c"/>
+<text x="60" y="311" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ILLUSTRATIVE TRACE</text>
+<text x="482" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#ffd0ac">t  ·  trigger</text>
+<text x="961" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#baefd3">t + 1  ·  check</text>
+<path d="M482 326 V486" fill="none" stroke="#ffd0ac" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M961 326 V486" fill="none" stroke="#baefd3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="61" y="362" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#fff">i_clk</text>
+<text x="61" y="411" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#fff">i_wb_ack</text>
+<text x="61" y="467" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#fff">wishbone_st</text>
+<path d="M268 365 H482 V338 H722 V365 H961 V338 H1205" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M268 414 H334 V391 H690 V414 H1205" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M268 436 H653 L676 475 H1205" fill="none" stroke="#96b7ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M268 475 H653 L676 436 H1205" fill="none" stroke="#96b7ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="396" y="441" width="172" height="29" rx="0" fill="#193b3c"/>
+<text x="482" y="463" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#ffd0ac">WB_BURST1</text>
+<rect x="877" y="441" width="169" height="29" rx="0" fill="#193b3c"/>
+<text x="961" y="463" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#baefd3">WB_BURST2</text>
+<rect x="40" y="515" width="588" height="99" rx="7" fill="#fff2e7"/>
+<text x="56" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">GPT-4o-mini  /  SAME EDGE</text>
+<text x="56" y="578" text-anchor="start" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#974c2c">A |-&gt; B</text>
+<text x="56" y="602" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">At t, B is false. A valid transition fails.</text>
+<rect x="644" y="515" width="596" height="99" rx="7" fill="#e1efe8"/>
+<text x="660" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">CUSTOMIZED RAG  /  NEXT EDGE</text>
+<text x="660" y="578" text-anchor="start" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#08685b">A |=&gt; B</text>
+<text x="660" y="602" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">At t + 1, B is true. The transition passes.</text>
+<text x="40" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">A = (wishbone_st == WB_BURST1) &amp;&amp; i_wb_ack      </text>
+<text x="663" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">B = (wishbone_st == WB_BURST2)</text>
+<rect x="40" y="686" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="711" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="715" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Teach Qwen how to build an assertion</text>
+<rect x="40" y="742" width="354" height="128" rx="8" fill="#193b3c"/>
+<text x="56" y="773" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">TRAINING DATA</text>
+<text x="56" y="813" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#fff">4,070 assertions</text>
+<text x="56" y="850" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">from 67 hardware textbooks</text>
+<path d="M404 805 H453 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="464" y="742" width="776" height="128" rx="8" fill="#e4eef4"/>
+<text x="481" y="773" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">o4-mini ANNOTATES EACH REFERENCE ASSERTION</text>
+<text x="481" y="812" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">Plain pairs</text>
+<text x="627" y="812" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">A one-sentence description paired with the SVA.</text>
+<text x="481" y="848" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">Guided pairs</text>
+<text x="627" y="848" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Add the operator choice, operands and assertion assembly.</text>
+<rect x="40" y="886" width="1200" height="82" rx="8" fill="#e1efe8"/>
+<text x="57" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SUPERVISED WEIGHT UPDATE</text>
+<text x="57" y="949" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b">Qwen2.5-Coder-7B-Instruct</text>
+<path d="M411 940 H456 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="478" y="949" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">train a separate model variant for each pair format</text>
+<text x="40" y="1000" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065">3 epochs   ·   8 × A100 GPUs   ·   BF16   ·   cosine schedule from 0.00008   ·   about 2 hours reported</text>
+<text x="40" y="1031" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">The paper describes supervised fine-tuning and leaves the exact loss formula unspecified.</text>
+<rect x="40" y="1068" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1093" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1097" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Retrieve examples that explain the timing operator</text>
+<text x="40" y="1133" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Retrieval library  ·  10 textbooks  ·  Each code example stays with the paragraphs immediately before and after it.</text>
+<rect x="40" y="1151" width="585" height="100" rx="7" fill="#e4eef4"/>
+<text x="56" y="1178" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PATH A   /   WHOLE REQUIREMENT</text>
+<text x="56" y="1211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Search by the meaning of the bus rule.</text>
+<text x="56" y="1239" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Retrieve examples with similar property descriptions.</text>
+<rect x="650" y="1151" width="590" height="100" rx="7" fill="#e4eef4"/>
+<text x="666" y="1178" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PATH B   /   OPERATOR</text>
+<text x="666" y="1211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">“Next clock cycle”  →  |=&gt;</text>
+<text x="666" y="1239" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Retrieve examples explaining next-edge implication.</text>
+<path d="M333 1252 V1265 H945 V1252 M640 1265 V1280 m-6 -6 6 6 6 -6" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="1289" width="1200" height="62" rx="6" fill="#e1efe8"/>
+<text x="640" y="1329" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c">Property + signal descriptions + retrieved examples   →   Qwen drafts the assertion</text>
+<text x="40" y="1385" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Optional recheck  ·  The model rereads its draft with definitions of the operators it used and can revise it.</text>
+<rect x="40" y="1421" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1446" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1450" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Does the generated assertion agree with the reference?</text>
+<text x="40" y="1487" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">229 reference assertions across 40 designs  ·  JasperGold checks syntax, then tests reference iff generated.</text>
+<text x="51" y="1532" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">QWEN CONFIGURATION</text>
+<text x="605" y="1532" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FUNCTIONAL MATCHES / 229</text>
+<text x="1100" y="1532" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SYNTAX / 229</text>
+<text x="51" y="1572" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Base Qwen</text>
+<rect x="604" y="1557" width="258" height="10" rx="4" fill="#dbe3df"/>
+<rect x="604" y="1557" width="118.29694323144105" height="10" rx="4" fill="#79969a"/>
+<text x="878" y="1572" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">105</text>
+<text x="1156" y="1572" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">161</text>
+<text x="51" y="1610" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Plain-pair tuning</text>
+<rect x="604" y="1595" width="258" height="10" rx="4" fill="#dbe3df"/>
+<rect x="604" y="1595" width="98.0174672489083" height="10" rx="4" fill="#79969a"/>
+<text x="878" y="1610" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">87</text>
+<text x="1156" y="1610" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">160</text>
+<text x="51" y="1648" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Guided tuning</text>
+<rect x="604" y="1633" width="258" height="10" rx="4" fill="#dbe3df"/>
+<rect x="604" y="1633" width="166.74235807860262" height="10" rx="4" fill="#79969a"/>
+<text x="878" y="1648" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">148</text>
+<text x="1156" y="1648" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">206</text>
+<rect x="40" y="1660" width="1200" height="38" rx="4" fill="#e1efe8"/>
+<text x="51" y="1686" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">Guided tuning + hybrid retrieval</text>
+<rect x="604" y="1671" width="258" height="10" rx="4" fill="#dbe3df"/>
+<rect x="604" y="1671" width="188.14847161572052" height="10" rx="4" fill="#08685b"/>
+<text x="878" y="1686" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b">167  (72.93%)</text>
+<text x="1156" y="1686" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">213</text>
+<text x="51" y="1724" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Guided tuning + hybrid retrieval + recheck</text>
+<rect x="604" y="1709" width="258" height="10" rx="4" fill="#dbe3df"/>
+<rect x="604" y="1709" width="184.76855895196508" height="10" rx="4" fill="#79969a"/>
+<text x="878" y="1724" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">164</text>
+<text x="1156" y="1724" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">211</text>
+<text x="40" y="1770" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">The best Qwen configuration produced 213 syntactically valid assertions. Of those, 167 matched the reference.</text>
+<path d="M40 1794 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2506.21569" target="_blank">
+<text x="40" y="1822" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Xiao et al. · Tables III–IV and Figures 3–7 ↗</text>
+</a>
+<a xlink:href="https://doi.org/10.1109/MLCAD65511.2025.11189208" target="_blank">
+<text x="1061" y="1822" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">MLCAD paper ↗</text>
+</a>
+</svg>
