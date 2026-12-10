@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1848" viewBox="0 0 1280 1848" role="img" aria-labelledby="title desc"><title id="title">VANCE — Training a 4B SystemVerilog model with verifiable rewards</title><desc id="desc">A sixteen-entry FIFO fills and the write address wraps. A draft tracking the extra wrap bit distinguishes full from empty. Simulation or formal equivalence supplies a binary reward for adapter training. The figure covers the training data, final benchmark scores and measured CPU decoding speed.</desc>
+<rect x="0" y="0" width="1280" height="1848" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1848" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   SYSTEMVERILOG</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Patrick Ostler · Ostler AI</text>
+<text x="40" y="111" text-anchor="start" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#193b3c">VANCE</text>
+<text x="40" y="153" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" fill="#486065">Training a 4B SystemVerilog model with verifiable rewards</text>
+<rect x="40" y="188" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="213" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="217" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">What changes on the sixteenth write?</text>
+<text x="40" y="258" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">Model-card task · Build a synchronous FIFO with 16 eight-bit entries and full and empty flags.</text>
+<text x="40" y="292" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Worked trace · Start empty. Accept one byte per clock. No reads.</text>
+<rect x="40" y="315" width="390" height="173" rx="8" fill="#e4eef4"/>
+<text x="56" y="349" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#285b7a">At reset</text>
+<rect x="56" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="58" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="78" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="80" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="100" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="102" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="122" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="124" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="144" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="146" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="166" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="168" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="188" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="190" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="210" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="212" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="232" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="234" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="254" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="256" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="276" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="278" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="298" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="300" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="320" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="322" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="342" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="344" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="364" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="366" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<rect x="386" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="388" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<text x="56" y="429" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">write ptr  0 | 0000</text>
+<text x="56" y="465" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#285b7a">empty = 1   full = 0</text>
+<rect x="445" y="315" width="390" height="173" rx="8" fill="#e4eef4"/>
+<text x="461" y="349" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#285b7a">After 15 writes</text>
+<rect x="461" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="483" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="505" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="527" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="549" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="571" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="593" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="615" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="637" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="659" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="681" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="703" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="725" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="747" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="769" y="369" width="18" height="22" rx="3" fill="#285b7a"/>
+<rect x="791" y="369" width="18" height="22" rx="3" fill="#a9babb"/>
+<rect x="793" y="371" width="14" height="18" rx="1" fill="#fff"/>
+<text x="461" y="429" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">write ptr  0 | 1111</text>
+<text x="461" y="465" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#285b7a">empty = 0   full = 0</text>
+<rect x="850" y="315" width="390" height="173" rx="8" fill="#e1efe8"/>
+<text x="866" y="349" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#08685b">After 16 writes</text>
+<rect x="866" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="888" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="910" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="932" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="954" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="976" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="998" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1020" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1042" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1064" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1086" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1108" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1130" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1152" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1174" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<rect x="1196" y="369" width="18" height="22" rx="3" fill="#08685b"/>
+<text x="866" y="429" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">write ptr  1 | 0000</text>
+<text x="866" y="465" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="600" fill="#08685b">empty = 0   full = 1</text>
+<text x="40" y="529" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Each pointer shows wrap bit | 4-bit address. The read pointer stays at 0 | 0000 throughout.</text>
+<rect x="40" y="552" width="1200" height="81" rx="7" fill="#193b3c"/>
+<text x="56" y="580" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ON WRITE 16</text>
+<text x="56" y="611" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#fff">Both addresses are 0000. The write pointer is one lap ahead. Every slot holds an unread byte.</text>
+<rect x="40" y="671" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="696" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="700" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Teach Qwen3-4B-Base to generate SystemVerilog</text>
+<rect x="40" y="730" width="372" height="146" rx="7" fill="#e4eef4"/>
+<text x="54" y="757" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">RTL EXAMPLES</text>
+<text x="54" y="792" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">≈5K curated HDL samples</text>
+<text x="54" y="823" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">33K rule-generated examples</text>
+<text x="54" y="854" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">200 hand-coded spec / RTL pairs</text>
+<rect x="428" y="730" width="397" height="146" rx="7" fill="#e1efe8"/>
+<text x="442" y="757" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">LANGUAGE &amp; LOGIC</text>
+<text x="442" y="792" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">94K synthetic SystemVerilog Q&amp;A</text>
+<text x="442" y="823" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">5K technical forum Q&amp;A</text>
+<text x="442" y="854" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">1K Boolean simplifications</text>
+<rect x="841" y="730" width="399" height="146" rx="7" fill="#e4eef4"/>
+<text x="855" y="757" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">OTHER VERIFIED CODE</text>
+<text x="855" y="792" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">10K Python prompt / code pairs</text>
+<text x="855" y="823" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">600 C++ prompt / code pairs</text>
+<text x="40" y="917" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">Supervised next-token loss updates all model weights. The 94K Q&amp;A pairs get 2 epochs and the other data gets 5.</text>
+<text x="40" y="952" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Axolotl · 12K-token context · learning rate 7.5 × 10⁻⁵ with cosine decay · 4 NVIDIA RTX 3090 GPUs</text>
+<rect x="40" y="992" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1017" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1021" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Turn each draft’s behavior into a binary reward</text>
+<text x="40" y="1057" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Worked example · The two drafts differ only in their empty-flag logic. Each uses the verifier available for its task.</text>
+<rect x="40" y="1077" width="590" height="80" rx="7" fill="#e1efe8"/>
+<text x="54" y="1105" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DRAFT A  /  ALL FIVE POINTER BITS</text>
+<text x="54" y="1138" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">empty = (wptr == rptr)</text>
+<rect x="650" y="1077" width="590" height="80" rx="7" fill="#fff2e7"/>
+<text x="664" y="1105" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">DRAFT B  /  ADDRESS BITS ONLY</text>
+<text x="664" y="1138" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">empty = (wptr[3:0] == rptr[3:0])</text>
+<text x="52" y="1201" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">AVAILABLE CHECK</text>
+<text x="604" y="1201" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DRAFT A</text>
+<text x="915" y="1201" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DRAFT B</text>
+<rect x="40" y="1216" width="1200" height="79" rx="4" fill="#fff"/>
+<text x="52" y="1247" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Testbench → Icarus Verilog</text>
+<text x="52" y="1277" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Drive 16 writes. Check empty after the last write.</text>
+<text x="604" y="1247" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">PASS</text>
+<text x="604" y="1277" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">0 as expected</text>
+<text x="915" y="1247" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">FAIL</text>
+<text x="915" y="1277" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">1 instead of 0</text>
+<rect x="40" y="1306" width="1200" height="79" rx="4" fill="#fff"/>
+<text x="52" y="1337" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">No testbench → Yosys EQY</text>
+<text x="52" y="1367" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Compare all outputs against the golden RTL.</text>
+<text x="604" y="1337" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">PASS</text>
+<text x="604" y="1367" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Equivalent</text>
+<text x="915" y="1337" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">FAIL</text>
+<text x="915" y="1367" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Wrap exposes mismatch</text>
+<text x="40" y="1427" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Group Sequence Policy Optimization uses pass/fail rewards to update rank-32 LoRA adapters.</text>
+<text x="40" y="1460" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">3K spec / code pairs · adapter alpha 32 · 5K-token context · reference RTL under 2K tokens · same four RTX 3090 GPUs</text>
+<rect x="40" y="1501" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1526" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1530" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure final-model accuracy and laptop speed</text>
+<rect x="40" y="1564" width="383" height="155" rx="7" fill="#e4eef4"/>
+<text x="55" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VERILOGEVAL-V2  /  PASS@1</text>
+<text x="55" y="1651" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#285b7a">69.4%</text>
+<text x="55" y="1683" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">One sampled design</text>
+<text x="55" y="1708" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">passes the benchmark tests.</text>
+<rect x="439" y="1564" width="383" height="155" rx="7" fill="#e1efe8"/>
+<text x="454" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">VERILOGEVAL-V2  /  PASS@8</text>
+<text x="454" y="1651" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#08685b">84.0%</text>
+<text x="454" y="1683" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">At least one of eight designs</text>
+<text x="454" y="1708" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">passes for the task.</text>
+<rect x="838" y="1564" width="402" height="155" rx="7" fill="#193b3c"/>
+<text x="853" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">LAPTOP  /  CPU-ONLY DECODING</text>
+<text x="853" y="1651" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#baefd3">6 tokens/s</text>
+<text x="853" y="1683" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">Ryzen 5 5500U · 32 GB RAM</text>
+<text x="853" y="1708" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">8-bit GGUF · llama.cpp</text>
+<text x="40" y="1761" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Zero-shot spec-to-RTL evaluation used eight drafts per prompt. The report gives final VANCE scores only.</text>
+<path d="M40 1791 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://www.ostlerai.com/vance.pdf" target="_blank">
+<text x="40" y="1825" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">VANCE technical report · §§II–III and Table I ↗</text>
+</a>
+<a xlink:href="https://huggingface.co/ostlerai/vance-4b-instruct" target="_blank">
+<text x="911" y="1825" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Model card and FIFO prompt ↗</text>
+</a>
+</svg>
