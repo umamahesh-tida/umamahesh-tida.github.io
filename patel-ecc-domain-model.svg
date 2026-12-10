@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1800" viewBox="0 0 1280 1800" role="img" aria-labelledby="title desc"><title id="title">Generating error-correcting memory RTL from eight fields</title><desc id="desc">Patel et al. compare four ways to express a 512-bit memory. With one demonstration, configuration generation solves ten of twelve tasks, versus two for each alternative. On eighty configurations, QLoRA solves eighty at 814 GPU joules per correct design and a 9.6M model solves seventy-one at 0.50 joules.</desc>
+<rect x="0" y="0" width="1280" height="1800" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1800" rx="0" fill="#08685b"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   OUTPUT REPRESENTATION</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Patel et al.   ·   2026</text>
+<text x="40" y="106" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#193b3c" text-anchor="start">Generating error-correcting memory RTL from eight fields</text>
+<text x="40" y="150" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065" text-anchor="start">For one memory family, the model can write the circuit or specify the circuit a generator should build.</text>
+<rect x="40" y="190" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="215" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="105" y="219" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Start with a memory that must correct one flipped bit</text>
+<text x="40" y="265" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">Example request   “Build a single-port memory with 128 words of 512 data bits each and byte writes.”</text>
+<rect x="40" y="290" width="760" height="157" rx="10" fill="#193b3c"/>
+<text x="61" y="322" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">ONE BYTE OF A PROTECTED WORD</text>
+<text x="64" y="361" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#ffffff" text-anchor="start">Write</text>
+<text x="64" y="397" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#ffffff" text-anchor="start">1010010</text>
+<text x="161" y="397" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#baefd3" text-anchor="start">1</text>
+<text x="64" y="428" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#baefd3" text-anchor="start">0xA5</text>
+<text x="325" y="361" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#ffffff" text-anchor="start">One bit flips</text>
+<text x="325" y="397" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#ffffff" text-anchor="start">1010010</text>
+<text x="422" y="397" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#ffbd92" text-anchor="start">0</text>
+<text x="325" y="428" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#baefd3" text-anchor="start">0xA4</text>
+<text x="589" y="361" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#ffffff" text-anchor="start">Read after ECC</text>
+<text x="589" y="397" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#ffffff" text-anchor="start">1010010</text>
+<text x="686" y="397" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#baefd3" text-anchor="start">1</text>
+<text x="589" y="428" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#baefd3" text-anchor="start">0xA5</text>
+<path d="M206 385 H291 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M469 385 H556 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="818" y="290" width="422" height="157" rx="10" fill="#e1efe8"/>
+<text x="838" y="322" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DEPLOYMENT GRID</text>
+<text x="838" y="368" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#08685b" text-anchor="start">3,584</text>
+<text x="985" y="367" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">legal configurations</text>
+<text x="838" y="403" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">8 widths → 8 distinct encoder designs</text>
+<text x="838" y="430" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065" text-anchor="start">Test on held-out widths to avoid reuse.</text>
+<text x="40" y="479" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">The encoder adds 11 check bits to each 512-bit word. The decoder corrects one error and flags two.</text>
+<rect x="40" y="515" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="540" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="105" y="544" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Choose what the model has to emit</text>
+<text x="59" y="590" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">MODEL OUTPUT</text>
+<text x="576" y="590" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">512-BIT TOKEN COUNT</text>
+<text x="861" y="590" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">HOW RTL IS OBTAINED</text>
+<rect x="40" y="607" width="1200" height="44" rx="5" fill="#e4eef4"/>
+<text x="60" y="637" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Flat Verilog</text>
+<text x="588" y="638" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">44,237</text>
+<text x="861" y="637" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Explicit XOR equations</text>
+<rect x="40" y="655" width="1200" height="44" rx="5" fill="#f0f3ef"/>
+<text x="60" y="685" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Parameterized Verilog</text>
+<text x="588" y="686" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">≈4,000</text>
+<text x="861" y="685" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Verilog generate loops</text>
+<rect x="40" y="703" width="1200" height="44" rx="5" fill="#e4eef4"/>
+<text x="60" y="733" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Parity matrix + wrapper options</text>
+<text x="588" y="734" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">1,161</text>
+<text x="861" y="733" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Matrix expander builds RTL</text>
+<rect x="40" y="751" width="1200" height="44" rx="5" fill="#e1efe8"/>
+<text x="60" y="781" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Eight-field configuration</text>
+<text x="588" y="782" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">69</text>
+<text x="861" y="781" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">ecc-gen builds the complete RTL</text>
+<text x="40" y="831" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">With a 4,096-token response budget, the flat reference first exceeds the limit at a width of 48 bits.</text>
+<rect x="40" y="851" width="1200" height="153" rx="9" fill="#193b3c"/>
+<text x="58" y="882" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">EXAMPLE TARGET  /  EIGHT FIELDS</text>
+<text x="58" y="919" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#ffffff" text-anchor="start">words=128   bits=512   mem_type=SP</text>
+<text x="58" y="949" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#ffffff" text-anchor="start">architecture=bw_wait   ecc_bypass=false</text>
+<text x="58" y="979" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#ffffff" text-anchor="start">debug=false   diagnostic=false   executable=false</text>
+<path d="M639 935 H693 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="711" y="910" width="139" height="49" rx="6" fill="#baefd3"/>
+<text x="780" y="942" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">ecc-gen</text>
+<path d="M868 935 H913 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="936" y="908" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="start">Encoder</text>
+<text x="936" y="939" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="start">Decoder</text>
+<text x="936" y="970" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="start">Memory wrapper</text>
+<rect x="40" y="1040" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1065" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="105" y="1069" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Score the four formats on the same 12 requests</text>
+<text x="40" y="1112" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Qwen2.5-Coder-32B sees one worked example. Its weights stay fixed. Each filled square is one pass.</text>
+<text x="42" y="1156" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Flat Verilog</text>
+<rect x="340" y="1134" width="22" height="22" rx="4" fill="#285b7a"/>
+<rect x="369" y="1134" width="22" height="22" rx="4" fill="#285b7a"/>
+<rect x="398" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="427" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="456" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="485" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="514" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="543" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="572" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="601" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="630" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="659" y="1134" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<text x="708" y="1156" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">2/12</text>
+<text x="42" y="1201" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Parameterized Verilog</text>
+<rect x="340" y="1179" width="22" height="22" rx="4" fill="#285b7a"/>
+<rect x="369" y="1179" width="22" height="22" rx="4" fill="#285b7a"/>
+<rect x="398" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="427" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="456" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="485" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="514" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="543" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="572" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="601" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="630" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="659" y="1179" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<text x="708" y="1201" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">2/12</text>
+<text x="42" y="1246" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Parity matrix + options</text>
+<rect x="340" y="1224" width="22" height="22" rx="4" fill="#285b7a"/>
+<rect x="369" y="1224" width="22" height="22" rx="4" fill="#285b7a"/>
+<rect x="398" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="427" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="456" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="485" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="514" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="543" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="572" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="601" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="630" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="659" y="1224" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<text x="708" y="1246" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">2/12</text>
+<text x="42" y="1291" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Eight-field configuration</text>
+<rect x="340" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="369" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="398" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="427" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="456" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="485" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="514" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="543" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="572" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="601" y="1269" width="22" height="22" rx="4" fill="#08685b"/>
+<rect x="630" y="1269" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<rect x="659" y="1269" width="22" height="22" rx="4" fill="#d9e2dc"/>
+<text x="708" y="1291" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">10/12</text>
+<rect x="815" y="1128" width="425" height="176" rx="8" fill="#e4eef4"/>
+<text x="835" y="1160" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">WHAT COUNTS AS A PASS</text>
+<text x="835" y="1198" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Generated logic: Yosys proves</text>
+<text x="835" y="1227" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">equivalence to the reference.</text>
+<text x="835" y="1261" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Configuration: all fields match, so</text>
+<text x="835" y="1290" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">ecc-gen emits identical RTL.</text>
+<rect x="40" y="1323" width="1200" height="51" rx="6" fill="#f9ebe0"/>
+<text x="58" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#924927" text-anchor="start">Both configuration misses were at 512 bits. The answer fit in 69 tokens, but the fields were wrong.</text>
+<rect x="40" y="1411" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1436" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="105" y="1440" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Compare training and inference energy on 80 requests</text>
+<text x="58" y="1487" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">MODEL</text>
+<text x="495" y="1487" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">HOW IT LEARNS</text>
+<text x="859" y="1487" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">EXACT</text>
+<text x="1001" y="1487" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">GPU J / CORRECT</text>
+<rect x="40" y="1504" width="1200" height="48" rx="5" fill="#e4eef4"/>
+<text x="58" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Qwen2.5-Coder-32B</text>
+<text x="495" y="1536" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">4-bit QLoRA · 800 steps</text>
+<text x="859" y="1536" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">80/80</text>
+<text x="1010" y="1536" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">814 J</text>
+<rect x="40" y="1556" width="1200" height="48" rx="5" fill="#e1efe8"/>
+<text x="58" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">9.6M-parameter model</text>
+<text x="495" y="1588" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Train from scratch</text>
+<text x="859" y="1588" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">71/80</text>
+<text x="1010" y="1588" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">0.50 J</text>
+<rect x="40" y="1608" width="1200" height="48" rx="5" fill="#f0f3ef"/>
+<text x="58" y="1640" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Qwen2.5-Coder-32B</text>
+<text x="495" y="1640" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">3 retrieved examples · frozen</text>
+<text x="859" y="1640" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">80/80</text>
+<text x="1010" y="1640" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">—</text>
+<text x="40" y="1692" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Energy is idle-subtracted GPU inference energy per correct design, averaged over three runs.</text>
+<text x="40" y="1723" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">The study supplies the vocabulary and its interpreter. The model learns which fields a request calls for.</text>
+<path d="M40 1749 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a xlink:href="https://arxiv.org/abs/2610.25881" target="_blank">
+<text x="40" y="1780" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Patel et al. · arXiv:2610.25881</text>
+</a>
+<a xlink:href="https://github.com/thesid16/learn-the-interface/blob/main/RESULTS.lock" target="_blank">
+<text x="368" y="1780" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Reported results</text>
+</a>
+<a xlink:href="https://github.com/thesid16/learn-the-interface/blob/main/configs/param_space.yaml" target="_blank">
+<text x="561" y="1780" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Generator parameter space</text>
+</a>
+</svg>
