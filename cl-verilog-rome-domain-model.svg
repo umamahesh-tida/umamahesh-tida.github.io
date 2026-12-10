@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1750" viewBox="0 0 1280 1750" role="img" aria-labelledby="title desc"><title id="title">CL-Verilog and ROME — Building and testing Verilog one module at a time</title><desc id="desc">A 5-to-32 decoder receives input 19. Bank 2, lane 3 selects output 19. An illustrative bank swap selects bit 11 until simulator feedback guides a top-level repair. Four panels cover the worked test, LoRA model training, the repair loop and the reported decoder pass rates for flat and hierarchical prompting.</desc>
+<rect x="0" y="0" width="1280" height="1750" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1750" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   CL-VERILOG + ROME</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Nakkab et al.   ·   MLCAD 2024</text>
+<text x="40" y="105" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#193b3c">Building and testing Verilog one module at a time</text>
+<text x="40" y="150" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065">CL-Verilog supplies the model. ROME breaks a design into blocks and uses simulation to guide RTL repairs.</text>
+<rect x="40" y="184" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="209" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="213" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Trace input 19 to one of the decoder’s 32 output wires</text>
+<rect x="40" y="241" width="345" height="195" rx="8" fill="#193b3c"/>
+<text x="60" y="274" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">INPUT   /   TEST 19</text>
+<rect x="61" y="298" width="107" height="63" rx="6" fill="#c4e0ed"/>
+<rect x="180" y="298" width="181" height="63" rx="6" fill="#baefd3"/>
+<text x="115" y="345" text-anchor="middle" font-family="Menlo, monospace" font-size="39" font-weight="700" fill="#285b7a">10</text>
+<text x="271" y="345" text-anchor="middle" font-family="Menlo, monospace" font-size="39" font-weight="700" fill="#08685b">011</text>
+<text x="114" y="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">bank 2</text>
+<text x="270" y="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">lane 3</text>
+<path d="M398 339 H445 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="458" y="241" width="782" height="195" rx="8" fill="#fff"/>
+<text x="561" y="283" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#486065">Bank 0</text>
+<rect x="486" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="505" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="524" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="543" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="562" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="581" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="600" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="619" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<text x="561" y="391" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#486065">bits 0–7</text>
+<text x="745" y="283" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#486065">Bank 1</text>
+<rect x="670" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="689" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="708" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="727" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="746" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="765" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="784" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="803" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<text x="745" y="391" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#486065">bits 8–15</text>
+<text x="929" y="283" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b">Bank 2</text>
+<rect x="854" y="310" width="17" height="48" rx="3" fill="#e1efe8"/>
+<rect x="873" y="310" width="17" height="48" rx="3" fill="#e1efe8"/>
+<rect x="892" y="310" width="17" height="48" rx="3" fill="#e1efe8"/>
+<rect x="911" y="310" width="17" height="48" rx="3" fill="#08685b"/>
+<text x="919.5" y="342" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#fff">1</text>
+<rect x="930" y="310" width="17" height="48" rx="3" fill="#e1efe8"/>
+<rect x="949" y="310" width="17" height="48" rx="3" fill="#e1efe8"/>
+<rect x="968" y="310" width="17" height="48" rx="3" fill="#e1efe8"/>
+<rect x="987" y="310" width="17" height="48" rx="3" fill="#e1efe8"/>
+<text x="929" y="391" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#486065">bits 16–23</text>
+<text x="1113" y="283" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#486065">Bank 3</text>
+<rect x="1038" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="1057" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="1076" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="1095" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="1114" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="1133" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="1152" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<rect x="1171" y="310" width="17" height="48" rx="3" fill="#e4e9e5"/>
+<text x="1113" y="391" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#486065">bits 24–31</text>
+<text x="40" y="478" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b">2 × 8 + 3 = 19</text>
+<text x="336" y="478" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">Only bit 19 is high. The released testbench expects 0x00080000.</text>
+<rect x="40" y="519" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="544" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="548" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Fine-tune Code Llama, then use the checkpoint for generation</text>
+<rect x="40" y="575" width="300" height="112" rx="8" fill="#e4eef4"/>
+<text x="57" y="603" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">BASE MODEL</text>
+<text x="57" y="640" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Code Llama</text>
+<text x="57" y="669" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">13 billion parameters</text>
+<rect x="397" y="575" width="412" height="112" rx="8" fill="#e1efe8"/>
+<text x="414" y="603" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">LoRA TRAINING</text>
+<text x="414" y="640" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Learn low-rank weight updates</text>
+<text x="414" y="669" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">on Verilog code from GitHub</text>
+<rect x="866" y="575" width="374" height="112" rx="8" fill="#e1efe8"/>
+<text x="883" y="603" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">RELEASED CHECKPOINT</text>
+<text x="883" y="640" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">CL-Verilog 1.0</text>
+<text x="883" y="669" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">13 billion parameters</text>
+<path d="M350 633 H386 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M819 633 H855 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="728" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Training corpus size, loss settings, epochs and training hardware are unreported in the paper and model card.</text>
+<rect x="40" y="750" width="1200" height="52" rx="6" fill="#193b3c"/>
+<text x="57" y="782" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">BENCHMARK INFERENCE</text>
+<text x="351" y="783" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#fff">1 × NVIDIA A100 (80 GB)   ·   temperature 0.5   ·   top-p 0.9</text>
+<rect x="40" y="843" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="868" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="872" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Test the smaller decoders, then repair their top-level wiring</text>
+<text x="40" y="913" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">ROME follows the supplied hierarchy and carries the tested module interfaces into the next prompt.</text>
+<rect x="40" y="939" width="295" height="78" rx="7" fill="#e4eef4"/>
+<text x="55" y="970" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">2-to-4 decoder</text>
+<text x="55" y="999" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Generate + unit-test</text>
+<path d="M344 978 H383 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="394" y="939" width="295" height="78" rx="7" fill="#e4eef4"/>
+<text x="409" y="970" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">3-to-8 decoder</text>
+<text x="409" y="999" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Generate + unit-test</text>
+<path d="M698 978 H737 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="748" y="939" width="492" height="78" rx="7" fill="#e4eef4"/>
+<text x="763" y="970" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">5-to-32 decoder</text>
+<text x="763" y="999" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Connect the banks + test all 32 inputs</text>
+<text x="40" y="1062" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">WORKED REPAIR   /   ILLUSTRATIVE BANK SWAP</text>
+<rect x="40" y="1084" width="382" height="113" rx="8" fill="#fff2e7"/>
+<text x="55" y="1111" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">DRAFT TOP MODULE</text>
+<text x="55" y="1147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#974c2c">Bank 2 drives bits 8–15</text>
+<text x="55" y="1179" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">8 + 3 = bit 11</text>
+<rect x="449" y="1084" width="382" height="113" rx="8" fill="#efefe9"/>
+<text x="464" y="1111" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">ICARUS TEST FEEDBACK</text>
+<text x="464" y="1147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Test 19 fails</text>
+<text x="464" y="1179" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Expected bit 19; draft raises bit 11.</text>
+<rect x="858" y="1084" width="382" height="113" rx="8" fill="#e1efe8"/>
+<text x="873" y="1111" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">REVISED TOP MODULE</text>
+<text x="873" y="1147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">Bank 2 drives bits 16–23</text>
+<text x="873" y="1179" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">16 + 3 = bit 19</text>
+<path d="M426 1141 H445 m-9 -6 l9 6 -9 6" fill="none" stroke="#974c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M835 1141 H854 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="1235" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">The retry prompt includes the failed test and draft. Swap the two banks back, then rerun the top-level suite.</text>
+<text x="40" y="1269" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">In this example, the repaired output for input 19 changes from 0x00000800 to 0x00080000.</text>
+<rect x="40" y="1312" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1337" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1341" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Compare the same decoder under two prompting methods</text>
+<text x="40" y="1381" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Functional pass@1 for the 5-to-32 decoder. Each model and method had 10 runs with tool feedback.</text>
+<rect x="40" y="1410" width="1200" height="50" rx="6" fill="#193b3c"/>
+<text x="57" y="1443" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#fff">Model</text>
+<text x="667" y="1443" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#fff">Flat prompt</text>
+<text x="1027" y="1443" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#fff">Human-specified hierarchy</text>
+<rect x="40" y="1471" width="1200" height="63" rx="6" fill="#fff"/>
+<text x="57" y="1510" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Code Llama 13B</text>
+<rect x="511" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="523" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="535" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="547" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="559" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="571" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="583" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="595" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="607" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="619" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<text x="649" y="1511" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#285b7a">0%</text>
+<rect x="877" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="889" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="901" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="913" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="925" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="937" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="949" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="961" y="1492" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="973" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="985" y="1492" width="10" height="22" rx="2" fill="#d6dfda"/>
+<text x="1015" y="1511" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">80%</text>
+<rect x="40" y="1543" width="1200" height="63" rx="6" fill="#e1efe8"/>
+<text x="57" y="1582" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">CL-Verilog 13B</text>
+<rect x="511" y="1564" width="10" height="22" rx="2" fill="#285b7a"/>
+<rect x="523" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="535" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="547" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="559" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="571" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="583" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="595" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="607" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<rect x="619" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<text x="649" y="1583" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#285b7a">10%</text>
+<rect x="877" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="889" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="901" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="913" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="925" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="937" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="949" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="961" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="973" y="1564" width="10" height="22" rx="2" fill="#08685b"/>
+<rect x="985" y="1564" width="10" height="22" rx="2" fill="#d6dfda"/>
+<text x="1015" y="1583" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">90%</text>
+<text x="40" y="1643" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Each filled mark represents a passing run. The decoder is one of six benchmark designs in the paper.</text>
+<path d="M40 1683 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2407.18276" target="_blank">
+<text x="40" y="1720" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Paper · Figs. 1–3 and Table 1</text>
+</a>
+<a xlink:href="https://huggingface.co/ajn313/cl-verilog-1.0" target="_blank">
+<text x="447" y="1720" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">CL-Verilog model card</text>
+</a>
+<a xlink:href="https://github.com/ajn313/ROME-LLM/blob/main/testbenches/decoder/decoder_5_to_32tb.v" target="_blank">
+<text x="834" y="1720" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Released decoder testbench</text>
+</a>
+</svg>
