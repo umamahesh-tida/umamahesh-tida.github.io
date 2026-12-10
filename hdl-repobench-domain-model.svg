@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1810" viewBox="0 0 1280 1810" role="img" aria-labelledby="title desc"><title id="title">HDL-RepoBench — Teaching Qwen to complete RTL across files</title><desc id="desc">A missing named port connection illustrates repository-level fill-in-the-middle training. The intended child clock connects to the parent clock. Connecting the enable instead makes an example register update early. The benchmark contains 47,200 examples. Qwen2.5-Coder-14B exact match on Verilog/SystemVerilog reaches 43.90% with tuning and retrieval. Its tuned functional pass at one is 40.0% on the executable SystemVerilog subset.</desc>
+<rect x="0" y="0" width="1280" height="1810" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1810" rx="0" fill="#08685b"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   HDL-REPOBENCH</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Zou et al.   ·   NeurIPS 2026</text>
+<text x="40" y="107" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#193b3c" text-anchor="start">Teaching Qwen to complete RTL across files</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065" text-anchor="start">One missing line decides which signal clocks a child module. Its declaration lives in another file.</text>
+<rect x="40" y="188" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="213" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="105" y="217" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Recover the missing clock connection</text>
+<rect x="40" y="249" width="566" height="112" rx="8" fill="#e4eef4"/>
+<text x="57" y="280" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">CHILD MODULE  /  INTERFACE</text>
+<text x="57" y="317" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">input clk, input clk_en</text>
+<text x="57" y="345" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">The child exposes a clock and a clock enable.</text>
+<rect x="640" y="249" width="600" height="112" rx="8" fill="#e4eef4"/>
+<text x="657" y="280" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">PARENT MODULE  /  INSTANTIATION</text>
+<text x="657" y="317" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">fully_connected_layer … ( &lt;TARGET&gt; … );</text>
+<text x="657" y="345" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">The blank is one named port connection.</text>
+<rect x="40" y="379" width="1200" height="130" rx="9" fill="#193b3c"/>
+<text x="59" y="411" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">REFERENCE COMPLETION</text>
+<text x="59" y="469" font-family="Menlo, monospace" font-size="37" font-weight="700" fill="#ffffff" text-anchor="start">.clk(clk),</text>
+<text x="394" y="426" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#baefd3" text-anchor="start">Parent signal</text>
+<text x="394" y="470" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#ffffff" text-anchor="start">clk</text>
+<path d="M507 458 H680 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="716" y="426" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#baefd3" text-anchor="start">Child port</text>
+<text x="716" y="470" font-family="Menlo, monospace" font-size="32" font-weight="700" fill="#ffffff" text-anchor="start">clk</text>
+<text x="945" y="430" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">In .port(signal), the</text>
+<text x="945" y="459" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">signal on the right drives</text>
+<text x="945" y="488" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">the port on the left.</text>
+<rect x="40" y="548" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="573" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="105" y="577" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Build a fill-in-the-middle task from repository code</text>
+<text x="40" y="623" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">47,200 examples across Verilog/SystemVerilog, VHDL, Chisel and HLS C/C++. Each file supplies one target.</text>
+<rect x="40" y="645" width="392" height="65" rx="7" fill="#e1efe8"/>
+<text x="55" y="687" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#08685b" text-anchor="start">44,964</text>
+<text x="416" y="686" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="end">training</text>
+<rect x="444" y="645" width="383" height="65" rx="7" fill="#e1efe8"/>
+<text x="459" y="687" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#08685b" text-anchor="start">453</text>
+<text x="811" y="686" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="end">validation</text>
+<rect x="839" y="645" width="401" height="65" rx="7" fill="#e1efe8"/>
+<text x="854" y="687" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#08685b" text-anchor="start">1,783</text>
+<text x="1224" y="686" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="end">test</text>
+<text x="40" y="745" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Each split uses different repositories. For a full-context prompt, Qwen reads both sides of the missing span.</text>
+<rect x="40" y="774" width="311" height="53" rx="7" fill="#e4eef4"/>
+<text x="195.5" y="808" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#285b7a" text-anchor="middle">Retrieved file excerpt</text>
+<rect x="381" y="774" width="260" height="53" rx="7" fill="#edf1ed"/>
+<text x="511.0" y="808" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="middle">Code before blank</text>
+<rect x="650" y="774" width="240" height="53" rx="7" fill="#e1efe8"/>
+<text x="770.0" y="808" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#08685b" text-anchor="middle">Missing span</text>
+<rect x="900" y="774" width="340" height="53" rx="7" fill="#edf1ed"/>
+<text x="1070.0" y="808" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="middle">Code after blank</text>
+<path d="M352 800 H376 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="860" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Retrieval can add the child’s declaration to the prompt. At inference, Qwen generates only the missing tokens.</text>
+<rect x="40" y="900" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="925" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="105" y="929" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Train Qwen on the tokens inside the blank</text>
+<rect x="40" y="962" width="1200" height="110" rx="8" fill="#193b3c"/>
+<text x="60" y="993" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">INPUT CONTEXT</text>
+<text x="474" y="993" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">SUPERVISED TARGET</text>
+<text x="897" y="993" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">WEIGHT UPDATE</text>
+<text x="60" y="1037" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">prefix + suffix</text>
+<path d="M340 1030 H446 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="474" y="1037" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#ffffff" text-anchor="start">.clk(clk),</text>
+<path d="M702 1030 H863 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="897" y="1037" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">LoRA adapters</text>
+<text x="40" y="1111" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Loss = mean −log P(correct next token) over target tokens. The prefix, suffix and instructions are masked out of the loss.</text>
+<text x="40" y="1147" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Qwen2.5-Coder-14B  ·  rank 16  ·  scaling 32  ·  1 epoch  ·  AdamW peak learning rate 0.0002  ·  2,048-token input</text>
+<rect x="40" y="1192" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1217" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="105" y="1221" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Score the completion and test its behavior</text>
+<rect x="40" y="1250" width="555" height="160" rx="8" fill="#e4eef4"/>
+<text x="57" y="1281" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">EXACT MATCH  /  508 VERILOG + SV TEST ITEMS</text>
+<text x="57" y="1312" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Base Qwen</text>
+<rect x="293" y="1299" width="138" height="12" rx="4" fill="#cedee3"/>
+<rect x="293" y="1299" width="30.967200000000002" height="12" rx="4" fill="#285b7a"/>
+<text x="572" y="1312" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#285b7a" text-anchor="end">22.44%</text>
+<text x="57" y="1346" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Fine-tuned</text>
+<rect x="293" y="1333" width="138" height="12" rx="4" fill="#cedee3"/>
+<rect x="293" y="1333" width="57.8634" height="12" rx="4" fill="#285b7a"/>
+<text x="572" y="1346" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#285b7a" text-anchor="end">41.93%</text>
+<text x="57" y="1380" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Fine-tuned + retrieval</text>
+<rect x="293" y="1367" width="138" height="12" rx="4" fill="#cedee3"/>
+<rect x="293" y="1367" width="60.582" height="12" rx="4" fill="#285b7a"/>
+<text x="572" y="1380" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#285b7a" text-anchor="end">43.90%</text>
+<rect x="610" y="1250" width="630" height="160" rx="8" fill="#e1efe8"/>
+<text x="628" y="1281" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">FUNCTIONAL PASS@1  /  EXECUTABLE SV SUBSET</text>
+<text x="628" y="1333" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#08685b" text-anchor="start">40.0%</text>
+<text x="811" y="1314" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Fine-tuned Qwen · one completion per task</text>
+<text x="811" y="1344" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Run the available testbench or I/O check.</text>
+<text x="628" y="1387" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065" text-anchor="start">The paper reports partial test coverage for this measure.</text>
+<text x="40" y="1454" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Illustrative register check</text>
+<text x="369" y="1454" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">q starts at 0, d stays at 1, and the register samples d on a rising child-clock edge.</text>
+<rect x="40" y="1477" width="1200" height="224" rx="9" fill="#193b3c"/>
+<text x="739" y="1506" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="middle">enable rises</text>
+<path d="M739 1514 V1685" stroke="#769a94" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="988" y="1506" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="middle">clock rises</text>
+<path d="M988 1514 V1685" stroke="#769a94" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="60" y="1549" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffffff" text-anchor="start">Parent clk</text>
+<path d="M480 1551 H988 V1535 H1135 V1551 H1208" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="1591" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#9bcbe2" text-anchor="start">Parent clk_en</text>
+<path d="M480 1593 H739 V1577 H1208" fill="none" stroke="#9bcbe2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="1633" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#baefd3" text-anchor="start">q with .clk(clk)</text>
+<path d="M480 1635 H988 V1619 H1208" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="1675" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffc393" text-anchor="start">q with .clk(clk_en)</text>
+<path d="M480 1677 H739 V1661 H1208" fill="none" stroke="#ffc393" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="1739" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">The enable rises while the parent clock is low. Wiring it to the clock port makes q capture 1 early.</text>
+<path d="M40 1766 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a xlink:href="https://arxiv.org/abs/2601.03708v3" target="_blank">
+<text x="40" y="1794" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Zou et al. · MHRC-Bench / HDL-RepoBench · v3</text>
+</a>
+<a xlink:href="https://huggingface.co/datasets/Zanehpn/MHRC-Bench" target="_blank">
+<text x="917" y="1794" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Dataset and split counts</text>
+</a>
+</svg>
