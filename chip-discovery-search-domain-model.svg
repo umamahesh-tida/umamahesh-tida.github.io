@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1790" viewBox="0 0 1280 1790" role="img" aria-labelledby="title desc"><title id="title">Chip Discovery Search — Training a Verilog generator and combining RTL designs</title><desc id="desc">Two four-bit adders mapped by Yosys to 49 and 32 gates are combined into a 32-gate implementation. Panels show a carry check, LoRA training data and hardware, candidate evaluation, and the separate generation and RTLLM optimization results.</desc>
+<rect x="0" y="0" width="1280" height="1790" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1790" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   ACM TODAES 2025</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Kaiyan Chang et al.</text>
+<text x="40" y="111" text-anchor="start" font-family="Georgia, serif" font-size="60" font-weight="400" fill="#193b3c">Chip Discovery Search</text>
+<text x="40" y="152" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#486065">Train a Verilog generator, then combine and evaluate complete RTL designs.</text>
+<rect x="40" y="194" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="219" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="223" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Two implementations of the same four-bit adder</text>
+<rect x="40" y="251" width="475" height="210" rx="9" fill="#193b3c"/>
+<text x="62" y="284" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ILLUSTRATIVE CARRY CHECK</text>
+<text x="62" y="337" text-anchor="start" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fff">0111 + 0001 = 1000</text>
+<text x="62" y="388" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#baefd3">7 + 1 = 8</text>
+<text x="62" y="430" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">The carry reaches the most significant bit.</text>
+<rect x="550" y="251" width="333" height="210" rx="9" fill="#e4eef4"/>
+<text x="569" y="287" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PARENT 0</text>
+<text x="569" y="332" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">4-bit adder RTL</text>
+<path d="M570 355 H861" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="570" y="407" text-anchor="start" font-family="Menlo, monospace" font-size="49" font-weight="700" fill="#285b7a">49</text>
+<text x="650" y="405" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#285b7a">logic gates</text>
+<text x="570" y="438" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Yosys mapping to AIG</text>
+<rect x="907" y="251" width="333" height="210" rx="9" fill="#e4eef4"/>
+<text x="926" y="287" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PARENT 1</text>
+<text x="926" y="332" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">4-bit adder RTL</text>
+<path d="M927 355 H1218" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="927" y="407" text-anchor="start" font-family="Menlo, monospace" font-size="49" font-weight="700" fill="#285b7a">32</text>
+<text x="1007" y="405" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#285b7a">logic gates</text>
+<text x="927" y="438" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Yosys mapping to AIG</text>
+<rect x="40" y="503" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="528" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="532" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Teach Llama 2 to generate and repair RTL</text>
+<text x="40" y="576" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">AUGMENTED EXAMPLES   /   SELECTED COUNTS BEFORE FILTERING</text>
+<rect x="40" y="594" width="382" height="128" rx="8" fill="#fff"/>
+<text x="56" y="635" text-anchor="start" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#285b7a">124K</text>
+<text x="56" y="671" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Specification → Verilog</text>
+<text x="56" y="701" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Describe RTL from its syntax tree.</text>
+<rect x="437" y="594" width="409" height="128" rx="8" fill="#fff"/>
+<text x="453" y="635" text-anchor="start" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#285b7a">240K</text>
+<text x="453" y="671" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Broken RTL → repaired RTL</text>
+<text x="453" y="701" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Pair injected errors with Yosys feedback.</text>
+<rect x="861" y="594" width="379" height="128" rx="8" fill="#fff"/>
+<text x="877" y="635" text-anchor="start" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#285b7a">200</text>
+<text x="877" y="671" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Request → EDA script</text>
+<text x="877" y="701" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Pair descriptions with working scripts.</text>
+<text x="40" y="757" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Completion examples</text>
+<text x="270" y="757" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">107K masked   ·   3.7M word-level   ·   400K module-level   ·   2.388M statement-level</text>
+<rect x="40" y="785" width="1200" height="92" rx="8" fill="#193b3c"/>
+<text x="60" y="822" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#fff">Target tokens → supervised loss → update LoRA adapters</text>
+<text x="60" y="854" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#baefd3">Frozen Llama 2 backbone   ·   7B and 13B models   ·   8 × NVIDIA A100 (40 GB each)</text>
+<text x="40" y="912" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Training time</text>
+<text x="196" y="912" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">About 7 days on the large dataset or 20 hours on the filtered dataset.</text>
+<rect x="40" y="953" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="978" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="982" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Combine both parents, then check the child</text>
+<rect x="40" y="1013" width="269" height="57" rx="6" fill="#e4eef4"/>
+<text x="53" y="1050" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">Parent 0  ·  49 gates</text>
+<rect x="40" y="1085" width="269" height="57" rx="6" fill="#e4eef4"/>
+<text x="53" y="1122" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">Parent 1  ·  32 gates</text>
+<path d="M309 1041 H336 V1113 H309" fill="none" stroke="#285b7a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M336 1078 H376 m-9 -6 l9 6 -9 6" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="385" y="1013" width="483" height="129" rx="9" fill="#fff"/>
+<text x="402" y="1042" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">LLM   /   COMPOSE TWO RTL MODULES</text>
+<text x="402" y="1083" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">Regroup the AND and OR logic.</text>
+<text x="402" y="1119" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Emit one more modular four-bit adder.</text>
+<path d="M879 1078 H918 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="929" y="1013" width="311" height="129" rx="9" fill="#e1efe8"/>
+<text x="945" y="1042" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">CHILD   /   YOSYS AIG</text>
+<text x="944" y="1094" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#08685b">32 gates</text>
+<text x="944" y="1122" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Matches parent 1.</text>
+<text x="40" y="1190" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">HOW THE SEARCH USES TOOL FEEDBACK</text>
+<rect x="40" y="1208" width="359" height="88" rx="7" fill="#fff2e7"/>
+<text x="54" y="1242" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#974c2c">Syntax or testbench failure</text>
+<text x="54" y="1274" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Candidate receives zero.</text>
+<rect x="420" y="1208" width="820" height="88" rx="7" fill="#e1efe8"/>
+<text x="436" y="1242" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">Passing candidate → evaluate the design objective</text>
+<text x="436" y="1274" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Select promising RTL from the pool to start the next search round.</text>
+<rect x="40" y="1342" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1367" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1371" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">What improved across the experiments?</text>
+<rect x="40" y="1399" width="576" height="269" rx="8" fill="#e4eef4"/>
+<text x="58" y="1430" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TRAINING   /   LLAMA 2-13B</text>
+<text x="58" y="1473" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">Combined generation task success</text>
+<text x="59" y="1514" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Completion only</text>
+<rect x="250" y="1498" width="208" height="16" rx="5" fill="#cedde3"/>
+<rect x="250" y="1498" width="53.456" height="16" rx="5" fill="#285b7a"/>
+<text x="475" y="1514" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#285b7a">25.7%</text>
+<text x="59" y="1558" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Aligned training data</text>
+<rect x="250" y="1542" width="208" height="16" rx="5" fill="#cedde3"/>
+<rect x="250" y="1542" width="95.05600000000001" height="16" rx="5" fill="#285b7a"/>
+<text x="475" y="1558" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#285b7a">45.7%</text>
+<text x="59" y="1624" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Up to five drafts per task.</text>
+<rect x="637" y="1399" width="603" height="269" rx="8" fill="#e1efe8"/>
+<text x="655" y="1430" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SEARCH   /   RTLLM</text>
+<text x="655" y="1473" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">Average reductions after search</text>
+<text x="655" y="1545" text-anchor="start" font-family="Menlo, monospace" font-size="48" font-weight="700" fill="#08685b">9.8%</text>
+<text x="655" y="1580" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">less area</text>
+<text x="948" y="1545" text-anchor="start" font-family="Menlo, monospace" font-size="48" font-weight="700" fill="#08685b">13.1%</text>
+<text x="948" y="1580" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">less power</text>
+<text x="655" y="1624" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Design Compiler synthesis in a 65 nm technology.</text>
+<text x="40" y="1714" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">The adder’s 49 / 32 / 32 counts measure AIG gates. The area and power percentages summarize the RTLLM study.</text>
+<path d="M40 1737 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://doi.org/10.1145/3727980" target="_blank">
+<text x="40" y="1771" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Chang et al.  ·  A data-centric chip design agent framework for Verilog code generation</text>
+</a>
+<text x="1240" y="1771" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Fig. 13   /   Tables 1, 6   /   §6.2.5</text>
+</svg>
