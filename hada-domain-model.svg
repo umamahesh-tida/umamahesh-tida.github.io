@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1660" viewBox="0 0 1280 1660" role="img" aria-labelledby="title desc"><title id="title">HADA — Training language models to write hardware security assertions</title><desc id="desc">A locked register holding 0x2A receives a write request for 0x7C. At the next rising edge a checker passes a register that held 0x2A and flags a register that changed to 0x7C. HADA combines 3,542 CWE, 15,281 version history and 1,433 formal-tool assertions. The graphic explains adapter training and shows Llama 3-70B HSAEval functional pass at one and five before and after training.</desc>
+<rect x="0" y="0" width="1280" height="1660" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1660" rx="0" fill="#08685b"/>
+<text xml:space="preserve" x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   MLCAD 2025</text>
+<text xml:space="preserve" x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Weimin Fu et al.</text>
+<text xml:space="preserve" x="40" y="118" text-anchor="start" font-family="Georgia, serif" font-size="76" font-weight="400" fill="#193b3c">HADA</text>
+<text xml:space="preserve" x="310" y="102" text-anchor="start" font-family="Georgia, serif" font-size="30" font-weight="400" fill="#486065">Training language models to write hardware security assertions</text>
+<rect x="40" y="165" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="190" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text xml:space="preserve" x="105" y="194" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Does a locked register ignore a write request?</text>
+<text xml:space="preserve" x="40" y="240" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">At edge 1, software requests a write of 0x7C. The register holds 0x2A and its lock is set. Reset stays inactive.</text>
+<rect x="40" y="265" width="682" height="241" rx="8" fill="#193b3c"/>
+<text xml:space="preserve" x="59" y="298" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ASSERTION OUTPUT  /  ILLUSTRATIVE SYSTEMVERILOG</text>
+<text xml:space="preserve" x="60" y="344" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">assert property (@(posedge clk)</text>
+<text xml:space="preserve" x="60" y="379" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">  disable iff (!rst_n)</text>
+<text xml:space="preserve" x="60" y="414" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">  (locked &amp;&amp; write_req) |=&gt; $stable(cfg));</text>
+<text xml:space="preserve" x="60" y="458" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#baefd3">|=&gt; checks at the next rising edge.</text>
+<text xml:space="preserve" x="60" y="486" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">$stable(cfg) compares the two sampled register values.</text>
+<rect x="738" y="265" width="502" height="241" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="757" y="298" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">TWO TRACES  /  SAME LOCKED WRITE</text>
+<text xml:space="preserve" x="938" y="335" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a">EDGE 1</text>
+<path d="M938 343 V481" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text xml:space="preserve" x="1091" y="335" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a">EDGE 2</text>
+<path d="M1091 343 V481" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M770 364 H938 V348 H995 V364 H1091 V348 H1150 V364 H1214" fill="none" stroke="#285b7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="755" y="406" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">cfg holds</text>
+<text xml:space="preserve" x="938" y="406" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">0x2A</text>
+<path d="M982 398 H1030 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="1091" y="406" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">0x2A</text>
+<text xml:space="preserve" x="1161" y="406" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">PASS</text>
+<text xml:space="preserve" x="755" y="461" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">cfg changes</text>
+<text xml:space="preserve" x="938" y="461" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">0x2A</text>
+<path d="M982 453 H1030 m-8 -6 l8 6 -8 6" fill="none" stroke="#974c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="1091" y="461" text-anchor="middle" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#974c2c">0x7C</text>
+<text xml:space="preserve" x="1161" y="461" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#974c2c">FAIL</text>
+<text xml:space="preserve" x="40" y="544" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">0x2A passes because the two samples match. 0x7C fails because the write changed cfg while it was locked.</text>
+<rect x="40" y="589" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="614" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text xml:space="preserve" x="105" y="618" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Build training examples from three sources</text>
+<rect x="40" y="646" width="376" height="150" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="57" y="675" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">CWE WEAKNESSES</text>
+<text xml:space="preserve" x="57" y="721" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#193b3c">3,542</text>
+<text xml:space="preserve" x="57" y="755" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">77 RTL-relevant weakness entries</text>
+<text xml:space="preserve" x="57" y="783" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">→ 1,771 generated modules</text>
+<rect x="431" y="646" width="401" height="150" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="448" y="675" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VERSION HISTORIES</text>
+<text xml:space="preserve" x="448" y="721" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#193b3c">15,281</text>
+<text xml:space="preserve" x="448" y="755" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">3,172 designs with revisions</text>
+<text xml:space="preserve" x="448" y="783" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">→ properties grounded in edits</text>
+<rect x="847" y="646" width="393" height="150" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="864" y="675" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">FORMAL VERIFICATION</text>
+<text xml:space="preserve" x="864" y="721" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#193b3c">1,433</text>
+<text xml:space="preserve" x="864" y="755" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">165 hardware modules</text>
+<text xml:space="preserve" x="864" y="783" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">→ properties from AutoSVA2</text>
+<path d="M228 796 V812" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M632 796 V812" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1044 796 V812" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M228 812 H1044 M632 812 V831 m-6 -7 l6 7 6 -7" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="836" width="1200" height="82" rx="8" fill="#e1efe8"/>
+<text xml:space="preserve" x="60" y="875" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#08685b">20,256 assertions</text>
+<text xml:space="preserve" x="390" y="870" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">GPT-4o supplies missing code, properties or explanations as needed.</text>
+<text xml:space="preserve" x="390" y="899" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Each example pairs an instruction and design context with a target response.</text>
+<rect x="40" y="965" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="990" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text xml:space="preserve" x="105" y="994" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Fine-tune Llama 3-70B to generate a checker</text>
+<rect x="40" y="1024" width="352" height="119" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="56" y="1052" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">INPUT</text>
+<text xml:space="preserve" x="56" y="1092" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c">RTL + instruction</text>
+<text xml:space="preserve" x="56" y="1124" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Ask for a property of the design.</text>
+<rect x="421" y="1024" width="391" height="119" rx="8" fill="#e1efe8"/>
+<text xml:space="preserve" x="437" y="1052" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">STUDENT</text>
+<text xml:space="preserve" x="437" y="1092" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c">Llama 3-70B</text>
+<text xml:space="preserve" x="437" y="1124" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Predict assertion tokens in order.</text>
+<rect x="841" y="1024" width="399" height="119" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="857" y="1052" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SUPERVISED LOSS</text>
+<text xml:space="preserve" x="857" y="1092" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c">Compare with target tokens</text>
+<text xml:space="preserve" x="857" y="1124" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Update rank-16 PiSSA adapters.</text>
+<path d="M394 1082 H416 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M815 1082 H837 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="1161" width="1200" height="53" rx="7" fill="#193b3c"/>
+<text xml:space="preserve" x="61" y="1195" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#fff">4-bit backbone    ·    3 epochs    ·    Learning rate 0.0001    ·    8 × NVIDIA A100 GPUs, 80 GB each</text>
+<rect x="40" y="1256" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="1281" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text xml:space="preserve" x="105" y="1285" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Evaluate the generated assertions with JasperGold</text>
+<text xml:space="preserve" x="40" y="1330" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">HSAEval tests 46 security verification tasks: 18 from TrustHub, 20 from CWE and 8 from OpenPiton.</text>
+<rect x="40" y="1351" width="580" height="144" rx="8" fill="#e1efe8"/>
+<text xml:space="preserve" x="58" y="1381" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FUNCTIONAL PASS@1</text>
+<text xml:space="preserve" x="180" y="1437" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#193b3c">11.96%</text>
+<path d="M295 1424 H360 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="478" y="1437" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#08685b">17.39%</text>
+<text xml:space="preserve" x="180" y="1474" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#486065">Base Llama 3-70B</text>
+<text xml:space="preserve" x="478" y="1474" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#08685b">HADA-tuned</text>
+<rect x="642" y="1351" width="598" height="144" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="660" y="1381" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">FUNCTIONAL PASS@5</text>
+<text xml:space="preserve" x="782" y="1437" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#193b3c">17.39%</text>
+<path d="M897 1424 H962 m-8 -6 l8 6 -8 6" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="1080" y="1437" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#285b7a">34.78%</text>
+<text xml:space="preserve" x="782" y="1474" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#486065">Base Llama 3-70B</text>
+<text xml:space="preserve" x="1080" y="1474" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#285b7a">HADA-tuned</text>
+<text xml:space="preserve" x="40" y="1532" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Pass@k estimates the chance that at least one of k generated assertions meets the functional check.</text>
+<text xml:space="preserve" x="40" y="1567" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Results vary by task. On FVEval state machines, GPT-4o-mini pass@1 fell from 10.11% to 9.42% after tuning.</text>
+<path d="M40 1594 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://doi.org/10.1109/MLCAD65511.2025.11189143" target="_blank">
+<text xml:space="preserve" x="40" y="1632" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Fu et al.  ↗  MLCAD 2025</text>
+</a>
+<text xml:space="preserve" x="328" y="1632" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Data sources · §III     Training and evaluation · §IV</text>
+<a xlink:href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/11189084/11189054/11189143/fu.t3-p7-fu-large.gif" target="_blank">
+<text xml:space="preserve" x="1030" y="1632" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Results  ↗  Table III</text>
+</a>
+</svg>
