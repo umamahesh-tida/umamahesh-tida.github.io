@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="2040" viewBox="0 0 1280 2040" role="img" aria-labelledby="title desc"><title id="title">AssertSolver — Finding and repairing RTL bugs from assertion failures</title><desc id="desc">An accumulator should raise valid_out after end_cnt. The inverted condition clears it instead. GPT-4 writes specifications and explanations. Claude 3.5 proposes bugs and assertions. DeepSeek-Coder-6.7B-Base becomes AssertSolver through continual pretraining, supervised fine-tuning and direct preference optimization. The figure tracks these stages and compares pass at one and five on 915 cases.</desc>
+<rect x="0" y="0" width="1280" height="2040" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="2040" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   DAC 2025</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Jie Zhou et al.</text>
+<text x="40" y="109" text-anchor="start" font-family="Georgia, serif" font-size="60" font-weight="400" fill="#193b3c">AssertSolver</text>
+<text x="40" y="151" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Finding and repairing RTL bugs from assertion failures</text>
+<rect x="40" y="185" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="210" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="214" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">The accumulator finishes. Why is its output marked invalid?</text>
+<text x="40" y="253" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">With reset inactive, end_cnt = 1 at edge t requires valid_out = 1 at the next rising edge.</text>
+<rect x="40" y="276" width="1200" height="246" rx="8" fill="#193b3c"/>
+<text x="60" y="307" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ILLUSTRATIVE TRACE</text>
+<text x="520" y="307" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">t  ·  sample end_cnt</text>
+<text x="963" y="307" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#baefd3">t + 1  ·  check valid_out</text>
+<path d="M520 318 V509" fill="none" stroke="#90ada5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M963 318 V509" fill="none" stroke="#90ada5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="61" y="357" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#fff">clk</text>
+<text x="61" y="405" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#fff">end_cnt</text>
+<text x="61" y="450" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#fff">valid_out · buggy</text>
+<text x="61" y="498" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#fff">valid_out · fixed</text>
+<path d="M316 360 H520 V335 H742 V360 H963 V335 H1195" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M316 405 H426 V381 H1195" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M316 427 H534 V453 H1195" fill="none" stroke="#ffd0ac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M316 500 H534 V475 H1195" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="1020" y="440" width="129" height="25" rx="0" fill="#193b3c"/>
+<text x="1084" y="460" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffd0ac">0  FAIL</text>
+<rect x="1020" y="462" width="129" height="25" rx="0" fill="#193b3c"/>
+<text x="1084" y="482" text-anchor="middle" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#baefd3">1  PASS</text>
+<rect x="40" y="537" width="590" height="98" rx="7" fill="#fff2e7"/>
+<text x="56" y="563" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">BUGGY RTL</text>
+<text x="56" y="595" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#974c2c">else if (!end_cnt)</text>
+<text x="56" y="623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">At t, !1 = 0. The else branch writes 0.</text>
+<rect x="650" y="537" width="590" height="98" rx="7" fill="#e1efe8"/>
+<text x="666" y="563" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ONE-LINE REPAIR</text>
+<text x="666" y="595" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">else if (end_cnt)</text>
+<text x="666" y="623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">At t, the branch writes 1. The check passes at t + 1.</text>
+<text x="40" y="674" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">Spec + buggy RTL + failure log</text>
+<path d="M395 665 H448 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="467" y="674" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">AssertSolver</text>
+<path d="M623 665 H680 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="699" y="674" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">Buggy line + replacement RTL</text>
+<rect x="40" y="713" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="738" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="742" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">How GPT-4 and Claude 3.5 build the repair datasets</text>
+<text x="40" y="780" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c">108,971 source samples</text>
+<path d="M347 770 H398 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="417" y="780" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c">Filter and compile with Icarus Verilog</text>
+<rect x="40" y="802" width="585" height="103" rx="7" fill="#e4eef4"/>
+<text x="57" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">GPT-4   /   LABEL THE EXAMPLES</text>
+<text x="57" y="864" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Writes design specs and explains compilation errors.</text>
+<text x="57" y="891" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Drafts repair explanations for assertion failures.</text>
+<rect x="645" y="802" width="595" height="103" rx="7" fill="#e4eef4"/>
+<text x="662" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">CLAUDE 3.5   /   CREATE FAULTS AND CHECKERS</text>
+<text x="662" y="864" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Proposes bugs and assertions for compilable RTL.</text>
+<text x="662" y="891" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Each candidate bug is injected on its own.</text>
+<text x="40" y="941" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">SymbiYosys checks assertions on the original and modified RTL. A script checks GPT-4’s proposed fixes against the reference.</text>
+<g transform="translate(0 120)">
+<rect x="40" y="839" width="374" height="127" rx="7" fill="#e4eef4"/>
+<text x="56" y="866" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VERILOG-PT</text>
+<text x="56" y="907" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#285b7a">22,646</text>
+<text x="56" y="938" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Compilation failures with</text>
+<text x="56" y="961" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">specs and error analyses.</text>
+<rect x="434" y="839" width="375" height="127" rx="7" fill="#e4eef4"/>
+<text x="450" y="866" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VERILOG-BUG</text>
+<text x="450" y="907" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#285b7a">36,650</text>
+<text x="450" y="938" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Injected bugs the available</text>
+<text x="450" y="961" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">assertions did not catch.</text>
+<rect x="829" y="839" width="411" height="127" rx="7" fill="#e1efe8"/>
+<text x="845" y="866" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SVA-BUG</text>
+<text x="845" y="907" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#08685b">7,842</text>
+<text x="845" y="938" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Assertion holds on original RTL,</text>
+<text x="845" y="961" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">fails after mutation. Keep the log.</text>
+<rect x="40" y="1002" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1027" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1031" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">How DeepSeek-Coder-6.7B-Base becomes AssertSolver</text>
+<rect x="40" y="1061" width="243" height="101" rx="7" fill="#193b3c"/>
+<text x="52" y="1087" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">BASE MODEL</text>
+<text x="52" y="1121" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#fff">DeepSeek-Coder-</text>
+<text x="52" y="1149" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#fff">6.7B-Base</text>
+<rect x="309" y="1061" width="191" height="101" rx="7" fill="#e4eef4"/>
+<text x="321" y="1087" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">1  /  PRETRAIN</text>
+<text x="321" y="1121" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Continual</text>
+<text x="321" y="1149" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">pretraining</text>
+<rect x="526" y="1061" width="217" height="101" rx="7" fill="#e4eef4"/>
+<text x="538" y="1087" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">2  /  SUPERVISED</text>
+<text x="538" y="1121" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Supervised</text>
+<text x="538" y="1149" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">fine-tuning</text>
+<rect x="769" y="1061" width="224" height="101" rx="7" fill="#e1efe8"/>
+<text x="781" y="1087" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">3  /  PREFERENCE</text>
+<text x="781" y="1121" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Direct preference</text>
+<text x="781" y="1149" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">optimization (DPO)</text>
+<rect x="1019" y="1061" width="221" height="101" rx="7" fill="#193b3c"/>
+<text x="1031" y="1087" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">TRAINED MODEL</text>
+<text x="1031" y="1121" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#fff">AssertSolver</text>
+<text x="1031" y="1149" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#fff">RTL repair model</text>
+<path d="M286 1111 H305 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M503 1111 H522 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M746 1111 H765 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M996 1111 H1015 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="1186" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">Predict the next token in Verilog-PT.</text>
+<text x="40" y="1210" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Pretraining  ·  1 epoch  ·  LR 0.0001</text>
+<text x="432" y="1186" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">Predict the reference repair tokens.</text>
+<text x="432" y="1210" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Supervised  ·  3 epochs  ·  LR 0.0001</text>
+<text x="831" y="1186" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c">Prefer the reference to a wrong repair.</text>
+<text x="831" y="1210" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">DPO  ·  3 epochs  ·  LR 0.000001</text>
+<text x="40" y="1232" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">HOW ONE PREFERENCE PAIR IS BUILT</text>
+<text x="40" y="1266" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Sample 20 supervised-model answers to the same training case. A wrong line identification makes the case eligible.</text>
+<rect x="40" y="1284" width="589" height="68" rx="7" fill="#e1efe8"/>
+<text x="55" y="1309" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">PREFERRED   /   GOLD REPAIR</text>
+<text x="55" y="1338" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Remove ! from the end_cnt condition.</text>
+<rect x="650" y="1284" width="590" height="68" rx="7" fill="#fff2e7"/>
+<text x="665" y="1309" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">REJECTED   /   ILLUSTRATIVE WRONG REPAIR</text>
+<text x="665" y="1338" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Change the reset assignment. The failing branch still writes 0.</text>
+<text x="40" y="1387" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">DPO favors the reference fix over the wrong repair, using the frozen supervised model as its baseline.</text>
+<text x="40" y="1421" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Full-parameter training  ·  8 × NVIDIA A800 (80 GB each)  ·  epoch counts from the released configurations</text>
+<rect x="40" y="1461" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1486" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1490" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">How often does a repair succeed in one or five attempts?</text>
+<text x="40" y="1528" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">SVA-Eval  ·  915 cases = 877 machine-generated + 38 human-curated  ·  20 sampled answers per case</text>
+<rect x="40" y="1549" width="590" height="202" rx="7" fill="#e4eef4"/>
+<text x="56" y="1580" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PASS@1</text>
+<text x="56" y="1610" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">Chance one sampled repair succeeds</text>
+<text x="56" y="1647" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Base</text>
+<rect x="193" y="1633" width="300" height="13" rx="4" fill="#d3dfe3"/>
+<rect x="193" y="1633" width="13.049999999999999" height="13" rx="4" fill="#6e8893"/>
+<text x="600" y="1647" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">4.35%</text>
+<text x="56" y="1686" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Supervised</text>
+<rect x="193" y="1672" width="300" height="13" rx="4" fill="#d3dfe3"/>
+<rect x="193" y="1672" width="253.98" height="13" rx="4" fill="#6e8893"/>
+<text x="600" y="1686" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">84.66%</text>
+<text x="56" y="1725" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">AssertSolver</text>
+<rect x="193" y="1711" width="300" height="13" rx="4" fill="#d3dfe3"/>
+<rect x="193" y="1711" width="265.62" height="13" rx="4" fill="#08685b"/>
+<text x="600" y="1725" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">88.54%</text>
+<rect x="650" y="1549" width="590" height="202" rx="7" fill="#e4eef4"/>
+<text x="666" y="1580" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PASS@5</text>
+<text x="666" y="1610" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c">Chance at least one of five succeeds</text>
+<text x="666" y="1647" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Base</text>
+<rect x="803" y="1633" width="300" height="13" rx="4" fill="#d3dfe3"/>
+<rect x="803" y="1633" width="46.86" height="13" rx="4" fill="#6e8893"/>
+<text x="1210" y="1647" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">15.62%</text>
+<text x="666" y="1686" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Supervised</text>
+<rect x="803" y="1672" width="300" height="13" rx="4" fill="#d3dfe3"/>
+<rect x="803" y="1672" width="274.92" height="13" rx="4" fill="#08685b"/>
+<text x="1210" y="1686" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">91.64%</text>
+<text x="666" y="1725" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">AssertSolver</text>
+<rect x="803" y="1711" width="300" height="13" rx="4" fill="#d3dfe3"/>
+<rect x="803" y="1711" width="270.0" height="13" rx="4" fill="#6e8893"/>
+<text x="1210" y="1725" text-anchor="end" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c">90.00%</text>
+<text x="40" y="1800" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c">Preference training raises pass@1 by 3.88 percentage points. Pass@5 falls by 1.64 points.</text>
+<path d="M40 1840 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2503.04057" target="_blank">
+<text x="40" y="1880" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Zhou et al. · Figures 1–2 and Tables II–IV ↗</text>
+</a>
+<a xlink:href="https://github.com/SEU-ACAL/reproduce-AssertSolver-DAC-25" target="_blank">
+<text x="960" y="1880" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Training configurations ↗</text>
+</a>
+</g></svg>
