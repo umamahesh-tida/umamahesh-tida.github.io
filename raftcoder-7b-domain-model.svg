@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1890" viewBox="0 0 1280 1890" role="img" aria-labelledby="title desc"><title id="title">raftcoder-7B — Learning to generate Verilog with retrieved examples</title><desc id="desc">A clocked inverter illustrates how an undeclared signal copied from retrieved context prevents compilation. Training uses four-snippet prompts and QLoRA. Functional pass@1 is 49.7% with ordinary fine-tuning, 30.8% with inference-only retrieval, and 52.4% with retrieval-aware training and inference.</desc>
+<rect x="0" y="0" width="1280" height="1890" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1890" rx="0" fill="#08685b"/>
+<text x="40" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   STANFORD CS224N PROJECT</text>
+<text x="1240" y="43" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Joseph Rejive</text>
+<text x="40" y="109" text-anchor="start" font-family="Georgia, serif" font-size="59" font-weight="400" fill="#193b3c">raftcoder-7B</text>
+<text x="40" y="151" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" fill="#486065">Learning to generate Verilog when retrieved code may belong to another circuit</text>
+<rect x="40" y="190" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="215" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="219" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">What should the clocked inverter do?</text>
+<rect x="40" y="248" width="1200" height="47" rx="6" fill="#193b3c"/>
+<text x="60" y="279" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3">SPECIFICATION</text>
+<text x="237" y="279" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#fff">Capture the inverse of a on each rising edge of clk. Hold q between edges.</text>
+<rect x="40" y="309" width="729" height="210" rx="8" fill="#fff"/>
+<text x="60" y="340" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">WORKED WAVEFORM</text>
+<path d="M310 352 V498" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M585 352 V498" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="65" y="383" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">clk</text>
+<text x="65" y="430" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">a</text>
+<text x="65" y="480" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c">q</text>
+<path d="M150 387 H310 V363 H448 V387 H585 V363 H735" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M150 431 H451 V407 H735" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M150 467 H310" fill="none" stroke="#486065" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<path d="M310 467 V451 H585 V480 H735" fill="none" stroke="#08685b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="318" y="505" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#08685b">a = 0  →  q = 1</text>
+<text x="540" y="505" text-anchor="start" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#08685b">a = 1  →  q = 0</text>
+<rect x="786" y="309" width="454" height="210" rx="8" fill="#e1efe8"/>
+<text x="807" y="340" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">REFERENCE RTL</text>
+<text x="807" y="392" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="600" fill="#193b3c">always @(posedge clk)</text>
+<text x="827" y="432" text-anchor="start" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="#08685b">q &lt;= ~a;</text>
+<text x="807" y="483" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#486065">Ports: clk, a, q</text>
+<rect x="40" y="557" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="582" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="586" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Train DeepSeek-Coder-7B to use imperfect context</text>
+<rect x="40" y="611" width="555" height="136" rx="8" fill="#e4eef4"/>
+<text x="57" y="642" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">CONTINUED PRETRAINING</text>
+<text x="57" y="675" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#285b7a">1.4 GB raw Verilog → 678 MB cleaned</text>
+<text x="57" y="703" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">GitHub code and examples from 70 textbooks.</text>
+<text x="57" y="730" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">2,000 steps   ·   learning rate 0.0001</text>
+<rect x="646" y="611" width="594" height="136" rx="8" fill="#e1efe8"/>
+<text x="663" y="642" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SUPERVISED FINE-TUNING</text>
+<text x="663" y="675" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b">13,300 question–answer pairs · 68 MB</text>
+<text x="663" y="703" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Llama 3-70B writes questions from reference RTL.</text>
+<text x="663" y="730" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">1,600 steps   ·   learning rate 0.0003</text>
+<path d="M601 676 H638 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="790" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FOUR 8-LINE SNIPPETS PER TRAINING PROMPT</text>
+<rect x="40" y="809" width="34" height="27" rx="4" fill="#08685b"/>
+<text x="57" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#fff">R</text>
+<rect x="82" y="809" width="34" height="27" rx="4" fill="#d2dde2"/>
+<text x="99" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">D</text>
+<rect x="124" y="809" width="34" height="27" rx="4" fill="#d2dde2"/>
+<text x="141" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">D</text>
+<rect x="166" y="809" width="34" height="27" rx="4" fill="#d2dde2"/>
+<text x="183" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">D</text>
+<text x="219" y="830" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">50%: one reference + three distractors</text>
+<rect x="646" y="809" width="34" height="27" rx="4" fill="#d2dde2"/>
+<text x="663" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">D</text>
+<rect x="688" y="809" width="34" height="27" rx="4" fill="#d2dde2"/>
+<text x="705" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">D</text>
+<rect x="730" y="809" width="34" height="27" rx="4" fill="#d2dde2"/>
+<text x="747" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">D</text>
+<rect x="772" y="809" width="34" height="27" rx="4" fill="#d2dde2"/>
+<text x="789" y="829" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#193b3c">D</text>
+<text x="825" y="830" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">50%: four distractors</text>
+<rect x="40" y="859" width="1200" height="84" rx="8" fill="#193b3c"/>
+<text x="59" y="890" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#fff">Target RTL → next-token loss → QLoRA adapter update</text>
+<text x="59" y="920" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#baefd3">Quantized base weights stay fixed   ·   rank 16   ·   alpha 32   ·   one NVIDIA A100 for both stages</text>
+<rect x="40" y="982" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1007" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1011" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Follow the retrieved signal into the failed draft</text>
+<rect x="40" y="1038" width="366" height="113" rx="7" fill="#e4eef4"/>
+<text x="54" y="1068" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">QUESTION → MODULES</text>
+<text x="54" y="1101" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Find 4 similar descriptions</text>
+<text x="54" y="1132" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Split their RTL into 10-line snippets.</text>
+<path d="M413 1095 H450 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="457" y="1038" width="366" height="113" rx="7" fill="#e4eef4"/>
+<text x="471" y="1068" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">INITIAL DRAFT → SNIPPETS</text>
+<text x="471" y="1101" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Rank snippets by similarity</text>
+<text x="471" y="1132" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Draft from the question and header.</text>
+<path d="M830 1095 H867 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="874" y="1038" width="366" height="113" rx="7" fill="#e4eef4"/>
+<text x="888" y="1068" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">FINAL PROMPT → RTL</text>
+<text x="888" y="1101" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Add the top 4 snippets</text>
+<text x="888" y="1132" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Generate again with that context.</text>
+<rect x="40" y="1176" width="462" height="135" rx="8" fill="#fff"/>
+<text x="57" y="1206" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">RETRIEVED MODULE   /   CONTEXT 1</text>
+<text x="57" y="1250" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">z_split_1 &lt;= ~m_din;</text>
+<text x="57" y="1288" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">A signal from another circuit.</text>
+<path d="M513 1244 H563 m-9 -6 l9 6 -9 6" fill="none" stroke="#974c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="575" y="1176" width="665" height="135" rx="8" fill="#fff2e7"/>
+<text x="592" y="1206" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">GENERATED INVERTER   /   EXCERPTS</text>
+<text x="593" y="1247" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#974c2c">z_split_1 &lt;= ~m_din;</text>
+<text x="925" y="1247" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#974c2c">copied assignment</text>
+<text x="593" y="1284" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">q = ~a;</text>
+<text x="925" y="1284" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08685b">intended inversion</text>
+<text x="40" y="1350" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#974c2c">Compilation fails before simulation.</text>
+<text x="40" y="1381" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">The inverter never declares m_din. The copied assignment needs it, even though q is assigned elsewhere.</text>
+<rect x="40" y="1423" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1448" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1452" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">How often does one generated design pass VerilogEval?</text>
+<text x="40" y="1501" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TRAINING AND INFERENCE METHOD</text>
+<text x="886" y="1501" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FUNCTIONAL PASS@1</text>
+<rect x="40" y="1517" width="1200" height="47" rx="6" fill="#fff"/>
+<text x="55" y="1548" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">Ordinary fine-tuning</text>
+<rect x="610" y="1533" width="340" height="15" rx="4" fill="#dce4df"/>
+<rect x="610" y="1533" width="168.98000000000002" height="15" rx="4" fill="#285b7a"/>
+<text x="991" y="1550" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#285b7a">49.7%</text>
+<rect x="40" y="1571" width="1200" height="47" rx="6" fill="#fff"/>
+<text x="55" y="1602" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#974c2c">Same model + retrieval at inference</text>
+<rect x="610" y="1587" width="340" height="15" rx="4" fill="#dce4df"/>
+<rect x="610" y="1587" width="104.72" height="15" rx="4" fill="#974c2c"/>
+<text x="991" y="1604" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#974c2c">30.8%</text>
+<rect x="40" y="1625" width="1200" height="47" rx="6" fill="#e1efe8"/>
+<text x="55" y="1656" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">raftcoder-7B · retrieval in training and inference</text>
+<rect x="610" y="1641" width="340" height="15" rx="4" fill="#dce4df"/>
+<rect x="610" y="1641" width="178.16" height="15" rx="4" fill="#08685b"/>
+<text x="991" y="1658" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b">52.4%</text>
+<text x="40" y="1720" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Ordinary fine-tuning → raftcoder-7B</text>
+<rect x="40" y="1742" width="392" height="66" rx="6" fill="#fff"/>
+<text x="52" y="1769" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Compilation failures</text>
+<text x="52" y="1795" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#974c2c">33 → 36</text>
+<rect x="444" y="1742" width="392" height="66" rx="6" fill="#fff"/>
+<text x="456" y="1769" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Simulation failures</text>
+<text x="456" y="1795" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">39 → 32</text>
+<rect x="848" y="1742" width="392" height="66" rx="6" fill="#fff"/>
+<text x="860" y="1769" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Pass@10</text>
+<text x="860" y="1795" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">66.4% for both</text>
+<path d="M40 1836 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/final-reports/256982092.pdf" target="_blank">
+<text x="40" y="1870" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Retrieval Augmented Verilog Generation  ·  Stanford CS224N</text>
+</a>
+<text x="1240" y="1870" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">§§4–6   /   Tables 2–3   /   Appendix A.4</text>
+</svg>
