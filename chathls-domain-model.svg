@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1648" viewBox="0 0 1280 1648" role="img" aria-labelledby="title desc"><title id="title">ChatHLS — Tuning and repairing C for high-level synthesis</title><desc id="desc">A matrix row [2,3] times the vector [4,5] gives 23. The synthesis tool rejects conflicting loop directives. Changing which loops they target preserves both products and their sum. Two Qwen specialists learn tuning and repair from different datasets. The final panel shows repair, co-simulation and hardware speedup results.</desc>
+<rect x="0" y="0" width="1280" height="1648" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1648" rx="0" fill="#08685b"/>
+<text xml:space="preserve" x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   ACL 2026</text>
+<text xml:space="preserve" x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Li et al.</text>
+<text xml:space="preserve" x="40" y="112" text-anchor="start" font-family="Georgia, serif" font-size="73" font-weight="400" fill="#193b3c">ChatHLS</text>
+<text xml:space="preserve" x="369" y="102" text-anchor="start" font-family="Georgia, serif" font-size="37" font-weight="400" fill="#486065">Tuning and repairing C for high-level synthesis</text>
+<rect x="40" y="156" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="181" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text xml:space="preserve" x="105" y="185" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Establish the expected output for one matrix row</text>
+<rect x="40" y="213" width="529" height="157" rx="9" fill="#193b3c"/>
+<text xml:space="preserve" x="61" y="244" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">MATRIX–VECTOR KERNEL  /  HLS C</text>
+<text xml:space="preserve" x="61" y="279" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fff">L1: for each row i</text>
+<text xml:space="preserve" x="61" y="311" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fff">  L2: for each column j</text>
+<text xml:space="preserve" x="61" y="343" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fff">    x[i] += A[i][j] * y[j];</text>
+<rect x="586" y="213" width="654" height="157" rx="9" fill="#e1efe8"/>
+<text xml:space="preserve" x="607" y="244" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">WORKED INPUT  /  TWO COLUMNS, ACCUMULATOR STARTS AT 0</text>
+<text xml:space="preserve" x="676" y="294" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">ROW i</text>
+<text xml:space="preserve" x="676" y="339" text-anchor="middle" font-family="Menlo, monospace" font-size="36" font-weight="700" fill="#193b3c">[2, 3]</text>
+<text xml:space="preserve" x="853" y="294" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">VECTOR y</text>
+<text xml:space="preserve" x="853" y="339" text-anchor="middle" font-family="Menlo, monospace" font-size="36" font-weight="700" fill="#193b3c">[4, 5]</text>
+<text xml:space="preserve" x="1105" y="294" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b">REFERENCE x[i]</text>
+<text xml:space="preserve" x="1105" y="339" text-anchor="middle" font-family="Menlo, monospace" font-size="36" font-weight="700" fill="#193b3c">23</text>
+<path d="M943 320 H980 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="40" y="404" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">First column adds 2 × 4 = 8. The second adds 3 × 5 = 15. The reference C program returns 8 + 15 = 23.</text>
+<rect x="40" y="452" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="477" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text xml:space="preserve" x="105" y="481" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Train two specialists from Qwen2.5-Coder-14B-Instruct</text>
+<rect x="40" y="511" width="586" height="179" rx="9" fill="#e4eef4"/>
+<text xml:space="preserve" x="61" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">HLSTUNER  /  OPTIMIZATION</text>
+<text xml:space="preserve" x="61" y="582" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">4,804 examples from 20 Rosetta kernels</text>
+<text xml:space="preserve" x="61" y="620" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Reads loop structure, directives and synthesis reports.</text>
+<text xml:space="preserve" x="61" y="655" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Learns to recommend where to unroll or pipeline.</text>
+<rect x="641" y="511" width="599" height="179" rx="9" fill="#e1efe8"/>
+<text xml:space="preserve" x="662" y="542" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">HLSFIXER  /  ERROR DIAGNOSIS</text>
+<text xml:space="preserve" x="662" y="582" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">10,878 buggy cases from 35 designs</text>
+<text xml:space="preserve" x="662" y="620" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">33 error types teach the model to diagnose failures.</text>
+<text xml:space="preserve" x="662" y="655" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">3,716 preference pairs favor diagnoses grounded in logs.</text>
+<rect x="40" y="704" width="1200" height="99" rx="9" fill="#193b3c"/>
+<text xml:space="preserve" x="61" y="736" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#baefd3">Both models</text>
+<text xml:space="preserve" x="232" y="736" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">Full-weight supervised fine-tuning minimizes next-token loss. 3 epochs, learning rate 10⁻⁵.</text>
+<text xml:space="preserve" x="61" y="766" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#baefd3">Fixer only</text>
+<text xml:space="preserve" x="232" y="766" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">DPO updates rank-8 LoRA adapters to favor the preferred diagnosis. 2 epochs, β = 0.1.</text>
+<text xml:space="preserve" x="61" y="791" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">Training hardware</text>
+<text xml:space="preserve" x="252" y="791" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#fff">8 × NVIDIA H800 GPUs, 80 GB each</text>
+<rect x="40" y="844" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="869" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text xml:space="preserve" x="105" y="873" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Use the synthesis error to fix the directive placement</text>
+<rect x="40" y="903" width="553" height="164" rx="9" fill="#fff2e7"/>
+<text xml:space="preserve" x="60" y="935" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">FIRST TUNING ATTEMPT</text>
+<rect x="686" y="903" width="554" height="164" rx="9" fill="#e1efe8"/>
+<text xml:space="preserve" x="706" y="935" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">AFTER THE EDIT</text>
+<text xml:space="preserve" x="61" y="978" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#193b3c">L1   outer row loop</text>
+<text xml:space="preserve" x="61" y="1011" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#974c2c">L2   UNROLL + PIPELINE</text>
+<text xml:space="preserve" x="61" y="1048" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Vitis rejects the conflict at L2. Synthesis stops.</text>
+<path d="M610 987 H667 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text xml:space="preserve" x="706" y="978" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">L1   UNROLL rows</text>
+<text xml:space="preserve" x="706" y="1011" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">L2   PIPELINE columns</text>
+<text xml:space="preserve" x="706" y="1048" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Both multiplications still feed the same row sum.</text>
+<text xml:space="preserve" x="40" y="1101" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">A full unroll removes the iterations that PIPELINE would overlap at L2. The edit gives each directive its own loop.</text>
+<rect x="40" y="1127" width="269" height="77" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="54" y="1154" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VITIS LOG</text>
+<text xml:space="preserve" x="54" y="1184" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Names the conflict at L2</text>
+<rect x="355" y="1127" width="277" height="77" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="369" y="1154" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">HLSFIXER</text>
+<text xml:space="preserve" x="369" y="1184" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Diagnoses the cause</text>
+<rect x="679" y="1127" width="224" height="77" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="693" y="1154" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">EDITING AGENT</text>
+<text xml:space="preserve" x="693" y="1184" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">Repositions directives</text>
+<rect x="949" y="1127" width="291" height="77" rx="7" fill="#e4eef4"/>
+<text xml:space="preserve" x="963" y="1154" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VITIS CHECKS</text>
+<text xml:space="preserve" x="963" y="1184" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#193b3c">C sim → synthesis → co-sim</text>
+<path d="M317 1166 H345 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M639 1166 H669 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M911 1166 H938 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="40" y="1221" width="1200" height="64" rx="8" fill="#193b3c"/>
+<text xml:space="preserve" x="61" y="1262" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#baefd3">CHECK THE REPAIRED RTL</text>
+<text xml:space="preserve" x="395" y="1263" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#fff">Same inputs → 0 + (2 × 4) + (3 × 5) = 23</text>
+<text xml:space="preserve" x="1220" y="1261" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#baefd3">Expected in co-simulation</text>
+<rect x="40" y="1327" width="48" height="34" rx="6" fill="#08685b"/>
+<text xml:space="preserve" x="64" y="1352" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text xml:space="preserve" x="105" y="1356" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure repair, functional correctness and hardware speedup</text>
+<rect x="40" y="1384" width="346" height="146" rx="8" fill="#e1efe8"/>
+<text xml:space="preserve" x="56" y="1413" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">REPAIR  /  591 CASES</text>
+<text xml:space="preserve" x="56" y="1461" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#193b3c">93.4%</text>
+<text xml:space="preserve" x="56" y="1490" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c">HLSFixer pass@1</text>
+<text xml:space="preserve" x="56" y="1517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">First repair passes the check.</text>
+<rect x="400" y="1384" width="424" height="146" rx="8" fill="#e4eef4"/>
+<text xml:space="preserve" x="416" y="1413" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">GENERATION  /  108 TASKS</text>
+<text xml:space="preserve" x="416" y="1461" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#193b3c">52.3% → 77.2%</text>
+<text xml:space="preserve" x="416" y="1490" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c">C/RTL co-simulation pass@1</text>
+<text xml:space="preserve" x="416" y="1517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Retrieval baseline → with HLSFixer.</text>
+<rect x="838" y="1384" width="402" height="146" rx="8" fill="#e1efe8"/>
+<text xml:space="preserve" x="854" y="1413" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">OPTIMIZATION  /  KERNEL SUITE</text>
+<text xml:space="preserve" x="854" y="1461" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#193b3c">18.1×</text>
+<text xml:space="preserve" x="854" y="1490" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#193b3c">Geometric mean speedup with HLSTuner</text>
+<text xml:space="preserve" x="854" y="1517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Baseline: Vitis auto-pipelining.</text>
+<text xml:space="preserve" x="40" y="1565" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">Synthesis target   Xilinx ZCU106 · 100 MHz · Vitis HLS 2022.1</text>
+<path d="M40 1590 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://aclanthology.org/2026.acl-long.962/" target="_blank">
+<text xml:space="preserve" x="40" y="1623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">ChatHLS  ↗  ACL 2026</text>
+</a>
+<text xml:space="preserve" x="282" y="1623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Fig. 4 supplies the loop edit. The two-column values illustrate its arithmetic.</text>
+<a xlink:href="https://github.com/GEAR-SEU/ChatHLS-ACL-26" target="_blank">
+<text xml:space="preserve" x="1122" y="1623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Code  ↗</text>
+</a>
+</svg>
