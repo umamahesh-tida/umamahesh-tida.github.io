@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1970" viewBox="0 0 1280 1970" role="img" aria-labelledby="title desc"><title id="title">RTL-Interact — Learning to generate, check, and revise RTL</title><desc id="desc">The base model toggles after four input edges and produces divide-by-eight. The correct divider toggles every two edges. One model-authored simulation tests four parameter values. Panels cover staged supervision, pattern-aware training rewards, and results for revision and tool use.</desc>
+<rect x="0" y="0" width="1280" height="1970" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1970" rx="0" fill="#08685b"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   RTL-Interact</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Shi et al.   ·   2026</text>
+<text x="40" y="109" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Learning to generate, check, and revise RTL</text>
+<text x="40" y="154" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#456265" text-anchor="start">One Qwen3 model writes the design, builds its own checks, and can revise the RTL after tool feedback.</text>
+<rect x="40" y="196" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="221" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="225" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Why a divide-by-four clock toggles every two edges</text>
+<text x="40" y="266" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">After reset, clk_div starts at 0. One output period must span four input-clock cycles.</text>
+<rect x="40" y="288" width="1200" height="235" rx="10" fill="#f0f4ef"/>
+<text x="60" y="323" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">RISING EDGE</text>
+<text x="334" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">1</text>
+<line x1="334" y1="335" x2="334" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="452" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">2</text>
+<line x1="452" y1="335" x2="452" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="570" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">3</text>
+<line x1="570" y1="335" x2="570" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="688" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">4</text>
+<line x1="688" y1="335" x2="688" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="806" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">5</text>
+<line x1="806" y1="335" x2="806" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="924" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">6</text>
+<line x1="924" y1="335" x2="924" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="1042" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">7</text>
+<line x1="1042" y1="335" x2="1042" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="1160" y="323" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">8</text>
+<line x1="1160" y1="335" x2="1160" y2="495" stroke="#bbcbc4" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="60" y="380" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#973d26" text-anchor="start">Base 8B draft</text>
+<text x="60" y="410" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Toggles every 4 edges</text>
+<path d="M290 403 H334 H452 H570 H688 V369 H806 H924 H1042 H1160 V403 H1216" fill="none" stroke="#973d26" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="467" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Correct output</text>
+<text x="60" y="496" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Toggles every 2 edges</text>
+<path d="M290 487 H334 H452 V453 H570 H688 V487 H806 H924 V453 H1042 H1160 V487 H1216" fill="none" stroke="#08685b" stroke-width="5" stroke-linejoin="round"/>
+<text x="40" y="562" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">At edge 2 the correct output rises. The base draft waits until edge 4, producing divide-by-eight.</text>
+<rect x="40" y="586" width="1200" height="146" rx="10" fill="#193b3c"/>
+<text x="60" y="618" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bce9d8" text-anchor="start">RL MODEL   /   ONE SIMULATOR CALL</text>
+<text x="60" y="657" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="white" text-anchor="start">One testbench runs four instances.</text>
+<text x="60" y="693" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#c8e4dc" text-anchor="start">Each period must equal N input cycles.</text>
+<rect x="505" y="620" width="101" height="73" rx="6" fill="#2c5352"/>
+<text x="555" y="647" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#bce9d8" text-anchor="middle">DIVISOR N</text>
+<text x="555" y="679" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="white" text-anchor="middle">2</text>
+<rect x="624" y="620" width="101" height="73" rx="6" fill="#2c5352"/>
+<text x="674" y="647" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#bce9d8" text-anchor="middle">DIVISOR N</text>
+<text x="674" y="679" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="white" text-anchor="middle">4</text>
+<rect x="743" y="620" width="101" height="73" rx="6" fill="#2c5352"/>
+<text x="793" y="647" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#bce9d8" text-anchor="middle">DIVISOR N</text>
+<text x="793" y="679" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="white" text-anchor="middle">6</text>
+<rect x="862" y="620" width="101" height="73" rx="6" fill="#2c5352"/>
+<text x="912" y="647" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#bce9d8" text-anchor="middle">DIVISOR N</text>
+<text x="912" y="679" font-family="Menlo, monospace" font-size="28" font-weight="700" fill="white" text-anchor="middle">8</text>
+<text x="986" y="659" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#bce9d8" text-anchor="start">→</text>
+<text x="1024" y="660" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white" text-anchor="start">All four pass</text>
+<text x="40" y="768" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">The supervised 8B model also produced correct RTL. Its run used three simulation calls.</text>
+<rect x="40" y="806" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="831" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="835" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Teach Qwen3 to write RTL and use EDA tools</text>
+<rect x="40" y="865" width="368" height="151" rx="9" fill="#e8f1f6"/>
+<text x="56" y="896" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">1   SUPERVISED</text>
+<text x="56" y="938" font-family="Georgia, serif" font-size="29" font-weight="700" fill="#193b3c" text-anchor="start">87,321 examples</text>
+<text x="56" y="973" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">CodeV-R1 worked solutions</text>
+<text x="56" y="1000" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">3 epochs of reasoning training</text>
+<rect x="439" y="865" width="384" height="151" rx="9" fill="#e3f2ec"/>
+<text x="455" y="896" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">2   SUPERVISED</text>
+<text x="455" y="938" font-family="Georgia, serif" font-size="29" font-weight="700" fill="#193b3c" text-anchor="start">13,480 demonstrations</text>
+<text x="455" y="973" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">DeepSeek-V3.2 tool interactions</text>
+<text x="455" y="1000" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">5 epochs of tool-use training</text>
+<rect x="854" y="865" width="386" height="151" rx="9" fill="#f1eee4"/>
+<text x="870" y="896" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">3   REINFORCEMENT</text>
+<text x="870" y="938" font-family="Georgia, serif" font-size="29" font-weight="700" fill="#193b3c" text-anchor="start">≈8,000 tasks</text>
+<text x="870" y="973" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Keep a task if at least one of five</text>
+<text x="870" y="1000" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">supervised-model attempts fails.</text>
+<text x="409" y="945" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="824" y="945" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="40" y="1057" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Supervised setup</text>
+<text x="246" y="1057" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Qwen3-8B and Qwen3-32B   ·   8 × NVIDIA A100 GPUs   ·   batch 64   ·   learning rate 10⁻⁵</text>
+<text x="40" y="1095" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">Demonstration sequence</text>
+<text x="305" y="1095" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Draft RTL   →   request a check   →   read tool feedback   →   revise or submit</text>
+<rect x="40" y="1134" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="1159" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1163" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Score the checking history only after independent verification</text>
+<text x="40" y="1204" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Pattern-Aware Policy Optimization (PAPO) scores eight attempts at each training task.</text>
+<rect x="40" y="1227" width="338" height="150" rx="9" fill="#193b3c"/>
+<text x="58" y="1258" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bce9d8" text-anchor="start">FINAL VERIFIER</text>
+<text x="58" y="1303" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="start">Does the submitted RTL</text>
+<text x="58" y="1336" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="start">meet the task objective?</text>
+<rect x="405" y="1227" width="835" height="46" rx="7" fill="#fae8df"/>
+<text x="423" y="1257" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#973d26" text-anchor="start">FAIL</text>
+<text x="520" y="1257" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Reward = 0, even if the model’s own testbench passed.</text>
+<rect x="405" y="1283" width="835" height="94" rx="7" fill="#e3f2ec"/>
+<text x="423" y="1315" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b" text-anchor="start">PASS</text>
+<text x="520" y="1315" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">Reward depends on the model’s own checks</text>
+<text x="425" y="1354" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">1.5  Sole round passes</text>
+<text x="710" y="1354" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">1.2  Last of 2+ passes</text>
+<text x="984" y="1354" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">0.8  No passing final check</text>
+<text x="40" y="1411" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Divider example: if the final RTL passes independent verification, one passing simulation earns 1.5.</text>
+<text x="40" y="1450" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">PAPO compares rewards within each task. The policy loss updates model-generated tokens, including tool requests</text>
+<text x="40" y="1479" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">and final RTL. Returned tool messages supply context for the next prediction.</text>
+<rect x="40" y="1520" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="1545" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1549" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Measure repair success separately from generation</text>
+<rect x="40" y="1576" width="616" height="248" rx="9" fill="#e8f1f6"/>
+<text x="58" y="1606" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#2a5b79" text-anchor="start">CVDP   /   302 TASKS WITH TOOLS</text>
+<text x="58" y="1646" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Weighted pass@1</text>
+<rect x="676" y="1576" width="564" height="248" rx="9" fill="#e3f2ec"/>
+<text x="693" y="1606" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">8B DIAGNOSTIC   /   100 SELECTED TASKS</text>
+<text x="693" y="1646" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Success in one attempt</text>
+<text x="407" y="1685" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#456265" text-anchor="middle">SUPERVISED</text>
+<text x="566" y="1685" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#456265" text-anchor="middle">+ PAPO</text>
+<text x="995" y="1685" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#456265" text-anchor="middle">SUPERVISED</text>
+<text x="1153" y="1685" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#456265" text-anchor="middle">+ PAPO</text>
+<text x="60" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">8B</text>
+<text x="407" y="1735" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#193b3c" text-anchor="middle">39.5%</text>
+<text x="476" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="566" y="1735" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#08685b" text-anchor="middle">44.9%</text>
+<text x="60" y="1791" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">32B</text>
+<text x="407" y="1791" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#193b3c" text-anchor="middle">42.5%</text>
+<text x="476" y="1791" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="566" y="1791" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#08685b" text-anchor="middle">48.7%</text>
+<text x="693" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">Direct generation</text>
+<text x="995" y="1735" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#193b3c" text-anchor="middle">27%</text>
+<text x="1063" y="1735" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="1153" y="1735" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#08685b" text-anchor="middle">26%</text>
+<text x="693" y="1791" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">Revise from feedback</text>
+<text x="995" y="1791" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#193b3c" text-anchor="middle">26%</text>
+<text x="1063" y="1791" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="1153" y="1791" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#08685b" text-anchor="middle">35%</text>
+<text x="40" y="1863" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Mean CVDP tool calls per 8B attempt fell from 4.7 to 1.7. In the revision diagnostic, each model received</text>
+<text x="40" y="1893" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">the same failing RTL and diagnostic for each task and made one revision without additional tool calls.</text>
+<rect x="40" y="1919" width="1200" height="2" rx="0" fill="#ccdcd5"/>
+<a href="https://arxiv.org/pdf/2610.41225" target="_blank">
+<text x="40" y="1950" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">Shi et al.  ·  arXiv:2610.41225  ·  Tables 2, 5, 7 and Appendices A, B, F ↗</text>
+</a>
+</svg>
