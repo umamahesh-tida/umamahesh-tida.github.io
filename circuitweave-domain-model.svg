@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1796" viewBox="0 0 1280 1796" role="img" aria-labelledby="title desc"><title id="title">CircuitWeave — From schematic and specification to executable RTL</title><desc id="desc">Four panels trace a two-state Moore machine from its specification through separate topology and behavior records, a fused contract, and Verilog. The waveform shows expected and image-conditioned outputs 0, 1, 0 and text-only output 0, 0, 1. The figure details Qwen3.5-4B LoRA training and pass@1 in all four controlled conditions on two benchmarks.</desc>
+<rect x="0" y="0" width="1280" height="1796" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1796" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   CIRCUITWEAVE</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Feng et al.   ·   2026</text>
+<text x="40" y="105" text-anchor="start" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#193b3c">From schematic and specification to executable RTL</text>
+<text x="40" y="147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065">For a two-state controller, one wire determines whether the output changes on time.</text>
+<rect x="40" y="184" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="209" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="213" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Read the state transitions and the output connection</text>
+<rect x="40" y="239" width="651" height="222" rx="10" fill="#e4eef4"/>
+<text x="61" y="269" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">WRITTEN SPECIFICATION</text>
+<text x="61" y="304" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Active-high asynchronous reset puts the machine in OFF.</text>
+<circle cx="183" cy="377" r="45" fill="#fff"/>
+<text x="183" y="376" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">OFF</text>
+<text x="183" y="399" text-anchor="middle" font-family="Menlo, monospace" font-size="14" font-weight="500" fill="#486065">out = 0</text>
+<circle cx="537" cy="377" r="45" fill="#fff"/>
+<text x="537" y="376" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">ON</text>
+<text x="537" y="399" text-anchor="middle" font-family="Menlo, monospace" font-size="14" font-weight="500" fill="#486065">out = 1</text>
+<path d="M239 362 H478 m-9 -6 l9 6 -9 6" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="355" y="350" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">j = 1</text>
+<path d="M481 395 H240 m9 -6 l-9 6 9 6" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="355" y="419" text-anchor="middle" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">k = 1</text>
+<text x="61" y="447" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Otherwise hold the current state on the rising clock edge.</text>
+<rect x="711" y="239" width="529" height="222" rx="10" fill="#e1efe8"/>
+<text x="732" y="269" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SCHEMATIC GENERATED FROM THE TEXT</text>
+<text x="732" y="304" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">The output wire carries the state bit directly.</text>
+<rect x="745" y="341" width="184" height="70" rx="6" fill="#fff"/>
+<text x="837" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">State register</text>
+<text x="837" y="395" text-anchor="middle" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b">Q</text>
+<path d="M929 377 H1063 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1079" y="385" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">Z / out</text>
+<text x="732" y="447" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">After each update, out must equal the new state.</text>
+<rect x="40" y="498" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="523" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="527" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Fuse the evidence before generating the module</text>
+<rect x="40" y="557" width="403" height="66" rx="7" fill="#e1efe8"/>
+<text x="55" y="581" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">1  IMAGE ONLY</text>
+<text x="55" y="607" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Topology record: Q connects to Z.</text>
+<rect x="40" y="639" width="403" height="66" rx="7" fill="#e4eef4"/>
+<text x="55" y="663" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">2  TEXT ONLY</text>
+<text x="55" y="689" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Behavior record: reset, j/k, output.</text>
+<path d="M443 590 H464 V631 H489" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M443 672 H464 V631" fill="none" stroke="#285b7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M469 631 H493 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="505" y="556" width="335" height="150" rx="8" fill="#eef1e7"/>
+<text x="522" y="584" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">3  FUSED CONTRACT</text>
+<text x="522" y="619" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">Reset → OFF</text>
+<text x="522" y="649" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">j/k → next state</text>
+<text x="522" y="679" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c">Current state → out</text>
+<path d="M849 631 H891 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="902" y="556" width="338" height="150" rx="8" fill="#193b3c"/>
+<text x="919" y="584" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">4  RTL FROM CONTRACT</text>
+<text x="919" y="621" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">Clocked state update</text>
+<text x="919" y="657" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#baefd3">assign out = state;</text>
+<text x="40" y="747" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Fusion records missing or conflicting evidence. The RTL call sees only the fused contract.</text>
+<rect x="40" y="789" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="814" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="818" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Train Qwen3.5-4B to predict the records and the RTL</text>
+<rect x="40" y="845" width="408" height="266" rx="9" fill="#e1efe8"/>
+<text x="59" y="875" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DATASET</text>
+<text x="59" y="925" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" fill="#08685b">5,000</text>
+<text x="196" y="923" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">qualified packages</text>
+<rect x="60" y="944" width="364" height="10" rx="4" fill="#a9c3b9"/>
+<rect x="60" y="944" width="346" height="10" rx="4" fill="#08685b"/>
+<text x="59" y="986" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">4,750 train   ·   250 validation</text>
+<text x="59" y="1027" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Each pairs text, schematic and contract</text>
+<text x="59" y="1053" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">with reference RTL and a testbench.</text>
+<text x="59" y="1085" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Reference RTL must pass simulation.</text>
+<rect x="469" y="845" width="771" height="266" rx="9" fill="#f0f2ed"/>
+<text x="489" y="875" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FIVE TOKEN-PREDICTION LOSSES</text>
+<text x="489" y="916" font-family="Georgia, serif" font-size="30" fill="#193b3c"><tspan dy="0">L = L</tspan><tspan dy="6" font-size="17">topo</tspan><tspan dy="-6"> + L</tspan><tspan dy="6" font-size="17">behavior</tspan><tspan dy="-6"> + L</tspan><tspan dy="6" font-size="17">RTL</tspan><tspan dy="-6"> + λL</tspan><tspan dy="6" font-size="17">align</tspan><tspan dy="-6"> + μL</tspan><tspan dy="6" font-size="17">cons</tspan></text>
+<text x="489" y="954" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Predict topology, behavior, reference RTL and the fused record.</text>
+<text x="489" y="982" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">The reverse task predicts recoverable fields from reference RTL.</text>
+<path d="M489 1002 H1220" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="489" y="1035" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#08685b">The combined loss updates the shared language-layer LoRA adapters.</text>
+<text x="489" y="1064" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Base model, vision encoder and multimodal aligner stay frozen.</text>
+<text x="489" y="1092" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Rank 32   ·   LoRA alpha 64   ·   3 epochs   ·   learning rate 0.0001</text>
+<text x="40" y="1148" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Hardware and precision</text>
+<text x="282" y="1148" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">One GPU (model unspecified), bfloat16. Simulator outcomes are reserved for checking.</text>
+<rect x="40" y="1191" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1216" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1220" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Compare the outputs on the same rising edges</text>
+<rect x="40" y="1247" width="1200" height="235" rx="9" fill="#fff"/>
+<text x="61" y="1279" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">Worked trace from the paper’s paired RTL outputs</text>
+<text x="560" y="1315" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#486065">After reset</text>
+<text x="806" y="1315" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#486065">↑ clk   j = 1</text>
+<text x="1062" y="1315" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#486065">↑ clk   k = 1</text>
+<path d="M696 1324 V1460" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M954 1324 V1460" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="61" y="1357" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">Expected state / output</text>
+<path d="M436 1359 H696 V1341 H954 V1359 H1214" fill="none" stroke="#193b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="546" y="1347" width="28" height="24" rx="3" fill="#fff"/>
+<text x="560" y="1366" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c">0</text>
+<rect x="792" y="1329" width="28" height="24" rx="3" fill="#fff"/>
+<text x="806" y="1348" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c">1</text>
+<rect x="1048" y="1347" width="28" height="24" rx="3" fill="#fff"/>
+<text x="1062" y="1366" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c">0</text>
+<text x="61" y="1406" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#08685b">Text + schematic draft</text>
+<path d="M436 1408 H696 V1390 H954 V1408 H1214" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="546" y="1396" width="28" height="24" rx="3" fill="#fff"/>
+<text x="560" y="1415" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b">0</text>
+<rect x="792" y="1378" width="28" height="24" rx="3" fill="#fff"/>
+<text x="806" y="1397" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b">1</text>
+<rect x="1048" y="1396" width="28" height="24" rx="3" fill="#fff"/>
+<text x="1062" y="1415" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#08685b">0</text>
+<text x="61" y="1455" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#974c2c">Text-only draft</text>
+<path d="M436 1457 H696 V1457 H954 V1439 H1214" fill="none" stroke="#974c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="546" y="1445" width="28" height="24" rx="3" fill="#fff"/>
+<text x="560" y="1464" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#974c2c">0</text>
+<rect x="792" y="1445" width="28" height="24" rx="3" fill="#fff"/>
+<text x="806" y="1464" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#974c2c">0</text>
+<rect x="1048" y="1427" width="28" height="24" rx="3" fill="#fff"/>
+<text x="1062" y="1446" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#974c2c">1</text>
+<text x="40" y="1514" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#974c2c">The text-only draft clocks out from the old state. Its output rises one edge late, as the state returns to OFF.</text>
+<text x="40" y="1563" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FUNCTIONAL PASS@1</text>
+<text x="254" y="1563" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">20 drafts per task at T = 0.7. Each must compile and pass hidden simulation checks.</text>
+<rect x="40" y="1581" width="1200" height="39" rx="5" fill="#193b3c"/>
+<text x="58" y="1607" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Benchmark</text>
+<text x="604" y="1607" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Base Qwen3.5-4B</text>
+<text x="1015" y="1607" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">After LoRA training</text>
+<text x="604" y="1646" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="500" fill="#486065">Text only   →   Text + image</text>
+<text x="1015" y="1646" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="500" fill="#486065">Text only   →   Text + image</text>
+<text x="58" y="1680" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">VerilogEval-Human</text>
+<text x="604" y="1680" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">23.59%   →   20.58%</text>
+<text x="1015" y="1680" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">38.14%   →   46.60%</text>
+<text x="58" y="1720" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">RTLLM</text>
+<text x="604" y="1720" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#193b3c">28.00%   →   27.00%</text>
+<text x="1015" y="1720" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b">38.00%   →   40.00%</text>
+<path d="M40 1745 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2607.23523" target="_blank">
+<text x="40" y="1777" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">Feng et al.  ·  CircuitWeave  ·  arXiv:2607.23523</text>
+</a>
+<text x="1240" y="1777" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Eq. 3   /   Fig. 2   /   Tables 4–5</text>
+</svg>
