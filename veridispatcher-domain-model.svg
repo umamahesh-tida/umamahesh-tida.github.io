@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1740" viewBox="0 0 1440 1740" role="img" aria-labelledby="title desc"><title id="title">VeriDispatcher — choosing a generator before writing RTL</title><desc id="desc">Four panels show how model-specific difficulty labels are built, how the routing classifiers learn, how an illustrative multiplexer is routed and tested, and how router pass rates compare with single models at different sampling budgets.</desc>
+<rect x="0" y="0" width="1440" height="1740" rx="0" fill="#fbfbf6"/>
+<rect x="0" y="0" width="9" height="1740" rx="0" fill="#00685e"/>
+<text x="48" y="44" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">DOMAIN MODELS</text>
+<text x="48" y="108" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="62" font-weight="400">VeriDispatcher</text>
+<text x="48" y="155" text-anchor="start" fill="#47625d" font-family="Georgia,serif" font-size="35" font-weight="400">Choosing which model to call before generating Verilog</text>
+<rect x="48" y="196" width="48" height="34" rx="5" fill="#00685e"/>
+<text x="72" y="221" text-anchor="middle" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-size="19" font-weight="700">01</text>
+<text x="112" y="222" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="34" font-weight="400">Measure how difficult the same specification is for each generator</text>
+<rect x="48" y="247" width="354" height="138" rx="8" fill="#eaf0eb"/>
+<rect x="447" y="247" width="397" height="138" rx="8" fill="#eaf0eb"/>
+<rect x="891" y="247" width="501" height="138" rx="8" fill="#dfeee5"/>
+<text x="67" y="279" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">REFERENCE CIRCUITS</text>
+<text x="67" y="322" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="31" font-weight="400">156 VerilogEval</text>
+<text x="67" y="359" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="31" font-weight="400">50 RTLLM</text>
+<path d="M411 318 L437 318" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M429 312 L437 318 L429 324" fill="none" stroke="#00685e" stroke-width="3"/>
+<text x="466" y="279" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">TEN VARIANTS PER CIRCUIT</text>
+<text x="466" y="319" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="400">Claude Sonnet 4.5 rewrites</text>
+<text x="466" y="351" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="400">the task from reference RTL.</text>
+<path d="M853 318 L882 318" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M874 312 L882 318 L874 324" fill="none" stroke="#00685e" stroke-width="3"/>
+<text x="911" y="279" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">TEN DRAFTS PER MODEL AND VARIANT</text>
+<text x="911" y="319" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="400">Score syntax, structural similarity</text>
+<text x="911" y="351" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="400">and functional correctness.</text>
+<text x="48" y="426" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">Expanded prompt counts: 1,716 for VerilogEval and 550 for RTLLM, including originals. The variants train the classifiers.</text>
+<text x="48" y="458" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">The original 206 prompts are reserved for routing evaluation. Their reference designs also supplied the training variants.</text>
+<rect x="48" y="506" width="48" height="34" rx="5" fill="#00685e"/>
+<text x="72" y="531" text-anchor="middle" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-size="19" font-weight="700">02</text>
+<text x="112" y="532" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="34" font-weight="400">Train one difficulty classifier per generator</text>
+<rect x="48" y="557" width="651" height="196" rx="8" fill="#163e3a"/>
+<rect x="717" y="557" width="675" height="196" rx="8" fill="#dfeee5"/>
+<text x="68" y="589" text-anchor="start" fill="#a4dfcb" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">ILLUSTRATIVE TRAINING LABELS  /  SAME MUX TASK</text>
+<text x="69" y="639" text-anchor="start" fill="#ffffff" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="26" font-weight="400">Generator A</text>
+<text x="322" y="639" text-anchor="start" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-size="26" font-weight="400">0.20</text>
+<path d="M417 631 L460 631" stroke="#a4dfcb" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M452 625 L460 631 L452 637" fill="none" stroke="#a4dfcb" stroke-width="3"/>
+<text x="491" y="639" text-anchor="start" fill="#a4dfcb" font-family="Georgia,serif" font-size="26" font-weight="600">easy</text>
+<text x="69" y="687" text-anchor="start" fill="#ffffff" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="26" font-weight="400">Generator B</text>
+<text x="322" y="687" text-anchor="start" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-size="26" font-weight="400">0.70</text>
+<path d="M417 679 L460 679" stroke="#a4dfcb" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M452 673 L460 679 L452 685" fill="none" stroke="#a4dfcb" stroke-width="3"/>
+<text x="491" y="687" text-anchor="start" fill="#a4dfcb" font-family="Georgia,serif" font-size="26" font-weight="600">hard</text>
+<text x="69" y="728" text-anchor="start" fill="#a4dfcb" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">Filtered difficulty &gt; 0.5 earns the hard label.</text>
+<text x="737" y="589" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">PREDICT DIFFICULTY FROM THE WORDING</text>
+<text x="737" y="629" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400">Embed the prompt. Fit an MLP to each generator’s labels.</text>
+<text x="737" y="662" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400">Use validation data to calibrate its easy/hard probabilities.</text>
+<text x="737" y="716" text-anchor="start" fill="#00685e" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">Hidden units 512 → 256    ·    Dropout 0.1    ·    LR 0.0001</text>
+<text x="48" y="795" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">The authors use an 80/20 training–validation split and early stopping. The exact classifier loss, epoch count and hardware are unspecified.</text>
+<text x="48" y="826" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">Open models can supply their own hidden states. OpenAI or Qwen embeddings can represent prompts for closed generators.</text>
+<rect x="48" y="843" width="48" height="34" rx="5" fill="#00685e"/>
+<text x="72" y="868" text-anchor="middle" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-size="19" font-weight="700">03</text>
+<text x="112" y="869" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="34" font-weight="400">Rank the candidates, generate RTL and check the result</text>
+<rect x="48" y="895" width="392" height="219" rx="8" fill="#eaf0eb"/>
+<rect x="477" y="895" width="407" height="219" rx="8" fill="#dfeee5"/>
+<rect x="922" y="895" width="470" height="219" rx="8" fill="#eaf0eb"/>
+<text x="67" y="929" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">NEW PROMPT  /  ILLUSTRATIVE</text>
+<text x="67" y="975" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="25" font-weight="400">“Select b when sel is high.</text>
+<text x="67" y="1009" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="25" font-weight="400">Otherwise, output a.”</text>
+<text x="67" y="1067" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">Pool: 8 open + 2 commercial LLMs</text>
+<path d="M447 1011 L468 1011" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M460 1005 L468 1011 L460 1017" fill="none" stroke="#00685e" stroke-width="3"/>
+<text x="497" y="929" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">CALIBRATED P(EASY)</text>
+<text x="497" y="972" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">A</text>
+<rect x="541" y="955" width="173" height="18" rx="5" fill="#afcbc0"/>
+<rect x="541" y="955" width="140" height="18" rx="5" fill="#00685e"/>
+<text x="735" y="972" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">0.81</text>
+<text x="497" y="1010" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">B</text>
+<rect x="541" y="993" width="173" height="18" rx="5" fill="#afcbc0"/>
+<rect x="541" y="993" width="42" height="18" rx="5" fill="#00685e"/>
+<text x="735" y="1010" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">0.24</text>
+<text x="497" y="1056" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">Two candidates shown. At top-1,</text>
+<text x="497" y="1086" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">only the highest-ranked is called.</text>
+<path d="M891 1011 L914 1011" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M906 1005 L914 1011 L906 1017" fill="none" stroke="#00685e" stroke-width="3"/>
+<text x="942" y="929" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">A GENERATES  /  TESTBENCH CHECK</text>
+<text x="942" y="976" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="25" font-weight="400">assign y = sel ? b : a;</text>
+<path d="M942 999 L1371 999" stroke="#b9cac0" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="942" y="1035" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="23" font-weight="400">a = 0, b = 1, sel = 1</text>
+<text x="942" y="1080" text-anchor="start" fill="#00685e" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600">Expected 1    Observed 1    ✓</text>
+<text x="48" y="1156" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">Top-2 calls two generators. Pass@k estimates the chance that at least one of k generated drafts passes the benchmark checks.</text>
+<rect x="48" y="1200" width="48" height="34" rx="5" fill="#00685e"/>
+<text x="72" y="1225" text-anchor="middle" fill="#ffffff" font-family="Menlo,Consolas,monospace" font-size="19" font-weight="700">04</text>
+<text x="112" y="1226" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="34" font-weight="400">Compare functional pass rates and the number of models called</text>
+<rect x="48" y="1253" width="858" height="310" rx="8" fill="#eaf0eb"/>
+<rect x="926" y="1253" width="466" height="310" rx="8" fill="#dfeee5"/>
+<text x="68" y="1287" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">TABLE 1  /  COMMERCIAL MODELS ALLOWED</text>
+<text x="464" y="1330" text-anchor="middle" fill="#173936" font-family="Georgia,serif" font-size="26" font-weight="500">VerilogEval</text>
+<text x="744" y="1330" text-anchor="middle" fill="#173936" font-family="Georgia,serif" font-size="26" font-weight="500">RTLLM</text>
+<text x="392" y="1364" text-anchor="middle" fill="#47625d" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="400">pass@1</text>
+<text x="532" y="1364" text-anchor="middle" fill="#47625d" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="400">pass@10</text>
+<text x="681" y="1364" text-anchor="middle" fill="#47625d" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="400">pass@1</text>
+<text x="812" y="1364" text-anchor="middle" fill="#47625d" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="400">pass@10</text>
+<path d="M68 1382 L887 1382" stroke="#b9cac0" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="69" y="1421" text-anchor="start" fill="#00685e" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="700">VeriDispatcher</text>
+<text x="392" y="1421" text-anchor="middle" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="700">69%</text>
+<text x="532" y="1421" text-anchor="middle" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="700">79%</text>
+<text x="681" y="1421" text-anchor="middle" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="700">38%</text>
+<text x="812" y="1421" text-anchor="middle" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="700">50%</text>
+<text x="69" y="1464" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="400">GPT-5</text>
+<text x="392" y="1464" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">70%</text>
+<text x="532" y="1464" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">79%</text>
+<text x="681" y="1464" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">24%</text>
+<text x="812" y="1464" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">38%</text>
+<text x="69" y="1507" text-anchor="start" fill="#173936" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="400">Claude Sonnet 4.5</text>
+<text x="392" y="1507" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">78%</text>
+<text x="532" y="1507" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">86%</text>
+<text x="681" y="1507" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">42%</text>
+<text x="812" y="1507" text-anchor="middle" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="400">44%</text>
+<text x="69" y="1543" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="20" font-weight="400">Paper’s router row: “OpenAI Emb.-w” (commercial models allowed).</text>
+<text x="946" y="1287" text-anchor="start" fill="#00685e" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="650">VERILOGEVAL  /  FIGURE 5</text>
+<text x="946" y="1330" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="26" font-weight="400">Cases solved out of 156</text>
+<text x="946" y="1376" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="400">Top-1</text>
+<rect x="1040" y="1359" width="227" height="17" rx="5" fill="#c2d7cb"/>
+<rect x="1040" y="1359" width="178.98076923076923" height="17" rx="5" fill="#00685e"/>
+<text x="1290" y="1376" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="400">123</text>
+<text x="946" y="1416" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="400">Top-2</text>
+<rect x="1040" y="1399" width="227" height="17" rx="5" fill="#c2d7cb"/>
+<rect x="1040" y="1399" width="190.62179487179486" height="17" rx="5" fill="#00685e"/>
+<text x="1290" y="1416" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="400">131</text>
+<text x="946" y="1456" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="400">Top-3</text>
+<rect x="1040" y="1439" width="227" height="17" rx="5" fill="#c2d7cb"/>
+<rect x="1040" y="1439" width="193.53205128205127" height="17" rx="5" fill="#00685e"/>
+<text x="1290" y="1456" text-anchor="start" fill="#173936" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="400">133</text>
+<text x="946" y="1502" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">Top-3 calls three of the ten LLMs.</text>
+<text x="946" y="1536" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">All-model oracle: 142 cases.</text>
+<text x="48" y="1611" text-anchor="start" fill="#47625d" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400">Classifier evaluation uses macro-F1 on difficulty labels. The table scores the RTL produced after dispatch.</text>
+<path d="M48 1648 L1392 1648" stroke="#b9cac0" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="48" y="1688" text-anchor="start" fill="#173936" font-family="Georgia,serif" font-size="23" font-weight="400">Wang et al. (2025)  ·  VeriDispatcher</text>
+<a href="https://arxiv.org/html/2511.22749v1#S3" xlink:href="https://arxiv.org/html/2511.22749v1#S3" target="_blank">
+<text x="48" y="1720" text-anchor="start" fill="#00685e" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">Method and labels ↗</text>
+</a>
+<a href="https://arxiv.org/html/2511.22749v1#S4" xlink:href="https://arxiv.org/html/2511.22749v1#S4" target="_blank">
+<text x="348" y="1720" text-anchor="start" fill="#00685e" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">Data and training ↗</text>
+</a>
+<a href="https://arxiv.org/html/2511.22749v1#S4.T1" xlink:href="https://arxiv.org/html/2511.22749v1#S4.T1" target="_blank">
+<text x="660" y="1720" text-anchor="start" fill="#00685e" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">Table 1 ↗</text>
+</a>
+<a href="https://arxiv.org/html/2511.22749v1#S5.SS4" xlink:href="https://arxiv.org/html/2511.22749v1#S5.SS4" target="_blank">
+<text x="862" y="1720" text-anchor="start" fill="#00685e" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400">Routing results ↗</text>
+</a>
+</svg>
