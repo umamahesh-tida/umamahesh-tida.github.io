@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1580" viewBox="0 0 1440 1580" role="img" aria-labelledby="title desc">
+<title id="title">ROOT · Learning to rewrite RTL from synthesis-guided trajectories</title><desc id="desc">Four panels show an idempotent AND from a camera FIFO trace, synthesis-guided trajectory construction, the rewrite policy’s training target, and a separate multiplexer area–delay report. The public artifact leaves the exact loss and model gains unspecified.</desc>
+<rect x="0" y="0" width="1440" height="1580" rx="0" fill="#fbfbf6"/>
+<rect x="0" y="0" width="9" height="1580" rx="0" fill="#00685e"/>
+<text x="48" y="42" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">DOMAIN MODELS</text>
+<text x="48" y="106" text-anchor="start" font-family="Georgia,serif" font-size="58" font-weight="400" fill="#173936">ROOT · Learning to rewrite existing RTL</text>
+<text x="48" y="151" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#435f5f">Synthesis selects a path through equivalent expressions. A learned policy imitates the edits.</text>
+<rect x="48" y="198" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="220" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">01</text>
+<text x="110" y="222" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">One FIFO rewrite, checked for both input values</text>
+<rect x="48" y="250" width="855" height="206" rx="8" fill="#e1efe9"/>
+<rect x="923" y="250" width="469" height="206" rx="8" fill="#e6eef6"/>
+<text x="72" y="288" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">FROM THE CAMERA FIFO · TRACE 0086</text>
+<text x="72" y="330" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="27" font-weight="400" fill="#173936">Let A = ~rd_empty in the read-enable logic.</text>
+<text x="73" y="391" text-anchor="start" font-family="Menlo,monospace" font-size="33" font-weight="650" fill="#00685e">(A &amp; A) &amp; rd_en</text>
+<path d="M415 380 L493 380" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M487 374 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="527" y="391" text-anchor="start" font-family="Menlo,monospace" font-size="33" font-weight="650" fill="#00685e">A &amp; rd_en</text>
+<text x="72" y="430" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">The final rule idemp_and removes a repeated operand.</text>
+<text x="947" y="288" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#2e5d82">REWRITTEN SUBEXPRESSION</text>
+<text x="995" y="326" text-anchor="middle" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#2e5d82">Input</text>
+<text x="1128" y="326" text-anchor="middle" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#2e5d82">A &amp; A</text>
+<text x="1301" y="326" text-anchor="middle" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#2e5d82">A</text>
+<path d="M1064 335 L1064 428" fill="none" stroke="#bed0db" stroke-width="1" stroke-linecap="round"/>
+<path d="M1220 335 L1220 428" fill="none" stroke="#bed0db" stroke-width="1" stroke-linecap="round"/>
+<path d="M955 337 L1363 337" fill="none" stroke="#b6cbd8" stroke-width="1" stroke-linecap="round"/>
+<text x="995" y="374" text-anchor="middle" font-family="Menlo,monospace" font-size="26" font-weight="550" fill="#173936">0</text>
+<text x="1128" y="374" text-anchor="middle" font-family="Menlo,monospace" font-size="26" font-weight="550" fill="#173936">0</text>
+<text x="1301" y="374" text-anchor="middle" font-family="Menlo,monospace" font-size="26" font-weight="550" fill="#173936">0</text>
+<text x="995" y="418" text-anchor="middle" font-family="Menlo,monospace" font-size="26" font-weight="550" fill="#173936">1</text>
+<text x="1128" y="418" text-anchor="middle" font-family="Menlo,monospace" font-size="26" font-weight="550" fill="#173936">1</text>
+<text x="1301" y="418" text-anchor="middle" font-family="Menlo,monospace" font-size="26" font-weight="550" fill="#173936">1</text>
+<text x="48" y="493" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#435f5f">When the FIFO is empty, A is 0. With data available, A is 1 and this term follows rd_en.</text>
+<rect x="48" y="539" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="561" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">02</text>
+<text x="110" y="563" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">How synthesis supplies the training examples</text>
+<rect x="48" y="592" width="384" height="167" rx="8" fill="#e1efe9"/>
+<text x="68" y="633" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="650" fill="#173936">Explore rewrites</text>
+<text x="68" y="675" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">Apply rewrite rules to RTL. An</text>
+<text x="68" y="704" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">e-graph groups alternatives for</text>
+<text x="68" y="733" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">the same expression.</text>
+<rect x="481" y="592" width="406" height="167" rx="8" fill="#e6eef6"/>
+<text x="501" y="633" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="650" fill="#173936">Synthesize candidates</text>
+<text x="501" y="675" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">Use synthesis to evaluate designs</text>
+<text x="501" y="704" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">and extract an ordered sequence</text>
+<text x="501" y="733" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">of rewrites for imitation.</text>
+<rect x="937" y="592" width="455" height="167" rx="8" fill="#f8eddf"/>
+<text x="957" y="633" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="650" fill="#173936">Save the trajectory</text>
+<text x="957" y="675" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">Each step records a rule and a</text>
+<text x="957" y="704" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">location. The manifest also marks</text>
+<text x="957" y="733" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">the terminal step.</text>
+<path d="M436 671 L471 671" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M465 665 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M890 671 L926 671" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M920 665 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="812" text-anchor="start" font-family="Georgia,serif" font-size="40" font-weight="650" fill="#00685e">183</text>
+<text x="138" y="809" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">trajectories</text>
+<path d="M306 783 L306 820" fill="none" stroke="#b9cdc4" stroke-width="2" stroke-linecap="round"/>
+<text x="342" y="812" text-anchor="start" font-family="Georgia,serif" font-size="40" font-weight="650" fill="#2e5d82">2,749</text>
+<text x="478" y="809" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">recorded steps</text>
+<path d="M692 783 L692 820" fill="none" stroke="#b9cdc4" stroke-width="2" stroke-linecap="round"/>
+<text x="732" y="812" text-anchor="start" font-family="Georgia,serif" font-size="40" font-weight="650" fill="#88551e">1–61</text>
+<text x="841" y="809" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">steps per trajectory</text>
+<text x="1116" y="810" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">Median length · 11</text>
+<rect x="48" y="867" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="889" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">03</text>
+<text x="110" y="891" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">What the policy learns to predict</text>
+<rect x="48" y="920" width="1344" height="180" rx="8" fill="#f0f3eb"/>
+<text x="73" y="956" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">ORDERED RULE LABELS · TRACE 0086</text>
+<rect x="74" y="979" width="265" height="54" rx="6" fill="#fff" stroke="#b9cdc4" stroke-width="1.5"/>
+<text x="91" y="1013" text-anchor="start" font-family="Menlo,monospace" font-size="21" font-weight="550" fill="#435f5f">1</text>
+<text x="123" y="1014" text-anchor="start" font-family="Menlo,monospace" font-size="24" font-weight="650" fill="#00685e">assoc_and</text>
+<rect x="423" y="979" width="287" height="54" rx="6" fill="#fff" stroke="#b9cdc4" stroke-width="1.5"/>
+<text x="440" y="1013" text-anchor="start" font-family="Menlo,monospace" font-size="21" font-weight="550" fill="#435f5f">2</text>
+<text x="472" y="1014" text-anchor="start" font-family="Menlo,monospace" font-size="24" font-weight="650" fill="#00685e">dist_and_or</text>
+<rect x="802" y="979" width="280" height="54" rx="6" fill="#fff" stroke="#b9cdc4" stroke-width="1.5"/>
+<text x="819" y="1013" text-anchor="start" font-family="Menlo,monospace" font-size="21" font-weight="550" fill="#435f5f">3</text>
+<text x="851" y="1014" text-anchor="start" font-family="Menlo,monospace" font-size="24" font-weight="650" fill="#00685e">idemp_and</text>
+<path d="M348 1006 L409 1006" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M403 1000 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720 1006 L788 1006" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M782 1000 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1120" y="979" width="240" height="54" rx="6" fill="#00685e"/>
+<text x="1240" y="1013" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="650" fill="#fff">terminal step</text>
+<text x="74" y="1071" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#173936">Training aims to imitate the recorded rule and site. On unseen RTL, the policy predicts a rewrite trajectory.</text>
+<text x="48" y="1142" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">The release does not specify the policy architecture, exact loss, optimizer, epochs or training hardware.</text>
+<rect x="48" y="1190" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="1212" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">04</text>
+<text x="110" y="1214" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">What the released synthesis report measures</text>
+<rect x="48" y="1243" width="1344" height="151" rx="8" fill="#e1efe9"/>
+<text x="72" y="1278" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">SEPARATE BENCHMARK · MUX4_32_ULTRA2 · SKY130 HD</text>
+<text x="73" y="1335" text-anchor="start" font-family="Georgia,serif" font-size="39" font-weight="650" fill="#00685e">32,314.74</text>
+<text x="317" y="1335" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="36" font-weight="400" fill="#435f5f">×</text>
+<text x="392" y="1335" text-anchor="start" font-family="Georgia,serif" font-size="39" font-weight="650" fill="#2e5d82">3.47 ns</text>
+<text x="584" y="1335" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="36" font-weight="400" fill="#435f5f">=</text>
+<text x="671" y="1335" text-anchor="start" font-family="Georgia,serif" font-size="39" font-weight="650" fill="#00685e">112,132.15</text>
+<text x="73" y="1372" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">combinational area</text>
+<text x="392" y="1372" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">reported delay</text>
+<text x="671" y="1372" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">area–delay product</text>
+<path d="M1004 1293 L1004 1376" fill="none" stroke="#b9cdc4" stroke-width="2" stroke-linecap="round"/>
+<text x="1033" y="1320" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">100 ns clock constraint</text>
+<text x="1033" y="1354" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">4,253 combinational cells</text>
+<text x="48" y="1435" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936">This report gives one MUX measurement. The released files do not establish the policy’s gain over a baseline.</text>
+<path d="M48 1475 L1392 1475" fill="none" stroke="#b9cdc4" stroke-width="2" stroke-linecap="round"/>
+<text x="48" y="1511" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="600" fill="#173936">Sources · ROOT public artifact</text>
+<a href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/README.md" xlink:href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/README.md" target="_blank">
+<text x="48" y="1551" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="650" fill="#00685e">↗ Method and dataset</text>
+</a>
+<a href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/dataset/traj_0086__worst_design2_115__15929__idemp_and/trajectory_manifest.json" xlink:href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/dataset/traj_0086__worst_design2_115__15929__idemp_and/trajectory_manifest.json" target="_blank">
+<text x="347" y="1551" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="650" fill="#00685e">↗ FIFO trajectory 0086</text>
+</a>
+<a href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/ruleset/RULESET%20(5).pdf" xlink:href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/ruleset/RULESET%20(5).pdf" target="_blank">
+<text x="710" y="1551" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="650" fill="#00685e">↗ Rewrite rules</text>
+</a>
+<a href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/synthesis/MUX4_32_ULTRA2_adp_summary.rpt" xlink:href="https://github.com/RTL-optimization/ROOT/blob/09f59c0ed4495eeec91790614debf0305ffd16ef/synthesis/MUX4_32_ULTRA2_adp_summary.rpt" target="_blank">
+<text x="1008" y="1551" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="650" fill="#00685e">↗ MUX synthesis report</text>
+</a>
+</svg>
