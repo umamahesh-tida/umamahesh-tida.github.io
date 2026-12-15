@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1670" viewBox="0 0 1280 1670" role="img" aria-labelledby="title desc"><title id="title">Al Amin et al. — Generating Verilog and VHDL from three levels of description</title><desc id="desc">Four panels show the training datasets and three prompt levels for a teaching example, QLoRA adapter training, a two-bit counter that must hold at three, and all eighteen pass rates from Table I of the MECO 2025 paper.</desc>
+<rect x="0" y="0" width="1280" height="1670" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1670" rx="0" fill="#08685b"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   MECO 2025</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Al Amin, Lincoln &amp; Obermaisser</text>
+<text x="40" y="108" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#193b3c" text-anchor="start">Generating Verilog and VHDL</text>
+<text x="40" y="159" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#486065" text-anchor="start">Three levels of description for Code Llama</text>
+<rect x="40" y="196" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="220" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="105" y="224" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">Describe the same circuit at three levels</text>
+<rect x="40" y="250" width="588" height="64" rx="7" fill="#e1efe8"/>
+<text x="58" y="293" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#08685b" text-anchor="start">11,400</text>
+<text x="181" y="291" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Verilog samples from MG-Verilog</text>
+<rect x="644" y="250" width="596" height="64" rx="7" fill="#e1efe8"/>
+<text x="662" y="293" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#08685b" text-anchor="start">9,800</text>
+<text x="785" y="291" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">VHDL samples curated by the authors</text>
+<text x="40" y="352" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">PYRAMID OF THOUGHT   /   ILLUSTRATIVE TWO-BIT COUNTER</text>
+<rect x="40" y="370" width="390" height="138" rx="7" fill="#e1efe8"/>
+<text x="57" y="402" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">High-level</text>
+<text x="57" y="435" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Count enabled events</text>
+<text x="57" y="462" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">up to three.</text>
+<rect x="445" y="370" width="390" height="138" rx="7" fill="#e4eef4"/>
+<text x="462" y="402" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Detailed</text>
+<text x="462" y="435" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">On a rising edge, reset clears the</text>
+<text x="462" y="462" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">count. Otherwise, advance when</text>
+<text x="462" y="489" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">enabled and below three. Else hold.</text>
+<rect x="850" y="370" width="390" height="138" rx="7" fill="#e1efe8"/>
+<text x="867" y="402" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Block-level</text>
+<text x="867" y="435" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Increment only when</text>
+<text x="867" y="462" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="start">en &amp;&amp; count &lt; 3.</text>
+<text x="867" y="489" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Otherwise retain the value.</text>
+<rect x="40" y="544" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="568" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="105" y="572" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">Train the adapters to predict the reference HDL</text>
+<rect x="40" y="600" width="310" height="87" rx="7" fill="#e1efe8"/>
+<text x="55" y="636" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Training pair</text>
+<text x="55" y="667" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Description + reference RTL</text>
+<rect x="395" y="600" width="415" height="87" rx="7" fill="#e4eef4"/>
+<text x="410" y="636" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Code Llama-7B-Instruct</text>
+<text x="410" y="667" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Frozen quantized base + LoRA</text>
+<rect x="855" y="600" width="385" height="87" rx="7" fill="#e1efe8"/>
+<text x="870" y="636" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">Saved LoRA weights</text>
+<text x="870" y="667" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Used with the base at inference</text>
+<path d="M357 644 h25 m-6 -5 6 5 -6 5" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M814 644 h25 m-6 -5 6 5 -6 5" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="701" width="1200" height="75" rx="7" fill="#193b3c"/>
+<text x="58" y="731" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#baefd3" text-anchor="start">Standard next-token loss</text>
+<text x="337" y="732" font-family="Menlo, monospace" font-size="20" font-weight="500" fill="#ffffff" text-anchor="start">L = − mean log p(reference token | prompt, preceding tokens)</text>
+<text x="58" y="759" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Each step increases the probability of the reference HDL tokens by adjusting the low-rank adapters.</text>
+<text x="40" y="808" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">The paper specifies QLoRA and saved adapters. The exact loss, epochs and training hardware are unreported.</text>
+<rect x="40" y="844" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="868" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="105" y="872" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">Check the second enabled edge</text>
+<text x="40" y="912" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Example output fragments inside a rising-edge process, after the reset branch. VHDL count is unsigned.</text>
+<rect x="40" y="933" width="590" height="72" rx="7" fill="#e1efe8"/>
+<text x="55" y="959" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b" text-anchor="start">VERILOG</text>
+<text x="55" y="988" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#193b3c" text-anchor="start">if (en &amp;&amp; count &lt; 2&#x27;d3) count &lt;= count + 1&#x27;b1;</text>
+<rect x="645" y="933" width="595" height="72" rx="7" fill="#e4eef4"/>
+<text x="660" y="959" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a" text-anchor="start">VHDL</text>
+<text x="660" y="988" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#193b3c" text-anchor="start">if en=&#x27;1&#x27; and count&lt;3 then count&lt;=count+1; end if;</text>
+<rect x="40" y="1020" width="1200" height="165" rx="7" fill="#193b3c"/>
+<text x="58" y="1050" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3" text-anchor="start">RESET = 0   /   ENABLE = 1</text>
+<text x="516" y="1050" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="middle">BEFORE</text>
+<text x="744" y="1050" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="middle">↑ EDGE 1</text>
+<text x="1034" y="1050" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="middle">↑ EDGE 2</text>
+<text x="58" y="1103" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#baefd3" text-anchor="start">With saturation guard</text>
+<text x="516" y="1103" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#baefd3" text-anchor="middle">2</text>
+<text x="744" y="1103" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#baefd3" text-anchor="middle">3</text>
+<text x="1034" y="1103" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#baefd3" text-anchor="middle">3  HOLD</text>
+<text x="610" y="1101" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#ffffff" text-anchor="start">→</text>
+<text x="858" y="1101" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#ffffff" text-anchor="start">→</text>
+<text x="58" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#ffcfac" text-anchor="start">Always increment when enabled</text>
+<text x="516" y="1158" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#ffcfac" text-anchor="middle">2</text>
+<text x="744" y="1158" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#ffcfac" text-anchor="middle">3</text>
+<text x="1034" y="1158" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#ffcfac" text-anchor="middle">0  WRAP</text>
+<text x="610" y="1156" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#ffffff" text-anchor="start">→</text>
+<text x="858" y="1156" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#ffffff" text-anchor="start">→</text>
+<text x="40" y="1216" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">At 3 (11₂), another increment yields 100₂. A two-bit register keeps 00₂. The guard preserves 11₂.</text>
+<rect x="40" y="1253" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1277" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="105" y="1281" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#193b3c" text-anchor="start">Compare three prompt levels under two scoring procedures</text>
+<text x="40" y="1325" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c" text-anchor="start">Verilog</text>
+<text x="40" y="1354" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">VerilogEval simulation · 20 drafts per task</text>
+<rect x="40" y="1371" width="590" height="34" rx="4" fill="#193b3c"/>
+<text x="52" y="1394" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Table I (%)</text>
+<text x="308" y="1394" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">pass@1</text>
+<text x="438" y="1394" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">pass@5</text>
+<text x="568" y="1394" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">pass@10</text>
+<rect x="40" y="1409" width="590" height="34" rx="4" fill="#e1efe8"/>
+<text x="52" y="1433" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">High-level</text>
+<text x="308" y="1433" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">45.0</text>
+<text x="438" y="1433" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">51.3</text>
+<text x="568" y="1433" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">54.8</text>
+<rect x="40" y="1447" width="590" height="34" rx="4" fill="#e1efe8"/>
+<text x="52" y="1471" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Detailed</text>
+<text x="308" y="1471" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">50.1</text>
+<text x="438" y="1471" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">56.6</text>
+<rect x="524" y="1449" width="88" height="30" rx="5" fill="#08685b"/>
+<text x="568" y="1471" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">61.4</text>
+<rect x="40" y="1485" width="590" height="34" rx="4" fill="#e1efe8"/>
+<text x="52" y="1509" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Block-level</text>
+<rect x="264" y="1487" width="88" height="30" rx="5" fill="#08685b"/>
+<text x="308" y="1509" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">50.4</text>
+<rect x="394" y="1487" width="88" height="30" rx="5" fill="#08685b"/>
+<text x="438" y="1509" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">60.1</text>
+<text x="568" y="1509" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">60.8</text>
+<text x="650" y="1325" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c" text-anchor="start">VHDL</text>
+<text x="650" y="1354" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Human review of the manually curated tasks</text>
+<rect x="650" y="1371" width="590" height="34" rx="4" fill="#193b3c"/>
+<text x="662" y="1394" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Table I (%)</text>
+<text x="918" y="1394" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">pass@1</text>
+<text x="1048" y="1394" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">pass@5</text>
+<text x="1178" y="1394" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">pass@10</text>
+<rect x="650" y="1409" width="590" height="34" rx="4" fill="#e4eef4"/>
+<text x="662" y="1433" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">High-level</text>
+<text x="918" y="1433" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">38.8</text>
+<text x="1048" y="1433" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">44.6</text>
+<text x="1178" y="1433" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">50.2</text>
+<rect x="650" y="1447" width="590" height="34" rx="4" fill="#e4eef4"/>
+<text x="662" y="1471" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Detailed</text>
+<text x="918" y="1471" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">41.1</text>
+<text x="1048" y="1471" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">45.3</text>
+<rect x="1134" y="1449" width="88" height="30" rx="5" fill="#08685b"/>
+<text x="1178" y="1471" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">52.8</text>
+<rect x="650" y="1485" width="590" height="34" rx="4" fill="#e4eef4"/>
+<text x="662" y="1509" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Block-level</text>
+<rect x="874" y="1487" width="88" height="30" rx="5" fill="#08685b"/>
+<text x="918" y="1509" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">44.8</text>
+<rect x="1004" y="1487" width="88" height="30" rx="5" fill="#08685b"/>
+<text x="1048" y="1509" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">48.6</text>
+<text x="1178" y="1509" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#193b3c" text-anchor="middle">51.6</text>
+<text x="40" y="1555" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Highlighted cells lead their column. Block-level leads with one attempt. Detailed leads with ten in both languages.</text>
+<text x="40" y="1591" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065" text-anchor="start">Scores follow Table I. The abstract and discussion give different values for some Verilog results.</text>
+<a xlink:href="https://doi.org/10.1109/MECO66322.2025.11049176" target="_blank">
+<text x="40" y="1639" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Al Amin et al. · MECO 2025 ↗</text>
+</a>
+<a xlink:href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/11049083/11049085/11049176/amin.t1-p5-amin-large.gif" target="_blank">
+<text x="967" y="1639" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Original Table I ↗</text>
+</a>
+</svg>

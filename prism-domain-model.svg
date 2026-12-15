@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2020" viewBox="0 0 1280 2020" role="img" aria-labelledby="title desc"><title id="title">PRISM — Choosing which RTL rewrites to synthesize</title><desc id="desc">Two illustrative adder rewrites differ on carry-out. Reported NanGate45 measurements imply utility 1.106 and illustrate how preference labels train Qwen. In an illustrative batch, drafts A through I and K go to synthesis. Measured trade-offs feed GPT-4. Benchmark results and matched-budget ablations follow.</desc>
+<rect x="0" y="0" width="1280" height="2020" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="2020" rx="0" fill="#08685b"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   PRISM</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Abdollahi et al.   ·   2026</text>
+<text x="40" y="108" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Choosing which RTL rewrites to synthesize</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#486065" text-anchor="start">GPT-4 proposes circuits. Qwen ranks them. Synopsys Design Compiler measures the selected ten.</text>
+<rect x="40" y="187" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="212" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="216" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Check the carry before spending a synthesis call</text>
+<rect x="40" y="243" width="1200" height="80" rx="8" fill="#193b3c"/>
+<text x="59" y="273" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">8-BIT ADDER   /   ILLUSTRATIVE TEST VECTOR</text>
+<text x="60" y="306" font-family="Menlo, monospace" font-size="26" font-weight="600" fill="white" text-anchor="start">0xFF + 0x00 + carry-in 1</text>
+<path d="M487 296 H546 m-7 -5 l7 5 -7 5" fill="none" stroke="#baefd3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="306" font-family="Menlo, monospace" font-size="27" font-weight="600" fill="white" text-anchor="start">0x100</text>
+<text x="735" y="305" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#baefd3" text-anchor="start">carry-out = 1     sum = 0x00</text>
+<rect x="40" y="343" width="592" height="116" rx="8" fill="#fae9df"/>
+<text x="57" y="372" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#97442b" text-anchor="start">REWRITE WITH A TRUNCATED CARRY</text>
+<text x="57" y="409" font-family="Menlo, monospace" font-size="27" font-weight="600" fill="#97442b" text-anchor="start">0 | 00000000</text>
+<text x="57" y="440" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Wrong ninth bit. Discard this draft.</text>
+<rect x="648" y="343" width="592" height="116" rx="8" fill="#e1efe8"/>
+<text x="665" y="372" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">REWRITE THAT PRESERVES THE CARRY</text>
+<text x="665" y="409" font-family="Menlo, monospace" font-size="27" font-weight="600" fill="#08685b" text-anchor="start">1 | 00000000</text>
+<text x="665" y="440" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Correct on this input. Check the full trace.</text>
+<text x="40" y="493" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065" text-anchor="start">Icarus Verilog compiles each draft. Only drafts that match the reference on the supplied testbench enter ranking.</text>
+<rect x="40" y="536" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="561" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="565" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Use measured utility to teach Qwen a preference</text>
+<text x="40" y="600" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">The reported adder illustrates the offline labeling rule. Each gain is the drop divided by its baseline.</text>
+<rect x="40" y="619" width="390" height="100" rx="8" fill="#e4eef4"/>
+<text x="57" y="647" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">CELL AREA</text>
+<text x="57" y="680" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c" text-anchor="start">34.05 → 22.28 µm²</text>
+<text x="57" y="705" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#285b7a" text-anchor="start">fractional gain  0.346</text>
+<rect x="445" y="619" width="390" height="100" rx="8" fill="#e4eef4"/>
+<text x="462" y="647" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">TOTAL POWER</text>
+<text x="462" y="680" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c" text-anchor="start">27.5 → 17.6 µW</text>
+<text x="462" y="705" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#285b7a" text-anchor="start">fractional gain  0.360</text>
+<rect x="850" y="619" width="390" height="100" rx="8" fill="#e4eef4"/>
+<text x="867" y="647" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">CRITICAL-PATH DELAY</text>
+<text x="867" y="680" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c" text-anchor="start">0.50 → 0.30 ns</text>
+<text x="867" y="705" font-family="Menlo, monospace" font-size="18" font-weight="500" fill="#285b7a" text-anchor="start">fractional gain  0.400</text>
+<rect x="40" y="733" width="1200" height="66" rx="7" fill="#193b3c"/>
+<text x="59" y="775" font-family="Menlo, monospace" font-size="27" font-weight="600" fill="white" text-anchor="start">U(rewrite) ≈ 0.346 + 0.360 + 0.400 = 1.106</text>
+<text x="1220" y="773" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#baefd3" text-anchor="end">U(baseline) = 0</text>
+<rect x="40" y="818" width="497" height="137" rx="8" fill="#e4eef4"/>
+<text x="58" y="850" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">OFFLINE DATA   /   ≈11,000 MODULES</text>
+<text x="58" y="884" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">10,000 for training · 1,000 for validation</text>
+<text x="58" y="914" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Pair passing rewrites of the same module.</text>
+<text x="58" y="940" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Higher measured utility wins the pair.</text>
+<path d="M547 884 H581 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="593" y="818" width="647" height="137" rx="8" fill="#e1efe8"/>
+<text x="611" y="850" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">UPDATE QWEN2.5-7B   /   LORA + SCORE HEAD</text>
+<text x="611" y="886" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#08685b" text-anchor="start">Loss = −log sigmoid(score₊ − score₋)</text>
+<text x="611" y="917" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">The loss falls as the preferred rewrite’s score pulls ahead.</text>
+<text x="611" y="943" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065" text-anchor="start">Training GPU and epoch count are unreported.</text>
+<rect x="40" y="1003" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1028" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1032" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Choose ten passing drafts for Design Compiler</text>
+<text x="40" y="1064" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Five trained Qwen scorers read the baseline RTL, edit, and structural features from RTL parsing and Yosys.</text>
+<rect x="40" y="1085" width="1200" height="63" rx="8" fill="#e4eef4"/>
+<text x="59" y="1125" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#285b7a" text-anchor="start">Selection gain  =  mean score  +  0.5 × scorer disagreement  −  added similarity penalty</text>
+<text x="40" y="1186" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">ILLUSTRATIVE ROUND   /   NINE SLOTS FILLED, ONE AVAILABLE</text>
+<text x="40" y="1222" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#486065" text-anchor="start">Drafts already selected</text>
+<rect x="302" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="324" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">A</text>
+<rect x="364" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="386" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">B</text>
+<rect x="426" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="448" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">C</text>
+<rect x="488" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="510" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">D</text>
+<rect x="550" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="572" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">E</text>
+<rect x="612" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="634" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">F</text>
+<rect x="674" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="696" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">G</text>
+<rect x="736" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="758" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">H</text>
+<rect x="798" y="1198" width="44" height="34" rx="5" fill="#e1efe8"/>
+<text x="820" y="1223" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">I</text>
+<text x="950" y="1223" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#486065" text-anchor="start">Contenders: J, K, L</text>
+<text x="58" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="start">Last-slot contender</text>
+<text x="593" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="middle">Mean</text>
+<text x="745" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="middle">Bonus</text>
+<text x="912" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="middle">Penalty*</text>
+<text x="1133" y="1275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#486065" text-anchor="middle">Gain</text>
+<rect x="40" y="1289" width="1200" height="39" rx="5" fill="#eff1ec"/>
+<text x="58" y="1317" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">J   Similar to a selected draft</text>
+<text x="593" y="1317" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">0.84</text>
+<text x="745" y="1317" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">+0.02</text>
+<text x="912" y="1317" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">−0.24</text>
+<text x="1133" y="1317" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">0.62</text>
+<rect x="40" y="1331" width="1200" height="39" rx="5" fill="#e1efe8"/>
+<text x="58" y="1359" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c" text-anchor="start">K   Distinct, scorers disagree</text>
+<text x="593" y="1359" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">0.76</text>
+<text x="745" y="1359" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">+0.10</text>
+<text x="912" y="1359" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">−0.03</text>
+<text x="1133" y="1359" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b" text-anchor="middle">0.83</text>
+<rect x="40" y="1373" width="1200" height="39" rx="5" fill="#eff1ec"/>
+<text x="58" y="1401" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">L   Lower predicted reward</text>
+<text x="593" y="1401" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">0.65</text>
+<text x="745" y="1401" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">+0.01</text>
+<text x="912" y="1401" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">−0.02</text>
+<text x="1133" y="1401" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c" text-anchor="middle">0.64</text>
+<rect x="40" y="1430" width="1200" height="60" rx="7" fill="#193b3c"/>
+<text x="59" y="1466" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">SEND TO SYNTHESIS</text>
+<text x="315" y="1469" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="white" text-anchor="start">A   B   C   D   E   F   G   H   I   K</text>
+<text x="1219" y="1468" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#baefd3" text-anchor="end">10 DC calls</text>
+<text x="40" y="1522" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065" text-anchor="start">*Penalty includes the 0.2 diversity weight on cosine similarity to the selected set. Draft IDs and scores are illustrative.</text>
+<rect x="40" y="1563" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1588" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1592" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Use the measurements to seed the next rewrite</text>
+<rect x="40" y="1621" width="1200" height="78" rx="8" fill="#e1efe8"/>
+<text x="60" y="1653" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c" text-anchor="start">DC measures area, power and delay</text>
+<path d="M460 1644 H510 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="1653" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c" text-anchor="start">Keep the best trade-offs</text>
+<path d="M806 1644 H852 m-7 -5 l7 5 -7 5" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="870" y="1653" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#193b3c" text-anchor="start">GPT-4 refines those designs</text>
+<text x="60" y="1681" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#08685b" text-anchor="start">A smaller and a faster circuit can both survive when neither is as good on every objective.</text>
+<rect x="40" y="1723" width="510" height="208" rx="9" fill="#e4eef4"/>
+<text x="58" y="1755" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#285b7a" text-anchor="start">RTLLM v2.0   /   NANGATE45</text>
+<text x="58" y="1787" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Mean reduction from each design’s baseline</text>
+<text x="58" y="1825" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Cell area</text>
+<text x="526" y="1825" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#285b7a" text-anchor="end">23.56%</text>
+<text x="58" y="1865" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Total power</text>
+<text x="526" y="1865" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#285b7a" text-anchor="end">25.12%</text>
+<text x="58" y="1905" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Critical-path delay</text>
+<text x="526" y="1905" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#285b7a" text-anchor="end">20.55%</text>
+<rect x="567" y="1723" width="673" height="208" rx="9" fill="#eef2ea"/>
+<text x="585" y="1755" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">FIXED DC BUDGET   /   SELECTED ABLATIONS</text>
+<text x="585" y="1787" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Best normalized utility achieved (higher is better)</text>
+<text x="585" y="1817" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#193b3c" text-anchor="start">Full PRISM</text>
+<rect x="911" y="1803" width="216.57999999999998" height="12" rx="3" fill="#08685b"/>
+<text x="1219" y="1817" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#08685b" text-anchor="end">0.98</text>
+<text x="585" y="1848" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Proxy-only selection</text>
+<rect x="911" y="1834" width="174.59" height="12" rx="3" fill="#8db4a8"/>
+<text x="1219" y="1848" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#08685b" text-anchor="end">0.79</text>
+<text x="585" y="1879" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Random after filtering</text>
+<rect x="911" y="1865" width="159.12" height="12" rx="3" fill="#8db4a8"/>
+<text x="1219" y="1879" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#08685b" text-anchor="end">0.72</text>
+<text x="585" y="1910" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">No compile or simulation filter</text>
+<rect x="911" y="1896" width="132.6" height="12" rx="3" fill="#8db4a8"/>
+<text x="1219" y="1910" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#08685b" text-anchor="end">0.60</text>
+<path d="M40 1960 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/pdf/2611.11051v2">
+<text x="40" y="1995" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a" text-anchor="start">Abdollahi et al.  ·  PRISM  ·  arXiv:2611.11051v2  ·  Equations 3–10 and Tables II–V</text>
+</a></svg>

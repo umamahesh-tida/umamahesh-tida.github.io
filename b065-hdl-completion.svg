@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">B065 HDL Completion — Learning to Complete Verilog Lines from Project Code</title><desc id="desc">Xinyu Liang tests whether a general code pattern or a project’s own conventions better predict the rest of a Verilog line. Dataset size, worked example, evaluation and results.</desc>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1880" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B065  /  HDL Completion</text>
+<text x="1233" y="43" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="44" y="112" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Learning to Complete Verilog Lines from Project Code</text>
+<text x="46" y="157" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Xinyu Liang tests whether a general code pattern or a project’s own conventions better predict the rest of a Verilog line.</text>
+<rect x="45" y="189" width="1188" height="118" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">90 repositories</text>
+<text x="66" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Set A · 6,578 broad training files</text>
+<path d="M443 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">1,896 local files</text>
+<text x="462" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Set C · adaptation in 10 target repos</text>
+<path d="M839 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="858" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">1,333 test files</text>
+<text x="858" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Set B · held-out files in those 10 repos</text>
+<text x="45" y="376" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="399" width="575" height="121" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="681" y="399" width="552" height="121" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 459 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="66" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Verilog code before the cursor</text>
+<text x="66" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Supply the preceding context and the line’s typed prefix.</text>
+<text x="703" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bdded1">OUTPUT TEMPLATE</text>
+<text x="703" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Suggested continuation to end of line</text>
+<text x="703" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d3e7df">Decode a suffix and compare it with the original source text.</text>
+<text x="45" y="590" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From prompt to evaluation</text>
+<rect x="45" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Learn general code</text>
+<text x="63" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Fine-tune pretrained GPT-2-small on</text>
+<text x="63" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">3,050,180 Verilog lines from set A.</text>
+<rect x="445" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="505" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Adapt to the project</text>
+<text x="463" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Continue training on set C: 75,726 lines</text>
+<text x="463" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">from other files in the ten target repos.</text>
+<rect x="845" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="905" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Test on unseen files</text>
+<text x="863" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Evaluate on set B: 47,935 source lines.</text>
+<text x="863" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The scorer considers early cursor positions.</text>
+<text x="45" y="817" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1232" y="815" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Paper example  /  clock-event control</text>
+<text x="46" y="856" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The designer has typed always@. Predict the continuation that appears in this source line.</text>
+<rect x="45" y="879" width="588" height="135" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="62" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">Expected continuation</text>
+<text x="62" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">(posedge CLK)</text>
+<text x="62" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Together: always@(posedge CLK). Trigger on a rising edge.</text>
+<rect x="645" y="879" width="588" height="135" rx="12" fill="#faecdc" stroke="none"/>
+<text x="662" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">Illustrative alternative</text>
+<text x="662" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">(negedge CLK)</text>
+<text x="662" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">One keyword changes. The block would respond to a falling edge.</text>
+<text x="46" y="1052" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The example shows why a high text-similarity score can coexist with a meaningful change in circuit timing.</text>
+<text x="45" y="1131" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Training loss and early-completion score</text>
+<rect x="45" y="1153" width="1188" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="1198" text-anchor="start" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#fffefa">Test score = mean over lines of the best eligible completion BLEU</text>
+<text x="68" y="1238" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d3e7df">For each line, consider suggestions before half its tokens have been typed. Compare each suffix with the original continuation.</text>
+<text x="46" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The 124M-parameter, 12-block GPT-2 predicts the next token. Its causal loss is −mean log P(next token | prefix).</text>
+<text x="46" y="1334" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Byte-pair tokens · sequence limit 64 · batch size 32 · AdamW, learning rate 0.0005 · RTX 3080 GPU and Ryzen 3970X host.</text>
+<text x="45" y="1414" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by completion task</text>
+<rect x="45" y="1439" width="388" height="134" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">0.297 BLEU</text>
+<text x="61" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">All lines · general then local</text>
+<text x="61" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">A only 0.239  ·  C only 0.276</text>
+<rect x="445" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">0.388 BLEU</text>
+<text x="461" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Assignments · general then local</text>
+<text x="461" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">AA only 0.336  ·  CC only 0.343</text>
+<rect x="845" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">0.357 BLEU</text>
+<text x="861" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Liang on Lee’s VHDL data</text>
+<text x="861" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Lee’s reported baseline 0.373</text>
+<text x="46" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">AA and CC contain assignment statements from the corresponding Verilog training sets. Their score has a different test scope.</text>
+<text x="46" y="1658" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">General training took 7 hours on all lines or 23 minutes on assignments. Local adaptation took 20 minutes or 2 minutes, respectively.</text>
+<text x="46" y="1696" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">A score of 0.297 measures similarity on a 0–1 BLEU scale. It does not mean 29.7% of HDL designs passed simulation.</text>
+<path d="M46 1807 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://ieeexplore.ieee.org/document/9688846">
+<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Liang · IEEE TOCS ↗</text>
+</a>
+<a target="_blank" href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/9688562/9688331/9688846/liang.t1-CS277-large.gif">
+<text x="335" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Corpus sizes · Table I ↗</text>
+</a>
+<a target="_blank" href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/9688562/9688331/9688846/liang.t2-CS277-large.gif">
+<text x="620" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">All lines · Table II ↗</text>
+</a>
+<a target="_blank" href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/9688562/9688331/9688846/liang.t3-CS277-large.gif">
+<text x="933" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Assignments · Table III ↗</text>
+</a>
+</svg>

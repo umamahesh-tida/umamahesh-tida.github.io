@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">B084 VHDLBench Dražić — Evaluating VHDL Generation from Syntax to Function</title><desc id="desc">Dražić evaluates generated single-file circuits with GHDL, then examines selected working implementations on a Zynq platform. Dataset size, worked example, evaluation and results.</desc>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1880" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B084  /  VHDLBench Dražić</text>
+<text x="1233" y="43" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="44" y="112" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Evaluating VHDL Generation from Syntax to Function</text>
+<text x="46" y="157" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Dražić evaluates generated single-file circuits with GHDL, then examines selected working implementations on a Zynq platform.</text>
+<rect x="45" y="189" width="1188" height="118" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">18,500+ pairs</text>
+<text x="66" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Syntax-checked instruction–VHDL corpus</text>
+<path d="M443 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">100 test tasks</text>
+<text x="462" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">3 completions per prompt for the broad test</text>
+<path d="M839 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="858" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">15-task subset</text>
+<text x="858" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">10 completions per prompt for detailed checks</text>
+<text x="45" y="376" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="399" width="575" height="121" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="681" y="399" width="552" height="121" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 459 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="66" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">English specification of one circuit</text>
+<text x="66" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Describe ports, widths, output behavior and special cases.</text>
+<text x="703" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bdded1">OUTPUT TEMPLATE</text>
+<text x="703" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">A single VHDL design file</text>
+<text x="703" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d3e7df">Produce the entity and architecture with the specified interface.</text>
+<text x="45" y="590" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From prompt to evaluation</text>
+<rect x="45" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Fit adapters</text>
+<text x="63" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Fine-tune five models with 4-bit QLoRA.</text>
+<text x="63" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Use five epochs on one 40 GB A100.</text>
+<rect x="445" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="505" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Run GHDL</text>
+<text x="463" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Sample at temperature 0.1. Check syntax</text>
+<text x="463" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">and synthesis on the broad evaluation set.</text>
+<rect x="845" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="905" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Check behavior</text>
+<text x="863" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">On 15 tasks, simulate directed assertions.</text>
+<text x="863" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Use Vivado on selected passing designs.</text>
+<text x="45" y="817" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1232" y="815" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Published design prompt  /  nine-input multiplexer</text>
+<text x="46" y="856" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The prompt requires sel = 0…8 to select d(0)…d(8). Values 9…15 must drive zero. Let d(0) = 0 and d(8) = 1.</text>
+<rect x="45" y="879" width="588" height="135" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="62" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">Two legal selects</text>
+<text x="62" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">sel = 0 → 0   |   sel = 8 → 1</text>
+<text x="62" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The RTL must address bit 8 as well as bit 0.</text>
+<rect x="645" y="879" width="588" height="135" rx="12" fill="#faecdc" stroke="none"/>
+<text x="662" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">A select outside the input range</text>
+<text x="662" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">sel = 9 → 0</text>
+<text x="662" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">An unconditional d(9) access cannot satisfy the default rule.</text>
+<text x="46" y="1052" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The range check separates correct mux behavior from a design that merely compiles.</text>
+<text x="45" y="1131" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Training loss and stage-specific pass rates</text>
+<rect x="45" y="1153" width="1188" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="1198" text-anchor="start" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#fffefa">pass@k = mean over tasks of [1 − C(n − c, k) / C(n, k)]</text>
+<text x="68" y="1238" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d3e7df">n is the number of samples for a task. c counts samples that meet the particular syntax, synthesis or functional criterion.</text>
+<text x="46" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">QLoRA trains adapters on token-prediction loss. The study also compares masking prompt tokens and including them in the loss.</text>
+<text x="46" y="1334" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Hardware evaluation uses Vivado resource, timing and power reports on selected circuits. Those values are separate from pass@k.</text>
+<text x="45" y="1414" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best published results by evaluation stage</text>
+<rect x="45" y="1439" width="388" height="134" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">92% syntax</text>
+<text x="61" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">DeepSeek-Coder-6.7B-Instruct</text>
+<text x="61" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Fine-tuned · 100-task broad evaluation</text>
+<rect x="445" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">85% synthesis</text>
+<text x="461" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Same model and 100 tasks</text>
+<text x="461" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Average single-draft synthesis pass rate</text>
+<rect x="845" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">73% functional</text>
+<text x="861" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Same model · 15-task subset</text>
+<text x="861" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">10 samples per task · Table III</text>
+<text x="46" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">On the 15-task subset the same model scored 78% on syntax and 76% on synthesis. All five models failed the 8-bit FFT.</text>
+<text x="46" y="1658" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The 15 tasks include five basic, five intermediate and five advanced designs. The 73% applies to that specific mixture.</text>
+<text x="46" y="1696" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Figures 8–9 report the broad pass rates. Table III supplies the circuit-by-circuit counts behind the functional comparison.</text>
+<path d="M46 1807 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2610.28676">
+<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dražić · original paper ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2610.28676#page=9">
+<text x="438" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Broad results · Figs. 8–9 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2610.28676#page=10">
+<text x="865" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Functional checks · Table III ↗</text>
+</a>
+</svg>

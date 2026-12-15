@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1970" viewBox="0 0 1280 1970" role="img" aria-labelledby="title desc"><title id="title">B092 AutoSilicon — Scaling RTL Generation from Blocks to Complete Designs</title><desc id="desc">AutoSilicon splits a design into smaller modules and uses simulation feedback to debug them before checking the integrated result. Dataset size, input and output, procedure, worked example, scoring, results and references.</desc>
+<rect x="0" y="0" width="1280" height="1970" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1970" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B092  /  AutoSilicon</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="111" text-anchor="start" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#18383c">Scaling RTL Generation from Blocks to Complete Designs</text>
+<text x="46" y="160" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">AutoSilicon splits a design into smaller modules and uses simulation feedback to debug them before checking the integrated result.</text>
+<rect x="45" y="190" width="1188" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="265" text-anchor="start" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fffefa">29 + 9</text>
+<text x="238" y="240" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">RTLLM tasks and nine additional large designs in Table 4</text>
+<text x="238" y="273" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce3d9">5 runs per design  ·  large tasks include serial interfaces, games, an FFT, an NPU and a three-stage RISC-V CPU</text>
+<rect x="45" y="329" width="554" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="65" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Natural-language design specification</text>
+<text x="65" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Describe module behavior, ports and system requirements.</text>
+<rect x="679" y="329" width="554" height="131" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="699" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bfe4d7">OUTPUT TEMPLATE</text>
+<text x="699" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#fffefa">Integrated RTL implementation</text>
+<text x="699" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffefa">The official testbench checks the generated design.</text>
+<path d="M626 397 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="526" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How AutoSilicon handles a multi-module specification</text>
+<rect x="45" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="98" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Decompose the task</text>
+<text x="60" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">An agent proposes a hierarchy and defines</text>
+<text x="60" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">module responsibilities and interfaces.</text>
+<text x="60" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Generate smaller blocks in that context.</text>
+<rect x="449" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="502" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Test and diagnose</text>
+<text x="464" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Generate candidate RTL and tests, compare</text>
+<text x="464" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">their behavior, and use votes and simulator</text>
+<text x="464" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">feedback to decide what needs revision.</text>
+<rect x="853" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="868" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="906" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Integrate and grade</text>
+<text x="868" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Debug for up to three iterations, connect</text>
+<text x="868" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">the blocks, then run the hidden official</text>
+<text x="868" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">checker to assess the submitted design.</text>
+<text x="45" y="780" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="777" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">RISC-V instruction writeback  /  illustrative three-stage CPU check</text>
+<text x="46" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Start x1 at 5. Execute ADDI x2,x1,3. The instruction must retire with 8 in x2, and other registers must retain their values.</text>
+<rect x="45" y="849" width="1188" height="174" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">STAGE</text>
+<text x="453" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">EXPECTED EVENT</text>
+<text x="844" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">VALUE TO CHECK</text>
+<text x="67" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">Fetch</text>
+<text x="453" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">read instruction</text>
+<text x="844" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">ADDI x2,x1,3</text>
+<text x="67" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">Decode / execute</text>
+<text x="453" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">add register + immediate</text>
+<text x="844" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">5 + 3 = 8</text>
+<text x="67" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">Writeback</text>
+<text x="453" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">select destination x2</text>
+<text x="844" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">x2=8, x1=5</text>
+<rect x="45" y="1039" width="1188" height="65" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">If the ALU returns 8 but x2 stays at 0, inspect destination and write-enable timing. This trace illustrates one instruction.</text>
+<text x="45" y="1175" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where correctness and cost enter</text>
+<rect x="45" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OFFICIAL FUNCTIONAL RATE</text>
+<text x="61" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">rate = accepted trials / total trials</text>
+<text x="61" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">A design runs five times. Nine large designs yield 45 trials.</text>
+<text x="61" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">33 / 45 pass functional checks for GPT-4-turbo + AutoSilicon.</text>
+<rect x="647" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INFERENCE EXPENSE · FFT CASE</text>
+<text x="663" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">$4.096  ·  76,380 tokens  ·  530.68 s</text>
+<text x="663" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Table 7 reports these inference resources alongside 80%</text>
+<text x="663" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">functional success. The agent loop uses fixed LLM weights.</text>
+<text x="46" y="1403" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Reported settings include temperature 0.9 and a 4,096-token response cap. Later ChipSeek results below use a separate five-sample protocol.</text>
+<text x="45" y="1473" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Original AutoSilicon trials and a later subset comparison</text>
+<rect x="45" y="1495" width="1188" height="88" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1519" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">NINE LARGE DESIGNS</text>
+<text x="63" y="1561" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">73.3% functional</text>
+<text x="410" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GPT-4-turbo + AutoSilicon · 97.8% syntax correctness</text>
+<text x="410" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Direct GPT-4-turbo achieved 0% functional and 31.1% syntax correctness on the same large tasks.</text>
+<rect x="45" y="1595" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1619" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WITHIN THIS SUITE</text>
+<text x="63" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">5/5 CPU · 4/5 FFT</text>
+<text x="410" y="1631" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">AutoSilicon · SPI and I²C had zero functional passes in five tries each</text>
+<text x="410" y="1662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">On the separately reported 29 RTLLM tasks, its functional rate was 73.8% and syntax rate was 100%.</text>
+<rect x="45" y="1695" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1719" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LATER SUBSET · CHIPSEEK</text>
+<text x="63" y="1761" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">53.3% pass@5</text>
+<text x="410" y="1731" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">ChipSeek · curriculum reinforcement learning on RTL and physical metrics</text>
+<text x="410" y="1762" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Its CPU/NPU-block comparison reports 0.86 normalized energy-delay-area product.</text>
+<text x="46" y="1851" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The CPU example is illustrative. ChipSeek’s Table 10 score and AutoSilicon’s per-attempt rates use different denominators.</text>
+<path d="M46 1890 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1145/3737286">
+<text x="46" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Li et al. · study and tasks ↗</text>
+</a>
+<a target="_blank" href="https://dl.acm.org/doi/full/10.1145/3737286#tab4">
+<text x="458" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">AutoSilicon · Table 4 ↗</text>
+</a>
+<a target="_blank" href="https://aclanthology.org/2026.acl-long.1154.pdf#page=15">
+<text x="879" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ChipSeek · Table 10 ↗</text>
+</a>
+</svg>

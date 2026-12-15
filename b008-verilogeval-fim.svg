@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1944" viewBox="0 0 1280 1944" role="img" aria-labelledby="title desc"><title id="title">B008 VerilogEval-FIM — Fill the gap in an RTL module</title><desc id="desc">A model reads code on both sides of a missing span, then generates the middle. Three local gates4 candidates illustrate simulation-based scoring. The figure explains the CodeV training loss, pass at k and six sets of published benchmark results.</desc>
+<rect x="0" y="0" width="1280" height="1944" rx="0" fill="#faf9f4" stroke="none" />
+<rect x="0" y="0" width="10" height="1944" rx="0" fill="#06695f" stroke="none" />
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B008  /  VERILOGEVAL-FIM</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="57" font-weight="400" fill="#18383c">Fill the gap in an RTL module</text>
+<text x="46" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">Fill-in-the-middle (FIM) gives the model the code before and after a hole. Its job is to write the missing RTL.</text>
+<rect x="45" y="183" width="586" height="157" rx="12" fill="#fffefa" stroke="#c6d5cd" />
+<rect x="686" y="183" width="547" height="157" rx="12" fill="#173b40" stroke="none" />
+<text x="67" y="216" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  BOTH SIDES OF THE GAP</text>
+<text x="67" y="258" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">&lt;PRE&gt; prefix  &lt;SUF&gt; suffix  &lt;MID&gt;</text>
+<text x="67" y="300" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The prefix includes the module header. The suffix follows the gap.</text>
+<path d="M641 265 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="709" y="216" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bbe0d5">OUTPUT TEMPLATE  /  MISSING SPAN</text>
+<text x="709" y="258" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">&lt;generated middle&gt;</text>
+<text x="709" y="300" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cde5dd">Stop at the end marker. The evaluator inserts the span.</text>
+<text x="46" y="375" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The markers above represent model-specific tokens. In the finished RTL, the order is prefix → middle → suffix.</text>
+<text x="45" y="442" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Three ways to cut a gap</text>
+<rect x="45" y="465" width="388" height="129" rx="12" fill="#fffefa" stroke="#c6d5cd" />
+<text x="62" y="498" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Single line</text>
+<rect x="63" y="512" width="128" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<rect x="63" y="521" width="159" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<rect x="63" y="521" width="159" height="5" rx="2" fill="#a85820" stroke="none" />
+<rect x="63" y="530" width="107" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<text x="62" y="573" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Hide one nonempty line.</text>
+<rect x="445" y="465" width="388" height="129" rx="12" fill="#fffefa" stroke="#c6d5cd" />
+<text x="462" y="498" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Multiple lines</text>
+<rect x="463" y="512" width="128" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<rect x="463" y="521" width="159" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<rect x="463" y="521" width="159" height="5" rx="2" fill="#a85820" stroke="none" />
+<rect x="463" y="530" width="107" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<rect x="463" y="530" width="107" height="5" rx="2" fill="#a85820" stroke="none" />
+<text x="462" y="573" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Hide a contiguous block of lines.</text>
+<rect x="845" y="465" width="388" height="129" rx="12" fill="#fffefa" stroke="#c6d5cd" />
+<text x="862" y="498" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Random span</text>
+<rect x="863" y="512" width="128" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<rect x="863" y="521" width="159" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<rect x="908" y="521" width="50" height="5" rx="2" fill="#a85820" stroke="none" />
+<rect x="863" y="530" width="107" height="5" rx="2" fill="#a4bdb7" stroke="none" />
+<text x="862" y="573" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Cut at character boundaries, even within a line.</text>
+<g role="group" aria-label="Dataset size"><rect x="45" y="610" width="1190" height="83" rx="12" fill="#e4f2ea" /><text x="63" y="641" style="font-family:Menlo,monospace;font-size:16px;font-weight:700" fill="#08695f" text-anchor="start">DATASET SIZE</text><text x="221" y="642" style="font-family:Arial,sans-serif;font-size:23px;font-weight:700" fill="#18373b" text-anchor="start">429 Machine + 468 Human = 897 infilling tasks</text><text x="63" y="674" style="font-family:Arial,sans-serif;font-size:18px;font-weight:400" fill="#455f63" text-anchor="start">One hole per mask type for each source entry: Machine 143 × 3 and Human 156 × 3.</text><a href="https://arxiv.org/html/2407.10424v5#S4.SS2" target="_blank"><text x="1217" y="641" style="font-family:Arial,sans-serif;font-size:16px;font-weight:700" fill="#08695f" text-anchor="end">Source ↗</text></a></g><g transform="translate(0 64)"><text x="45" y="693" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="690" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">VerilogEval-Human · gates4 · locally chosen character span</text>
+<rect x="45" y="716" width="1188" height="201" rx="12" fill="#173b40" stroke="none" />
+<text x="66" y="750" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">VISIBLE RTL  /  BODY EXCERPT</text>
+<text x="66" y="788" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">assign out_and = &amp;in;</text>
+<text x="66" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">assign out_or  =</text>
+<rect x="307" y="798" width="190" height="44" rx="6" fill="#f5dcba" stroke="none" />
+<text x="330" y="828" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#914917">missing span</text>
+<text x="505" y="829" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">;</text>
+<text x="66" y="873" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">assign out_xor = ^in;</text>
+<path d="M601 745 v146" stroke="#416267" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="626" y="752" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">WHAT THE MODEL CAN USE</text>
+<text x="626" y="795" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#fffefa">The prefix ends at the assignment to out_or.</text>
+<text x="626" y="829" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#fffefa">The suffix starts with the semicolon and retains</text>
+<text x="626" y="858" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">the XOR assignment. Only the highlighted span is generated.</text>
+<text x="46" y="952" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Insert each fill, compile, then run the original testbench. At input 0011, the OR output should be 1.</text>
+<rect x="45" y="974" width="388" height="131" rx="12" fill="#e1f1e8" stroke="none" />
+<text x="62" y="1004" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">A  /  REDUCTION OR</text>
+<text x="62" y="1041" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#18383c">|in</text>
+<text x="63" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">0011 → 1   ·   0 / 234 mismatches</text>
+<rect x="445" y="974" width="388" height="131" rx="12" fill="#e1f1e8" stroke="none" />
+<text x="462" y="1004" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B  /  NONZERO TEST</text>
+<text x="462" y="1041" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#18383c">(in != 4'b0000)</text>
+<text x="463" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">0011 → 1   ·   0 / 234 mismatches</text>
+<rect x="845" y="974" width="388" height="131" rx="12" fill="#faecdc" stroke="none" />
+<text x="862" y="1004" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">C  /  REDUCTION XOR</text>
+<text x="862" y="1041" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#18383c">^in</text>
+<text x="863" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#914917">0011 → 0   ·   121 / 234 mismatches</text>
+<text x="45" y="1171" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the fills are scored</text>
+<text x="46" y="1209" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Generate 20 fills per hole at temperature 0.2. A fill passes when the assembled module compiles and passes simulation.</text>
+<rect x="45" y="1231" width="1188" height="83" rx="12" fill="#fffefa" stroke="#c6d5cd" />
+<text x="65" y="1265" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">pass@k = 1 − C(20 − c, k) / C(20, k)</text>
+<text x="65" y="1295" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">c = passing fills for this hole. If 2 of 20 pass, pass@1 = 10% and pass@5 = 44.7%. Average over holes in each category.</text>
+<text x="45" y="1379" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results</text>
+<text x="1233" y="1375" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Functional pass rates (%)  ·  Zhao et al., Table VII</text>
+<text x="46" y="1414" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">CodeV-All-QC (Qwen2.5-Coder-7B) led all six split-and-gap combinations in the published comparison.</text>
+<rect x="45" y="1436" width="1188" height="182" rx="12" fill="#fffefa" stroke="#c6d5cd" />
+<text x="66" y="1470" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MASK TYPE</text>
+<text x="362" y="1469" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MACHINE  /  143 HOLES PER ROW</text>
+<text x="815" y="1469" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HUMAN  /  156 HOLES PER ROW</text>
+<text x="365" y="1497" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#446168">pass@1</text>
+<text x="495" y="1497" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#446168">pass@5</text>
+<text x="625" y="1497" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#446168">pass@10</text>
+<text x="815" y="1497" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#446168">pass@1</text>
+<text x="945" y="1497" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#446168">pass@5</text>
+<text x="1075" y="1497" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#446168">pass@10</text>
+<path d="M64 1506 h1147" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="66" y="1530" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Single line</text>
+<text x="365" y="1530" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">80.0</text>
+<text x="495" y="1530" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">84.3</text>
+<text x="625" y="1530" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">85.5</text>
+<text x="815" y="1530" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">76.4</text>
+<text x="945" y="1530" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">79.1</text>
+<text x="1075" y="1530" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">80.0</text>
+<text x="66" y="1563" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Multiple lines</text>
+<text x="365" y="1563" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">72.8</text>
+<text x="495" y="1563" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">74.8</text>
+<text x="625" y="1563" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">75.5</text>
+<text x="815" y="1563" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">62.3</text>
+<text x="945" y="1563" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">66.5</text>
+<text x="1075" y="1563" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">67.6</text>
+<text x="66" y="1596" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Random span</text>
+<text x="365" y="1596" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">70.5</text>
+<text x="495" y="1596" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">73.4</text>
+<text x="625" y="1596" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">73.9</text>
+<text x="815" y="1596" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">64.7</text>
+<text x="945" y="1596" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">68.4</text>
+<text x="1075" y="1596" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">69.3</text>
+<rect x="45" y="1642" width="1188" height="150" rx="12" fill="#173b40" stroke="none" />
+<text x="66" y="1673" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bedfd5">TRAINING COST FUNCTION  /  CHAT-FIM-TAG SUPERVISED FINE-TUNING</text>
+<text x="66" y="1712" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">Loss = mean[−log P(correct next token | earlier tokens)]</text>
+<text x="66" y="1746" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e6df">Prefix, suffix and middle tokens contribute to training. Verilog and Chisel share a tagged 184K-example dataset (33.3% FIM).</text>
+<text x="66" y="1775" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e6df">Three epochs · four A100 80 GB GPUs · Adafactor. Weights stay fixed when the benchmark samples and tests fills.</text>
+<path d="M46 1816 h1186" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S4.SS2">
+<text x="46" y="1850" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">FIM setup · Fig. 8 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S3.SS4">
+<text x="310" y="1850" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training · Eq. 2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S5.T7">
+<text x="563" y="1850" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results · Table VII ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/yang-z/CodeV-All-QC">
+<text x="831" y="1850" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Model ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/4fa0ac4ed70ff1685114c25cd2e4c17cbba6a0c4/data/VerilogEval_Human.jsonl">
+<text x="1003" y="1850" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Source tasks ↗</text>
+</a>
+</g></svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2000" viewBox="0 0 1280 2000" role="img" aria-labelledby="title desc"><title id="title">How language models generate and evaluate Verilog</title><desc id="desc">Yang and colleagues reviewed 102 papers. This figure traces study selection, compares training and inference approaches, illustrates a reset-priority bug in simulation, and shows a published VerilogCoder comparison.</desc>
+<rect x="0" y="0" width="1280" height="2000" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2000" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  YANG ET AL.</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">ACM COMPUTING SURVEYS   /   SYSTEMATIC REVIEW</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">How language models generate and evaluate Verilog</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Four questions connect model choice, datasets and metrics, generation methods, and hardware design requirements.</text>
+<rect x="45" y="176" width="1190" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">102 papers</text>
+<text x="66" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">reported study size</text>
+<text x="485" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">70 peer-reviewed</text>
+<text x="485" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">publications</text>
+<text x="902" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">32 preprints</text>
+<text x="902" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">included in the review</text>
+<path d="M450 194 v74" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M864 194 v74" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="342" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="347" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the authors selected the studies</text>
+<text x="46" y="384" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">They searched six databases for work from 2020–2025, screened full texts, and followed citations in both directions.</text>
+<rect x="45" y="412" width="270" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="453" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">5,172</text>
+<text x="61" y="485" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">after initial screening</text>
+<path d="M321 460 h20 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="349" y="412" width="270" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="365" y="453" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">687</text>
+<text x="365" y="485" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">after content screening</text>
+<path d="M625 460 h20 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="653" y="412" width="270" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="669" y="453" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">124</text>
+<text x="669" y="485" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">after full-text review</text>
+<path d="M929 460 h20 m-6 -5 6 5 -6 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="957" y="412" width="270" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="973" y="453" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">85</text>
+<text x="973" y="485" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">after quality scoring</text>
+<text x="46" y="548" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Five quality criteria × 0–3 points; inclusion required 12/15. Citation tracing then expanded the set.</text>
+<text x="46" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#914917">Figure 3 shows 85 + 17 = 102. Section 3.3.3 says 15 were added. The abstract and Figure 4 both report 102.</text>
+<text x="46" y="650" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="655" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a specification to a Verilog module</text>
+<rect x="45" y="681" width="553" height="82" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="708" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="62" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Behavior + ports + timing; optional diagram</text>
+<path d="M610 721 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="663" y="681" width="572" height="82" rx="12" fill="#173b40" stroke="none"/>
+<text x="682" y="708" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="682" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Verilog RTL implementing the interface</text>
+<rect x="45" y="782" width="382" height="142" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="813" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">METHOD A</text>
+<text x="61" y="851" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Prompt and repair</text>
+<text x="61" y="883" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Retrieve examples or call design tools.</text>
+<text x="61" y="907" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Feed compiler or simulator errors back.</text>
+<rect x="449" y="782" width="382" height="142" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="465" y="813" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">METHOD B</text>
+<text x="465" y="851" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Supervised fine-tuning</text>
+<text x="465" y="883" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Train on specification–RTL pairs.</text>
+<text x="465" y="907" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Minimize next-token loss on target RTL.</text>
+<rect x="853" y="782" width="382" height="142" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="869" y="813" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">METHOD C</text>
+<text x="869" y="851" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Reward-guided training</text>
+<text x="869" y="883" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Score candidate designs or preferences.</text>
+<text x="869" y="907" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Update weights to favor better outputs.</text>
+<text x="46" y="960" text-anchor="start" font-family="Arial, sans-serif" font-size="18.5" font-weight="400" fill="#446168">For supervised training, loss = −mean log P(correct next token | context). A testbench pass measures behavior after generation.</text>
+<text x="46" y="1029" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1034" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">A simulation can expose the wrong priority</text>
+<text x="46" y="1072" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Worked illustration. On each rising edge, reset must clear q. Otherwise, enable loads d. When both are low, q holds.</text>
+<rect x="45" y="1098" width="1190" height="217" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1131" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATA INPUT d = 1 THROUGHOUT</text>
+<text x="467" y="1131" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EDGE 1</text>
+<text x="729" y="1131" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EDGE 2</text>
+<text x="1002" y="1131" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EDGE 3</text>
+<text x="63" y="1176" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">reset / enable</text>
+<text x="467" y="1176" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1 / 0</text>
+<text x="729" y="1176" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0 / 1</text>
+<text x="1002" y="1176" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1 / 1</text>
+<path d="M63 1190 H1215" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1229" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Required q (reset first)</text>
+<text x="467" y="1229" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<text x="729" y="1229" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1</text>
+<text x="1002" y="1229" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<path d="M63 1243 H1215" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1282" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Draft q (enable first)</text>
+<text x="467" y="1282" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<text x="729" y="1282" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">1</text>
+<text x="1002" y="1282" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#914917">1  ✕</text>
+<text x="46" y="1353" text-anchor="start" font-family="Arial, sans-serif" font-size="18.5" font-weight="400" fill="#18383c">Both versions compile. Adding the third edge changes the draft’s verdict from pass to fail. Moving reset ahead of enable fixes it.</text>
+<text x="46" y="1423" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1428" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the reported gains measure</text>
+<text x="46" y="1466" text-anchor="start" font-family="Arial, sans-serif" font-size="19.5" font-weight="400" fill="#446168">Ho et al. evaluated GPT-4 Turbo on VerilogEval-Human v2. VerilogCoder adds planning, simulation and waveform tracing.</text>
+<rect x="45" y="1490" width="1190" height="162" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1538" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GPT-4 Turbo</text>
+<rect x="319" y="1517" width="510" height="22" rx="4" fill="#cfdfd4" stroke="none"/>
+<rect x="319" y="1517" width="307.53" height="22" rx="4" fill="#648482" stroke="none"/>
+<text x="845" y="1538" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">60.3%</text>
+<text x="63" y="1593" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">With VerilogCoder</text>
+<rect x="319" y="1572" width="510" height="22" rx="4" fill="#cfdfd4" stroke="none"/>
+<rect x="319" y="1572" width="480.42" height="22" rx="4" fill="#06695f" stroke="none"/>
+<text x="845" y="1593" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">94.2%</text>
+<text x="965" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#06695f">+33.9</text>
+<text x="967" y="1587" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">percentage points</text>
+<text x="64" y="1632" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Share of tasks passed in that study. An agent attempt can involve several model calls and tool runs.</text>
+<text x="46" y="1692" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Yang et al. compare gains within studies. Benchmark versions, prompts and sampling budgets differ across studies.</text>
+<text x="46" y="1758" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="87" y="1763" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What a functional pass leaves open</text>
+<rect x="45" y="1790" width="383" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1827" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Efficiency</text>
+<text x="60" y="1861" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Power, timing and area after synthesis</text>
+<rect x="448" y="1790" width="383" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="1827" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Security and ownership</text>
+<text x="463" y="1861" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Security checks and IP provenance</text>
+<rect x="851" y="1790" width="383" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="866" y="1827" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Reliability</text>
+<text x="866" y="1861" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Behavior beyond the supplied tests</text>
+<path d="M46 1917 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1145/3841636">
+<text x="46" y="1960" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Yang et al. · survey ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2512.00020v3#page=5">
+<text x="354" y="1960" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Selection · Figure 3 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2512.00020v3#page=25">
+<text x="653" y="1960" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Synthesis · Table 12 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/abs/2408.08927">
+<text x="953" y="1960" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Ho et al. · original result ↗</text>
+</a>
+</svg>

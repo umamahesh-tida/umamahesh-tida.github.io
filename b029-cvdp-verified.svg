@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2130" viewBox="0 0 1280 2130" role="img" aria-labelledby="title desc"><title id="title">B029 CVDP verified releases — Evaluating RTL Generation and Repair with Audited Tests</title><desc id="desc">469 released tasks in three sets, task formats, benchmark audit, simulated signal-correlator repair, scoring, held-out-test limitations and reported results.</desc>
+<rect x="0" y="0" width="1280" height="2130" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2130" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B029  /  CVDP VERIFIED RELEASES</text>
+<text x="1233" y="42" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="44" y="107" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Evaluating RTL Generation and Repair</text>
+<text x="44" y="171" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">with Audited Tests</text>
+<text x="46" y="212" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">ChipAgents checked whether the written tasks and hidden tests agreed across three open-tool subsets of NVIDIA CVDP.</text>
+<rect x="45" y="246" width="1188" height="113" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="322" text-anchor="start" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#fffefa">469</text>
+<text x="193" y="302" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">task records</text>
+<text x="194" y="331" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#d3e6dd">across three releases</text>
+<path d="M461 268 v66" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="483" y="299" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#fffefa">302</text>
+<text x="483" y="330" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cde1d5">Non-agentic</text>
+<path d="M703 268 v66" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="725" y="299" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#fffefa">92</text>
+<text x="725" y="330" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cde1d5">Agentic</text>
+<path d="M945 268 v66" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="967" y="299" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#fffefa">75</text>
+<text x="967" y="330" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cde1d5">Agentic heavy</text>
+<text x="46" y="394" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">118 records are tagged for specification-to-RTL (cid003). The rest cover completion, modification, reuse, lint fixes or debugging.</text>
+<text x="45" y="458" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What goes in and what comes out</text>
+<rect x="45" y="482" width="1188" height="150" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="513" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRACK</text>
+<text x="304" y="513" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="842" y="513" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT TEMPLATE</text>
+<path d="M64 530 h1145" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="558" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Non-agentic</text>
+<text x="304" y="558" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Prompt + supplied source files or module stub</text>
+<path d="M783 551 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="842" y="558" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Code for the named file(s)</text>
+<path d="M64 580 h1145" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="608" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Agentic / heavy</text>
+<text x="304" y="608" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Task + a repository at a specified revision</text>
+<path d="M783 601 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="842" y="608" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Edits to the designated files</text>
+<text x="45" y="705" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a task becomes part of the verified release</text>
+<rect x="45" y="729" width="389" height="123" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="766" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Model the task</text>
+<text x="62" y="805" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Translate the specification, reference</text>
+<text x="62" y="833" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">RTL and test properties into Lean 4.</text>
+<rect x="445" y="729" width="389" height="123" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="766" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Check agreement</text>
+<text x="462" y="805" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A proof agent relates the models.</text>
+<text x="462" y="833" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The Lean kernel checks its proofs.</text>
+<rect x="845" y="729" width="389" height="123" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="862" y="766" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Revise and rerun</text>
+<text x="862" y="805" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A QA agent edits the spec or tests.</text>
+<text x="862" y="833" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Experts review each fix.</text>
+<text x="46" y="892" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Across the three sets, 340 tasks had weak tests, including tasks with both weak and unfair checks. The release added</text>
+<text x="46" y="921" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">checks in 138 of those tasks. In the other 202, some specified behavior can still go untested.</text>
+<text x="45" y="992" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="988" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Non-agentic  /  signal_correlator_0015</text>
+<text x="46" y="1033" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Repair an 8-bit signal correlator. Each bit position where both inputs are 1 adds two points. Clamp the 4-bit output at 15.</text>
+<rect x="45" y="1055" width="1188" height="159" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="1087" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bce5d2">CANDIDATE OUTPUT  /  SYSTEMVERILOG EXCERPT</text>
+<text x="67" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">wire [7:0] common = input_signal &amp; reference_signal;</text>
+<text x="67" y="1161" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">wire [4:0] weighted = 2 * $countones(common);</text>
+<text x="68" y="1194" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d2e8db">On reset output 0. Otherwise register the smaller of weighted and 15 on the clock edge.</text>
+<rect x="45" y="1232" width="1188" height="199" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1267" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TEST INPUTS (HEX)</text>
+<text x="371" y="1267" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SHARED 1 BITS</text>
+<text x="599" y="1267" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EXPECTED</text>
+<text x="841" y="1267" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ALWAYS-15 CANDIDATE</text>
+<path d="M65 1283 h1144" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="1311" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">FF and FF</text>
+<text x="371" y="1311" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">8</text>
+<text x="599" y="1311" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">min(16, 15) = 15</text>
+<text x="842" y="1311" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">15   passes</text>
+<path d="M65 1332 h1144" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="1360" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">AA and AA</text>
+<text x="371" y="1360" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">4</text>
+<text x="599" y="1360" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">2 × 4 = 8</text>
+<text x="842" y="1360" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#914917">15   fails</text>
+<path d="M65 1380 h1144" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="1408" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">0F and F0</text>
+<text x="371" y="1408" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">0</text>
+<text x="599" y="1408" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">2 × 0 = 0</text>
+<text x="842" y="1408" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#914917">15   fails</text>
+<text x="46" y="1469" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The old functional check used FF/FF. The revised checker adds the other cases, random pairs and reset checks.</text>
+<text x="46" y="1500" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Local Icarus Verilog replay of the three rows: the weighted RTL produced 15, 8, 0. The faulty RTL produced 15 each time.</text>
+<text x="45" y="1570" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a model earns its score</text>
+<rect x="45" y="1593" width="1188" height="128" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="1634" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Task solved = 1 when at least 2 of 3 trials pass the hidden tests, otherwise 0.</text>
+<text x="66" y="1670" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">Suite score (%) = 100 × solved tasks / evaluated tasks in that release.</text>
+<text x="66" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The report uses the models at inference time. It specifies no model-training loss or PPA objective for these scores.</text>
+<text x="45" y="1788" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported result on each verified set</text>
+<text x="46" y="1824" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Claude Opus 5.5 in Claude Code led all three in the authors’ four-model comparison (Figure 4).</text>
+<rect x="45" y="1849" width="389" height="144" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1878" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">NON-AGENTIC</text>
+<text x="62" y="1935" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#06695f">91.4%</text>
+<text x="229" y="1928" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">276 / 302</text>
+<text x="62" y="1970" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Published tests: 70.2%</text>
+<rect x="445" y="1849" width="389" height="144" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="1878" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AGENTIC</text>
+<text x="462" y="1935" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#06695f">97.8%</text>
+<text x="629" y="1928" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">90 / 92</text>
+<text x="462" y="1970" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Published tests: 69.6%</text>
+<rect x="845" y="1849" width="389" height="144" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="862" y="1878" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AGENTIC HEAVY</text>
+<text x="862" y="1935" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#06695f">98.7%</text>
+<text x="1029" y="1928" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#18383c">74 / 75</text>
+<text x="862" y="1970" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Published tests: 77.3%</text>
+<text x="46" y="2028" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The same two-of-three rule applies before and after revision. Changes to either the prompt or the grader can move the score.</text>
+<path d="M45 2053 h1187" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://huggingface.co/datasets/chipagents/cvdp-nonagentic-no-commercial-verified">
+<text x="46" y="2093" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Non-agentic ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/chipagents/cvdp-agentic-no-commercial-verified">
+<text x="234" y="2093" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Agentic ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/chipagents/cvdp-agentic-heavy-no-commercial-verified">
+<text x="383" y="2093" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Heavy ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/chipagents/cvdp-nonagentic-no-commercial-verified/viewer/default/train?row=259">
+<text x="519" y="2093" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Correlator task ↗</text>
+</a>
+<a target="_blank" href="https://chipagents.ai/research/open-rtl-benchmarks">
+<text x="767" y="2093" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ChipAgents report · Figs. 1–4 ↗</text>
+</a>
+</svg>

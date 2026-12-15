@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1910" viewBox="0 0 1280 1910" role="img" aria-labelledby="title desc"><title id="title">B053  /  IC-RTL (ICRTL) — Contest-Scale RTL Generation and PPA Optimization</title><desc id="desc">Can an LLM preserve behavior while improving the power–latency–area product of a working design?</desc>
+<rect x="0" y="0" width="1280" height="1910" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1910" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B053  /  IC-RTL (ICRTL)</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">Contest-Scale RTL Generation and PPA Optimization</text>
+<text x="46" y="151" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Can an LLM preserve behavior while improving the power–latency–area product of a working design?</text>
+<rect x="45" y="181" width="1188" height="142" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">DATASET SIZE</text>
+<text x="68" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">10</text>
+<text x="191" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">released challenges</text>
+<text x="68" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">Contest-derived and handcrafted RTL tasks</text>
+<text x="460" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">6</text>
+<text x="583" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">designs measured</text>
+<text x="460" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">LBP, GEMM, CONV, JAM, Huffman, DT</text>
+<text x="852" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">5</text>
+<text x="975" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">clock targets</text>
+<text x="852" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">Paper evaluates 3, 4, 5, 6 and 7 ns</text>
+<text x="45" y="397" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model sees and produces</text>
+<rect x="45" y="422" width="559" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Specification, interface and timing requirements</text>
+<text x="63" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Optimization begins with a working implementation.</text>
+<rect x="674" y="422" width="559" height="116" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="692" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">OUTPUT TEMPLATE</text>
+<text x="692" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">Verilog RTL satisfying the same I/O protocol</text>
+<text x="692" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d4e7de">A candidate can change storage, scheduling or logic.</text>
+<path d="M623 481 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Propose a change</text>
+<text x="62" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">EvolVE suggests architecture or logic edits.</text>
+<text x="62" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Idea-Guided Refinement explores alternatives.</text>
+<rect x="446" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="506" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Check correctness</text>
+<text x="463" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Run the released testbench and golden data.</text>
+<text x="463" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Reject candidates that fail required outputs.</text>
+<rect x="847" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="907" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Measure and select</text>
+<text x="864" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Rank passing RTL by area × latency.</text>
+<text x="864" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Characterize finalists under the same clock.</text>
+<text x="45" y="755" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="752" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Released local binary pattern task  /  one 3 × 3 pixel window</text>
+<text x="46" y="793" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Compare each of eight neighbors with the center pixel, 5. Pack one bit per neighbor, starting at the top left as bit 0.</text>
+<rect x="45" y="817" width="559" height="182" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  GRAYSCALE PIXELS</text>
+<rect x="675" y="817" width="559" height="182" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="693" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">OUTPUT  /  LOGIC AND ENCODED PIXEL</text>
+<text x="693" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">bit[p] = (neighbor[p] &gt;= center);</text>
+<text x="693" y="920" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">Set bits 0, 2, 4 and 5.</text>
+<text x="693" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">1 + 4 + 16 + 32 = 53</text>
+<text x="693" y="978" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">lbp_data = 8&#x27;b00110101;</text>
+<path d="M623 905 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="97" y="862" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="128" y="886" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">7</text>
+<rect x="169" y="862" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="200" y="886" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">1</text>
+<rect x="241" y="862" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="272" y="886" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">12</text>
+<rect x="97" y="901" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="128" y="925" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">2</text>
+<rect x="169" y="901" width="61" height="32" rx="3" fill="#06695f" stroke="none"/>
+<text x="200" y="925" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">5</text>
+<rect x="241" y="901" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="272" y="925" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">5</text>
+<rect x="97" y="940" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="128" y="964" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">5</text>
+<rect x="169" y="940" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="200" y="964" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">3</text>
+<rect x="241" y="940" width="61" height="32" rx="3" fill="#e1f1e8" stroke="none"/>
+<text x="272" y="964" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">0</text>
+<text x="346" y="917" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Center pixel = 5</text>
+<rect x="45" y="1021" width="1188" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1052" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REPRODUCIBLE CHECK  /  TWO NEIGHBORS EQUAL THE CENTER</text>
+<text x="67" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Rule</text>
+<text x="371" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Set bit indices</text>
+<text x="670" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Output</text>
+<text x="956" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Golden pixel</text>
+<text x="67" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">neighbor ≥ center</text>
+<text x="371" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0, 2, 4, 5</text>
+<text x="670" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">53</text>
+<text x="956" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">53 · pass</text>
+<text x="67" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">neighbor &gt; center</text>
+<text x="371" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0, 2</text>
+<text x="670" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">5</text>
+<text x="956" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#914917">53 · fail</text>
+<text x="46" y="1221" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Icarus replay of the released reference passed all 16,384 image pixels in 64,515 cycles. The 3 × 3 example comes from its spec.</text>
+<text x="45" y="1293" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Scoring and cost</text>
+<rect x="45" y="1317" width="1188" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="68" y="1359" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">EvolVE search score = −area × latency / 100,000 for a passing design. Failed designs receive a penalty.</text>
+<text x="68" y="1397" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Latency = cycles × clock period. Final PPA product = power × area × latency. A larger baseline / candidate ratio is better.</text>
+<text x="68" y="1431" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Search uses Icarus and Yosys. The paper validates PPA with Synopsys tools at TSMC 180 nm. The model weights stay fixed during search.</text>
+<text x="45" y="1536" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by evaluation setting</text>
+<rect x="45" y="1563" width="588" height="141" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SIX-DESIGN GEOMETRIC MEAN  /  FIGURE 5</text>
+<text x="63" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">≈17% lower PPA · ≈1.21× ratio</text>
+<text x="63" y="1680" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#18383c">DeepSeek-R1-FP4  ·  Idea-Guided Refinement</text>
+<rect x="645" y="1563" width="588" height="141" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HUFFMAN CODING  /  AT 3 ns</text>
+<text x="663" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">1.66× ratio · 39.8% lower PPA</text>
+<text x="663" y="1680" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#18383c">DeepSeek-R1-FP4  ·  area-optimized candidate</text>
+<text x="46" y="1751" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Appendix D lists Huffman PPA as 2.56 × 10⁷ initially and 1.54 × 10⁷ after optimization. Their ratio explains the paper’s “66%” wording.</text>
+<text x="46" y="1782" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The six-design PPA comparison used contest reference implementations. The current repository contains four additional challenges.</text>
+<path d="M46 1825 h1184" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2601.18067v1#S4.F5">
+<text x="46" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Fig. 5 and App. D ↗</text>
+</a>
+<a target="_blank" href="https://github.com/weiber2002/ICRTL-Benchmark">
+<text x="400" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Ten released challenges ↗</text>
+</a>
+<a target="_blank" href="https://github.com/weiber2002/ICRTL-Benchmark/tree/main/Q1_LBP">
+<text x="714" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">LBP spec and test ↗</text>
+</a>
+<a target="_blank" href="https://github.com/weiber2002/ICRTL-Benchmark/tree/main/VCS">
+<text x="986" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Evaluation flow ↗</text>
+</a>
+</svg>

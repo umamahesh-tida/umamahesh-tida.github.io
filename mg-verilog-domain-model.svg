@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">MG-Verilog — How prompt detail changes RTL generation</title><desc id="desc">Three descriptions of a released half adder share one RTL target. Balanced fine-tuning samples prompt formats and updates the adapters. A truth table tests all four inputs. A three-by-four pass-at-one heatmap compares prompt formats at training and inference.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1880" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="40" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   MG-VERILOG</text>
+<text xml:space="preserve" x="1240" y="40" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="end">Zhang et al.  ·  LAD 2024</text>
+<text xml:space="preserve" x="40" y="100" fill="#15393c" font-family="Georgia, serif" font-size="49" font-weight="400" text-anchor="start">How prompt detail changes RTL generation</text>
+<rect x="40" y="130" width="1200" height="68" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="239" y="174" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">11,144 RTL records</text>
+<text xml:space="preserve" x="452" y="174" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="middle">×</text>
+<text xml:space="preserve" x="635" y="174" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">3 prompt formats</text>
+<text xml:space="preserve" x="815" y="174" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" text-anchor="middle">=</text>
+<text xml:space="preserve" x="1027" y="174" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">33,432 training pairs</text>
+<rect x="40" y="235" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="262" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="265" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Describe one half adder at three levels of detail</text>
+<text xml:space="preserve" x="40" y="305" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Three alternative prompts from the released half_adder_2 record (paraphrased)</text>
+<rect x="40" y="324" width="690" height="68" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="56" y="360" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">HIGH-LEVEL</text>
+<text xml:space="preserve" x="219" y="351" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Add two bits: sum s is x XOR y;</text>
+<text xml:space="preserve" x="219" y="376" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">carry Cout is x AND y.</text>
+<rect x="40" y="401" width="690" height="68" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="56" y="437" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DETAILED</text>
+<text xml:space="preserve" x="219" y="428" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Compute s = x XOR y and Cout = x AND y.</text>
+<text xml:space="preserve" x="219" y="453" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Drive both using continuous assignments.</text>
+<rect x="40" y="478" width="690" height="68" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="56" y="514" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">BLOCK-LEVEL</text>
+<text xml:space="preserve" x="219" y="505" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Block 0: declare ports; assign XOR to s, AND to Cout.</text>
+<text xml:space="preserve" x="219" y="530" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Block 1: end the module.</text>
+<path d="M733 357 H751 V511 H733" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M733 434 H776" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="787" y="324" width="453" height="222" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="805" y="355" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">RELEASED TARGET BODY</text>
+<text xml:space="preserve" x="805" y="393" fill="#fffefa" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">input x, y;</text>
+<text xml:space="preserve" x="805" y="425" fill="#fffefa" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">output Cout, s;</text>
+<text xml:space="preserve" x="805" y="457" fill="#fffefa" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">assign s = x ^ y;</text>
+<text xml:space="preserve" x="805" y="489" fill="#fffefa" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">assign Cout = x &amp; y;</text>
+<text xml:space="preserve" x="805" y="521" fill="#fffefa" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">endmodule</text>
+<text xml:space="preserve" x="41" y="578" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">All three descriptions specify XOR and AND. This combinational half adder has no clock or carry-in.</text>
+<rect x="40" y="590" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="617" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="620" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Sample a prompt format and train the adapters</text>
+<rect x="40" y="651" width="362" height="131" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="59" y="681" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">EACH TRAINING ITERATION</text>
+<text xml:space="preserve" x="59" y="720" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Sample one format.</text>
+<text xml:space="preserve" x="59" y="752" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Pair it with the module header.</text>
+<path d="M405 717 H439" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="449" y="651" width="376" height="131" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="469" y="681" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">CODE LLAMA 7B INSTRUCT</text>
+<text xml:space="preserve" x="469" y="720" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Frozen base weights</text>
+<text xml:space="preserve" x="469" y="753" fill="#b8e2d1" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Trainable LoRA adapters</text>
+<path d="M829 717 H861" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="871" y="651" width="369" height="131" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="890" y="681" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">NEXT-TOKEN LOSS</text>
+<text xml:space="preserve" x="889" y="720" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Score the RTL completion.</text>
+<text xml:space="preserve" x="890" y="753" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Prompt tokens are masked.</text>
+<path d="M1050 785 V813 H636 V786" fill="none" stroke="#994b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#w)"/>
+<text xml:space="preserve" x="40" y="855" fill="#15393c" font-family="Georgia, serif" font-size="25" font-weight="400" text-anchor="start">L = mean[−log P(correct RTL token | prompt, earlier RTL)]</text>
+<text xml:space="preserve" x="805" y="855" fill="#994b28" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Backpropagation updates adapters.</text>
+<text xml:space="preserve" x="40" y="900" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Released recipe: 4 GPUs · 8-bit base · adapter rank 64 · learning rate 0.0002 · 10,000 update steps.</text>
+<rect x="40" y="947" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="974" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="977" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Check the released half adder by adding two bits</text>
+<rect x="40" y="1007" width="625" height="213" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1039" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">INFERENCE FORMAT  /  FIXED WEIGHTS</text>
+<text xml:space="preserve" x="60" y="1079" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Input: one description + module header</text>
+<text xml:space="preserve" x="60" y="1120" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start">module half_adder_2(x, y, Cout, s);</text>
+<text xml:space="preserve" x="60" y="1167" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Output: RTL body through endmodule.</text>
+<text xml:space="preserve" x="60" y="1199" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Simulation checks that 2 × Cout + s = x + y.</text>
+<rect x="687" y="1007" width="553" height="213" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="706" y="1038" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">RELEASED RTL  /  SIMULATED OUTPUTS</text>
+<text xml:space="preserve" x="787" y="1072" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="middle">x</text>
+<text xml:space="preserve" x="899" y="1072" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="middle">y</text>
+<text xml:space="preserve" x="1020" y="1072" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="middle">Cout (carry)</text>
+<text xml:space="preserve" x="1153" y="1072" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="middle">s (sum)</text>
+<path d="M709 1081 H1220" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="787" y="1108" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="899" y="1108" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="1020" y="1108" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="1153" y="1108" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="787" y="1138" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="899" y="1138" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">1</text>
+<text xml:space="preserve" x="1020" y="1138" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="1153" y="1138" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">1</text>
+<text xml:space="preserve" x="787" y="1168" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">1</text>
+<text xml:space="preserve" x="899" y="1168" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="1020" y="1168" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<text xml:space="preserve" x="1153" y="1168" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="middle">1</text>
+<text xml:space="preserve" x="787" y="1198" fill="#275a7d" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text xml:space="preserve" x="899" y="1198" fill="#275a7d" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text xml:space="preserve" x="1020" y="1198" fill="#275a7d" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text xml:space="preserve" x="1153" y="1198" fill="#275a7d" font-family="Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text xml:space="preserve" x="40" y="1263" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Separate benchmark: 143 held-out VerilogEval tasks × 20 completions per task. Score each draft by simulation.</text>
+<rect x="40" y="1310" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1337" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1340" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Compare training formats on the same test prompts</text>
+<text xml:space="preserve" x="40" y="1384" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Pass@1 (%) estimates the chance that one completion passes the testbench.</text>
+<text xml:space="preserve" x="760" y="1434" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">TRAINING FORMAT</text>
+<text xml:space="preserve" x="430.0" y="1473" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Balanced mix</text>
+<text xml:space="preserve" x="650.0" y="1473" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">High-level only</text>
+<text xml:space="preserve" x="870.0" y="1473" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Detailed only</text>
+<text xml:space="preserve" x="1090.0" y="1473" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Block only</text>
+<text xml:space="preserve" x="42" y="1472" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">TEST PROMPT</text>
+<text xml:space="preserve" x="42" y="1528" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">High-level</text>
+<rect x="322" y="1491" width="215" height="54" rx="5" fill="#9bbdb5" stroke="none"/>
+<text xml:space="preserve" x="430.0" y="1526" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">45.2 ★</text>
+<rect x="542" y="1491" width="215" height="54" rx="5" fill="#c4dad3" stroke="none"/>
+<text xml:space="preserve" x="650.0" y="1526" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">42.4</text>
+<rect x="762" y="1491" width="215" height="54" rx="5" fill="#a0c1b9" stroke="none"/>
+<text xml:space="preserve" x="870.0" y="1526" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">44.8</text>
+<rect x="982" y="1491" width="215" height="54" rx="5" fill="#e3f0ea" stroke="none"/>
+<text xml:space="preserve" x="1090.0" y="1526" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">40.3</text>
+<text xml:space="preserve" x="42" y="1589" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Detailed</text>
+<rect x="322" y="1552" width="215" height="54" rx="5" fill="#2c6f64" stroke="none"/>
+<text xml:space="preserve" x="430.0" y="1587" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">52.7</text>
+<rect x="542" y="1552" width="215" height="54" rx="5" fill="#488379" stroke="none"/>
+<text xml:space="preserve" x="650.0" y="1587" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">50.8</text>
+<rect x="762" y="1552" width="215" height="54" rx="5" fill="#125c51" stroke="none"/>
+<text xml:space="preserve" x="870.0" y="1587" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">54.5 ★</text>
+<rect x="982" y="1552" width="215" height="54" rx="5" fill="#8ab1a9" stroke="none"/>
+<text xml:space="preserve" x="1090.0" y="1587" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">46.3</text>
+<text xml:space="preserve" x="42" y="1650" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Block</text>
+<rect x="322" y="1613" width="215" height="54" rx="5" fill="#447f76" stroke="none"/>
+<text xml:space="preserve" x="430.0" y="1648" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">51.1</text>
+<rect x="542" y="1613" width="215" height="54" rx="5" fill="#cde0da" stroke="none"/>
+<text xml:space="preserve" x="650.0" y="1648" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">41.8</text>
+<rect x="762" y="1613" width="215" height="54" rx="5" fill="#e7f3ed" stroke="none"/>
+<text xml:space="preserve" x="870.0" y="1648" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">40.0</text>
+<rect x="982" y="1613" width="215" height="54" rx="5" fill="#37766c" stroke="none"/>
+<text xml:space="preserve" x="1090.0" y="1648" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">52.0 ★</text>
+<text xml:space="preserve" x="42" y="1710" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">★ Best score for that test prompt. Darker cells indicate higher pass@1.</text>
+<rect x="40" y="1737" width="1200" height="62" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="61" y="1776" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Balanced training ranks first for high-level prompts and second for detailed and block prompts.</text>
+<path d="M40 1815 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://huggingface.co/datasets/GaTech-EIC/MG-Verilog/tree/82944845640b41d190e33e1c3b33f1ef5a868359/merged_dataset" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="1853" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Dataset snapshot ↗</text>
+</a>
+<a href="https://github.com/GATECH-EIC/mg-verilog/blob/88c1d3d38f581f970069f68507207774b7052a41/sft_code/qlora.py#L500-L544" target="_blank" rel="noopener">
+<text xml:space="preserve" x="291" y="1853" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Training loss ↗</text>
+</a>
+<a href="https://github.com/GATECH-EIC/mg-verilog/blob/88c1d3d38f581f970069f68507207774b7052a41/sft_code/train.sh" target="_blank" rel="noopener">
+<text xml:space="preserve" x="525" y="1853" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Launcher ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2407.01910#page=3" target="_blank" rel="noopener">
+<text xml:space="preserve" x="739" y="1853" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Evaluation ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2407.01910#page=4" target="_blank" rel="noopener">
+<text xml:space="preserve" x="982" y="1853" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Results · Table I ↗</text>
+</a>
+</svg>

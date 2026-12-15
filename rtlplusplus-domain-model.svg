@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1855" viewBox="0 0 1280 1855" role="img" aria-labelledby="title desc"><title id="title">RTL++ learns Verilog from specifications enriched with circuit graphs</title><desc id="desc">A four-bit ALU reveals what graphs add to an instruction. LoRA trains CodeLlama-7B-Instruct on instruction and RTL pairs. At 5,000 training pairs, graph-informed instructions raise VerilogEval pass@10 from 25.6% to 30.7% at temperature 0.7.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1855" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1855" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="43" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   RTL++</text>
+<text x="1240" y="43" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Akyash, Azar &amp; Kamali  ·  2025</text>
+<text x="40" y="110" font-family="Georgia, serif" font-size="42" font-weight="400" fill="#173c3d" text-anchor="start">How circuit graphs improve the specifications behind RTL++</text>
+<rect x="40" y="154" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="179" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="182" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Read one arithmetic logic unit as two graphs</text>
+<text x="40" y="221" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Hold the 4-bit operands at A = 3 and B = 2. Change only the 3-bit operation selector, ALUOp.</text>
+<rect x="40" y="245" width="552" height="234" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="281" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CONTROL FLOW  /  WHICH BRANCH RUNS?</text>
+<rect x="62" y="350" width="110" height="46" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="117.0" y="380" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="middle">ALUOp</text>
+<path d="M172 373 H209 V332 H237" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M209 373 V416 H237" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="246" y="309" width="323" height="46" rx="7" fill="#e4f2eb" stroke="none"/>
+<text x="407.5" y="339" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">100   →   multiply A × B</text>
+<rect x="246" y="393" width="323" height="46" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="407.5" y="423" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="middle">111   →   default to 0</text>
+<rect x="612" y="245" width="628" height="234" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="634" y="281" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DATA FLOW  /  HOW DOES ZERO GET ITS VALUE?</text>
+<rect x="638" y="307" width="178" height="46" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="727.0" y="337" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="middle">Selected value</text>
+<rect x="865" y="307" width="124" height="46" rx="7" fill="#e6eff4" stroke="none"/>
+<text x="927.0" y="337" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="middle">Result</text>
+<rect x="1052" y="307" width="124" height="46" rx="7" fill="#e4f2eb" stroke="none"/>
+<text x="1114.0" y="337" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">Zero</text>
+<path d="M821 330 H854" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M995 330 H1042" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="665" y="397" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">3 × 2</text>
+<text x="927" y="397" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="middle">6</text>
+<text x="1114" y="397" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">0</text>
+<text x="665" y="446" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">default 0</text>
+<text x="927" y="446" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<text x="1114" y="446" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">1</text>
+<text x="40" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">The comparator reads the 8-bit Result. A default opcode therefore sets both Result = 0 and Zero = 1.</text>
+<rect x="40" y="572" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="597" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="600" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Use the graphs to write a more precise specification</text>
+<rect x="40" y="625" width="477" height="240" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="661" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INSTRUCTION FROM RTL ALONE</text>
+<text x="62" y="714" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Two operands, an operation selector,</text>
+<text x="62" y="750" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">an 8-bit result and a zero flag.</text>
+<text x="62" y="827" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="start">Which opcode means multiply?</text>
+<rect x="537" y="625" width="703" height="240" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="558" y="661" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INSTRUCTION FROM RTL + GRAPHS IN TEXT FORM</text>
+<text x="559" y="706" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">000   add</text>
+<text x="858" y="706" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">001   subtract</text>
+<text x="559" y="744" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">010   bitwise AND</text>
+<text x="858" y="744" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">011   bitwise OR</text>
+<text x="559" y="782" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">100   multiply</text>
+<text x="858" y="782" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">other   return 0</text>
+<text x="558" y="828" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">Set Zero to 1 exactly when Result equals 0.</text>
+<text x="40" y="907" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Each training pair contains the generated specification and the original RTL that implements it.</text>
+<rect x="40" y="958" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="983" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="986" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train CodeLlama to go from specification back to Verilog</text>
+<rect x="40" y="1012" width="315" height="137" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="1045" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INPUT</text>
+<text x="60" y="1085" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Graph-informed</text>
+<text x="60" y="1117" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">ALU specification</text>
+<path d="M364 1083 H398" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="411" y="1012" width="446" height="137" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="431" y="1045" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">CODELLAMA-7B-INSTRUCT</text>
+<text x="431" y="1082" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Frozen base weights W</text>
+<rect x="431" y="1091" width="330" height="46" rx="7" fill="#e4f2eb" stroke="none"/>
+<text x="596.0" y="1121" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">Trainable LoRA update ΔW</text>
+<path d="M866 1083 H907" fill="none" stroke="#096b60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="919" y="1012" width="321" height="137" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="939" y="1045" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">PREDICT RTL TOKENS</text>
+<text x="939" y="1085" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Result = A * B;</text>
+<text x="939" y="1119" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Target comes from the RTL.</text>
+<path d="M1082 1151 V1180 H601 V1140" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="40" y="1226" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Standard next-token loss</text>
+<text x="328" y="1226" font-family="Georgia, serif" font-size="25" font-weight="400" fill="#173c3d" text-anchor="start">L = −Σₜ log p(target token t | specification, earlier RTL tokens)</text>
+<text x="40" y="1264" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">AdamW updates the low-rank adapter weights. At inference, a new written specification goes in and RTL comes out.</text>
+<rect x="40" y="1285" width="1200" height="80" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="59" y="1317" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">200,000 training pairs</text>
+<text x="59" y="1346" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">largest reported run</text>
+<text x="445" y="1317" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">11,730 rows</text>
+<text x="445" y="1346" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">linked public dataset</text>
+<text x="802" y="1317" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">NVIDIA L4  ·  1 epoch</text>
+<text x="802" y="1346" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">batch 2  ·  learning rate 2 × 10⁻⁴</text>
+<rect x="40" y="1412" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1437" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1440" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Compare graph-informed and code-only instructions</text>
+<rect x="40" y="1467" width="632" height="246" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="1503" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">5,000 TRAINING PAIRS  /  TEMPERATURE 0.7</text>
+<text x="61" y="1540" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval-Human pass@10</text>
+<text x="61" y="1585" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Code only</text>
+<rect x="212" y="1568" width="225.28000000000003" height="22" rx="3" fill="#9bafba" stroke="none"/>
+<text x="450.28000000000003" y="1587" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">25.6%</text>
+<text x="61" y="1632" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">With graphs</text>
+<rect x="212" y="1615" width="270.16" height="22" rx="3" fill="#096b60" stroke="none"/>
+<text x="495.16" y="1634" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">30.7%</text>
+<text x="61" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Gain with graphs   +5.1 percentage points</text>
+<rect x="694" y="1467" width="546" height="246" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="716" y="1503" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#265b7d" text-anchor="start">200,000 TRAINING PAIRS  /  WITH GRAPHS</text>
+<text x="716" y="1540" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval-Human</text>
+<text x="716" y="1572" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">pass@1   59.9%     @5   68.8%     @10   72.1%</text>
+<text x="716" y="1626" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">RTLLM 1.1  ·  pass@5</text>
+<text x="716" y="1666" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Syntax   93.9%       Functionality   51.7%</text>
+<text x="40" y="1758" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Pass@k estimates the chance that at least one of k generated designs passes the benchmark check.</text>
+<a href="https://arxiv.org/pdf/2505.13479">
+<text x="40" y="1821" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">RTL++ paper  ·  Fig. 4, Tables IV–V, training setup</text>
+</a>
+<a href="https://huggingface.co/datasets/makyash/RTL-PP">
+<text x="790" y="1821" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">Public dataset  ·  makyash/RTL-PP</text>
+</a>
+</svg>

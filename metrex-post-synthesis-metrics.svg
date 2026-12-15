@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1320" viewBox="0 0 1280 1320" role="img" aria-labelledby="title desc"><title id="title">MetRex — Estimating physical metrics from Verilog</title><desc id="desc">25,868 training designs and 138 test designs. The worked example checks the median of five area estimates against a synthesis reference.</desc>
+<rect x="0" y="0" width="1280" height="1320" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1320" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">PART II  /  METREX</text>
+<text x="1235" y="39" fill="#446168" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text x="45" y="107" fill="#18383c" font-family="Georgia, serif" font-size="52" font-weight="400" text-anchor="start">Estimating physical metrics from Verilog</text>
+<text x="45" y="148" fill="#446168" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">A model reads RTL and predicts the area, critical-path delay or leakage power that a synthesis flow would report.</text>
+<rect x="45" y="177" width="1190" height="119" rx="12" fill="#173b40" stroke="none"/>
+<text x="70" y="232" fill="#fffefa" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">25,868</text>
+<text x="70" y="266" fill="#cce5dd" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">training designs</text>
+<path d="M444 198 L444 274" fill="none" stroke="#567772" stroke-width="1"/>
+<text x="468" y="232" fill="#fffefa" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">138</text>
+<text x="468" y="266" fill="#cce5dd" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">VerilogEval-derived test designs</text>
+<path d="M842 198 L842 274" fill="none" stroke="#567772" stroke-width="1"/>
+<text x="866" y="232" fill="#fffefa" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">3 metrics</text>
+<text x="866" y="266" fill="#cce5dd" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">area · delay · static power</text>
+<text x="45" y="348" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">01</text>
+<text x="88" y="351" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">What goes in and what comes out</text>
+<rect x="45" y="373" width="586" height="120" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="402" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">INPUT TEMPLATE</text>
+<text x="63" y="436" fill="#18383c" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Verilog module + requested metric</text>
+<text x="63" y="462" fill="#446168" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Example: a full adder and a request for cell area.</text>
+<text x="63" y="485" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">The evaluation uses SkyWater 130 nm references.</text>
+<rect x="648" y="373" width="586" height="120" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="666" y="402" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">OUTPUT TEMPLATE</text>
+<text x="666" y="436" fill="#18383c" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Reasoning + numeric estimate</text>
+<text x="666" y="462" fill="#446168" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">For area, infer the cells and sum their areas.</text>
+<text x="666" y="485" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Delay and static power have separate prediction targets.</text>
+<text x="45" y="544" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">02</text>
+<text x="88" y="547" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">Build reference labels, then train and predict</text>
+<rect x="45" y="570" width="390" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="600" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">1  /  MEASURE</text>
+<text x="61" y="634" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Synthesize each design in Yosys.</text>
+<text x="61" y="662" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">OpenSTA reports delay and leakage.</text>
+<rect x="445" y="570" width="390" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="600" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">2  /  TRAIN</text>
+<text x="461" y="634" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Tune one LoRA adapter per metric.</text>
+<text x="461" y="662" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">4-bit models · one NVIDIA A40 GPU</text>
+<rect x="845" y="570" width="390" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="600" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">3  /  PREDICT</text>
+<text x="861" y="634" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Give fresh RTL to the tuned model.</text>
+<text x="861" y="662" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Collect k estimates for one metric.</text>
+<text x="45" y="735" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">03</text>
+<text x="88" y="738" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">How five predictions earn credit</text>
+<text x="903" y="735" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">ILLUSTRATIVE AREA CHECK</text>
+<rect x="45" y="759" width="1190" height="164" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="799" fill="#fffefa" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Reference area  100 µm²</text>
+<text x="68" y="843" fill="#cce5dd" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Predictions</text>
+<text x="245" y="843" fill="#fffefa" font-family="Menlo, monospace" font-size="29" font-weight="700" text-anchor="start">80       98       104       106       140</text>
+<text x="68" y="892" fill="#fffefa" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Median  104 µm²</text>
+<text x="491" y="892" fill="#fffefa" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Relative error  4%</text>
+<text x="918" y="892" fill="#cce5dd" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Within 10%  ✓</text>
+<text x="46" y="963" fill="#18383c" font-family="Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start">acc@k = fraction of designs whose median prediction falls within the chosen relative-error margin.</text>
+<text x="46" y="998" fill="#446168" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">The main evaluation uses 10% and 20% margins. Mean relative error is also reported for the first estimate.</text>
+<text x="45" y="1057" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">04</text>
+<text x="88" y="1060" fill="#18383c" font-family="Georgia, serif" font-size="32" font-weight="400" text-anchor="start">Results on the 138-design test set</text>
+<text x="47" y="1100" fill="#18383c" font-family="Arial, sans-serif" font-size="23" font-weight="600" text-anchor="start">Share within 10% of reference · acc@5 · Table 4</text>
+<rect x="45" y="1120" width="390" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1150" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">AREA</text>
+<text x="61" y="1184" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">58.0%  ·  Llama3-8B</text>
+<text x="61" y="1212" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">MetRex supervised fine-tuning</text>
+<rect x="445" y="1120" width="390" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="1150" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">DELAY</text>
+<text x="461" y="1184" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">47.1%  ·  Llama3-8B</text>
+<text x="461" y="1212" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">MetRex supervised fine-tuning</text>
+<rect x="845" y="1120" width="390" height="110" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="1150" fill="#06695f" font-family="Menlo, monospace" font-size="16" font-weight="700" text-anchor="start">STATIC POWER</text>
+<text x="861" y="1184" fill="#18383c" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">42.8%  ·  Llama3-8B</text>
+<text x="861" y="1212" fill="#446168" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">MetRex supervised fine-tuning</text>
+<path d="M45 1255 L1235 1255" fill="none" stroke="#c6d5cd" stroke-width="2"/>
+<a href="https://arxiv.org/html/2411.03471v1#S5.SS1" target="_blank">
+<text x="46" y="1289" fill="#06695f" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Method and equations ↗</text>
+</a>
+<a href="https://arxiv.org/html/2411.03471v1#S5.T4" target="_blank">
+<text x="379" y="1289" fill="#06695f" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Training and results ↗</text>
+</a>
+<a href="https://github.com/scale-lab/MetRex" target="_blank">
+<text x="736" y="1289" fill="#06695f" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Dataset and code ↗</text>
+</a>
+</svg>

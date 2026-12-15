@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1935" viewBox="0 0 1280 1935" role="img" aria-labelledby="title desc"><title id="title">Revolution or Hype? What a passing RTL benchmark can tell us</title><desc id="desc">Scope of an ICCAD 2025 panel position paper, six authors and fifty cited works in the preprint. Four benchmark examples, an independently simulated four-bit parity example, and six attributed expert views distinguish functional evidence from physical and sign-off evidence.</desc>
+<rect x="0" y="0" width="1280" height="1935" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1935" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  REVOLUTION OR HYPE?</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">ICCAD 2025  /  PANEL PAPER</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#18383c">What a passing RTL benchmark can tell us</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Xu and colleagues ask which parts of hardware design large models can assist and what evidence engineers need to trust the result.</text>
+<rect x="45" y="176" width="1190" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">6 authors</text>
+<text x="65" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">academic and industry perspectives</text>
+<text x="540" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">50 references</text>
+<text x="540" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">in the arXiv paper’s bibliography</text>
+<text x="975" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">Panel paper</text>
+<text x="975" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">qualitative synthesis</text>
+<path d="M505 197 v69" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M943 197 v69" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="347" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="352" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the panel develops its argument</text>
+<rect x="45" y="379" width="550" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="412" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  PUBLISHED WORK AND EXPERT EXPERIENCE</text>
+<text x="63" y="451" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Two ways of representing a design</text>
+<text x="63" y="482" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Language models read text and RTL. Circuit models also</text>
+<text x="63" y="502" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">encode connectivity, logic and physical structure.</text>
+<path d="M613 442 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="666" y="379" width="569" height="139" rx="12" fill="#173b40" stroke="none"/>
+<text x="685" y="412" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT  /  RESEARCH PRIORITIES</text>
+<text x="685" y="451" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Match the evaluation to the design decision.</text>
+<text x="685" y="481" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Assess function, verification and physical constraints;</text>
+<text x="685" y="502" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">seek independent tests and document training-data overlap.</text>
+<text x="46" y="574" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="579" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Which question does each benchmark answer?</text>
+<text x="46" y="615" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Examples cited in the panel. The task counts below come from the original benchmark papers.</text>
+<rect x="45" y="635" width="1190" height="73" rx="5" fill="#e1f1e8" stroke="none"/>
+<a target="_blank" href="https://www.csl.cornell.edu/~cbatten/pdfs/pinckney-revisiting-verilogeval-todaes2025.pdf">
+<text x="63" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">VerilogEval v2 ↗</text>
+</a>
+<text x="332" y="665" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Can a model implement a short specification?</text>
+<text x="332" y="692" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">156 HDLBits-derived problems in the specification-to-RTL task.</text>
+<a target="_blank" href="https://arxiv.org/abs/2506.14074">
+<text x="63" y="752" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">CVDP ↗</text>
+</a>
+<text x="332" y="741" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Can it work across a wider range of engineering tasks?</text>
+<text x="332" y="768" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">783 problems in 13 categories, including design, debugging and verification.</text>
+<rect x="45" y="787" width="1190" height="73" rx="5" fill="#e1f1e8" stroke="none"/>
+<a target="_blank" href="https://github.com/ChatDesignVerification/GenBen">
+<text x="63" y="828" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">GenBen ↗</text>
+</a>
+<text x="332" y="817" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">How does the implementation behave after synthesis?</text>
+<text x="332" y="844" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The benchmark includes functional checks and power, performance and area metrics.</text>
+<a target="_blank" href="https://arxiv.org/abs/2507.04276">
+<text x="63" y="904" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">FIXME ↗</text>
+</a>
+<text x="332" y="893" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Can it produce the artifacts used to verify a design?</text>
+<text x="332" y="920" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Tasks include reference models, testbenches, assertions and debugging.</text>
+<text x="46" y="975" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The panel describes VerilogEval v2 as approaching saturation in 2025 and points to CVDP for broader coverage.</text>
+<text x="46" y="1035" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1040" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">One specification, two circuits, the same functional score</text>
+<text x="46" y="1077" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Local worked example. Given four input bits, output 1 when an odd number are 1. Each ⊕ is a two-input XOR.</text>
+<rect x="45" y="1100" width="584" height="177" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1133" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">A  /  CHAIN</text>
+<text x="63" y="1174" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#18383c">((a ⊕ b) ⊕ c) ⊕ d</text>
+<text x="63" y="1215" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">3 serial XOR levels</text>
+<text x="63" y="1250" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">16 / 16 input patterns pass</text>
+<rect x="651" y="1100" width="584" height="177" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="669" y="1133" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B  /  BALANCED TREE</text>
+<text x="669" y="1174" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#18383c">(a ⊕ b) ⊕ (c ⊕ d)</text>
+<text x="669" y="1215" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">2 serial XOR levels</text>
+<text x="669" y="1250" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">16 / 16 input patterns pass</text>
+<rect x="45" y="1297" width="1190" height="98" rx="12" fill="#faecdc" stroke="none"/>
+<text x="63" y="1327" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">WHAT THE CHECK ESTABLISHES</text>
+<text x="63" y="1362" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Both circuits implement odd parity. The depths describe the written expressions. Synthesis can rebalance them;</text>
+<text x="63" y="1386" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">a timing claim needs a mapped implementation, a cell library and timing constraints.</text>
+<text x="46" y="1466" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1471" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the authors place responsibility for verification</text>
+<text x="63" y="1511" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Xi Wang</text>
+<text x="345" y="1511" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Use models across the flow and improve how circuits are represented.</text>
+<path d="M64 1524 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Qiang Xu</text>
+<text x="345" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Represent function, connectivity and layout together.</text>
+<path d="M64 1566 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1595" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Grace Li Zhang</text>
+<text x="345" y="1595" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Make model decisions traceable and protect proprietary design data.</text>
+<path d="M64 1608 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1637" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Rolf Drechsler</text>
+<text x="345" y="1637" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Pair model-generated designs and properties with formal verification.</text>
+<path d="M64 1650 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1679" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Leon Stok</text>
+<text x="345" y="1679" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Use assistance for report analysis and debugging; retain sign-off tools.</text>
+<path d="M64 1692 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1721" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Igor L. Markov</text>
+<text x="345" y="1721" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Ground assistance in retrieved evidence and test on independent data.</text>
+<rect x="45" y="1764" width="1190" height="69" rx="12" fill="#173b40" stroke="none"/>
+<text x="64" y="1807" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffefa">The panel proposes evaluation criteria. It reports no original model runs, training loss, or best-performing model.</text>
+<path d="M46 1859 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1109/ICCAD66269.2025.11240750">
+<text x="46" y="1903" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Published paper · IEEE ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2509.04905#page=4">
+<text x="425" y="1903" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Expert positions · §V ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2509.04905#page=7">
+<text x="815" y="1903" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Research priorities · §VI ↗</text>
+</a>
+</svg>

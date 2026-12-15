@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1800" viewBox="0 0 1280 1800" role="img" aria-labelledby="title desc"><title id="title">MG-Verilog: Three descriptions for one RTL module</title><desc id="desc">The 11,144-row training release contains three prompt formats per code target. A real flip-flop illustrates a mismatch between generated prose and RTL. The figure distinguishes token-level training loss from testbench pass rates and reports Table I results by prompt format.</desc>
+<rect x="0" y="0" width="1280" height="1800" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1800" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  MG-VERILOG</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="109" text-anchor="start" font-family="Georgia, serif" font-size="59" font-weight="400" fill="#18383c">Three descriptions for one RTL module</text>
+<text x="46" y="150" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">MG-Verilog pairs the same code with prompts at different levels of detail. Which kind of prompt works best at test time?</text>
+<rect x="45" y="178" width="1190" height="112" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">11,144</text>
+<text x="65" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">RTL records in the release</text>
+<text x="474" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">33,432</text>
+<text x="474" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">prompt variants · 3 per record</text>
+<text x="895" y="229" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">143</text>
+<text x="895" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce5dd">held-out VerilogEval tasks</text>
+<path d="M435 197 v75" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M848 197 v75" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="352" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="355" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Turn source code into training prompts</text>
+<text x="46" y="393" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Parse open-source RTL with Pyverilog, discard syntax errors and remove duplicates. Then generate descriptions at three levels.</text>
+<text x="46" y="424" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Llama 2 70B Chat writes the descriptions; GPT-3.5 Turbo handles prompts beyond its token limit. Temperature 0.7, top-p 0.95.</text>
+<rect x="45" y="449" width="386" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="479" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PROMPT 1</text>
+<text x="61" y="514" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">High-level summary</text>
+<text x="61" y="568" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">What should the whole circuit do?</text>
+<rect x="447" y="449" width="386" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="479" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PROMPT 2</text>
+<text x="463" y="514" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Detailed summary</text>
+<text x="463" y="568" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">How should the module implement it?</text>
+<rect x="849" y="449" width="386" height="92" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="865" y="479" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PROMPT 3</text>
+<text x="865" y="514" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Block summaries</text>
+<text x="865" y="568" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">What happens in each code block?</text>
+<path d="M238 583 v16 H640 M1042 583 v16 H640 M640 583 v40 m-6 -8 6 8 6 -8" stroke="#06695f" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="631" width="1190" height="117" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="662" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="64" y="704" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">One description + module header</text>
+<path d="M565 695 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652" y="662" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT TEMPLATE</text>
+<text x="652" y="704" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">The same RTL completion, through endmodule</text>
+<text x="46" y="814" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="817" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Read one record closely</text>
+<text x="1233" y="812" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#06695f">Released record 381  /  positive-edge D flip-flop</text>
+<rect x="45" y="843" width="538" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="875" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WHAT THE GENERATED PROMPTS SAY</text>
+<text x="62" y="908" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">High-level: calls the control an asynchronous reset.</text>
+<text x="62" y="936" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Detailed: calls it an asynchronous preset.</text>
+<text x="62" y="963" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Block-level: describes an update with enable inactive.</text>
+<rect x="603" y="843" width="632" height="134" rx="12" fill="#173b40" stroke="none"/>
+<text x="621" y="875" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">WHAT THE RELEASED RTL DOES</text>
+<text x="621" y="913" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">always @(posedge C)</text>
+<text x="621" y="945" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">  if (!E) Q &lt;= D;</text>
+<text x="922" y="941" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">E = 0 enables the load.</text>
+<text x="46" y="1015" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Clock trace from the released RTL</text>
+<rect x="45" y="1033" width="1190" height="122" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  LOAD</text>
+<text x="63" y="1099" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">C ↑   E=0   D=1</text>
+<text x="63" y="1134" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Q becomes 1</text>
+<text x="362" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  BETWEEN EDGES</text>
+<text x="362" y="1099" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">C low   E→1   D→0</text>
+<text x="362" y="1134" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Q stays 1</text>
+<path d="M345 1052 v83" stroke="#b3cfc0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="661" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03  HOLD</text>
+<text x="661" y="1099" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">C ↑   E=1   D=0</text>
+<text x="661" y="1134" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Q stays 1</text>
+<path d="M644 1052 v83" stroke="#b3cfc0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="960" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04  LOAD AGAIN</text>
+<text x="960" y="1099" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#18383c">C ↑   E=0   D=0</text>
+<text x="960" y="1134" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#06695f">Q becomes 0</text>
+<path d="M943 1052 v83" stroke="#b3cfc0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="1190" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Icarus replay: changing E between edges leaves Q alone. Only a rising clock edge with E low loads D.</text>
+<text x="46" y="1252" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1255" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Train on RTL tokens, then test behavior</text>
+<rect x="45" y="1281" width="581" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="643" y="1281" width="592" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1310" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING  /  CODE LLAMA 7B INSTRUCT + QLORA</text>
+<text x="62" y="1347" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">L = mean[−log P(next RTL token)]</text>
+<text x="62" y="1377" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Sample prompt formats during fine-tuning. Mask prompt tokens.</text>
+<text x="62" y="1401" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The example launcher uses four GPUs and defaults to 8-bit base weights.</text>
+<text x="661" y="1310" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EVALUATION  /  20 COMPLETIONS PER TASK</text>
+<text x="661" y="1347" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Compile each draft and run the task testbench.</text>
+<text x="661" y="1377" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">pass@k estimates the chance that at least one of k drafts</text>
+<text x="661" y="1401" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">passes, averaged across the 143 held-out tasks.</text>
+<text x="46" y="1473" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1476" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported scores depend on the test prompt</text>
+<rect x="45" y="1497" width="1190" height="172" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1527" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TEST PROMPT</text>
+<text x="393" y="1527" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BALANCED TRAINING</text>
+<text x="703" y="1527" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BEST TRAINING FOR THIS PROMPT</text>
+<text x="1070" y="1527" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BEST SCORES</text>
+<text x="63" y="1566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">High-level</text>
+<text x="393" y="1566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">45.2 / 52.2</text>
+<text x="703" y="1566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Balanced</text>
+<text x="1070" y="1566" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">45.2 / 52.2</text>
+<text x="63" y="1606" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Detailed</text>
+<text x="393" y="1606" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">52.7 / 58.5</text>
+<text x="703" y="1606" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Detailed only</text>
+<text x="1070" y="1606" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">54.5 / 59.7</text>
+<text x="63" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Block-level</text>
+<text x="393" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">51.1 / 56.2</text>
+<text x="703" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Block only</text>
+<text x="1070" y="1646" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">52.0 / 60.0</text>
+<text x="46" y="1704" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Values are pass@1 / pass@5 (%), Table I. Balanced training led on high-level prompts and placed second on the other two.</text>
+<path d="M46 1731 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2407.01910v1#S5.T1">
+<text x="46" y="1769" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper and scores ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/GaTech-EIC/MG-Verilog/tree/82944845640b41d190e33e1c3b33f1ef5a868359/merged_dataset">
+<text x="337" y="1769" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset release ↗</text>
+</a>
+<a target="_blank" href="https://github.com/GATECH-EIC/mg-verilog/blob/88c1d3d38f581f970069f68507207774b7052a41/sft_code/qlora.py#L500-L544">
+<text x="651" y="1769" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training loss ↗</text>
+</a>
+<a target="_blank" href="https://github.com/GATECH-EIC/mg-verilog/blob/88c1d3d38f581f970069f68507207774b7052a41/sft_code/train.sh">
+<text x="925" y="1769" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training configuration ↗</text>
+</a>
+</svg>

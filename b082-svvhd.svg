@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">B082 SVVHD — Generating VHDL Against Verified Reference Designs</title><desc id="desc">SVVHD translates VerilogEval tasks into VHDL. Each candidate is tested against a verified reference design. Dataset size, worked example, evaluation and results.</desc>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1880" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B082  /  SVVHD</text>
+<text x="1233" y="43" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="44" y="112" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Generating VHDL Against Verified Reference Designs</text>
+<text x="46" y="157" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">SVVHD translates VerilogEval tasks into VHDL. Each candidate is tested against a verified reference design.</text>
+<rect x="45" y="189" width="1188" height="118" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">156 tasks</text>
+<text x="66" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Verilog problems translated into VHDL</text>
+<path d="M443 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">1,000 basic pairs</text>
+<text x="462" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Fine-tuning examples across 12 circuit types</text>
+<path d="M839 211 v75" stroke="#678780" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="858" y="246" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">3,500 refactored pairs</text>
+<text x="858" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d3e7df">Separate training condition</text>
+<text x="45" y="376" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="399" width="575" height="121" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="681" y="399" width="552" height="121" rx="12" fill="#173b40" stroke="none"/>
+<path d="M631 459 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="66" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Behavioral specification + VHDL interface</text>
+<text x="66" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The refactored prompt specifies the circuit and port contract.</text>
+<text x="703" y="431" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bdded1">OUTPUT TEMPLATE</text>
+<text x="703" y="468" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">A candidate VHDL design</text>
+<text x="703" y="503" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d3e7df">Preserve the specified interface for the supplied testbench.</text>
+<text x="45" y="590" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From prompt to evaluation</text>
+<rect x="45" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Translate and verify</text>
+<text x="63" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Prepare VHDL tasks and verify reference</text>
+<text x="63" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">behavior against the source designs.</text>
+<rect x="445" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="505" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Select a model</text>
+<text x="463" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Use the original model zero-shot, or</text>
+<text x="463" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">train a LoRA adapter on one corpus.</text>
+<rect x="845" y="615" width="388" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="647" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="905" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Run the testbench</text>
+<text x="863" y="688" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Compile the candidate and compare its</text>
+<text x="863" y="717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">outputs with the verified golden design.</text>
+<text x="45" y="817" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1232" y="815" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Illustration  /  one-bit priority-free selector</text>
+<text x="46" y="856" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Given sel, a and b, drive y from a when sel is zero and from b when sel is one. Set a = 0 and b = 1.</text>
+<rect x="45" y="879" width="588" height="135" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="62" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">Candidate assignment</text>
+<text x="62" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">y &lt;= a when sel = &#x27;0&#x27; else b;</text>
+<text x="62" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">sel = 0 gives y = 0. Changing sel to 1 gives y = 1.</text>
+<rect x="645" y="879" width="588" height="135" rx="12" fill="#faecdc" stroke="none"/>
+<text x="662" y="912" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">Candidate with swapped branches</text>
+<text x="662" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">y &lt;= b when sel = &#x27;0&#x27; else a;</text>
+<text x="662" y="990" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Both checks disagree with the golden values.</text>
+<text x="46" y="1052" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The figure uses two directed stimuli to show the comparison. A benchmark pass requires the entire supplied testbench to pass.</text>
+<text x="45" y="1131" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Training objective and evaluation score</text>
+<rect x="45" y="1153" width="1188" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="1198" text-anchor="start" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#fffefa">LoRA training minimizes −Σₜ log P(target VHDL tokenₜ | prefix, prompt)</text>
+<text x="68" y="1238" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d3e7df">A pass@1 estimate instead counts generated candidates that compile and meet the reference checks.</text>
+<text x="46" y="1302" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Adapters use rank 16 on attention Q/K/V/O, bfloat16, batch 4, gradient accumulation 4, and three epochs with a cosine schedule.</text>
+<text x="46" y="1334" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The learning rate is 0.0002. The authors apply a ROUGE-L similarity filter at 0.55 to screen for evaluation-set overlap.</text>
+<text x="45" y="1414" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported SVVHD results under each setting</text>
+<rect x="45" y="1439" width="388" height="134" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">41.2% pass@1</text>
+<text x="61" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">DeepSeek-Coder-V2-Lite</text>
+<text x="61" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">16B Instruct · zero-shot</text>
+<rect x="445" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">31.6% pass@1</text>
+<text x="461" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">DeepSeek-Coder 6.7B</text>
+<text x="461" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">LoRA on the 1,000 basic pairs</text>
+<rect x="845" y="1439" width="388" height="134" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="1486" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">21.9% pass@1</text>
+<text x="861" y="1523" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">DeepSeek-Coder 6.7B</text>
+<text x="861" y="1553" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">LoRA on the 3,500 refactored pairs</text>
+<text x="46" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Qwen3-Coder-30B reached 31.2% in the zero-shot comparison.</text>
+<text x="46" y="1658" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The same 6.7B base scored 17.8% before adapter training. The basic training set improved this to 31.6%.</text>
+<text x="46" y="1696" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Zero-shot and adapter results above use different model sizes. The three 6.7B settings isolate the effect of adaptation.</text>
+<path d="M46 1807 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://ieeexplore.ieee.org/document/11563038">
+<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">IEEE ISCAS · paper and results ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval">
+<text x="566" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Source task family ↗</text>
+</a>
+</svg>

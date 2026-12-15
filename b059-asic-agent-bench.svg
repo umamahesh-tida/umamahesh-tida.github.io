@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1970" viewBox="0 0 1280 1970" role="img" aria-labelledby="title desc"><title id="title">B059 ASIC-Agent-Bench — Generating, Testing and Implementing ASIC Designs</title><desc id="desc">ASIC-Agent-Bench checks the RTL an agent builds, its verification evidence and the physical artifacts each task requires. Dataset size, input and output, procedure, worked example, scoring, results and references.</desc>
+<rect x="0" y="0" width="1280" height="1970" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1970" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B059  /  ASIC-Agent-Bench</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="111" text-anchor="start" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#18383c">Generating, Testing and Implementing ASIC Designs</text>
+<text x="46" y="160" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">ASIC-Agent-Bench checks the RTL an agent builds, its verification evidence and the physical artifacts each task requires.</text>
+<rect x="45" y="190" width="1188" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="265" text-anchor="start" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fffefa">20</text>
+<text x="238" y="240" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">mixed ASIC workflow tasks in the published comparison</text>
+<text x="238" y="273" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce3d9">3 base models  ·  RTL development, verification, debugging, OpenLane hardening and Caravel integration</text>
+<rect x="45" y="329" width="554" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="65" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">Task prompt + starting files if supplied</text>
+<text x="65" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Describe the block, behavior and required deliverables.</text>
+<rect x="679" y="329" width="554" height="131" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="699" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bfe4d7">OUTPUT TEMPLATE</text>
+<text x="699" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#fffefa">RTL + task-specific evidence</text>
+<text x="699" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffefa">Tests, logs, a layout or an integrated design.</text>
+<path d="M626 397 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="526" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How ASIC-Agent completes and grades a task</text>
+<rect x="45" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="98" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate the RTL</text>
+<text x="60" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The main agent writes modules and lints</text>
+<text x="60" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">them. It can retrieve documentation and</text>
+<text x="60" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">earlier error guidance as it works.</text>
+<rect x="449" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="502" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Test and revise</text>
+<text x="464" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">A verification agent writes checks. Run</text>
+<text x="464" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Icarus or cocotb, inspect the failures,</text>
+<text x="464" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">then repair the RTL or testbench.</text>
+<rect x="853" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="868" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="906" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Build and grade</text>
+<text x="868" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Where required, run OpenLane or integrate</text>
+<text x="868" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">into Caravel. Scripts check execution and</text>
+<text x="868" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">artifacts. An LLM grades code checkpoints.</text>
+<text x="45" y="780" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="777" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Three-cycle, four-bit unsigned multiplier  /  published execution trace</text>
+<text x="46" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A stream of inputs should return the matching product with valid asserted after three cycles. The first draft misaligned the product.</text>
+<rect x="45" y="849" width="1188" height="174" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">TESTBENCH INPUT</text>
+<text x="453" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">EXPECTED AFTER LATENCY</text>
+<text x="844" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">OBSERVED AT THE CHECK</text>
+<text x="67" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">1 × 1</text>
+<text x="453" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">product = 1</text>
+<text x="844" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">before repair: 4  ✗</text>
+<text x="67" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">1 × 1</text>
+<text x="453" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">product = 1</text>
+<text x="844" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">after repair:  1  ✓</text>
+<text x="67" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">2 × 2</text>
+<text x="453" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">product = 4</text>
+<text x="844" y="1001" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">after repair:  4  ✓</text>
+<rect x="45" y="1039" width="1188" height="65" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">The repaired design passed simulation and produced GDS. It lost RTL credit for partial products and stall handling.</text>
+<text x="45" y="1175" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Why a design with passing tests can earn partial credit</text>
+<rect x="45" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WEIGHTED CHECKPOINTS</text>
+<text x="61" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Task score = Σ wⱼ × (earnedⱼ / totalⱼ)</text>
+<text x="61" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">For this multiplier: 15 RTL, 15 testbench, 20 simulation,</text>
+<text x="61" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">50 layout points. The weights depend on the task.</text>
+<rect x="647" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WORKED EXAMPLE</text>
+<text x="663" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">15 × 4/7 + 15 + 20 + 50 ≈ 93.6</text>
+<text x="663" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Appendix A prints 93%, Table I lists 94% for its best run.</text>
+<text x="663" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Gemini 2.5 Pro is the fixed judge. Scripts check test execution.</text>
+<text x="46" y="1403" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The paper reports tool-use steps and inference cost separately. The benchmark’s grading rule does not train the model.</text>
+<text x="45" y="1473" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results using the same ASIC-Agent tools</text>
+<rect x="45" y="1495" width="1188" height="88" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1519" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SUITE MEAN · 20 TASKS</text>
+<text x="63" y="1561" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">88.0%</text>
+<text x="410" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Claude 4 Sonnet · mean weighted task score</text>
+<text x="410" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">37 steps and $4.91 per task on average. An 88% rubric score does not imply 88% of designs passed.</text>
+<rect x="45" y="1595" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1619" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OTHER BASE MODELS</text>
+<text x="63" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">71.45% / 60.8%</text>
+<text x="410" y="1631" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Gemini 2.5 Pro / GPT-4.1 · same 20 tasks</text>
+<text x="410" y="1662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Average costs were $3.64 and $1.88 per task, respectively.</text>
+<rect x="45" y="1695" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1719" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PIPELINED MULTIPLIER</text>
+<text x="63" y="1761" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">94%</text>
+<text x="410" y="1731" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Gemini 2.5 Pro · highest multiplier score in Table I</text>
+<text x="410" y="1762" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">69 steps and $14.36. Claude 4 Sonnet scored 68%, and GPT-4.1 scored 23% on this task.</text>
+<text x="46" y="1851" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Table I reports one mixed-task average. A separate aggregate for RTL-generation tasks is unavailable. The worked trace is in Appendix A.</text>
+<path d="M46 1890 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1109/ICLAD65226.2025.00033">
+<text x="46" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Allam et al. · ICLAD 2025 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2508.15940v1#S5">
+<text x="475" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Experiment and results ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2508.15940v1#A1">
+<text x="938" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Multiplier trace ↗</text>
+</a>
+</svg>

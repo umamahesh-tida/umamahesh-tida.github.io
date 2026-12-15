@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1650" viewBox="0 0 1280 1650" role="img" aria-labelledby="title desc"><title id="title">VeriGen: Training a Verilog generator with code and textbooks</title><desc id="desc">About 50,000 GitHub files and extracts from 70 textbooks supply 400 MB of training data. Two evaluation sets contain 17 and 164 problems. A counter trace illustrates how a correct draft wraps to one at the next clock edge.</desc>
+<rect x="0" y="0" width="1280" height="1650" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1650" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  VERIGEN</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#18383c">Training a Verilog generator with code and textbooks</text>
+<text x="46" y="151" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">How VeriGen turns source material into training sequences, then checks generated RTL against a specification.</text>
+<rect x="45" y="179" width="1190" height="113" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#fffefa">400 MB</text>
+<text x="67" y="267" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#cce5dd">Combined training corpus</text>
+<path d="M580 197 v76" stroke="#64817e" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="613" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">181 evaluation problems</text>
+<text x="613" y="267" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#cce5dd">17 hand-designed tasks + 164 additional HDLBits tasks</text>
+<text x="46" y="349" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="88" y="353" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Build the training corpus</text>
+<rect x="45" y="377" width="583" height="129" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="405" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PUBLIC GITHUB REPOSITORIES</text>
+<text x="61" y="441" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">≈50,000 Verilog files  ·  ≈300 MB</text>
+<text x="61" y="471" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Find .v files, remove near-duplicates and check module boundaries.</text>
+<text x="61" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Keep files shorter than 20,000 characters.</text>
+<rect x="652" y="377" width="583" height="129" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="668" y="405" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERILOG TEXTBOOKS</text>
+<text x="668" y="441" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">70 PDFs</text>
+<text x="668" y="471" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Extract text and code, drop front matter, and pair prose with RTL.</text>
+<text x="668" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Split the resulting blocks into overlapping windows.</text>
+<path d="M337 508 v15 H640 M945 508 v15 H640 v23 m-6 -8 6 8 6 -8" stroke="#06695f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="553" width="1190" height="125" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="583" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FINE-TUNE CODEGEN</text>
+<text x="64" y="618" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Input  →  preceding tokens in a window</text>
+<text x="64" y="650" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Target  →  the next observed token</text>
+<path d="M552 571 v87" stroke="#a6c6b9" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="578" y="615" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#06695f">L = −(1/T) Σₜ log Pθ(xₜ | x₍&lt;ₜ₎)</text>
+<text x="578" y="650" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Average loss across T targets. Assigning a target less probability raises its loss.</text>
+<text x="46" y="709" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Reported fine-tuning runs lasted one epoch: 2B on two RTX 8000 GPUs for 2 days; 16B on three A100s for 6 days.</text>
+<text x="46" y="773" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="88" y="777" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Generate a module from a specification</text>
+<rect x="45" y="801" width="547" height="104" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="62" y="863" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Behavioral comment + module header</text>
+<text x="62" y="891" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Example: specify the clock, reset and 4-bit count output.</text>
+<rect x="676" y="801" width="559" height="104" rx="12" fill="#173b40" stroke="none"/>
+<text x="693" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="693" y="863" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">Generated Verilog module body</text>
+<text x="693" y="891" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">The model completes the RTL one token at a time.</text>
+<path d="M616 855 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="965" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="88" y="969" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Check the clock edge that distinguishes the drafts</text>
+<text x="46" y="1009" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#18383c">Worked example from Figure 13. Count from 1 through 12, then return to 1 on the next rising edge.</text>
+<rect x="45" y="1030" width="1190" height="171" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">DRAFT</text>
+<text x="401" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">RULE WITH RESET LOW</text>
+<text x="811" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">BEFORE EDGE</text>
+<text x="986" y="1063" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">AFTER EDGE</text>
+<text x="65" y="1112" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">GitHub-only model</text>
+<text x="401" y="1112" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#fffefa">Always increment</text>
+<text x="810" y="1112" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">12</text>
+<path d="M876 1104 h66 m-8 -6 8 6 -8 6" stroke="#a3c4ba" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="986" y="1112" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#ffd198">13  ×</text>
+<text x="65" y="1170" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Code + textbooks model</text>
+<text x="401" y="1170" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#fffefa">If at 12, load 1; else increment</text>
+<text x="810" y="1170" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="400" fill="#fffefa">12</text>
+<path d="M876 1162 h66 m-8 -6 8 6 -8 6" stroke="#a3c4ba" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="986" y="1170" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#b2ecd8">1   ✓</text>
+<path d="M65 1133 H1212" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="1260" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="88" y="1264" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Score the generated RTL</text>
+<text x="46" y="1303" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Run each completion through the testbench. Score = passing completions ÷ all completions in the group.</text>
+<text x="46" y="1334" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Set I uses 3 prompt detail levels per task (51 prompts). The corpus comparison sampled 10 completions per prompt.</text>
+<rect x="45" y="1361" width="1190" height="163" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1391" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BEST REPORTED IN THE BASIC-TASK CORPUS COMPARISON  /  SET I  /  SECTION 6</text>
+<text x="65" y="1432" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GitHub + textbooks</text>
+<text x="65" y="1473" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">54.8%</text>
+<rect x="65" y="1490" width="310" height="10" rx="4" fill="#c4d9cc" stroke="none"/>
+<rect x="65" y="1490" width="169.88000000000002" height="10" rx="4" fill="#06695f" stroke="none"/>
+<text x="468" y="1432" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GitHub only</text>
+<text x="468" y="1473" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">54.7%</text>
+<rect x="468" y="1490" width="310" height="10" rx="4" fill="#c4d9cc" stroke="none"/>
+<rect x="468" y="1490" width="169.57000000000002" height="10" rx="4" fill="#06695f" stroke="none"/>
+<text x="869" y="1432" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Textbooks only</text>
+<text x="869" y="1473" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">7.7%</text>
+<rect x="869" y="1490" width="310" height="10" rx="4" fill="#c4d9cc" stroke="none"/>
+<rect x="869" y="1490" width="23.87" height="10" rx="4" fill="#06695f" stroke="none"/>
+<text x="46" y="1552" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The paper names CodeGen-2B in §6 and 16B in the Figure 12 caption. These scores follow the values in §6.</text>
+<path d="M46 1581 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2308.00708#page=5">
+<text x="46" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Corpus and method ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2308.00708#page=19">
+<text x="323" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Scores and counter ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/shailja/Verilog_GitHub">
+<text x="622" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">GitHub training data ↗</text>
+</a>
+<a target="_blank" href="https://github.com/shailja-thakur/VGen/tree/81710f872caf5c52440a455718d2c555c2d02d10/prompts-and-testbenches">
+<text x="928" y="1620" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Prompts and testbenches ↗</text>
+</a>
+</svg>

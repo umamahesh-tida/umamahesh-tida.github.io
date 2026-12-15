@@ -1,0 +1,70 @@
+#domain-figure-browser {
+  margin: 1rem 0 2rem;
+  min-width: 0;
+}
+#domain-figure-browser [hidden] { display: none !important }
+#domain-figure-browser :is(button, input, select) {
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--rule2); border-radius: 6px; padding: .38rem .65rem;
+}
+#domain-figure-browser button { cursor: pointer }
+#domain-figure-browser button:disabled { opacity: .55; cursor: default }
+#domain-figure-browser button:hover:not(:disabled) { border-color: var(--acc) }
+#domain-figure-browser :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px }
+#domain-figure-browser button[aria-pressed=true] { background: var(--ink); color: var(--bg) }
+.dm-views, .dm-nav, .dm-tools, .dm-position, .dm-selection {
+  display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+}
+.dm-views { margin: .6rem 0 1rem }
+#domain-figure-browser .dm-help { color: var(--mut); font-size: .94rem; margin: .45rem 0 .9rem }
+.dm-filters {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));
+  gap:.8rem 1rem; padding:.85rem 0 1rem; border-block:1px solid var(--rule);
+}
+.dm-level { display:grid; gap:.35rem; min-width:0 }
+.dm-level > span, .dm-number {
+  display:block; color:var(--acc2); font:600 .73rem/1.45 "IBM Plex Mono",monospace;
+}
+.dm-level > span { text-transform:uppercase; letter-spacing:.045em }
+#domain-figure-browser .dm-level select { width:100%; min-width:0; min-height:2.65rem; text-overflow:ellipsis; cursor:pointer }
+.dm-tools { font-size:.85rem }
+.dm-nav { justify-content: space-between }
+.dm-nav { margin: 1.1rem 0 .45rem }
+#domain-figure-browser .dm-count { font: 600 1.45rem/1.25 "Source Serif 4",Georgia,serif; margin:0 }
+.dm-selection { color:var(--mut); font-size:.85rem; margin-top:.35rem }
+.dm-position { font-size:.83rem; color:var(--mut); margin-bottom:.45rem }
+#domain-figure-browser .dm-position input { width:min(26rem,55vw); accent-color:var(--acc); padding:0 }
+
+.dm-gallery {
+  display:grid; grid-template-columns:repeat(var(--dm-pages,1),100%); grid-template-rows:auto;
+  align-items:start; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory;
+  scrollbar-color:var(--rule2) transparent; padding-bottom:.55rem; isolation:isolate;
+}
+.dm-gallery .dm-stop { grid-row:1; width:100%; height:1px; align-self:start; pointer-events:none; scroll-snap-align:start }
+#domain-figure-browser .dm-card {
+  box-sizing:border-box; grid-row:1; width:100%;
+  min-width:0; padding:clamp(.65rem,1.4vw,1rem); margin:0; border-radius:10px; border:1px solid var(--rule2); background:var(--bg)
+}
+#domain-figure-browser .dm-card h3 { margin:.16rem 0 .3rem; padding:0; border:0; font-size:clamp(1.1rem,1.6vw,1.5rem); scroll-margin-top:75px }
+#domain-figure-browser .dm-card figure { display:flex; flex-direction:column; gap:.4rem; width:100%; max-width:none; margin:.7rem 0; padding:0; border:0; box-shadow:none }
+#domain-figure-browser .dm-card object { order:-1; width:100%; height:auto; max-width:100%; border:1px solid var(--rule); background:#fafaf6; border-radius:6px }
+#domain-figure-browser .dm-card figcaption { margin:0; padding:0; text-align:left; font-size:.8rem }
+.dm-card details { margin-top:.6rem; font-size:.88rem }
+.dm-card summary, .dm-catalog summary { cursor:pointer; color:var(--acc2) }
+#domain-figure-browser .dm-card details p { margin:.4rem 0 }
+.dm-panel-text { white-space:pre-wrap; max-height:22rem; overflow:auto }
+.dm-catalog { display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+.dm-catalog>div { min-width:0; border:1px solid var(--rule); border-radius:8px; padding:.8rem }
+#domain-figure-browser .dm-catalog h3 { margin:.15rem 0 .6rem }
+.dm-catalog details { margin:.45rem 0 }
+.dm-option-list { max-height:280px; overflow:auto; padding:.1rem }
+#domain-figure-browser .dm-option { display:flex; width:100%; justify-content:space-between; align-items:baseline; gap:.5em; text-align:left; margin:3px 0 }
+.dm-option small { color:var(--mut) }
+.dm-ledger { max-height:65vh; overflow:auto; border:1px solid var(--rule) }
+#domain-figure-browser table { margin:0; font-size:.82rem; width:100% }
+.dm-ledger th { position:sticky; top:0; background:var(--surf); z-index:1 }
+.dm-ledger td { vertical-align:top; min-width:9rem }
+.dm-search { width:100%; box-sizing:border-box; margin:.5rem 0 }
+@media(max-width:760px) {
+  .dm-catalog { grid-template-columns:1fr }
+}

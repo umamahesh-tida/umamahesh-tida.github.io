@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1960" viewBox="0 0 1280 1960" role="img" aria-labelledby="title desc"><title id="title">VeriThoughts: Training Verilog models with reasoning traces and formal checks</title><desc id="desc">20,173 training records and a separate 291-question benchmark. Gemini writes a question from source RTL. DeepSeek-R1 answers. Yosys compares the two designs. A released comparator record demonstrates how source RTL and a written specification can disagree. Training and evaluation scores follow.</desc>
+<rect x="0" y="0" width="1280" height="1960" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1960" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  VERITHOUGHTS</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Training Verilog models with reasoning traces</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">VeriThoughts uses formal checks to label each generated answer and study which examples help a model learn.</text>
+<rect x="45" y="179" width="1190" height="118" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="232" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">20,173</text>
+<text x="65" y="268" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">records in the training release</text>
+<text x="518" y="232" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">10,069</text>
+<text x="518" y="268" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">labeled self-consistent</text>
+<text x="908" y="232" text-anchor="start" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#fffefa">10,104</text>
+<text x="908" y="268" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">labeled inconsistent</text>
+<path d="M485 200 v74" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M873 200 v74" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="363" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Build a labeled example from source RTL</text>
+<rect x="45" y="389" width="343" height="152" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="422" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GEMINI 2.0 FLASH THINKING</text>
+<text x="61" y="460" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Read a MetRex module.</text>
+<text x="61" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Write a question about its ports</text>
+<text x="61" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">and required behavior.</text>
+<rect x="438" y="389" width="353" height="152" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="454" y="422" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DEEPSEEK-R1</text>
+<text x="454" y="460" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Read only the question.</text>
+<text x="454" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Generate a reasoning trace</text>
+<text x="454" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">and a new Verilog module.</text>
+<rect x="843" y="389" width="392" height="152" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="859" y="422" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">YOSYS  /  FORMAL CHECK</text>
+<text x="859" y="460" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Compare the two modules.</text>
+<text x="859" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Search for an input that makes</text>
+<text x="859" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">their outputs disagree.</text>
+<path d="M394 468 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M799 468 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="580" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Each released record keeps the question, reference RTL, generated RTL, reasoning trace, and equivalence label.</text>
+<text x="46" y="648" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="653" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Read the label through a four-bit comparator</text>
+<rect x="45" y="680" width="565" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="713" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  QUESTION + INTERFACE</text>
+<text x="62" y="750" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Compare unsigned four-bit inputs a and b.</text>
+<text x="62" y="784" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Exactly one output must be high: equal, greater, or less.</text>
+<path d="M619 744 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="670" y="680" width="565" height="126" rx="12" fill="#173b40" stroke="none"/>
+<text x="688" y="713" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">REASONING TARGET  /  TRACE + VERILOG</text>
+<text x="688" y="752" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">eq = (a == b);  gt = (a &gt; b);</text>
+<text x="688" y="784" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">lt = (a &lt; b);</text>
+<text x="1209" y="784" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#cce5dd">Generated RTL excerpt</text>
+<text x="46" y="847" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Released training row 7  •  Comparator outputs below are ordered (equal, greater, less).</text>
+<rect x="45" y="870" width="1190" height="173" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="906" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUTS</text>
+<text x="348" y="906" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SPEC EXPECTS</text>
+<text x="633" y="906" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SOURCE RTL</text>
+<text x="927" y="906" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GENERATED RTL</text>
+<text x="64" y="953" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">a = 0, b = 1</text>
+<text x="348" y="953" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#18383c">0 0 1</text>
+<text x="633" y="953" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#914917">0 1 1</text>
+<text x="927" y="953" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#06695f">0 0 1</text>
+<path d="M64 974 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#18383c">a = 1, b = 1</text>
+<text x="348" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#18383c">1 0 0</text>
+<text x="633" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#914917">1 1 0</text>
+<text x="927" y="1008" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#06695f">1 0 0</text>
+<rect x="45" y="1061" width="1190" height="120" rx="12" fill="#faecdc" stroke="none"/>
+<text x="64" y="1094" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">WHY THIS RECORD IS LABELED INCONSISTENT</text>
+<text x="64" y="1130" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">At a = b = 1, the source asserts both “equal” and “greater.” That single input establishes a mismatch.</text>
+<text x="64" y="1163" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Local exhaustive simulation: the two RTL modules differ on 255 of 256 pairs. Generated RTL meets the written rule on all 256.</text>
+<text x="46" y="1249" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1254" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the training loss enters</text>
+<rect x="45" y="1278" width="592" height="168" rx="12" fill="#173b40" stroke="none"/>
+<text x="63" y="1312" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">SUPERVISED NEXT-TOKEN PREDICTION</text>
+<text x="63" y="1356" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#fffefa">L = −mean log P(target token | prefix)</text>
+<text x="63" y="1393" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Reasoning runs learn a trace and RTL. Instruction-only runs</text>
+<text x="63" y="1421" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">learn RTL alone. The label lets the authors select the records.</text>
+<rect x="655" y="1278" width="580" height="168" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="673" y="1312" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REPORTED 7B EXPERIMENT</text>
+<text x="673" y="1354" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Qwen2.5-7B-Instruct · full fine-tuning</text>
+<text x="673" y="1392" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">3 epochs  •  cosine learning rate starting at 8 × 10⁻⁵</text>
+<text x="673" y="1421" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">8 NVIDIA A100 GPUs  •  bfloat16  •  LLaMA-Factory</text>
+<text x="46" y="1510" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1515" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What improved on held-out designs?</text>
+<text x="46" y="1554" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Pass@1 estimates one draft’s chance of passing. The authors sampled 20 drafts per question.</text>
+<rect x="45" y="1574" width="1190" height="212" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1609" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">METHOD</text>
+<text x="651" y="1609" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERITHOUGHTS</text>
+<text x="944" y="1609" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERILOGEVAL HUMAN V1</text>
+<text x="651" y="1637" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">291 questions · formal check</text>
+<text x="944" y="1637" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">156 tasks · simulation</text>
+<text x="64" y="1676" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">7B · consistent pairs, RTL only</text>
+<text x="651" y="1676" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">49.0%</text>
+<text x="944" y="1676" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">21.9%</text>
+<text x="64" y="1718" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">7B · same pairs, trace + RTL</text>
+<text x="651" y="1718" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">75.5%</text>
+<text x="944" y="1718" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">34.6%</text>
+<text x="64" y="1760" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">14B · trace + RTL on consistent pairs</text>
+<text x="651" y="1760" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">78.5%</text>
+<text x="944" y="1760" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">43.7%</text>
+<text x="46" y="1828" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The paper’s o3 baseline led VeriThoughts at 92.6% pass@1. Its Qwen2.5-based VeriThoughts-32B reached 52.0% on VerilogEval Human.</text>
+<path d="M46 1870 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://papers.neurips.cc/paper_files/paper/2025/file/0c946accd3ccc88c09dfae7e1cd40ffe-Paper-Datasets_and_Benchmarks_Track.pdf">
+<text x="46" y="1918" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Yubeaton et al. · NeurIPS ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/wilyub/VeriThoughtsTrainSet/viewer/default/train?row=7">
+<text x="369" y="1918" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training row 7 ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/collections/wilyub/verithoughts-datasets">
+<text x="637" y="1918" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released splits ↗</text>
+</a>
+<a target="_blank" href="https://papers.neurips.cc/paper_files/paper/2025/file/0c946accd3ccc88c09dfae7e1cd40ffe-Paper-Datasets_and_Benchmarks_Track.pdf#page=7">
+<text x="912" y="1918" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results · Tables 4, 7 &amp; 8 ↗</text>
+</a>
+</svg>

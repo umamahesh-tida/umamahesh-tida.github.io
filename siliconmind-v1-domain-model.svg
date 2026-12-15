@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1820" viewBox="0 0 1280 1820" role="img" aria-labelledby="title desc"><title id="title">SiliconMind-V1 — Learning to test and repair generated Verilog</title><desc id="desc">A three-device arbiter illustrates simulator-checked training data and model self-review. Swapping priority tests fixes the grant for requests 011 and 111. All eight request combinations from idle pass after repair. On VerilogEval-v2-NTU, training and agentic inference improve Qwen2.5-Coder-7B-Instruct pass@1 from 33.6 to 73.9 percent.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1820" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1820" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   SILICONMIND-V1</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="end">Chen et al.   ·   2026</text>
+<text x="40" y="112" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#183a3d" text-anchor="start">Learning to test and repair generated Verilog</text>
+<text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#476164" text-anchor="start">A priority arbiter exposes a bug that single-device tests would miss.</text>
+<rect x="40" y="185" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="210" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="105" y="213" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Build a training example that passes simulation</text>
+<rect x="40" y="240" width="266" height="118" rx="10" fill="#183a3d" stroke="none"/>
+<text x="57" y="270" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#a8e7ce" text-anchor="start">TEACHER</text>
+<text x="57" y="306" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">gpt-oss-120b</text>
+<text x="57" y="338" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="white" text-anchor="start">Refine the specification.</text>
+<path d="M306 298 H331 V267 H352" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M331 298 V330 H352" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="363" y="241" width="280" height="51" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="377" y="273" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#295a79" text-anchor="start">Solution agent → RTL</text>
+<rect x="363" y="305" width="280" height="51" rx="8" fill="#e8f1f6" stroke="none"/>
+<text x="377" y="337" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#295a79" text-anchor="start">Testbench agent → tests</text>
+<path d="M643 267 H666 V298 H690" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M643 330 H666 V298" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="701" y="240" width="247" height="118" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="718" y="270" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">VERIFICATION AGENT</text>
+<text x="718" y="305" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Run Icarus Verilog.</text>
+<text x="718" y="337" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">Inspect failures.</text>
+<path d="M950 298 L981 298" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="992" y="240" width="248" height="118" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="1008" y="291" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#08685b" text-anchor="start">36,000</text>
+<text x="1008" y="323" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">checked examples</text>
+<text x="1008" y="347" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">retained for training</text>
+<text x="40" y="396" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#476164" text-anchor="start">On failure, the verifier consults the specification and routes the case to the RTL or testbench agent.</text>
+<rect x="40" y="443" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="468" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="105" y="471" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Diagnose a wrong grant and check the repair</text>
+<rect x="40" y="498" width="1200" height="91" rx="9" fill="#183a3d" stroke="none"/>
+<text x="61" y="531" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#a8e7ce" text-anchor="start">ARBITER RULE</text>
+<text x="61" y="566" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="white" text-anchor="start">From idle, choose requester 0 first, then 1, then 2. Register the grant on the rising edge.</text>
+<rect x="40" y="606" width="341" height="172" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="57" y="636" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">BEFORE THE EDGE</text>
+<text x="57" y="680" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#183a3d" text-anchor="start">r[2:0] = 011</text>
+<text x="57" y="721" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#183a3d" text-anchor="start">Devices 1 and 0 request.</text>
+<text x="57" y="752" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">Reset is released.</text>
+<path d="M386 692 L418 692" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="427" y="606" width="388" height="172" rx="10" fill="#fbede4" stroke="none"/>
+<text x="445" y="636" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#97462c" text-anchor="start">DRAFT  /  FAIL</text>
+<text x="445" y="680" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#97462c" text-anchor="start">g = 010</text>
+<text x="445" y="721" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Device 1 wins. The draft tests</text>
+<text x="445" y="752" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#183a3d" text-anchor="start">r[1] before r[0].</text>
+<path d="M821 692 L853 692" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="862" y="606" width="378" height="172" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="880" y="636" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">REPAIR  /  PASS</text>
+<text x="880" y="680" font-family="Menlo, monospace" font-size="33" font-weight="700" fill="#08685b" text-anchor="start">g = 001</text>
+<text x="880" y="721" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Test r[0] first, then r[1].</text>
+<text x="880" y="752" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Device 0 wins the same edge.</text>
+<text x="40" y="821" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#183a3d" text-anchor="start">Simulation check</text>
+<text x="267" y="821" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#476164" text-anchor="start">Start from idle for each input. Compare the grant after the clock edge.</text>
+<text x="42" y="871" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Request</text>
+<rect x="250" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="307" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">000</text>
+<rect x="374" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="431" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">001</text>
+<rect x="498" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="555" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">010</text>
+<rect x="622" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="679" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">011</text>
+<rect x="746" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="803" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">100</text>
+<rect x="870" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="927" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">101</text>
+<rect x="994" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="1051" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">110</text>
+<rect x="1118" y="842" width="114" height="34" rx="5" fill="#e8f1f6" stroke="none"/>
+<text x="1175" y="867" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#295a79" text-anchor="middle">111</text>
+<text x="42" y="913" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Draft</text>
+<rect x="250" y="884" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="307" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">000</text>
+<rect x="374" y="884" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="431" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">001</text>
+<rect x="498" y="884" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="555" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">010</text>
+<rect x="622" y="884" width="114" height="34" rx="5" fill="#fbede4" stroke="none"/>
+<text x="679" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#97462c" text-anchor="middle">010</text>
+<rect x="746" y="884" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="803" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">100</text>
+<rect x="870" y="884" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="927" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">001</text>
+<rect x="994" y="884" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="1051" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">010</text>
+<rect x="1118" y="884" width="114" height="34" rx="5" fill="#fbede4" stroke="none"/>
+<text x="1175" y="909" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#97462c" text-anchor="middle">010</text>
+<text x="42" y="955" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#183a3d" text-anchor="start">Repair</text>
+<rect x="250" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="307" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">000</text>
+<rect x="374" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="431" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">001</text>
+<rect x="498" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="555" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">010</text>
+<rect x="622" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="679" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">001</text>
+<rect x="746" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="803" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">100</text>
+<rect x="870" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="927" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">001</text>
+<rect x="994" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="1051" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">010</text>
+<rect x="1118" y="926" width="114" height="34" rx="5" fill="#e3f2ec" stroke="none"/>
+<text x="1175" y="951" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b" text-anchor="middle">001</text>
+<text x="40" y="996" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="start">Icarus result for this illustration: 6/8 → 8/8 idle-state requests. Both failures involved devices 0 and 1 together.</text>
+<rect x="40" y="1033" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1058" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="105" y="1061" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Train the student on generation, then on its own mistakes</text>
+<rect x="40" y="1090" width="332" height="112" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="54" y="1124" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">Qwen2.5-Coder-7B-Instruct</text>
+<text x="54" y="1159" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Base student</text>
+<text x="54" y="1185" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start"></text>
+<rect x="426" y="1090" width="335" height="112" rx="10" fill="white" stroke="#c7d7d3"/>
+<text x="440" y="1124" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">SiliconMind-dev</text>
+<text x="440" y="1159" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Learn to generate RTL from</text>
+<text x="440" y="1185" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">the 36K checked examples.</text>
+<rect x="813" y="1090" width="427" height="112" rx="10" fill="#e3f2ec" stroke="#c7d7d3"/>
+<text x="827" y="1124" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b" text-anchor="start">SiliconMind-V1</text>
+<text x="827" y="1159" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Learn to write a test report, then</text>
+<text x="827" y="1185" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">repair a draft using that report.</text>
+<path d="M378 1145 L417 1145" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M768 1145 L805 1145" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="40" y="1244" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Tailored examples</text>
+<text x="273" y="1244" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">6.8K Qwen and 6.2K OLMo problems from the original pool received extra test/debug data.</text>
+<text x="40" y="1282" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Training objective</text>
+<text x="273" y="1282" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">L = −Σ log P(next completion token | prefix). Update all student weights.</text>
+<text x="40" y="1320" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Training setup</text>
+<text x="273" y="1320" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">6 epochs  ·  AdamW  ·  learning rate 2 × 10⁻⁵  ·  effective batch 32</text>
+<text x="40" y="1358" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Compute</text>
+<text x="273" y="1358" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">92 H100-SXM GPU-hours for the Qwen2.5-Coder-7B-Instruct variant.</text>
+<text x="40" y="1396" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#183a3d" text-anchor="start">Other base models</text>
+<text x="273" y="1396" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">Qwen3-4B-Thinking-2507, Qwen3-8B, and Olmo-3-7B-Think</text>
+<rect x="40" y="1431" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1456" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="105" y="1459" font-family="Georgia, serif" font-size="32" font-weight="400" fill="#183a3d" text-anchor="start">Measure the benefit of training and extra review</text>
+<text x="40" y="1500" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#183a3d" text-anchor="start">VerilogEval-v2-NTU  ·  functional pass@1</text>
+<text x="1240" y="1500" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#476164" text-anchor="end">Qwen2.5-Coder-7B-Instruct backbone</text>
+<rect x="40" y="1521" width="279" height="112" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="53" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#183a3d" text-anchor="start">Base</text>
+<text x="53" y="1591" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#08685b" text-anchor="start">33.6%</text>
+<text x="53" y="1618" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Before training</text>
+<path d="M321 1576 L341 1576" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="347" y="1521" width="279" height="112" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="360" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#183a3d" text-anchor="start">Dev · regular</text>
+<text x="360" y="1591" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#08685b" text-anchor="start">62.8%*</text>
+<text x="360" y="1618" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">After generation training</text>
+<path d="M628 1576 L648 1576" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="654" y="1521" width="279" height="112" rx="9" fill="white" stroke="#c7d7d3"/>
+<text x="667" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#183a3d" text-anchor="start">V1 · regular</text>
+<text x="667" y="1591" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#08685b" text-anchor="start">70.5%*</text>
+<text x="667" y="1618" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">After repair training</text>
+<path d="M935 1576 L955 1576" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="961" y="1521" width="279" height="112" rx="9" fill="#e3f2ec" stroke="#c7d7d3"/>
+<text x="974" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#183a3d" text-anchor="start">V1 · agentic</text>
+<text x="974" y="1591" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#08685b" text-anchor="start">73.9%</text>
+<text x="974" y="1618" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#476164" text-anchor="start">Up to 3 test/debug rounds</text>
+<text x="40" y="1664" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#476164" text-anchor="start">* Intermediate scores reconstructed from the percentage-point gains in Table VI. Endpoints appear in Table IV.</text>
+<text x="40" y="1706" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#183a3d" text-anchor="start">At inference</text>
+<text x="210" y="1706" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#183a3d" text-anchor="start">The model reviews its own draft without a simulator. The benchmark testbench grades the final RTL.</text>
+<path d="M40 1741 H1240" fill="none" stroke="#c7d7d3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2603.08719v2" target="_blank">
+<text x="40" y="1776" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08685b" text-anchor="start">Paper  ↗   Chen et al., SiliconMind-V1, §§III–V and Tables II–VI</text>
+</a>
+<a href="https://github.com/AS-SiliconMind/SiliconMind-V1#cli-examples" target="_blank">
+<text x="1240" y="1776" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08685b" text-anchor="end">Authors’ arbiter prompt  ↗</text>
+</a>
+<text x="40" y="1803" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#476164" text-anchor="start">The priority-order bug and simulation are a worked example based on the authors’ demo specification.</text>
+</svg>

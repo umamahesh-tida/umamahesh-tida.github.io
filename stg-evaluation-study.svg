@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2120" viewBox="0 0 1280 2120" role="img" aria-labelledby="title desc"><title id="title">Structured Testbench Generation: Testing RTL against a reference design</title><desc id="desc">STG renders a testbench from a module interface and design type. A waveform shows a faulty registered grant missing a request pulse. Results distinguish all 3,046 design variants from 193 observed false passes corrected by STG in the direct comparison. Further experiments use STG to select training data and to guide search.</desc>
+<rect x="0" y="0" width="1280" height="2120" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2120" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  STRUCTURED TESTBENCH GENERATION</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">EVALUATION METHODOLOGY</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">Testing RTL against a reference design</text>
+<text x="46" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">STG chooses stimulus and observation times from the circuit structure, then drives the candidate and reference together.</text>
+<rect x="45" y="178" width="1190" height="112" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">156 problems</text>
+<text x="65" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">corrected VerilogEval evaluation</text>
+<text x="510" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">3,046 variants</text>
+<text x="510" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">correct and faulty designs under test</text>
+<text x="976" y="233" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#fffefa">2 methods</text>
+<text x="976" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">STG and an LLM baseline</text>
+<path d="M479 201 v66" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M947 201 v66" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="351" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="356" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the tool builds a testbench</text>
+<rect x="45" y="382" width="550" height="120" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="415" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="455" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Candidate RTL + trusted reference RTL</text>
+<text x="63" y="483" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Parse the ports, signal roles, clock, reset and state logic.</text>
+<path d="M612 446 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="667" y="382" width="568" height="120" rx="12" fill="#173b40" stroke="none"/>
+<text x="686" y="415" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="686" y="455" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">Executable testbench + per-output verdicts</text>
+<text x="686" y="483" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Drive identical inputs. Compare every observed output.</text>
+<rect x="45" y="526" width="379" height="101" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="554" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">COMBINATIONAL</text>
+<text x="61" y="587" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Enumerate control settings.</text>
+<text x="61" y="611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Sample data for each setting.</text>
+<rect x="442" y="526" width="394" height="101" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="458" y="554" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CLOCKED</text>
+<text x="458" y="587" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Exercise clock edges and resets.</text>
+<text x="458" y="611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Also compare inside the cycle.</text>
+<rect x="855" y="526" width="380" height="101" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="871" y="554" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STATE MACHINE</text>
+<text x="871" y="587" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Traverse the transition graph.</text>
+<text x="871" y="611" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Drive inputs and wait on guards.</text>
+<text x="46" y="664" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Jinja templates render the harness. FSM extraction can use an LLM. The main 156-problem comparison used the general clocked strategy.</text>
+<text x="46" y="727" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="732" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">A bad design can agree at both clock edges</text>
+<text x="46" y="770" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#446168">Worked example, locally simulated. With armed = 1, grant must follow req immediately. The faulty RTL updates grant only on a rising edge.</text>
+<rect x="45" y="795" width="1190" height="310" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SIGNAL</text>
+<text x="385" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FIRST EDGE</text>
+<text x="638" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">REQUEST PULSE</text>
+<text x="1008" y="830" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">NEXT RISING EDGE</text>
+<path d="M411 845 V1053" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M717 845 V1053" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1074 845 V1053" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="886" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">clock</text>
+<path d="M294 890 H411 V868 H879 V890 H1074 V868 H1203" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="935" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">req</text>
+<path d="M294 939 H615 V917 H803 V939 H1203" stroke="#18383c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="984" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">golden grant</text>
+<path d="M294 988 H615 V966 H803 V988 H1203" stroke="#06695f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1033" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">faulty grant</text>
+<path d="M294 1037 H1203" stroke="#914917" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="376" y="1080" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MATCH</text>
+<text x="633" y="1080" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">MISMATCH  1 ≠ 0</text>
+<text x="1039" y="1080" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MATCH</text>
+<text x="46" y="1145" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">An edge-only checker passes this pulse. Comparing just after req rises catches the missing grant before req returns to 0.</text>
+<text x="46" y="1205" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1210" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How well did the generated tests classify designs?</text>
+<text x="46" y="1247" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The baseline used a ConfiBench-style LLM flow with up to five refinement rounds. Table 4 scores the verdict for each candidate.</text>
+<rect x="45" y="1270" width="1190" height="136" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="1330" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#06695f">2,734</text>
+<text x="65" y="1370" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Both classified correctly</text>
+<text x="395" y="1330" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#06695f">236</text>
+<text x="395" y="1370" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Only STG correct</text>
+<text x="698" y="1330" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#06695f">27</text>
+<text x="698" y="1370" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Only LLM correct</text>
+<text x="985" y="1330" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#06695f">49</text>
+<text x="985" y="1370" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Both wrong</text>
+<text x="46" y="1447" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#18383c">Of the 236 STG-only successes, 193 were faulty designs passed by the LLM testbench. The 7.8% uses all 3,046 variants as its denominator.</text>
+<rect x="45" y="1472" width="1190" height="119" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1508" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TESTBENCH GENERATION</text>
+<text x="65" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18383c">92.4 s → 0.13 s</text>
+<text x="510" y="1508" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LINE COVERAGE</text>
+<text x="510" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18383c">93.97% → 95.88%</text>
+<text x="890" y="1508" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TOGGLE COVERAGE</text>
+<text x="890" y="1558" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18383c">85.40% → 95.77%</text>
+<text x="46" y="1629" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Values run from LLM to STG. The paper reports a 720× generation speedup. Coverage counts exercised lines or signal transitions.</text>
+<text x="46" y="1689" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1694" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How the same verdict feeds training and search</text>
+<rect x="45" y="1720" width="582" height="228" rx="12" fill="#173b40" stroke="none"/>
+<text x="64" y="1755" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">TRAINING  /  FILTER FIRST, THEN FINE-TUNE</text>
+<text x="64" y="1796" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">692k PyraNet → 115k selected → 43k retained</text>
+<text x="64" y="1831" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Remove tasks the base model solves. Keep teacher traces</text>
+<text x="64" y="1858" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">and RTL that pass STG. Train three students on 16 H100s.</text>
+<text x="64" y="1900" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#fffefa">L = −mean log P(target token | prefix)</text>
+<text x="64" y="1929" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">Standard supervised loss on the retained examples.</text>
+<rect x="648" y="1720" width="587" height="228" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="667" y="1755" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INFERENCE  /  REFINE AND RESCORE</text>
+<text x="667" y="1796" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Candidate RTL → STG → next search node</text>
+<text x="667" y="1831" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Per-output match rates guide Monte Carlo tree search.</text>
+<text x="667" y="1858" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">At 256 nodes on VerilogEval, DeepSeek-R1-685B solved</text>
+<text x="667" y="1885" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">98.1% with either checker. STG-Qwen3-4B improved</text>
+<text x="667" y="1912" text-anchor="start" font-family="Arial, sans-serif" font-size="17.8" font-weight="400" fill="#446168">from 94.9% with the benchmark checker to 96.2% with STG.</text>
+<text x="46" y="1983" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#446168">Student evaluation also covered RTLLM-v2 (50 problems) and CVDP cid02/cid03 (172). These are separate from the 3,046-variant test.</text>
+<path d="M46 2017 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/pdf/2606.12983">
+<text x="46" y="2070" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Huang et al. · study ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2606.12983#page=4">
+<text x="343" y="2070" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Stimulus strategies · §3.2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2606.12983#page=6">
+<text x="687" y="2070" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Verdicts · Tables 3–4 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/pdf/2606.12983#page=8">
+<text x="994" y="2070" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Search · Table 7 ↗</text>
+</a>
+</svg>

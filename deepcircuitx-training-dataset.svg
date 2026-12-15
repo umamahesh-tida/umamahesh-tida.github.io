@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1920" viewBox="0 0 1280 1920" role="img" aria-labelledby="title desc"><title id="title">DeepCircuitX: Learning from RTL repositories and synthesis reports</title><desc id="desc">More than 4,000 projects supply RTL for annotation. Three language tasks use different input and output pairs. A separate 146-train, 10-test design split supplies power, delay and area labels. A decoder used by a released FIFO is checked on every four-bit Gray code.</desc>
+<rect x="0" y="0" width="1280" height="1920" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1920" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  DEEPCIRCUITX</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#18383c">Learning from RTL repositories and synthesis reports</text>
+<text x="46" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">DeepCircuitX keeps modules with their surrounding designs. That supports both code–language training and circuit-level prediction.</text>
+<rect x="45" y="175" width="1190" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">4,000+</text>
+<text x="65" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">RTL projects · 77 functional categories</text>
+<text x="505" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">2,256</text>
+<text x="505" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">repositories with annotations</text>
+<text x="921" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#fffefa">146 train / 10 test</text>
+<text x="921" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">designs for PPA prediction</text>
+<path d="M462 196 v67" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M877 196 v67" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="320" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">File count: the paper reports about 140,000 RTL files in the text. Table I sums to 185,809 across categories; overlap is unspecified.</text>
+<text x="46" y="381" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="385" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Build four tasks from repository RTL</text>
+<text x="46" y="424" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Preserve the file hierarchy. GPT-4 and Claude help annotate repositories, modules and code blocks. Table II lists 49,351 annotated</text>
+<text x="46" y="451" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">modules and 57,056 annotated blocks. Separately, map complete designs to a cell library and extract physical measurements.</text>
+<rect x="45" y="475" width="1190" height="213" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="505" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TASK</text>
+<text x="339" y="505" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="762" y="505" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OUTPUT TARGET</text>
+<text x="1086" y="505" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SIZE</text>
+<text x="63" y="545" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Understand RTL</text>
+<text x="339" y="545" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Module RTL</text>
+<text x="762" y="545" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Behavioral description</text>
+<text x="1086" y="545" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">26,155</text>
+<path d="M62 560 H1216" stroke="#dce4dd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="586" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Complete RTL</text>
+<text x="339" y="586" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Partial RTL or module header</text>
+<text x="762" y="586" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Missing implementation</text>
+<text x="1086" y="586" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">25,443</text>
+<path d="M62 601 H1216" stroke="#dce4dd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="627" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Generate RTL</text>
+<text x="339" y="627" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Specification and port requirements</text>
+<text x="762" y="627" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Complete Verilog module</text>
+<text x="1086" y="627" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">28,333</text>
+<path d="M62 642 H1216" stroke="#dce4dd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="668" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Predict PPA</text>
+<text x="339" y="668" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#06695f">RTL or its circuit graph</text>
+<text x="762" y="668" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#06695f">Power, delay and area</text>
+<text x="1086" y="668" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">156 designs</text>
+<text x="46" y="754" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="758" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Follow a module inside its parent design</text>
+<text x="46" y="800" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">In the released iob-lib repository, the asynchronous FIFO instantiates iob_gray2bin four times to decode addresses.</text>
+<rect x="45" y="828" width="548" height="136" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="859" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ILLUSTRATIVE GENERATION PROMPT</text>
+<text x="62" y="897" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Convert a Gray-coded pointer to binary.</text>
+<text x="62" y="933" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Ports gr and bin share a parameterized width (default 4).</text>
+<path d="M611 892 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="668" y="828" width="567" height="136" rx="12" fill="#173b40" stroke="none"/>
+<text x="686" y="859" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">RELEASED REFERENCE RTL  /  LOOP BODY</text>
+<text x="686" y="901" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">assign bin[i] = ^gr[DATA_W-1:i];</text>
+<text x="686" y="939" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Each bit is the XOR of the Gray bits from the top down.</text>
+<rect x="45" y="987" width="1190" height="134" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1018" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GRAY INPUT 0111</text>
+<text x="63" y="1062" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Binary output</text>
+<text x="331" y="1020" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">bin[3]</text>
+<text x="331" y="1064" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0 = 0</text>
+<text x="550" y="1020" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">bin[2]</text>
+<text x="550" y="1064" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0⊕1 = 1</text>
+<text x="769" y="1020" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">bin[1]</text>
+<text x="769" y="1064" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0⊕1⊕1 = 0</text>
+<text x="988" y="1020" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">bin[0]</text>
+<text x="988" y="1064" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">0⊕1⊕1⊕1 = 1</text>
+<text x="63" y="1100" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Icarus replay: 0111 decoded to 0101 (decimal 5). The released decoder passed all 16 four-bit inputs.</text>
+<text x="46" y="1186" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1190" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the target and the error come from</text>
+<rect x="45" y="1217" width="566" height="181" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="631" y="1217" width="604" height="181" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1249" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LANGUAGE MODEL FINE-TUNING</text>
+<text x="63" y="1287" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Learn the paired text or code target.</text>
+<text x="63" y="1322" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The paper gives evaluation metrics and model sizes. Its</text>
+<text x="63" y="1348" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">training loss, optimizer and GPU configuration are unspecified.</text>
+<text x="63" y="1378" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#06695f">BLEU-4 scores text overlap; pass@k scores RTL test success.</text>
+<text x="650" y="1249" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PPA REGRESSION  /  SKYWATER 130 NM EVALUATION</text>
+<text x="650" y="1287" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Predict tool-measured values.</text>
+<text x="650" y="1322" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Design Compiler supplies area and critical-path delay.</text>
+<text x="650" y="1348" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">PrimeTime supplies power. The test uses dynamic power.</text>
+<text x="650" y="1378" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#06695f">Relative error per design = |prediction − measured| / |measured|.</text>
+<text x="46" y="1464" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1468" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results, by task</text>
+<rect x="45" y="1496" width="1190" height="194" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1528" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TASK / SCORE</text>
+<text x="417" y="1528" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">METHOD</text>
+<text x="780" y="1528" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PUBLISHED RESULT</text>
+<text x="63" y="1567" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Understanding · BLEU-4</text>
+<text x="417" y="1567" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">DeepSeek-V2-Lite 16B, fine-tuned</text>
+<text x="780" y="1567" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#06695f">0.2311 → 13.6972</text>
+<text x="63" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">RTL · RTLLM pass@1 / @5</text>
+<text x="417" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">CodeGen2.5 7B, fine-tuned</text>
+<text x="780" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#06695f">24.14% / 24.14%</text>
+<text x="63" y="1639" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">RTL · VerilogEval pass@1 / @5</text>
+<text x="417" y="1639" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">CodeGen2.5 7B, fine-tuned</text>
+<text x="780" y="1639" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#06695f">24.36% / 25.00%</text>
+<text x="63" y="1675" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">PPA · MAPE, lower is better</text>
+<text x="417" y="1675" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">MasterRTL, all 146 training designs</text>
+<text x="780" y="1675" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#06695f">Area 0.3303 · Power 0.6501 · Delay 3.4769</text>
+<text x="46" y="1731" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">pass@k estimates how often at least one of k drafts passes. Table VII reports benchmark results jointly for completion and generation.</text>
+<text x="46" y="1762" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">PPA values follow Table VIII’s MAPE scale. The largest relative error was for delay on the 10 held-out designs.</text>
+<path d="M46 1803 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1109/ICLAD65226.2025.00029">
+<text x="46" y="1854" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ICLAD 2025 paper ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/zeju-0727/DeepCirCuitX_Dataset/tree/0677711f32c8117c266feed7a96dd02bd8df01ab">
+<text x="355" y="1854" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Archive with example ↗</text>
+</a>
+<a target="_blank" href="https://zedongpeng.com/assets/pdf/publication_papers/DeepCircuitX_A_Comprehensive_Repository-Level_Dataset_for_RTL_Code_Understanding_Generation_and_PPA_Analysis.pdf#page=4">
+<text x="712" y="1854" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Task counts ↗</text>
+</a>
+<a target="_blank" href="https://zedongpeng.com/assets/pdf/publication_papers/DeepCircuitX_A_Comprehensive_Repository-Level_Dataset_for_RTL_Code_Understanding_Generation_and_PPA_Analysis.pdf#page=5">
+<text x="988" y="1854" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results tables ↗</text>
+</a>
+</svg>

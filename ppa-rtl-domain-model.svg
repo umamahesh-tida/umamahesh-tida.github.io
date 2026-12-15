@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1950" viewBox="0 0 1280 1950" role="img" aria-labelledby="title desc"><title id="title">PPA-RTL — Training Verilog generators from synthesis results</title><desc id="desc">A calendar counter crosses midnight. A worked example ranks five RTL candidates by normalized synthesis metrics, and direct preference optimization trains a generator from the highest and lowest scoring pair. Reported calendar measurements, RTLLM average PPA reductions and the functional pass@5 decline are shown separately.</desc>
+<rect x="0" y="0" width="1280" height="1950" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1950" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   DAC 2025</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Yifang Zhao et al.</text>
+<text x="40" y="107" text-anchor="start" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#193b3c">PPA-RTL</text>
+<text x="40" y="148" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Training Verilog generators from power, timing and area reports</text>
+<rect x="40" y="184" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="209" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="213" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">One calendar tick at midnight</text>
+<rect x="40" y="240" width="1200" height="90" rx="8" fill="#193b3c"/>
+<text x="224" y="299" text-anchor="middle" font-family="Menlo, monospace" font-size="44" font-weight="700" fill="#baefd3">23:59:58</text>
+<text x="627" y="299" text-anchor="middle" font-family="Menlo, monospace" font-size="44" font-weight="700" fill="#baefd3">23:59:59</text>
+<text x="1033" y="299" text-anchor="middle" font-family="Menlo, monospace" font-size="44" font-weight="700" fill="#baefd3">00:00:00</text>
+<path d="M405 285 H448 m-9 -6 l9 6 -9 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M807 285 H850 m-9 -6 l9 6 -9 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="369" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">On each rising clock edge, increment seconds. At 23:59:59, seconds, minutes and hours all wrap to zero.</text>
+<rect x="40" y="389" width="591" height="86" rx="7" fill="#e4eef4"/>
+<text x="54" y="424" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">Supervised model · three clocked blocks</text>
+<text x="54" y="455" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">One block each for seconds, minutes and hours.</text>
+<rect x="649" y="389" width="591" height="86" rx="7" fill="#e1efe8"/>
+<text x="663" y="424" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">After preference training · one clocked block</text>
+<text x="663" y="455" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Nested checks handle the three rollovers together.</text>
+<rect x="40" y="510" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="535" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="539" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Rank five RTL candidates using synthesis reports</text>
+<text x="40" y="579" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">3,000 RTLCoder descriptions</text>
+<path d="M382 571 H416 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="430" y="579" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">5 designs each, including the reference</text>
+<path d="M853 571 H883 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="897" y="579" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">Synopsys Design Compiler</text>
+<text x="40" y="618" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Map to TSMC 90 nm cells. Keep synthesizable designs. Min–max normalize each metric within a prompt.</text>
+<text x="40" y="670" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">WORKED CALENDAR EXAMPLE   /   ILLUSTRATIVE NORMALIZED VALUES</text>
+<text x="65" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">RTL</text>
+<text x="307" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">POWER</text>
+<text x="491" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">DELAY</text>
+<text x="675" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">AREA</text>
+<text x="869" y="710" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">SCORE</text>
+<rect x="40" y="724" width="1200" height="34" rx="4" fill="#e1efe8"/>
+<text x="65" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">A</text>
+<text x="307" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">0.0</text>
+<text x="491" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">0.4</text>
+<text x="675" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">0.2</text>
+<text x="869" y="749" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#08685b">−0.20</text>
+<text x="1040" y="748" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">CHOSEN</text>
+<rect x="40" y="762" width="1200" height="34" rx="4" fill="#fff"/>
+<text x="65" y="787" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">B</text>
+<text x="307" y="787" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.5</text>
+<text x="491" y="787" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.0</text>
+<text x="675" y="787" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">1.0</text>
+<text x="869" y="787" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">−0.50</text>
+<rect x="40" y="800" width="1200" height="34" rx="4" fill="#fff"/>
+<text x="65" y="825" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">C</text>
+<text x="307" y="825" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.2</text>
+<text x="491" y="825" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.7</text>
+<text x="675" y="825" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.3</text>
+<text x="869" y="825" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">−0.40</text>
+<rect x="40" y="838" width="1200" height="34" rx="4" fill="#fff"/>
+<text x="65" y="863" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">D</text>
+<text x="307" y="863" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.8</text>
+<text x="491" y="863" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.5</text>
+<text x="675" y="863" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">0.0</text>
+<text x="869" y="863" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#193b3c">−0.43</text>
+<rect x="40" y="876" width="1200" height="34" rx="4" fill="#fff2e7"/>
+<text x="65" y="901" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#974c2c">E</text>
+<text x="307" y="901" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#974c2c">1.0</text>
+<text x="491" y="901" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#974c2c">1.0</text>
+<text x="675" y="901" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#974c2c">0.7</text>
+<text x="869" y="901" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#974c2c">−0.90</text>
+<text x="1040" y="900" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">REJECTED</text>
+<text x="40" y="954" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Equal weights</text>
+<text x="201" y="954" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#285b7a">score = −(power + delay + area) / 3</text>
+<text x="744" y="954" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Highest score wins. Delay alone favors B.</text>
+<text x="40" y="993" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Seven weighting schemes yield seven datasets. The equal-weight dataset contains 1,892 chosen–rejected pairs.</text>
+<rect x="40" y="1035" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1060" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1064" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Use the stored preference to train the generator</text>
+<rect x="40" y="1093" width="345" height="89" rx="7" fill="#e4eef4"/>
+<text x="53" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">OFFLINE TRAINING RECORD</text>
+<text x="53" y="1158" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Prompt + A chosen + E rejected</text>
+<path d="M391 1137 H427 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="435" y="1093" width="370" height="89" rx="7" fill="#e1efe8"/>
+<text x="448" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DIRECT PREFERENCE OPTIMIZATION</text>
+<text x="448" y="1158" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Compare A and E to a fixed model.</text>
+<path d="M811 1137 H847 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="855" y="1093" width="385" height="89" rx="7" fill="#e4eef4"/>
+<text x="868" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">GRADIENT UPDATE</text>
+<text x="868" y="1158" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Raise the relative odds of A over E.</text>
+<rect x="40" y="1202" width="1200" height="87" rx="7" fill="#193b3c"/>
+<text x="57" y="1238" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">g(y) = log [p_train(y | prompt) / p_ref(y | prompt)]</text>
+<text x="57" y="1271" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#baefd3">DPO loss = −log sigmoid(β × [g(A) − g(E)])</text>
+<text x="40" y="1331" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Starting checkpoints</text>
+<text x="271" y="1331" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Start from DeepSeek-Coder-6.7B or the supervised RTLCoder-DeepSeek-6.7B checkpoint.</text>
+<text x="40" y="1366" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Training hardware</text>
+<text x="271" y="1366" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">8 × NVIDIA A100 GPUs, 80 GB each. Synthesis reports are computed before training.</text>
+<rect x="40" y="1410" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1435" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1439" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Hardware costs fell. Fewer tasks passed the testbench.</text>
+<text x="40" y="1483" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Reported comparison: supervised RTLCoder → the same starting model trained with equal-weight DPO.</text>
+<text x="40" y="1532" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">CALENDAR CASE STUDY   /   MEASURED AFTER SYNTHESIS</text>
+<rect x="40" y="1550" width="386" height="88" rx="7" fill="#e4eef4"/>
+<text x="54" y="1580" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">POWER</text>
+<text x="54" y="1618" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">1.5884 → 1.4871 mW</text>
+<rect x="446" y="1550" width="386" height="88" rx="7" fill="#e4eef4"/>
+<text x="460" y="1580" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">CRITICAL-PATH DELAY</text>
+<text x="460" y="1618" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">0.29 → 0.26 ns</text>
+<rect x="852" y="1550" width="388" height="88" rx="7" fill="#e4eef4"/>
+<text x="866" y="1580" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">CELL AREA</text>
+<text x="866" y="1618" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#193b3c">536.96 → 496.04 µm²</text>
+<text x="40" y="1691" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">RTLLM-v1.1   /   AVERAGE PPA REDUCTIONS</text>
+<text x="835" y="1691" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">RTLLM-v1.1   /   FUNCTIONAL PASS@5</text>
+<rect x="40" y="1710" width="245" height="111" rx="7" fill="#e1efe8"/>
+<text x="56" y="1763" text-anchor="start" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#08685b">20.97%</text>
+<text x="56" y="1798" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">lower power</text>
+<rect x="300" y="1710" width="245" height="111" rx="7" fill="#e1efe8"/>
+<text x="316" y="1763" text-anchor="start" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#08685b">14.68%</text>
+<text x="316" y="1798" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">shorter delay</text>
+<rect x="560" y="1710" width="245" height="111" rx="7" fill="#e1efe8"/>
+<text x="576" y="1763" text-anchor="start" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#08685b">29.05%</text>
+<text x="576" y="1798" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">less area</text>
+<rect x="835" y="1710" width="405" height="111" rx="7" fill="#fff2e7"/>
+<text x="852" y="1760" text-anchor="start" font-family="Menlo, monospace" font-size="34" font-weight="700" fill="#974c2c">48.3% → 41.4%</text>
+<text x="852" y="1798" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Down 6.9 percentage points</text>
+<text x="40" y="1864" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Pass@5 credits a task when at least one of five generated designs passes its functional checks.</text>
+<path d="M40 1892 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://doi.org/10.1109/DAC63849.2025.11132897" target="_blank">
+<text x="40" y="1928" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Zhao et al.  ·  Hardware Generation with High Flexibility using Reinforcement Learning Enhanced LLMs</text>
+</a>
+<text x="1240" y="1928" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Alg. 1   /   Tables I–V</text>
+</svg>

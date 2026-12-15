@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2028" viewBox="0 0 1280 2028" role="img" aria-labelledby="title desc"><title id="title">OriGen — Learning to generate and repair Verilog</title><desc id="desc">A synchronous flip-flop illustrates code-to-code augmentation. Next-token loss trains the Gen adapter and then the Fix adapter. A 7458 circuit demonstrates compiler feedback. Generation and repair outcomes are reported separately.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#096b60" stroke-width="1.6"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#994b28" stroke-width="1.6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#275a7d" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2028" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2028" rx="0" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="40" y="42" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">DOMAIN MODELS   /   ORIGEN</text>
+<text xml:space="preserve" x="1240" y="42" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="end">Cui et al.  ·  ICCAD 2024</text>
+<text xml:space="preserve" x="40" y="105" fill="#15393c" font-family="Georgia, serif" font-size="49" font-weight="400" text-anchor="start">OriGen: Learning to generate and repair Verilog</text>
+<rect x="40" y="151" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="178" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text xml:space="preserve" x="106" y="181" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Build training examples from a flip-flop</text>
+<rect x="40" y="211" width="330" height="166" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="60" y="242" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">SEED RTL  /  D FLIP-FLOP</text>
+<text xml:space="preserve" x="60" y="281" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">@(posedge clk)</text>
+<text xml:space="preserve" x="60" y="313" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">if (rst) q &lt;= 0;</text>
+<text xml:space="preserve" x="60" y="345" fill="#fffefa" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">else if (ena) q &lt;= d;</text>
+<path d="M374 294 H400" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="409" y="211" width="408" height="166" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="430" y="242" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">CLAUDE 3 HAIKU DESCRIBES IT</text>
+<text xml:space="preserve" x="430" y="282" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">On each rising clock edge, reset</text>
+<text xml:space="preserve" x="430" y="313" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">clears q. Otherwise, capture d if</text>
+<text xml:space="preserve" x="430" y="344" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">enabled, or keep the previous q.</text>
+<path d="M821 294 H847" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="856" y="211" width="384" height="166" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="876" y="242" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">CLAUDE 3 HAIKU WRITES RTL</text>
+<text xml:space="preserve" x="876" y="284" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Regenerate from the description.</text>
+<text xml:space="preserve" x="876" y="324" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Icarus checks compilation.</text>
+<text xml:space="preserve" x="876" y="354" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Keep the compiling RTL as the target.</text>
+<rect x="40" y="395" width="1200" height="87" rx="10" fill="#e1f1e9" stroke="none"/>
+<text xml:space="preserve" x="60" y="425" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">EXAMPLE RISING EDGES</text>
+<text xml:space="preserve" x="60" y="459" fill="#15393c" font-family="Menlo, monospace" font-size="22" font-weight="400" text-anchor="start">(rst, ena, d)</text>
+<text xml:space="preserve" x="347" y="427" fill="#096b60" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="start">1, 1, 1</text>
+<text xml:space="preserve" x="347" y="460" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">reset → q = 0</text>
+<text xml:space="preserve" x="649" y="427" fill="#096b60" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="start">0, 1, 1</text>
+<text xml:space="preserve" x="649" y="460" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">load → q = 1</text>
+<text xml:space="preserve" x="951" y="427" fill="#096b60" font-family="Menlo, monospace" font-size="21" font-weight="700" text-anchor="start">0, 0, 0</text>
+<text xml:space="preserve" x="951" y="460" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">hold → q = 1</text>
+<text xml:space="preserve" x="40" y="521" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Generation training used about 180,000 examples in the paper’s full data-scaling run.</text>
+<text xml:space="preserve" x="40" y="555" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Public release (rows)   217,462 descriptions   ·   222,075 instructions   ·   5,444 debugging examples</text>
+<rect x="40" y="601" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="628" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text xml:space="preserve" x="106" y="631" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Train one adapter to generate RTL and a second to repair it</text>
+<rect x="40" y="659" width="1200" height="65" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="640" y="702" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="middle">Shared frozen base   ·   DeepSeek-Coder-7B-Instruct-v1.5</text>
+<rect x="40" y="750" width="565" height="187" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="58" y="781" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">STAGE 1  /  GENERATION</text>
+<a href="https://huggingface.co/henryen/OriGen" target="_blank" rel="noopener">
+<text xml:space="preserve" x="58" y="825" fill="#15393c" font-family="Georgia, serif" font-size="33" font-weight="700" text-anchor="start">OriGen  ·  Gen LoRA ↗</text>
+</a>
+<text xml:space="preserve" x="58" y="861" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Input    Instruction describing the circuit</text>
+<text xml:space="preserve" x="58" y="895" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Target   Compiling, regenerated RTL</text>
+<text xml:space="preserve" x="58" y="922" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Learn to produce the first draft.</text>
+<rect x="675" y="750" width="565" height="187" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="693" y="781" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">STAGE 2  /  CONTINUE FROM GEN</text>
+<a href="https://huggingface.co/henryen/OriGen_Fix" target="_blank" rel="noopener">
+<text xml:space="preserve" x="693" y="825" fill="#15393c" font-family="Georgia, serif" font-size="33" font-weight="700" text-anchor="start">OriGen_Fix  ·  Fix LoRA ↗</text>
+</a>
+<text xml:space="preserve" x="693" y="861" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Input    Instruction + failed RTL + diagnostic</text>
+<text xml:space="preserve" x="693" y="895" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Target   Corrected RTL with the same interface</text>
+<text xml:space="preserve" x="693" y="922" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Keep the Gen checkpoint for drafting.</text>
+<path d="M609 814 H665" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="40" y="972" width="1200" height="86" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="640" y="1007" fill="#15393c" font-family="Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">Standard supervised loss    L = mean[−log P(next target token | input, earlier target tokens)]</text>
+<text xml:space="preserve" x="640" y="1041" fill="#994b28" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Backpropagation updates Gen on generation targets, then Fix on repair targets.</text>
+<path d="M323 969 V943" fill="none" stroke="#994b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#w)"/>
+<path d="M958 969 V943" fill="none" stroke="#994b28" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#w)"/>
+<text xml:space="preserve" x="40" y="1098" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">AdamW  ·  batch 8  ·  cosine learning-rate decay  ·  3% warm-up  ·  epochs and GPU hardware unreported</text>
+<rect x="40" y="1140" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1167" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text xml:space="preserve" x="106" y="1170" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Follow one 7458 draft through compiler-guided repair</text>
+<rect x="40" y="1199" width="377" height="162" rx="10" fill="#f6e7db" stroke="none"/>
+<text xml:space="preserve" x="60" y="1230" fill="#994b28" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GEN DRAFT  /  FAILS</text>
+<text xml:space="preserve" x="60" y="1272" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">wire p1y_temp;</text>
+<text xml:space="preserve" x="60" y="1308" fill="#15393c" font-family="Menlo, monospace" font-size="21" font-weight="400" text-anchor="start">always @* p1y_temp = …;</text>
+<text xml:space="preserve" x="60" y="1341" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">Both temporary wires have this error.</text>
+<path d="M422 1279 H444" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="451" y="1199" width="350" height="162" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="471" y="1230" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">ICARUS DIAGNOSTIC</text>
+<text xml:space="preserve" x="471" y="1273" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">A procedural assignment</text>
+<text xml:space="preserve" x="471" y="1304" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">cannot drive a wire.</text>
+<text xml:space="preserve" x="471" y="1341" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start">Send task + draft + error to Fix.</text>
+<path d="M806 1279 H832" fill="none" stroke="#096b60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#g)"/>
+<rect x="840" y="1199" width="400" height="162" rx="10" fill="#15393c" stroke="none"/>
+<text xml:space="preserve" x="859" y="1230" fill="#b8e2d1" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">FIX REVISION  /  RECOMPILE</text>
+<text xml:space="preserve" x="859" y="1272" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Drive each output directly</text>
+<text xml:space="preserve" x="859" y="1306" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="start">with a continuous assign.</text>
+<text xml:space="preserve" x="859" y="1341" fill="#b8e2d1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">If compilation fails again, retry.*</text>
+<rect x="40" y="1380" width="1200" height="131" rx="10" fill="#e1edf4" stroke="none"/>
+<text xml:space="preserve" x="60" y="1410" fill="#275a7d" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">7458 FUNCTIONAL CHECK  /  FOUR AND GATES FEED TWO OR GATES</text>
+<text xml:space="preserve" x="60" y="1454" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">p1y = (a &amp; b &amp; c) | (d &amp; e &amp; f)</text>
+<text xml:space="preserve" x="60" y="1488" fill="#15393c" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="start">p2y = (g &amp; h) | (i &amp; j)</text>
+<text xml:space="preserve" x="675" y="1454" fill="#275a7d" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">1,024 / 1,024 input patterns passed</text>
+<text xml:space="preserve" x="675" y="1487" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Local simulation of the repaired logic with shortened pin names.</text>
+<text xml:space="preserve" x="40" y="1548" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">*The inference loop stops on compilation success or the retry limit. Simulation checks the intended behavior.</text>
+<rect x="40" y="1593" width="50" height="37" rx="8" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="65" y="1620" fill="#fffefa" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">04</text>
+<text xml:space="preserve" x="106" y="1623" fill="#15393c" font-family="Georgia, serif" font-size="34" font-weight="400" text-anchor="start">Measure first drafts and one-attempt repairs separately</text>
+<rect x="40" y="1650" width="524" height="249" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="60" y="1683" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">GENERATION  /  REPAIR DISABLED</text>
+<text xml:space="preserve" x="60" y="1738" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">VerilogEval-Human   pass@1</text>
+<text xml:space="preserve" x="540" y="1738" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="end">54.4%</text>
+<text xml:space="preserve" x="60" y="1794" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">VerilogEval-Machine   pass@1</text>
+<text xml:space="preserve" x="540" y="1794" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="end">74.1%</text>
+<text xml:space="preserve" x="60" y="1850" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">RTLLM   pass@5</text>
+<text xml:space="preserve" x="540" y="1850" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="end">65.5%</text>
+<rect x="588" y="1650" width="652" height="249" rx="10" fill="#fffefa" stroke="#bed1c8"/>
+<text xml:space="preserve" x="609" y="1683" fill="#096b60" font-family="Menlo, monospace" font-size="17" font-weight="700" text-anchor="start">REPAIR  /  221 VERILOGFIXEVAL CASES</text>
+<text xml:space="preserve" x="609" y="1717" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Same compiler feedback in both runs  ·  pass@1</text>
+<text xml:space="preserve" x="609" y="1772" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Compiles</text>
+<rect x="765" y="1742" width="203.20000000000002" height="17" rx="3" fill="#6d8581" stroke="none"/>
+<text xml:space="preserve" x="976.2" y="1757" fill="#15393c" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="start">63.5%</text>
+<rect x="765" y="1768" width="285.12" height="17" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="1058.12" y="1783" fill="#15393c" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="start">89.1%</text>
+<text xml:space="preserve" x="609" y="1847" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Passes tests</text>
+<rect x="765" y="1817" width="81.92000000000002" height="17" rx="3" fill="#6d8581" stroke="none"/>
+<text xml:space="preserve" x="854.9200000000001" y="1832" fill="#15393c" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="start">25.6%</text>
+<rect x="765" y="1843" width="107.2" height="17" rx="3" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="880.2" y="1858" fill="#15393c" font-family="Menlo, monospace" font-size="18" font-weight="700" text-anchor="start">33.5%</text>
+<rect x="610" y="1873" width="14" height="14" rx="2" fill="#6d8581" stroke="none"/>
+<text xml:space="preserve" x="631" y="1886" fill="#466164" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Before repair training</text>
+<rect x="858" y="1873" width="14" height="14" rx="2" fill="#096b60" stroke="none"/>
+<text xml:space="preserve" x="879" y="1886" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">After repair training</text>
+<text xml:space="preserve" x="40" y="1941" fill="#15393c" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start">Repair training improved compilation by 25.6 percentage points and functional correctness by 7.9.</text>
+<path d="M40 1965 H1240" fill="none" stroke="#bed1c8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/pdf/2407.16237#page=5" target="_blank" rel="noopener">
+<text xml:space="preserve" x="40" y="2002" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Flip-flop · Fig. 4 ↗</text>
+</a>
+<a href="https://arxiv.org/pdf/2407.16237#page=6" target="_blank" rel="noopener">
+<text xml:space="preserve" x="304" y="2002" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">7458 repair · Fig. 5 ↗</text>
+</a>
+<a href="https://github.com/pku-liang/OriGen" target="_blank" rel="noopener">
+<text xml:space="preserve" x="599" y="2002" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Training data &amp; models ↗</text>
+</a>
+<a href="https://arxiv.org/html/2407.16237v2#S4" target="_blank" rel="noopener">
+<text xml:space="preserve" x="943" y="2002" fill="#096b60" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Results · Tables 1–4 ↗</text>
+</a>
+</svg>

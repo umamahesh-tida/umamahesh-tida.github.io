@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1995" viewBox="0 0 1280 1995" role="img" aria-labelledby="title desc"><title id="title">B030 NotSoTiny — RTL Module Completion in Tiny Tapeout Projects</title><desc id="desc">Release sizes, prompt and response templates, a formally checked register example, syntax and equivalence scores, and the original and updated 25-12 results.</desc>
+<rect x="0" y="0" width="1280" height="1995" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1995" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B030  /  NotSoTiny</text>
+<text x="1233" y="42" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="110" text-anchor="start" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#18383c">RTL Module Completion in Tiny Tapeout Projects</text>
+<text x="46" y="157" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#446168">Can a model reconstruct a missing module body by reading the project that uses it?</text>
+<rect x="45" y="183" width="1188" height="133" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="217" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bfded4">DATASET SIZE  /  ONE HIDDEN MODULE BODY PER TASK</text>
+<text x="68" y="274" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">1,114</text>
+<text x="213" y="269" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">NST-25-12</text>
+<text x="213" y="296" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#c9e1d6">tasks  ·  7 shuttles</text>
+<text x="658" y="274" text-anchor="start" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fffefa">1,146</text>
+<text x="803" y="269" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">NST-26-07</text>
+<text x="803" y="296" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#c9e1d6">tasks  ·  9 shuttles</text>
+<path d="M630 238 v60" stroke="#648179" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="350" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The 26-07 CVDP export retains 1,128 of the 1,146 tasks after its Icarus Verilog syntax check on the reference designs.</text>
+<text x="45" y="423" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a project to a candidate implementation</text>
+<rect x="45" y="448" width="563" height="128" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="674" y="448" width="559" height="128" rx="12" fill="#173b40" stroke="none"/>
+<path d="M625 508 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="480" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  PROJECT RTL</text>
+<text x="66" y="525" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Other modules + target header + masked body</text>
+<text x="66" y="554" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Call sites, connections and comments supply the clues.</text>
+<text x="696" y="480" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c4e3d8">OUTPUT TEMPLATE  /  TARGET BODY</text>
+<text x="696" y="525" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#fffefa">&lt;synthesizable Verilog-2001 statements&gt;</text>
+<text x="696" y="554" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d5e8df">Insert the generated text between the two markers.</text>
+<rect x="45" y="605" width="383" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="635" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="95" y="636" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Build each task</text>
+<text x="60" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Merge source files and mask one body.</text>
+<text x="60" y="704" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Keep the older copy of near-duplicates.</text>
+<rect x="447" y="605" width="383" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="635" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="497" y="636" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Generate</text>
+<text x="462" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Prompt a pretrained model with the</text>
+<text x="462" y="704" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">masked project. Set aside the reference.</text>
+<rect x="850" y="605" width="383" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="865" y="635" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="900" y="636" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Check equivalence</text>
+<text x="865" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Compile the filled project. Yosys compares</text>
+<text x="865" y="704" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">candidate and reference with shared inputs.</text>
+<text x="46" y="770" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">25-12 construction: 5,309 masked tasks → 3,062 after deduplication → 1,114 whose reference passes a self-check.</text>
+<text x="45" y="841" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="837" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">26-07  /  ttsky26a_0013  /  register_16</text>
+<text x="46" y="881" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The CPU writes a 16-bit register when load is high. A later instruction still needs that stored value when load is low.</text>
+<rect x="45" y="907" width="561" height="195" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="676" y="907" width="557" height="195" rx="12" fill="#173b40" stroke="none"/>
+<path d="M625 1007 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="939" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VISIBLE IN THE PROMPT  /  CALL-SITE EXCERPT</text>
+<text x="66" y="976" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">register_16 A_reg (</text>
+<text x="66" y="1007" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">.in(ARegInput), .load(loadAReg &amp; inc),</text>
+<text x="66" y="1038" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">.clk(clk), .reset(reset), .out(ARegOutput)</text>
+<text x="66" y="1069" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">);</text>
+<text x="697" y="939" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">VALID COMPLETION  /  BODY ONLY</text>
+<text x="696" y="978" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">always @(posedge clk or posedge reset)</text>
+<text x="696" y="1013" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">  if (reset) out &lt;= 0;</text>
+<text x="696" y="1048" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">  else if (load) out &lt;= in;</text>
+<text x="696" y="1081" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#c7ded4">With load low, the register holds its previous value.</text>
+<rect x="45" y="1125" width="1188" height="165" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1156" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CLOCK TRACE  /  RESET HAS CLEARED THE REGISTER</text>
+<text x="68" y="1190" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">Rising edge</text>
+<text x="307" y="1190" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">load</text>
+<text x="468" y="1190" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">in (hex)</text>
+<text x="686" y="1190" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">Correct body</text>
+<text x="933" y="1190" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#446168">Always-load bug</text>
+<text x="68" y="1228" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">1</text>
+<text x="309" y="1228" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">1</text>
+<text x="471" y="1228" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">0005</text>
+<text x="688" y="1228" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0005</text>
+<text x="935" y="1228" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">0005</text>
+<text x="68" y="1264" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">2</text>
+<text x="309" y="1264" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">0</text>
+<text x="471" y="1264" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">0009</text>
+<text x="688" y="1264" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">0005</text>
+<text x="935" y="1264" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">0009  ×</text>
+<text x="46" y="1331" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Local module-level Yosys check: all 16 output bits proved for the valid body. The second edge exposes the faulty body.</text>
+<text x="45" y="1401" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Scoring and cost</text>
+<rect x="45" y="1425" width="1188" height="126" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1464" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Syntax (STX)</text>
+<text x="66" y="1502" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">1 if the filled RTL compiles.</text>
+<text x="66" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Icarus Verilog checks syntax.</text>
+<text x="456" y="1464" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Equivalence (EQV)</text>
+<text x="456" y="1502" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">1 if Yosys proves equivalence.</text>
+<text x="456" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">SAT, then induction up to 30 steps.</text>
+<text x="825" y="1464" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Partition coverage</text>
+<text x="825" y="1502" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">100 × proven cells / total cells.</text>
+<text x="825" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Partial credit for a given candidate.</text>
+<text x="46" y="1591" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The benchmark defines no training loss. The portal reports the mean of the per-shuttle EQV percentages.</text>
+<text x="45" y="1660" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results on NST-25-12</text>
+<rect x="45" y="1682" width="582" height="146" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="65" y="1715" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OFFICIAL LEADERBOARD</text>
+<text x="65" y="1772" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#06695f">31.57%</text>
+<text x="226" y="1768" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Kimi-K2.5</text>
+<text x="65" y="1805" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Direct module completion · 92.15% STX</text>
+<rect x="651" y="1682" width="582" height="146" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="671" y="1715" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ORIGINAL PAPER  /  TABLE 2</text>
+<text x="671" y="1772" text-anchor="start" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#06695f">23.4%</text>
+<text x="832" y="1768" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Qwen3-Coder-480B-A35B</text>
+<text x="671" y="1805" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Direct module completion · 86.8% STX</text>
+<text x="46" y="1868" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The authors’ public results table covers all seven shuttles in 25-12. The 26-07 release uses a different set of projects.</text>
+<path d="M46 1910 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2512.20823v1#S4.T2">
+<text x="46" y="1952" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Table 2 ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/HPAI-BSC/NotSoTiny-25-12">
+<text x="219" y="1952" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">25-12 tasks ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/HPAI-BSC/NotSoTiny-26-07/viewer/default/train?row=12">
+<text x="369" y="1952" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">26-07 example ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/datasets/HPAI-BSC/NotSoTiny-26-07-CVDP">
+<text x="548" y="1952" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">CVDP export ↗</text>
+</a>
+<a target="_blank" href="https://github.com/HPAI-BSC/TuRTLe/blob/6a32467e79d7a6cfbf3a6c579c24f20662475101/turtle/metrics/eval_notsotiny.py">
+<text x="712" y="1952" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Yosys grader ↗</text>
+</a>
+<a target="_blank" href="https://razinemg.github.io/notsotiny-website/">
+<text x="895" y="1952" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">25-12 leaderboard ↗</text>
+</a>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="2010" viewBox="0 0 1280 2010" role="img" aria-labelledby="t d"><title id="t">DeepRTL — Explaining Verilog and generating it from specifications</title><desc id="d">In the published flip-flop, clear takes effect on the rising clock edge. A waveform checks the explanation and a reconstruction. GPT-4 annotates open-source RTL and grades explanation similarity. Two Salesforce checkpoints are tuned separately to produce DeepRTL-220M and DeepRTL-16B. The reported scores are for the 220M model. Metrics distinguish text similarity, passing drafts, and solved designs.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2010" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2010" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   DEEPRTL</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Liu et al.  ·  ICLR 2025</text>
+<text x="40" y="108" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#173c3d" text-anchor="start">Explaining Verilog and generating it from specifications</text>
+<rect x="40" y="153" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="178" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="181" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Read the flip-flop RTL: when does clear take effect?</text>
+<rect x="40" y="209" width="471" height="308" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="64" y="245" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">PUBLISHED RTL  /  FIGURE 7 EXCERPT</text>
+<text x="64" y="293" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#265b7d" text-anchor="start">always @(posedge C)</text>
+<text x="64" y="331" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">  if (CLR)</text>
+<text x="64" y="365" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">    Q &lt;= 1&#x27;b0;</text>
+<text x="64" y="399" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">  else if (CE)</text>
+<text x="64" y="433" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">    Q &lt;= #FLOP_DELAY D;</text>
+<text x="64" y="484" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">FLOP_DELAY = 100 simulation time units.</text>
+<rect x="525" y="209" width="715" height="308" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="549" y="245" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SIMULATION  /  ZOOM AFTER Q HAS REACHED 1</text>
+<text x="765" y="284" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#99482e" text-anchor="middle">CLR rises</text>
+<text x="1056" y="284" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="middle">C rises</text>
+<path d="M 765 293 V 458" fill="none" stroke="#99482e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M 1056 293 V 458" fill="none" stroke="#265b7d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="549" y="326" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">C</text>
+<text x="549" y="387" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">CLR</text>
+<text x="549" y="448" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Q</text>
+<path d="M 617 310 H 668 V 334 H 1056 V 310 H 1204" fill="none" stroke="#265b7d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 617 395 H 765 V 371 H 1204" fill="none" stroke="#99482e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 617 432 H 1056 V 456 H 1204" fill="none" stroke="#096b60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="765" cy="432" r="5" fill="#096b60" stroke="none" stroke-width="2"/>
+<circle cx="1056" cy="456" r="5" fill="#096b60" stroke="none" stroke-width="2"/>
+<text x="765" y="491" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">Q stays at 1</text>
+<text x="1056" y="491" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">Q clears to 0</text>
+<text x="44" y="560" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="start">Figure 7 calls the clear asynchronous. In the published RTL, a rising clock edge samples CLR.</text>
+<rect x="40" y="610" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="635" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="638" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Reverse the task: turn the checked specification back into RTL</text>
+<rect x="40" y="668" width="566" height="235" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="63" y="707" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INPUT  /  CHECKED SPECIFICATION</text>
+<text x="64" y="748" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">At each rising edge, in priority order:</text>
+<text x="64" y="794" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Clear asserted  →  set Q to zero.</text>
+<text x="64" y="832" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Otherwise, if enabled, capture D after 100 units.</text>
+<text x="64" y="870" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Otherwise, hold Q.</text>
+<path d="M 611 786 h 47" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="668" y="668" width="572" height="235" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="691" y="707" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">OUTPUT  /  WORKED RECONSTRUCTION</text>
+<text x="692" y="754" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#096b60" text-anchor="start">always @(posedge C) begin</text>
+<text x="692" y="788" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">  if (CLR)      Q &lt;= 1&#x27;b0;</text>
+<text x="692" y="822" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">  else if (CE)  Q &lt;= #100 D;</text>
+<text x="692" y="856" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">end</text>
+<text x="44" y="945" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Replay the same stimulus on both versions: CLR rises, Q holds at 1, then the clock rises and Q clears.</text>
+<rect x="40" y="1000" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1025" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1028" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Fine-tune two Salesforce CodeT5+ checkpoints separately</text>
+<rect x="40" y="1054" width="570" height="150" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="626" y="1054" width="614" height="150" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="1089" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TRAINING DATA  /  WHO WRITES THE DESCRIPTIONS?</text>
+<text x="62" y="1135" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">61,755 open-source modules</text>
+<text x="395" y="1135" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="start">GPT-4 annotates</text>
+<text x="62" y="1179" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">213 proprietary modules</text>
+<text x="395" y="1179" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Engineers annotate</text>
+<text x="649" y="1089" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CURRICULUM  /  BOTH TRANSLATION DIRECTIONS</text>
+<text x="649" y="1135" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">Line → block → module</text>
+<text x="649" y="1174" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Detailed → high-level. GPT labels typically precede human labels.</text>
+<rect x="40" y="1220" width="1200" height="186" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="63" y="1258" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">STARTING CHECKPOINT</text>
+<text x="900" y="1258" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">FINE-TUNED MODEL</text>
+<a xlink:href="https://huggingface.co/Salesforce/codet5p-220m-bimodal">
+<text x="64" y="1309" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#173c3d" text-anchor="start">Salesforce/codet5p-220m-bimodal</text>
+</a>
+<path d="M 585 1301 h 280" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="899" y="1278" width="311" height="45" rx="7" fill="#e4f2eb" stroke="none"/>
+<text x="1054" y="1309" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#096b60" text-anchor="middle">DeepRTL-220M</text>
+<a xlink:href="https://huggingface.co/Salesforce/instructcodet5p-16b">
+<text x="64" y="1373" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#173c3d" text-anchor="start">Salesforce/instructcodet5p-16b</text>
+</a>
+<path d="M 585 1365 h 280" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="899" y="1342" width="311" height="45" rx="7" fill="#e4f2eb" stroke="none"/>
+<text x="1054" y="1373" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#096b60" text-anchor="middle">DeepRTL-16B</text>
+<g transform="translate(0 170)">
+<text x="44" y="1296" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Instruction tuning   ·   8 × NVIDIA A800 (80 GB each)   ·   DeepSpeed   ·   Up to 2,048 input tokens</text>
+<text x="44" y="1333" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">The paper describes encoder and cross-attention updates with a frozen deep decoder. Epochs and loss formula are unreported.</text>
+<rect x="40" y="1383" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1408" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1411" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Evaluate DeepRTL-220M on explanations and generated RTL</text>
+<rect x="40" y="1439" width="575" height="268" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="631" y="1439" width="609" height="268" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="1478" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DEEPRTL-220M  /  UNDERSTANDING</text>
+<text x="62" y="1520" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">GPT-4 grades 100 module explanations</text>
+<text x="62" y="1552" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">It scores meaning against the reference summary from 0 to 1.</text>
+<text x="62" y="1604" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Direct tuning</text>
+<rect x="224" y="1586" width="240" height="18" rx="3" fill="#f8f8f2" stroke="none"/>
+<rect x="224" y="1586" width="137.28" height="18" rx="3" fill="#8ba6a4" stroke="none"/>
+<text x="516" y="1605" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#496263" text-anchor="middle">0.572</text>
+<text x="62" y="1663" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Curriculum</text>
+<rect x="224" y="1645" width="240" height="18" rx="3" fill="#f8f8f2" stroke="none"/>
+<rect x="224" y="1645" width="169.2" height="18" rx="3" fill="#096b60" stroke="none"/>
+<text x="516" y="1664" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">0.705</text>
+<text x="653" y="1478" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DEEPRTL-220M  /  GENERATION</text>
+<text x="653" y="1520" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Icarus Verilog tests 5 drafts per design</text>
+<text x="653" y="1576" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">56 / 155 drafts</text>
+<text x="1208" y="1576" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#096b60" text-anchor="end">36.13%</text>
+<text x="653" y="1606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Count every passing implementation.</text>
+<path d="M 655 1621 H 1211" fill="none" stroke="#c2d3cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="653" y="1658" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">13 / 31 designs</text>
+<text x="1208" y="1658" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#096b60" text-anchor="end">41.94%</text>
+<text x="653" y="1687" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Count a design once if any of its five drafts passes.</text>
+<text x="43" y="1750" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">The flip-flop reconstruction in panel 2 is a separate simulation check.</text>
+<a xlink:href="https://proceedings.iclr.cc/paper_files/paper/2025/file/e9750610639c3e7a849cff746bf60dbd-Paper-Conference.pdf">
+<text x="43" y="1805" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#096b60" text-anchor="start">Source: Liu et al., DeepRTL (ICLR 2025)  ·  §§3–4  ·  Fig. 7  ·  Tables 2–3</text>
+</a></g></svg>

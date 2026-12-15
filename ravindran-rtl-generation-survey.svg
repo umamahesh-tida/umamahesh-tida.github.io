@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2080" viewBox="0 0 1280 2080" role="img" aria-labelledby="title desc"><title id="title">Ravindran et al.: Generating RTL with compiler and simulation feedback</title><desc id="desc">The journal article reviews 31 projects, then evaluates four models on two benchmarks. Five independent drafts are compared with up to ten feedback-driven iterations. A three-byte receiver shows why a valid frame requires state. Results, unequal budgets, and RTLLM denominator caveat are shown.</desc>
+<rect x="0" y="0" width="1280" height="2080" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2080" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  RAVINDRAN ET AL.</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">IEEE ACCESS 2026  /  SURVEY AND EXPERIMENT</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Generating RTL with compiler and simulation feedback</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#446168">How often can a general-purpose model implement a specification, and what can it fix after seeing a failed test?</text>
+<rect x="45" y="176" width="1190" height="113" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="230" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#fffefa">31 projects</text>
+<text x="65" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">reviewed across eight dimensions</text>
+<text x="550" y="230" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#fffefa">4 models</text>
+<text x="550" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">tested by the authors</text>
+<text x="928" y="230" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#fffefa">2 benchmarks</text>
+<text x="928" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">VerilogEval v2 and RTLLM v2.0</text>
+<path d="M508 195 v73" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M895 195 v73" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="350" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="355" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the review covers</text>
+<text x="46" y="396" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The 2025 preprint reviewed 26 projects. The 2026 journal article expands the review to 31 and codes each project for:</text>
+<rect x="45" y="420" width="372" height="89" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="58" y="450" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING</text>
+<text x="58" y="483" text-anchor="start" font-family="Arial, sans-serif" font-size="16.5" font-weight="400" fill="#18383c">Fine-tuning · reinforcement learning</text>
+<rect x="436" y="420" width="418" height="89" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="449" y="450" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GENERATION</text>
+<text x="449" y="483" text-anchor="start" font-family="Arial, sans-serif" font-size="16.5" font-weight="400" fill="#18383c">Agents · retrieval / examples · prompting</text>
+<rect x="872" y="420" width="363" height="89" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="885" y="450" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EVALUATION</text>
+<text x="885" y="483" text-anchor="start" font-family="Arial, sans-serif" font-size="16.5" font-weight="400" fill="#18383c">Debugging · post-RTL metrics · new suites</text>
+<text x="46" y="574" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="579" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">The authors’ experiment: generate, test, revise</text>
+<rect x="45" y="606" width="555" height="94" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="636" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Behavioral specification + module interface</text>
+<path d="M612 650 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="666" y="606" width="569" height="94" rx="12" fill="#173b40" stroke="none"/>
+<text x="684" y="636" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="684" y="677" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">RTL module with the required ports and timing</text>
+<rect x="45" y="719" width="567" height="143" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="751" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">BASELINE  /  UP TO FIVE INDEPENDENT DRAFTS</text>
+<text x="63" y="789" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Same prompt → sample → compile and simulate.</text>
+<text x="63" y="824" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">A task is solved if any of five drafts passes all tests.</text>
+<rect x="636" y="719" width="599" height="143" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="654" y="751" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REFLECTION  /  UP TO TEN ITERATIONS</text>
+<text x="654" y="789" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Draft → Icarus → errors or mismatches → revise.</text>
+<text x="654" y="824" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">LangGraph retains context. Stop at a pass or the limit.</text>
+<text x="46" y="900" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Temperature 0.7 unless noted. The feedback loop changes both the information available and the attempt budget.</text>
+<text x="46" y="964" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="969" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Why a three-byte receiver needs state</text>
+<text x="46" y="1008" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Problem 154, fsm_ps2data. Bit 3 marks a possible first byte. Once a frame starts, collect two more bytes, then pulse done.</text>
+<rect x="45" y="1034" width="1190" height="232" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="1067" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AFTER RISING EDGE</text>
+<text x="550" y="1067" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">1</text>
+<text x="730" y="1067" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">2</text>
+<text x="908" y="1067" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">3</text>
+<text x="1086" y="1067" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">4</text>
+<text x="64" y="1110" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Input byte (hex)</text>
+<text x="550" y="1110" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">08</text>
+<text x="730" y="1110" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">01</text>
+<text x="908" y="1110" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">02</text>
+<text x="1086" y="1110" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">00</text>
+<path d="M63 1123 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1153" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Reference done</text>
+<text x="550" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<text x="730" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<text x="908" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#06695f">1</text>
+<text x="1086" y="1153" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<path d="M63 1166 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1196" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Faulty done = in[3]</text>
+<text x="550" y="1196" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#914917">1</text>
+<text x="730" y="1196" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<text x="908" y="1196" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#914917">0</text>
+<text x="1086" y="1196" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">0</text>
+<path d="M63 1209 H1212" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="1239" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Valid frame (hex)</text>
+<text x="550" y="1239" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">—</text>
+<text x="730" y="1239" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">—</text>
+<text x="908" y="1239" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#06695f">080102</text>
+<text x="1086" y="1239" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#18383c">—</text>
+<text x="46" y="1304" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Local replay of the published reference. Testing only the current byte signals completion two clocks early and misses the complete frame.</text>
+<text x="46" y="1370" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1375" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How many tasks passed the supplied testbenches?</text>
+<text x="46" y="1415" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Reported success rates (%)   •   Each pair reads: five independent drafts → feedback-driven revisions.</text>
+<rect x="45" y="1438" width="1190" height="222" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1472" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MODEL</text>
+<text x="526" y="1472" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERILOGEVAL V2</text>
+<text x="909" y="1472" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM V2.0</text>
+<text x="64" y="1512" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Claude Sonnet 4</text>
+<text x="526" y="1512" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">73.72 → 89.74</text>
+<text x="909" y="1512" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">90.20 → 96.08</text>
+<text x="64" y="1552" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">GPT-4.1</text>
+<text x="526" y="1552" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">75.00 → 85.26</text>
+<text x="909" y="1552" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">88.24 → 96.08</text>
+<text x="64" y="1592" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">GPT-4.1-mini</text>
+<text x="526" y="1592" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">73.08 → 80.77</text>
+<text x="909" y="1592" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#914917">90.20 → 82.35</text>
+<text x="64" y="1632" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Llama 4 Maverick</text>
+<text x="526" y="1632" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">62.82 → 74.36</text>
+<text x="909" y="1632" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#18383c">66.00 → 71.43</text>
+<text x="46" y="1700" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">VerilogEval lists 156 tasks. RTLLM Table 5 lists 50 designs, but 96.08% does not resolve to a whole-number count out of 50.</text>
+<text x="46" y="1732" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#446168">The authors modified selected RTLLM prompts and testbenches, including the divider handshake. The divider still failed across models.</text>
+<text x="46" y="1797" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="87" y="1802" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where cost enters</text>
+<rect x="45" y="1828" width="1190" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="63" y="1861" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">INFERENCE COST  /  FIXED MODEL WEIGHTS</text>
+<text x="63" y="1900" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">cost = input tokens × input rate + output tokens × output rate</text>
+<text x="63" y="1926" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">Use per-token prices. Retries consume additional tokens. Simulation guides the next draft without a training-loss update.</text>
+<path d="M46 1974 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://doi.org/10.1109/ACCESS.2026.3665894">
+<text x="46" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">IEEE Access · Tables 3–5 ↗</text>
+</a>
+<a target="_blank" href="https://doi.org/10.20944/preprints202509.1681.v1">
+<text x="475" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">2025 preprint ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob154_fsm_ps2data_ref.sv">
+<text x="839" y="2025" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Problem 154 reference RTL ↗</text>
+</a>
+</svg>

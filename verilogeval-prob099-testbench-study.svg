@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1940" viewBox="0 0 1280 1940" role="img" aria-labelledby="title desc"><title id="title">VerilogEval Prob099: When a testbench fails before simulation</title><desc id="desc">One state-machine task in two benchmark releases. Mismatched named ports prevent elaboration. The revised testbench accepts reference-equivalent RTL and detects a deliberately faulty output in 23 of 200 simulation samples.</desc>
+<rect x="0" y="0" width="1280" height="1940" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1940" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART IV  /  VERILOGEVAL PROB099</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">m2014_q6c   /   TESTBENCH CASE STUDY</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#18383c">When a testbench fails before simulation</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Prob099 asks for two next-state signals. Its original testbench cannot connect to a module that implements the declared interface.</text>
+<rect x="45" y="177" width="1190" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">1 task</text>
+<text x="65" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#cce5dd">Prob099 from 156 upstream tasks</text>
+<text x="500" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">2 testbenches</text>
+<text x="500" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#cce5dd">NVlabs v2 and Veri-Sure v2-EXT</text>
+<text x="919" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="37" font-weight="700" fill="#fffefa">200 samples</text>
+<text x="919" y="259" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#cce5dd">in each completed simulation</text>
+<path d="M463 197 v70" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M883 197 v70" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="350" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="355" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the design must compute</text>
+<rect x="45" y="382" width="555" height="108" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="411" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Current state y[5:0] + one-bit input w</text>
+<text x="63" y="474" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Exactly one bit of y selects state A, B, C, D, E or F.</text>
+<path d="M611 437 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="665" y="382" width="570" height="108" rx="12" fill="#173b40" stroke="none"/>
+<text x="683" y="411" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE  /  TopModule</text>
+<text x="683" y="447" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">Y1 and Y3 are next-state bits for B and D.</text>
+<text x="683" y="474" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">The module computes both signals combinationally.</text>
+<text x="46" y="533" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Read the state transitions: A goes to B when w = 0. B, C, E and F go to D when w = 1.</text>
+<rect x="45" y="555" width="1190" height="96" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="583" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WORKED TRANSITIONS</text>
+<text x="63" y="625" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">A: 000001, w=0  →  (Y1,Y3)=(1,0)</text>
+<text x="675" y="625" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">C: 000100, w=1  →  (0,1)</text>
+<text x="46" y="717" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="722" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Why the original checker cannot run</text>
+<text x="46" y="761" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">At elaboration, the simulator connects named ports. A reference implementation makes a useful control for this step.</text>
+<rect x="45" y="786" width="1190" height="192" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="818" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CONNECTION</text>
+<text x="481" y="818" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">UPSTREAM v2</text>
+<text x="903" y="818" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERI-SURE v2-EXT</text>
+<text x="63" y="861" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Reference and design declare</text>
+<text x="481" y="861" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">Y1, Y3</text>
+<text x="903" y="861" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">Y1, Y3</text>
+<path d="M63 874 H1216" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="908" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">Testbench connects</text>
+<text x="481" y="908" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#914917">.Y2, .Y4</text>
+<text x="903" y="908" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#06695f">.Y1, .Y3</text>
+<path d="M63 921 H1216" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="955" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#18383c">State bus inside testbench</text>
+<text x="481" y="955" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">[6:1]</text>
+<text x="903" y="955" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">[5:0]</text>
+<text x="46" y="1019" text-anchor="start" font-family="Arial, sans-serif" font-size="18.5" font-weight="400" fill="#18383c">Two unknown output names on each of two instances produce four errors. The state buses have the same width in both versions.</text>
+<text x="46" y="1052" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">A specification ambiguity remains: the prompt header names Y1/Y3, while its prose names Y2/Y4. Both releases ship the same prompt.</text>
+<text x="46" y="1119" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1124" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Run the checker against known-good and deliberately faulty RTL</text>
+<text x="46" y="1162" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#446168">Use Icarus Verilog 12 with SystemVerilog enabled. Build the testbench, reference and candidate together, then simulate if the build succeeds.</text>
+<rect x="45" y="1188" width="1190" height="210" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1222" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TESTBENCH</text>
+<text x="382" y="1222" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CANDIDATE</text>
+<text x="822" y="1222" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">OBSERVED RESULT</text>
+<text x="63" y="1268" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Upstream</text>
+<text x="382" y="1268" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Reference logic as TopModule</text>
+<text x="822" y="1268" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#914917">4 port errors · no samples</text>
+<path d="M62 1282 H1217" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1319" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Veri-Sure</text>
+<text x="382" y="1319" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Same reference logic</text>
+<text x="822" y="1319" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">0 / 200 mismatches · pass</text>
+<path d="M62 1333 H1217" stroke="#c6d5cd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="1370" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Veri-Sure</text>
+<text x="382" y="1370" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Force Y1 = 0; retain Y3 logic</text>
+<text x="822" y="1370" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#914917">23 / 200 mismatches · fail</text>
+<text x="46" y="1437" text-anchor="start" font-family="Arial, sans-serif" font-size="18.7" font-weight="400" fill="#18383c">Why the faulty version fails: on A with w = 0, the reference raises Y1. The candidate holds it low. Y3 matched throughout the run.</text>
+<text x="46" y="1505" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1510" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How to interpret the result</text>
+<rect x="45" y="1538" width="1190" height="116" rx="12" fill="#173b40" stroke="none"/>
+<text x="63" y="1569" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">FUNCTIONAL VERDICT</text>
+<text x="63" y="1606" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">Pass = successful build and simulation with zero mismatched samples.</text>
+<text x="63" y="1638" text-anchor="start" font-family="Arial, sans-serif" font-size="17.5" font-weight="400" fill="#cce5dd">An elaboration error prevents a behavioral verdict. This one-task checker replay uses no trained model, training loss or pass@k ranking.</text>
+<text x="46" y="1700" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Both testbenches occupy 3,037 bytes despite the port edits. Both 173-byte reference files match byte for byte.</text>
+<text x="46" y="1737" text-anchor="start" font-family="Arial, sans-serif" font-size="17.6" font-weight="400" fill="#446168">Veri-Sure reports the same upstream failure in Verilator (Appendix A.4). The sample and mismatch counts above come from our Icarus replay.</text>
+<path d="M46 1790 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/blob/c498220d0a52248f8e3fdffe279075215bde2da6/dataset_spec-to-rtl/Prob099_m2014_q6c_test.sv">
+<text x="46" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">NVlabs testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/verilog-eval/issues/13">
+<text x="349" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Upstream issue #13 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/xyjoey/Veri-Sure/blob/6e92285a08f8010bb9461613f1c9752e80f60eb2/benchmarks/verilogeval-v2-ext/dataset_spec-to-rtl/Prob099_m2014_q6c_test.sv">
+<text x="655" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Veri-Sure testbench ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2601.19747v1#A1.SS4">
+<text x="973" y="1848" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Appendix A.4 ↗</text>
+</a>
+</svg>

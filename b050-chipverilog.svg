@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1976" viewBox="0 0 1280 1976" role="img" aria-labelledby="title desc"><title id="title">B050 ChipVerilog — Generating Verilog for IP Blocks and Processor Cores</title><desc id="desc">64 hardware targets across five IP families. Five independent drafts undergo compilation and function checks. Of five released floating-point adder drafts, just the second passes sixteen test vectors. Includes pass at k and reproduced scores.</desc>
+<rect x="0" y="0" width="1280" height="1976" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1976" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B050  /  ChipVerilog</text>
+<text x="1233" y="43" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="113" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">Generating Verilog for IP Blocks</text>
+<text x="43" y="175" text-anchor="start" font-family="Georgia, serif" font-size="55" font-weight="400" fill="#18383c">and Processor Cores</text>
+<rect x="45" y="209" width="1188" height="143" rx="12" fill="#173b40" stroke="none"/>
+<text x="68" y="280" text-anchor="start" font-family="Arial, sans-serif" font-size="60" font-weight="700" fill="#fffefa">64</text>
+<text x="68" y="324" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d0e7df">generation targets</text>
+<path d="M307 241 v78" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="328" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">38</text>
+<text x="328" y="312" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">OR1200</text>
+<path d="M488 241 v78" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="509" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">11</text>
+<text x="509" y="312" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">MIPS-16</text>
+<path d="M669 241 v78" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">9</text>
+<text x="690" y="312" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">Double FPU</text>
+<path d="M850 241 v78" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="871" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">3</text>
+<text x="871" y="312" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">I²C</text>
+<path d="M1031 241 v78" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1052" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fffefa">3</text>
+<text x="1052" y="312" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">CORDIC</text>
+<text x="45" y="417" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a specification to five checked implementations</text>
+<rect x="45" y="443" width="560" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="673" y="443" width="560" height="116" rx="12" fill="#173b40" stroke="none"/>
+<path d="M624 501 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="476" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="64" y="515" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Target name, ports, function and timing</text>
+<text x="64" y="544" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The description specifies internal behavior and interfaces.</text>
+<text x="692" y="476" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bce5d2">OUTPUT TEMPLATE</text>
+<text x="692" y="516" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#fffefa">module &lt;target&gt;(&lt;ports&gt;); … endmodule</text>
+<text x="692" y="544" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#d0e7df">One Verilog implementation per independent request.</text>
+<rect x="45" y="586" width="388" height="122" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">1   Generate</text>
+<text x="61" y="661" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Send the same specification</text>
+<text x="61" y="687" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">five times. Each call starts fresh.</text>
+<rect x="445" y="586" width="388" height="122" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">2   Compile</text>
+<text x="461" y="661" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Icarus Verilog elaborates the</text>
+<text x="461" y="687" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">candidate with its dependencies.</text>
+<rect x="845" y="586" width="388" height="122" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="861" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">3   Check function</text>
+<text x="861" y="661" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Run Yosys equivalence or the</text>
+<text x="861" y="687" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">assigned self-checking simulation.</text>
+<text x="46" y="749" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Hierarchical checks replace the target module and retain its reference submodules. The generator receives no checker feedback.</text>
+<text x="46" y="779" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The paper assigns simulation to five full systems. The released harness also simulates the pipeline shown below.</text>
+<text x="45" y="823" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="819" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Floating-point add/subtract pipeline  /  released GPT-5.4 drafts</text>
+<rect x="45" y="848" width="1188" height="168" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="882" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bce5d2">TEST VECTOR 2  /  TWO 64-BIT OPERANDS</text>
+<text x="65" y="931" text-anchor="start" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#fffefa">16.0  −  1 × 10⁻²⁰⁸</text>
+<text x="65" y="973" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#d0e7df">Subtract, then round toward +∞.</text>
+<path d="M568 875 v113" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="594" y="882" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bce5d2">EXPECTED OUTPUT AT 260,000 ps</text>
+<text x="594" y="932" text-anchor="start" font-family="Menlo, monospace" font-size="31" font-weight="700" fill="#fffefa">4030000000000000</text>
+<text x="594" y="969" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#d0e7df">The exact result is just below 16. Rounding up gives 16.</text>
+<text x="46" y="1051" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#06695f">Draft B  /  out &lt;= result_pipe[19];   ready &lt;= fpuf_21;</text>
+<g transform="translate(0 36)">
+<text x="46" y="1060" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Draft B produced the expected bits. Draft D returned all zeros. The same testbench checks 16 vectors per draft.</text>
+<rect x="45" y="1088" width="228" height="122" rx="12" fill="#faecdc" stroke="none"/>
+<text x="59" y="1120" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">DRAFT A</text>
+<text x="59" y="1163" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#18383c">0 / 16</text>
+<text x="59" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#914917">FAIL</text>
+<rect x="285" y="1088" width="228" height="122" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="299" y="1120" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DRAFT B</text>
+<text x="299" y="1163" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#18383c">16 / 16</text>
+<text x="299" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">PASS</text>
+<rect x="525" y="1088" width="228" height="122" rx="12" fill="#faecdc" stroke="none"/>
+<text x="539" y="1120" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">DRAFT C</text>
+<text x="539" y="1163" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#18383c">1 / 16</text>
+<text x="539" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#914917">FAIL</text>
+<rect x="765" y="1088" width="228" height="122" rx="12" fill="#faecdc" stroke="none"/>
+<text x="779" y="1120" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">DRAFT D</text>
+<text x="779" y="1163" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#18383c">0 / 16</text>
+<text x="779" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#914917">FAIL</text>
+<rect x="1005" y="1088" width="228" height="122" rx="12" fill="#faecdc" stroke="none"/>
+<text x="1019" y="1120" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">DRAFT E</text>
+<text x="1019" y="1163" text-anchor="start" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#18383c">1 / 16</text>
+<text x="1019" y="1192" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#914917">FAIL</text>
+<text x="46" y="1252" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">All five compiled. One passed every vector. On this task, functional pass@1 = 1/5 = 20% and pass@5 = 100%.</text>
+<text x="45" y="1326" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What counts toward the score</text>
+<rect x="45" y="1348" width="1188" height="121" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1392" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#18383c">pass@k = mean over 64 targets [1 − C(5 − c, k) / C(5, k)]</text>
+<text x="66" y="1431" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Count c separately for compilation and functional success. C(n, k) counts the ways to choose k drafts from n.</text>
+<text x="66" y="1457" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The benchmark evaluates inference outputs. Its score uses pass/fail judgments and specifies no training loss.</text>
+<text x="45" y="1535" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results</text>
+<text x="1233" y="1531" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">Table 4, revision 3  /  reproduced from 960 released judgments</text>
+<rect x="45" y="1560" width="1188" height="208" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">METHOD · DIRECT GENERATION</text>
+<text x="458" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SYNTAX@1</text>
+<text x="634" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SYNTAX@5</text>
+<text x="820" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FUNCTIONAL@1</text>
+<text x="1030" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FUNCTIONAL@5</text>
+<path d="M64 1608 h1148" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="1639" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">GPT-5.4</text>
+<text x="458" y="1639" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">83.13%</text>
+<text x="634" y="1639" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">93.75%</text>
+<text x="820" y="1639" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">23.13%</text>
+<text x="1030" y="1639" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">37.50%</text>
+<path d="M64 1661 h1148" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="1692" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Claude Opus 4.5</text>
+<text x="458" y="1692" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">78.75%</text>
+<text x="634" y="1692" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#06695f">96.88%</text>
+<text x="820" y="1692" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">17.50%</text>
+<text x="1030" y="1692" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">35.94%</text>
+<path d="M64 1714 h1148" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="1745" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">DeepSeek V4 Pro</text>
+<text x="458" y="1745" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">45.94%</text>
+<text x="634" y="1745" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">78.13%</text>
+<text x="820" y="1745" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">13.44%</text>
+<text x="1030" y="1745" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#446168">23.44%</text>
+<text x="46" y="1813" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Across the 17 targets with at least two submodules, all three models scored 0% functional pass@5.</text>
+<path d="M45 1852 h1186" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2607.13079v3">
+<text x="46" y="1899" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Table 4 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/HKUSTGZ-MICS-LYU/ChipVerilog/tree/b76b967c3c6a0ce783dc6fa24929aea187afa35f/Des/double_fpu/fpu_addsub_pipeline">
+<text x="304" y="1899" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">FPU task and testbench ↗</text>
+</a>
+<a target="_blank" href="https://github.com/HKUSTGZ-MICS-LYU/ChipVerilog/tree/b76b967c3c6a0ce783dc6fa24929aea187afa35f/Result/codex/fpu_addsub_pipeline">
+<text x="652" y="1899" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Five generated drafts ↗</text>
+</a>
+<a target="_blank" href="https://github.com/HKUSTGZ-MICS-LYU/ChipVerilog/tree/b76b967c3c6a0ce783dc6fa24929aea187afa35f/artifact_evaluation">
+<text x="1003" y="1899" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Reproduce scores ↗</text>
+</a>
+</g></svg>

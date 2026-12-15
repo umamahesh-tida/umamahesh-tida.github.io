@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1840" viewBox="0 0 1280 1840" role="img" aria-labelledby="t d"><title id="t">CraftRTL — Training a Verilog generator with diagrams and repairs</title><desc id="d">A state graph supplies an RTL target. A reversed byte index supplies a repair exercise. Response-token loss updates all StarCoder2-15B weights. A table compares the four training conditions.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#99482e"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1840" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1840" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   CRAFTRTL</text>
+<text x="1238" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Liu et al.  ·  ICLR 2025</text>
+<text x="40" y="107" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#173c3d" text-anchor="start">Training a Verilog generator with diagrams and repairs</text>
+<rect x="40" y="153" width="48" height="34" rx="7" fill="#096b60" stroke="none"/>
+<text x="64" y="178" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="180" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Build a specification and its RTL from one state graph</text>
+<rect x="40" y="204" width="1200" height="227" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="66" y="242" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SAMPLED TRANSITIONS</text>
+<text x="465" y="242" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INPUT  /  EDGE LIST</text>
+<text x="818" y="242" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TARGET  /  VERILOG</text>
+<circle cx="107" cy="329" r="24" fill="#e4f2eb" stroke="#096b60" stroke-width="2"/>
+<text x="107" y="337" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="middle">B</text>
+<circle cx="322" cy="284" r="24" fill="#e4f2eb" stroke="#096b60" stroke-width="2"/>
+<text x="322" y="292" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="middle">C</text>
+<circle cx="322" cy="372" r="24" fill="#e4f2eb" stroke="#096b60" stroke-width="2"/>
+<text x="322" y="380" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="middle">D</text>
+<path d="M 131 323 L 294 287" fill="none" stroke="#096b60" stroke-width="3" marker-end="url(#g)"/>
+<path d="M 131 335 L 294 368" fill="none" stroke="#096b60" stroke-width="3" marker-end="url(#g)"/>
+<text x="188" y="296" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#173c3d" text-anchor="start">in = 1</text>
+<text x="187" y="378" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#173c3d" text-anchor="start">in = 0</text>
+<text x="465" y="301" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">B → C  when in = 1</text>
+<text x="465" y="350" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">B → D  when in = 0</text>
+<path d="M 721 323 h 64" fill="none" stroke="#096b60" stroke-width="3" marker-end="url(#g)"/>
+<text x="818" y="302" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#496263" text-anchor="start">case (state)</text>
+<text x="818" y="339" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#096b60" text-anchor="start"> B: next_state = in ? C : D;</text>
+<text x="818" y="375" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#496263" text-anchor="start">endcase</text>
+<text x="66" y="409" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Both the prompt and the target encode the same two transitions out of B.</text>
+<rect x="40" y="446" width="458" height="86" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="58" y="480" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">80.1K  teacher-generated exercises</text>
+<text x="58" y="513" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Teacher: Nemotron-4-340B-Instruct</text>
+<rect x="512" y="446" width="728" height="86" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="530" y="480" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">28.5K  program-constructed examples</text>
+<text x="530" y="513" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">12.5K truth tables / Karnaugh maps  ·  8K state machines  ·  8K waveforms</text>
+<rect x="40" y="576" width="48" height="34" rx="7" fill="#096b60" stroke="none"/>
+<text x="64" y="601" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="603" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Turn a recurring byte-selection error into a training example</text>
+<rect x="40" y="626" width="1200" height="264" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="66" y="664" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TASK  /  READ BYTE i, STARTING AT THE LEAST SIGNIFICANT BYTE</text>
+<text x="66" y="709" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">At i = 0, which byte should be read?</text>
+<rect x="66" y="743" width="116" height="74" rx="6" fill="#faebe3" stroke="none"/>
+<text x="124" y="790" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#99482e" text-anchor="middle">FA</text>
+<text x="124" y="848" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">31…24</text>
+<rect x="192" y="743" width="116" height="74" rx="6" fill="#f8f8f2" stroke="none"/>
+<text x="250" y="790" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#496263" text-anchor="middle">CE</text>
+<text x="250" y="848" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">23…16</text>
+<rect x="318" y="743" width="116" height="74" rx="6" fill="#f8f8f2" stroke="none"/>
+<text x="376" y="790" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#496263" text-anchor="middle">CA</text>
+<text x="376" y="848" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">15…8</text>
+<rect x="444" y="743" width="116" height="74" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="502" y="790" font-family="Menlo, monospace" font-size="35" font-weight="700" fill="#096b60" text-anchor="middle">FE</text>
+<text x="502" y="848" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">7…0</text>
+<text x="632" y="710" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">FAULTY INDEX</text>
+<text x="632" y="744" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">data[8*(3-i) +: 8]</text>
+<text x="927" y="744" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="start">→ bits 31…24 → FA</text>
+<text x="632" y="803" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CORRECTED INDEX</text>
+<text x="632" y="837" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">data[8*i +: 8]</text>
+<text x="927" y="837" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">→ bits 7…0 → FE</text>
+<text x="66" y="877" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#496263" text-anchor="start">data = 32&#x27;hFACE_CAFE</text>
+<text x="46" y="932" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">847 benchmark error reports</text>
+<text x="405" y="932" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#096b60" text-anchor="start">→</text>
+<text x="450" y="932" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">2,736 repair candidates</text>
+<text x="785" y="932" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#096b60" text-anchor="start">→</text>
+<text x="835" y="932" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">1,406 retained pairs</text>
+<text x="46" y="968" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Checkpoint errors guide the teacher to inject similar mistakes into other open-source RTL.</text>
+<rect x="40" y="1014" width="48" height="34" rx="7" fill="#096b60" stroke="none"/>
+<text x="64" y="1039" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1041" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Update all 15 billion generator parameters</text>
+<rect x="40" y="1064" width="1200" height="225" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="66" y="1102" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">FULL MIXTURE</text>
+<text x="450" y="1102" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">GENERATOR</text>
+<text x="870" y="1102" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">RESPONSE-TOKEN LOSS</text>
+<text x="66" y="1146" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#173c3d" text-anchor="start">≈110K examples</text>
+<text x="66" y="1183" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Prompt + target response</text>
+<path d="M 322 1140 h 96" fill="none" stroke="#096b60" stroke-width="3" marker-end="url(#g)"/>
+<rect x="450" y="1116" width="279" height="65" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="590" y="1158" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#173c3d" text-anchor="middle">StarCoder2-15B</text>
+<path d="M 749 1140 h 91" fill="none" stroke="#096b60" stroke-width="3" marker-end="url(#g)"/>
+<text x="870" y="1143" font-size="25" fill="#173c3d" font-family="Georgia, serif">L = −mean<tspan baseline-shift="sub" font-size="15">t</tspan> log p<tspan baseline-shift="sub" font-size="15">θ</tspan>(y<tspan baseline-shift="sub" font-size="15">t</tspan> | x, y<tspan baseline-shift="sub" font-size="15">&lt;t</tspan>)</text>
+<text x="870" y="1177" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Only target tokens contribute.</text>
+<path d="M 1037 1192 v 37 H 590 v -42" fill="none" stroke="#096b60" stroke-width="3" marker-end="url(#g)"/>
+<text x="805" y="1258" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="middle">Adam uses the loss gradient to update the weights.</text>
+<text x="46" y="1329" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">32 × NVIDIA A100 (80 GB)   ·   1 epoch   ·   Batch 256   ·   Learning rate 10⁻⁵   ·   4,096-token limit</text>
+<rect x="40" y="1380" width="48" height="34" rx="7" fill="#096b60" stroke="none"/>
+<text x="64" y="1405" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1407" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Score the generated RTL against the benchmark testbenches</text>
+<text x="46" y="1451" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Each trained row starts from the same StarCoder2-15B base. Scores are percentages.</text>
+<rect x="40" y="1470" width="1200" height="263" rx="10" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="1510" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TRAINING MIXTURE</text>
+<text x="580" y="1510" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="middle">Examples</text>
+<text x="716" y="1501" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">VerilogEval</text>
+<text x="716" y="1527" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">Human · pass@1</text>
+<text x="917" y="1501" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">VerilogEval</text>
+<text x="917" y="1527" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">Machine · pass@1</text>
+<text x="1121" y="1501" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="middle">RTLLM v1.1</text>
+<text x="1121" y="1527" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="middle">Functional · pass@5</text>
+<rect x="42" y="1538" width="1196" height="46" rx="0" fill="#f8f8f2" stroke="none"/>
+<text x="61" y="1569" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Base model</text>
+<text x="580" y="1569" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="middle">—</text>
+<text x="716" y="1569" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">37.7</text>
+<text x="917" y="1569" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">68.7</text>
+<text x="1121" y="1569" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">37.6</text>
+<rect x="42" y="1585" width="1196" height="46" rx="0" fill="#fffefa" stroke="none"/>
+<text x="61" y="1616" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Generated</text>
+<text x="580" y="1616" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="middle">80.1K</text>
+<text x="716" y="1616" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">54.7</text>
+<text x="917" y="1616" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">75.2</text>
+<text x="1121" y="1616" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">62.1</text>
+<rect x="42" y="1632" width="1196" height="46" rx="0" fill="#f8f8f2" stroke="none"/>
+<text x="61" y="1663" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Generated + constructed</text>
+<text x="580" y="1663" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="middle">108.6K</text>
+<text x="716" y="1663" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">62.0</text>
+<text x="917" y="1663" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">73.9</text>
+<text x="1121" y="1663" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#173c3d" text-anchor="middle">62.8</text>
+<rect x="42" y="1679" width="1196" height="46" rx="0" fill="#e4f2eb" stroke="none"/>
+<text x="61" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Generated + constructed + repair</text>
+<text x="580" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="middle">110.0K</text>
+<text x="716" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">68.0</text>
+<text x="917" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">81.9</text>
+<text x="1121" y="1710" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="middle">65.8</text>
+<text x="46" y="1770" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Pass@k estimates the chance that at least one of k sampled designs passes the functional tests.</text>
+<a xlink:href="https://proceedings.iclr.cc/paper_files/paper/2025/file/e112a4671e8779aa9f640a0e3f81bd26-Paper-Conference.pdf">
+<text x="46" y="1813" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#096b60" text-anchor="start">Source: Liu et al., CraftRTL (ICLR 2025)  ·  Figs. 2 &amp; 5  ·  Tables 1, 3 &amp; 6  ·  §4.1</text>
+</a></svg>

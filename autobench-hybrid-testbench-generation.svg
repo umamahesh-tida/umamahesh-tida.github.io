@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1765" viewBox="0 0 1280 1765" role="img" aria-labelledby="title desc"><title id="title">AutoBench — Generating and scoring hybrid testbenches</title><desc id="desc">156 HDLBits designs split into 81 combinational and 75 sequential circuits. A Verilog driver and Python checker run on reference and mutant RTL. A reproduced mux example matches all ten verdicts, including a shared build failure. Results include the original AutoBench study and the CorrectBench and ChipOmni comparisons.</desc>
+<rect x="0" y="0" width="1280" height="1765" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1765" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART II  /  AUTOBENCH</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="109" text-anchor="start" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#18383c">Generating and Scoring Hybrid Testbenches</text>
+<text x="46" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#446168">Can a testbench written from a specification recognize both correct and faulty implementations?</text>
+<rect x="45" y="176" width="1190" height="107" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="248" text-anchor="start" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#fffefa">156</text>
+<text x="204" y="219" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">HDLBits designs</text>
+<text x="204" y="252" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cee6df">VerilogEval-Human tasks extended with RTL mutants</text>
+<path d="M688 195 v68" stroke="#51716e" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="719" y="226" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#fffefa">81</text>
+<text x="719" y="256" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cee6df">combinational</text>
+<text x="979" y="226" text-anchor="start" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#fffefa">75</text>
+<text x="979" y="256" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cee6df">sequential</text>
+<text x="46" y="339" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="88" y="343" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="366" width="555" height="113" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="396" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Design behavior + Verilog module header</text>
+<text x="63" y="462" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Example: select input a or b using one select bit.</text>
+<rect x="674" y="366" width="561" height="113" rx="12" fill="#173b40" stroke="none"/>
+<text x="692" y="396" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cee6df">OUTPUT TEMPLATE</text>
+<text x="692" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">Verilog stimulus driver + Python checker</text>
+<text x="692" y="462" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cee6df">Together they produce a pass or fail verdict for one design.</text>
+<path d="M621 422 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="539" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="88" y="543" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From specification to two executable parts</text>
+<rect x="45" y="568" width="270" height="126" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="61" y="598" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PLAN</text>
+<text x="61" y="634" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Write a test plan</text>
+<text x="61" y="666" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">List scenarios to exercise.</text>
+<path d="M315 630 h27 v-38 h26 m-7 -5 7 5 -7 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 630 v39 h26 m-7 -5 7 5 -7 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="380" y="565" width="475" height="65" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="395" y="589" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VERILOG DRIVER</text>
+<text x="395" y="616" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Apply scenarios and log sampled signals.</text>
+<rect x="380" y="641" width="475" height="65" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="395" y="665" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PYTHON CHECKER</text>
+<text x="395" y="692" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Compute expected outputs from the spec.</text>
+<path d="M855 597 h22 v36 h20 m-7 -5 7 5 -7 5" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M855 670 h22 v-37" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="906" y="568" width="329" height="126" rx="12" fill="#173b40" stroke="none"/>
+<text x="924" y="597" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cee6df">RUN</text>
+<text x="924" y="632" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">Simulate and compare</text>
+<text x="924" y="661" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cee6df">Icarus Verilog → trace → Python</text>
+<text x="46" y="743" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Example checker: expected = b if sel else a. It compares each observed output against that expectation.</text>
+<text x="46" y="801" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="88" y="805" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1235" y="802" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">Released task mux2to1  /  locally reproduced</text>
+<rect x="45" y="830" width="1190" height="142" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="860" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cee6df">DRIVER INPUTS</text>
+<text x="442" y="860" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cee6df">EXPECTED</text>
+<text x="677" y="860" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cee6df">REFERENCE RTL</text>
+<text x="940" y="860" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cee6df">SWAPPED-INPUT MUTANT</text>
+<text x="67" y="904" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">a=0   b=1   sel=0</text>
+<text x="442" y="904" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">0</text>
+<text x="678" y="904" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">0</text>
+<text x="941" y="904" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">1</text>
+<text x="985" y="904" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ffcc99">mismatch</text>
+<text x="67" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">a=0   b=1   sel=1</text>
+<text x="442" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">1</text>
+<text x="678" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">1</text>
+<text x="941" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="400" fill="#fffefa">0</text>
+<text x="985" y="949" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ffcc99">mismatch</text>
+<path d="M67 921 H1208" stroke="#496968" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="1011" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">I ran all eight binary inputs on the reference mux and each of its ten released mutants. Both benches accepted the reference.</text>
+<rect x="45" y="1032" width="360" height="63" rx="12" fill="#faecdc" stroke="none"/>
+<text x="62" y="1075" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#18383c">3</text>
+<text x="100" y="1071" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">both reject wrong behavior</text>
+<rect x="417" y="1032" width="360" height="63" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="434" y="1075" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#18383c">6</text>
+<text x="472" y="1071" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">both accept the variant</text>
+<rect x="789" y="1032" width="446" height="63" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="806" y="1075" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#18383c">1</text>
+<text x="844" y="1071" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">both reject a build failure</text>
+<text x="46" y="1132" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">10 / 10 verdicts agree. Only three agreements came from detecting an incorrect output in simulation.</text>
+<text x="46" y="1192" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="88" y="1196" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How AutoEval scores a generated bench</text>
+<rect x="45" y="1218" width="390" height="105" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="1250" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Eval0 · Build</text>
+<text x="59" y="1281" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Driver and checker run</text>
+<text x="59" y="1306" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">without syntax errors.</text>
+<rect x="445" y="1218" width="390" height="105" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="459" y="1250" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Eval1 · Reference RTL</text>
+<text x="459" y="1281" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Candidate must accept the</text>
+<text x="459" y="1306" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">known-correct design.</text>
+<rect x="845" y="1218" width="390" height="105" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="859" y="1250" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Eval2 · Mutant agreement</text>
+<text x="859" y="1281" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Matches ÷ mutants tested.</text>
+<text x="859" y="1306" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Released scorer passes at ≥80%.</text>
+<text x="46" y="1356" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Pass@k estimates the chance that at least one of k candidates passes. AutoBench sampled ten candidates per design.</text>
+<text x="46" y="1387" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Eval2b uses independently generated RTL in place of mutants. These are evaluation scores. This method does no model training.</text>
+<text x="46" y="1445" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="88" y="1449" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Reported results on the 156 designs</text>
+<rect x="45" y="1475" width="388" height="138" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1504" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AUTOBENCH  /  MLCAD 2024</text>
+<text x="60" y="1551" text-anchor="start" font-family="Arial, sans-serif" font-size="41" font-weight="700" fill="#18383c">44.81%</text>
+<text x="60" y="1580" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">GPT-4 Turbo · Eval2 pass@1</text>
+<text x="60" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">28.46% with a direct prompt.</text>
+<rect x="445" y="1475" width="388" height="138" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="460" y="1504" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CHIPOMNI  /  PREPRINT 2026</text>
+<text x="460" y="1551" text-anchor="start" font-family="Arial, sans-serif" font-size="41" font-weight="700" fill="#18383c">50.48%</text>
+<text x="460" y="1580" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Agent + at most one refinement.</text>
+<text x="460" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Eval2 pass@1 · 73.10% at five tries.</text>
+<rect x="845" y="1475" width="390" height="138" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="860" y="1504" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CORRECTBENCH  /  DATE 2025</text>
+<text x="860" y="1551" text-anchor="start" font-family="Arial, sans-serif" font-size="41" font-weight="700" fill="#18383c">≈71%</text>
+<text x="860" y="1580" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Claude 3.5 Sonnet · one run.</text>
+<text x="860" y="1603" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Scenario validation and repair.</text>
+<text x="46" y="1650" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">CorrectBench also reports 70.13% with GPT-4o across five runs. Its Claude result is read from Fig. 7; sampling budgets differ.</text>
+<path d="M46 1682 H1234" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2407.03891v2">
+<text x="46" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">AutoBench paper ↗</text>
+</a>
+<a target="_blank" href="https://github.com/AutoBench/AutoBench/tree/2c1d73c1188222c2bf0e323b87d64e2385c401fa/data/HDLBits">
+<text x="280" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released tasks ↗</text>
+</a>
+<a target="_blank" href="https://github.com/AutoBench/AutoBench/blob/2c1d73c1188222c2bf0e323b87d64e2385c401fa/analyze.py#L596-L608">
+<text x="523" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Eval2 scorer ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2411.08510v1#S4">
+<text x="744" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">CorrectBench results ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2611.13020v1">
+<text x="1020" y="1724" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ChipOmni results ↗</text>
+</a>
+</svg>

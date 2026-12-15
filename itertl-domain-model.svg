@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1910" viewBox="0 0 1280 1910" role="img" aria-labelledby="title desc"><title id="title">ITERTL — Training Verilog models on their own drafts</title><desc id="desc">Each round reuses one reference and samples three drafts per instruction. Two syntactically valid half adders tie on training score, but their carry bits differ. Cross-entropy and a ranking loss train the next checkpoint. A two-by-two ablation compares filtering and iteration.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1910" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1910" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="45" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   ITERTL</text>
+<text x="1240" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Wu et al.   ·   ISCAS 2025</text>
+<text x="40" y="113" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Training Verilog models on their own drafts</text>
+<text x="40" y="155" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">The instruction and reference stay fixed. Each updated model supplies fresh RTL for its next round of training.</text>
+<rect x="40" y="193" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="218" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="222" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">One half-adder prompt gives four responses per round</text>
+<rect x="40" y="250" width="1200" height="65" rx="9" fill="#193b3c" stroke="none"/>
+<text x="62" y="289" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#aee0ca" text-anchor="start">INSTRUCTION</text>
+<text x="257" y="291" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="white" text-anchor="start">Generate a one-bit half adder with outputs sum and carry (cout).</text>
+<rect x="40" y="336" width="574" height="132" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="60" y="369" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">1 REFERENCE   /   REUSE EACH ROUND</text>
+<text x="60" y="407" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">sum = a ^ b</text>
+<text x="60" y="444" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">cout = a &amp; b</text>
+<rect x="632" y="336" width="608" height="132" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="652" y="369" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">3 DRAFTS   /   SAMPLE FROM CURRENT MODEL</text>
+<rect x="653" y="386" width="172" height="42" rx="7" fill="white" stroke="none"/>
+<text x="739" y="414" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">Draft 1</text>
+<rect x="848" y="386" width="172" height="42" rx="7" fill="white" stroke="none"/>
+<text x="934" y="414" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">Draft 2</text>
+<rect x="1043" y="386" width="172" height="42" rx="7" fill="white" stroke="none"/>
+<text x="1129" y="414" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">Draft 3</text>
+<text x="652" y="453" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Same prompt each time · temperature 0.5 · top-p 0.95</text>
+<text x="40" y="510" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">Reference pool</text>
+<text x="216" y="510" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">≈27K RTLCoder pairs. The 6.7B runs used 8K, 10K or 22K. The 16B run used 7K GPT-4o references.</text>
+<rect x="40" y="551" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="576" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="580" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Both carry expressions parse. Which one adds correctly?</text>
+<rect x="40" y="609" width="592" height="225" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="59" y="643" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">TRAINING SCORE   /   PYVERILOG</text>
+<text x="60" y="695" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#193b3c" text-anchor="start">cout = a | b</text>
+<rect x="344" y="665" width="255" height="42" rx="7" fill="#e3f2ec" stroke="none"/>
+<text x="470" y="693" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">parses   →   z = 1</text>
+<text x="60" y="759" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#193b3c" text-anchor="start">cout = a &amp; b</text>
+<rect x="344" y="729" width="255" height="42" rx="7" fill="#e3f2ec" stroke="none"/>
+<text x="470" y="757" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#08685b" text-anchor="middle">parses   →   z = 1</text>
+<text x="60" y="811" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Single-module RTL in both cases.</text>
+<rect x="649" y="609" width="591" height="225" rx="9" fill="#e8f1f6" stroke="none"/>
+<text x="668" y="643" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">FUNCTIONAL CHECK   /   CARRY BIT</text>
+<text x="738" y="677" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#456265" text-anchor="middle">a, b</text>
+<text x="879" y="677" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#456265" text-anchor="middle">Expected</text>
+<text x="1030" y="677" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#456265" text-anchor="middle">OR</text>
+<text x="1160" y="677" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#456265" text-anchor="middle">AND</text>
+<text x="738" y="708" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0, 0</text>
+<text x="879" y="708" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<text x="1030" y="708" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<text x="1160" y="708" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<rect x="997" y="720" width="67" height="27" rx="5" fill="#fae8df" stroke="none"/>
+<text x="738" y="741" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0, 1</text>
+<text x="879" y="741" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<text x="1030" y="741" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#973d26" text-anchor="middle">1</text>
+<text x="1160" y="741" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<rect x="997" y="753" width="67" height="27" rx="5" fill="#fae8df" stroke="none"/>
+<text x="738" y="774" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">1, 0</text>
+<text x="879" y="774" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<text x="1030" y="774" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#973d26" text-anchor="middle">1</text>
+<text x="1160" y="774" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<text x="738" y="807" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">1, 1</text>
+<text x="879" y="807" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">1</text>
+<text x="1030" y="807" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">1</text>
+<text x="1160" y="807" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="middle">1</text>
+<text x="40" y="872" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">When a = 1 and b = 0, the sum is 1 and the carry is 0. OR incorrectly raises the carry.</text>
+<text x="40" y="912" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Other scoring rules</text>
+<text x="250" y="912" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Parse failure → ROUGE-L similarity to reference. Multiple modules → draft scores −1, reference discarded.</text>
+<rect x="40" y="960" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="985" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="989" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Update the weights, then sample three new drafts</text>
+<rect x="40" y="1021" width="578" height="136" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="58" y="1053" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">REFERENCE CROSS-ENTROPY</text>
+<text x="58" y="1094" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Predict each next reference token.</text>
+<text x="58" y="1134" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">For this carry assignment the target operator is &amp;.</text>
+<rect x="637" y="1021" width="603" height="136" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="655" y="1053" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">PAIRWISE RANKING</text>
+<text x="655" y="1094" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">Prefer drafts whose tool score is higher.</text>
+<text x="655" y="1134" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">OR and AND tie, so this pair contributes zero ranking loss.</text>
+<path d="M329 1161 V1175 H313 V1187" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M940 1161 V1175 H313" fill="none" stroke="#08685b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="1193" width="543" height="66" rx="9" fill="#193b3c" stroke="none"/>
+<text x="310" y="1236" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle">L = cross-entropy + λ × ranking loss</text>
+<path d="M589 1225 H629" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="637" y="1193" width="603" height="66" rx="9" fill="#e3f2ec" stroke="none"/>
+<text x="938" y="1236" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b" text-anchor="middle">Update DeepSeek model weights</text>
+<path d="M939 1265 V1290 H803" fill="none" stroke="#08685b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="40" y="1269" width="756" height="63" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="418" y="1309" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">Next round   →   same reference + 3 newly sampled drafts</text>
+<text x="40" y="1371" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">7 training rounds · Ranking uses score gap &gt; 0.2 and log-probability margin 0.3. GPU and epochs per round unreported.</text>
+<rect x="40" y="1415" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1440" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1444" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Measure filtering and iteration independently</text>
+<text x="40" y="1487" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#456265" text-anchor="start">VerilogEval-Human · greedy functional pass@1 · DeepSeek-Coder-V2-Lite-Instruct-16B</text>
+<rect x="40" y="1510" width="737" height="225" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="59" y="1541" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">TABLE II   /   10K GPT-4o-REGENERATED SAMPLES</text>
+<text x="459" y="1580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="middle">No iteration</text>
+<text x="657" y="1580" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="middle">Iterative</text>
+<text x="62" y="1634" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">No filter</text>
+<rect x="375" y="1598" width="168" height="51" rx="7" fill="#e8f1f6" stroke="none"/>
+<text x="459" y="1634" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#193b3c" text-anchor="middle">42.9%</text>
+<rect x="573" y="1598" width="168" height="51" rx="7" fill="#e8f1f6" stroke="none"/>
+<text x="657" y="1634" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#193b3c" text-anchor="middle">51.9%</text>
+<text x="62" y="1701" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c" text-anchor="start">With filter</text>
+<rect x="375" y="1665" width="168" height="51" rx="7" fill="#e8f1f6" stroke="none"/>
+<text x="459" y="1701" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="#193b3c" text-anchor="middle">51.9%</text>
+<rect x="573" y="1665" width="168" height="51" rx="7" fill="#08685b" stroke="none"/>
+<text x="657" y="1701" font-family="Menlo, monospace" font-size="29" font-weight="700" fill="white" text-anchor="middle">53.8%</text>
+<rect x="797" y="1510" width="443" height="225" rx="9" fill="#e3f2ec" stroke="none"/>
+<text x="816" y="1541" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">WITH FILTERING ENABLED</text>
+<text x="816" y="1612" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#08685b" text-anchor="start">+1.9 points</text>
+<text x="816" y="1654" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Adding iteration lifts pass@1</text>
+<text x="816" y="1691" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#193b3c" text-anchor="start">from 51.9% to 53.8%.</text>
+<text x="40" y="1785" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Table I · ITERTL-DeepSeekV2-7K*</text>
+<text x="458" y="1785" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">7K higher-quality references. Human pass@1 / 5 / 10 = 53.8 / 60.8 / 64.1%.</text>
+<path d="M40 1828 H1240" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2407.12022v3">
+<text x="40" y="1874" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#08685b" text-anchor="start">Wu et al. · ITERTL · Equations 1–5, Figures 2 and 5, Tables I–II · arXiv:2407.12022v3 ↗</text>
+</a></svg>

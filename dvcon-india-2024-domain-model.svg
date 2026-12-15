@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1840" viewBox="0 0 1280 1840" role="img" aria-labelledby="title desc"><title id="title">DVCon India 2024 — Training a small RTL generator and revising its output with Mixtral</title><desc id="desc">A rising-edge trace of the published shift register shows load, shift and hold. Mixtral writes descriptions during dataset preparation and revises generated RTL at inference. VerilogEval pass@1 is 35.42% for the base model, 40.49% after tuning, 52.85% with the mentor and 40.69% for Mixtral alone.</desc>
+<rect x="0" y="0" width="1280" height="1840" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1840" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   DVCON INDIA 2024</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Gandem Kranthi Kiran et al.</text>
+<text x="40" y="101" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#193b3c">Training a small RTL generator with Mixtral</text>
+<text x="40" y="147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065">Mixtral writes descriptions for training, then reviews Verilog drafts when the 1.3B model is deployed.</text>
+<rect x="40" y="186" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="211" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="215" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Trace the published 32-bit shift register across three clock edges</text>
+<rect x="40" y="241" width="1200" height="48" rx="6" fill="#193b3c"/>
+<text x="58" y="273" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#baefd3">Input request</text>
+<text x="221" y="273" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#fff">Generate a 32-bit shift register.</text>
+<text x="40" y="323" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Worked inputs for Figure 9. The serial output s_out always reads the most significant bit, shreg[31].</text>
+<rect x="40" y="349" width="368" height="178" rx="8" fill="#e4eef4"/>
+<path d="M57 379 h10 v-13 h13" fill="none" stroke="#285b7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="109" y="382" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">EDGE 1   /   LOAD</text>
+<text x="55" y="416" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#193b3c">p_load = 1</text>
+<text x="55" y="446" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Copy the parallel input.</text>
+<text x="55" y="483" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#285b7a">0x40000001</text>
+<text x="55" y="511" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#285b7a">s_out = 0</text>
+<path d="M416 446 H445 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="456" y="349" width="368" height="178" rx="8" fill="#e1efe8"/>
+<path d="M473 379 h10 v-13 h13" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="525" y="382" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">EDGE 2   /   SHIFT</text>
+<text x="471" y="416" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#193b3c">p_load = 0, shift_en = 1</text>
+<text x="471" y="446" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Shift left and append s_in = 1.</text>
+<text x="471" y="483" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b">0x80000003</text>
+<text x="471" y="511" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#08685b">s_out = 1</text>
+<path d="M832 446 H861 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="870" y="349" width="370" height="178" rx="8" fill="#e1efe8"/>
+<path d="M887 379 h10 v-13 h13" fill="none" stroke="#08685b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="939" y="382" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">EDGE 3   /   HOLD</text>
+<text x="885" y="416" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#193b3c">p_load = 0, shift_en = 0</text>
+<text x="885" y="446" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Keep the word, even with s_in = 0.</text>
+<text x="885" y="483" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#08685b">0x80000003</text>
+<text x="885" y="511" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="600" fill="#08685b">s_out = 1</text>
+<rect x="40" y="567" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="592" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="596" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Use Mixtral as a teacher to build the training set</text>
+<rect x="40" y="623" width="1200" height="163" rx="8" fill="#fff"/>
+<text x="58" y="655" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DATASET PREPARATION</text>
+<rect x="58" y="676" width="275" height="82" rx="6" fill="#e4eef4"/>
+<text x="70" y="707" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#285b7a">≈72k single-module files</text>
+<text x="70" y="738" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#193b3c">Filter deduplicated RTL.</text>
+<rect x="379" y="676" width="344" height="82" rx="6" fill="#e1efe8"/>
+<text x="391" y="707" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b">Mixtral-8×7B · teacher</text>
+<text x="391" y="738" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#193b3c">Describe each module in words.</text>
+<rect x="769" y="676" width="452" height="82" rx="6" fill="#e4eef4"/>
+<text x="781" y="707" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#285b7a">DeepSeek-Coder-1.3B · student</text>
+<text x="781" y="738" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#193b3c">Refine descriptions using the teacher’s pairs.</text>
+<path d="M339 719 H369 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M728 719 H760 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="822" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c">Two training stages for DeepSeek-Coder-1.3B</text>
+<rect x="40" y="843" width="560" height="106" rx="8" fill="#e4eef4"/>
+<text x="56" y="872" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">1  DOMAIN-ADAPTIVE PRETRAINING</text>
+<text x="56" y="908" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">23.5 billion tokens</text>
+<text x="56" y="935" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Learn next-token patterns from raw RTL and related material.</text>
+<rect x="658" y="843" width="582" height="106" rx="8" fill="#e1efe8"/>
+<text x="674" y="872" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">2  INSTRUCTION TUNING</text>
+<text x="674" y="908" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#193b3c">≈72,000 description–RTL pairs</text>
+<text x="674" y="935" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Learn to produce a module from its design description.</text>
+<path d="M609 897 H648 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="986" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Pretraining setup</text>
+<text x="230" y="986" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">4 × NVIDIA A30 (24 GB each)  ·  about 25 days  ·  Adam  ·  learning rate 5 × 10⁻⁶</text>
+<text x="230" y="1015" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Batch size 1  ·  context length 2,048 tokens  ·  exact loss formula and epoch count unreported</text>
+<rect x="40" y="1050" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1075" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1079" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Use Mixtral as a mentor to revise a generated module</text>
+<rect x="40" y="1108" width="239" height="79" rx="6" fill="#e4eef4"/>
+<text x="52" y="1137" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">SPECIFICATION</text>
+<text x="52" y="1168" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">Register behavior</text>
+<path d="M283 1149 H315 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="322" y="1108" width="240" height="79" rx="6" fill="#e4eef4"/>
+<text x="334" y="1137" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">TUNED 1.3B MODEL</text>
+<text x="334" y="1168" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">Write the RTL draft</text>
+<path d="M566 1149 H598 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="605" y="1108" width="300" height="79" rx="6" fill="#e1efe8"/>
+<text x="617" y="1137" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">MIXTRAL-8×7B · MENTOR</text>
+<text x="617" y="1168" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">Review and revise RTL</text>
+<path d="M909 1149 H941 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="948" y="1108" width="292" height="79" rx="6" fill="#e4eef4"/>
+<text x="960" y="1137" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VERILOGEVAL</text>
+<text x="960" y="1168" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#193b3c">Compile and simulate</text>
+<text x="40" y="1229" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">ILLUSTRATIVE MENTOR EDIT   /   REPLAY THE HOLD EDGE</text>
+<rect x="40" y="1247" width="575" height="94" rx="8" fill="#fff2e7"/>
+<text x="58" y="1278" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#974c2c">Draft omits the shift-enable check</text>
+<text x="58" y="1315" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#974c2c">0x80000003 → 0x00000006</text>
+<rect x="649" y="1247" width="591" height="94" rx="8" fill="#e1efe8"/>
+<text x="667" y="1278" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">Restore the if (shift_en) guard</text>
+<text x="667" y="1315" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#08685b">0x80000003 → 0x80000003</text>
+<text x="40" y="1377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Figure 9 contains the guarded RTL. The missing-guard draft illustrates how a mentor edit could be checked.</text>
+<rect x="40" y="1414" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1439" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1443" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Compare the base model, the tuned generator and the chain</text>
+<text x="40" y="1480" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Reported VerilogEval pass@1   ·   Probability that one generated solution passes the benchmark checks</text>
+<rect x="40" y="1511" width="1200" height="47" rx="5" fill="#fff"/>
+<text x="56" y="1541" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">DeepSeek-Coder-1.3B</text>
+<rect x="417" y="1527" width="360" height="15" rx="4" fill="#dce4df"/>
+<rect x="417" y="1527" width="127.51200000000001" height="15" rx="4" fill="#285b7a"/>
+<text x="807" y="1543" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#285b7a">35.42%</text>
+<text x="961" y="1541" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Base</text>
+<rect x="40" y="1565" width="1200" height="47" rx="5" fill="#fff"/>
+<text x="56" y="1595" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#285b7a">Tuned DeepSeek-Coder-1.3B</text>
+<rect x="417" y="1581" width="360" height="15" rx="4" fill="#dce4df"/>
+<rect x="417" y="1581" width="145.764" height="15" rx="4" fill="#285b7a"/>
+<text x="807" y="1597" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#285b7a">40.49%</text>
+<text x="961" y="1595" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">+5.07 pp from tuning</text>
+<rect x="40" y="1619" width="1200" height="47" rx="5" fill="#e1efe8"/>
+<text x="56" y="1649" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#08685b">Tuned 1.3B + Mixtral mentor</text>
+<rect x="417" y="1635" width="360" height="15" rx="4" fill="#dce4df"/>
+<rect x="417" y="1635" width="190.26000000000002" height="15" rx="4" fill="#08685b"/>
+<text x="807" y="1651" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#08685b">52.85%</text>
+<text x="961" y="1649" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">+12.36 pp from mentor</text>
+<rect x="40" y="1673" width="1200" height="47" rx="5" fill="#fff"/>
+<text x="56" y="1703" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#486065">Mixtral-8×7B alone</text>
+<rect x="417" y="1689" width="360" height="15" rx="4" fill="#dce4df"/>
+<rect x="417" y="1689" width="146.484" height="15" rx="4" fill="#486065"/>
+<text x="807" y="1705" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#486065">40.69%</text>
+<text x="961" y="1703" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Standalone comparison</text>
+<text x="40" y="1770" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">pp = percentage points. Table 3 gives the benchmark name but leaves the VerilogEval split unspecified.</text>
+<path d="M40 1792 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://dvcon-proceedings.org/wp-content/uploads/1B3-DVCon_India_2024_Final_Paper_3720.pdf" target="_blank">
+<text x="40" y="1823" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Generative AI based RTL Code Generator  ·  DVCon India 2024</text>
+</a>
+<text x="1240" y="1823" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">Figs. 4–7, 9   /   Table 3</text>
+</svg>

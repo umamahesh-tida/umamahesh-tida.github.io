@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="540" height="980" viewBox="0 0 540 980" role="img" aria-labelledby="title desc">
+<title id="title">How an LLM writes one token at a time</title>
+<desc id="desc">Supervised fine-tuning learns from a reference. Hard distillation learns from a teacher answer. Soft distillation learns from the teacher probabilities at the same prefix. The three operators are an illustrative reduced vocabulary; a real LLM scores its full vocabulary. At each trained position the gradient has one component per vocabulary logit. In AND, OR, XOR order the hard gradient is [−0.70, +0.60, +0.10] and the soft gradient is [−0.50, +0.45, +0.05]. After the semicolon a separate stop-or-continue example gives [−0.60, +0.60]. Updating the EOS logit alone raises the stop probability from 40% to 54.8%.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="m0 0 8 4-8 4" fill="#52717b"/></marker>
+  <marker id="mint" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="m0 0 8 4-8 4" fill="#00816d"/></marker>
+  <g id="chip">
+    <g stroke="#406377" stroke-width="2" stroke-linecap="round"><path d="M4 11H0m4 9H0m4 9H0m48-18h4m-4 9h4m-4 9h4M16 4V0m9 4V0m9 4V0m-18 38v4m9-4v4m9-4v4"/></g>
+    <rect x="4" y="4" width="44" height="34" rx="7" fill="#214656"/>
+    <path d="m15 16 9-5 12 5m-21 0 10 4 11-4" fill="none" stroke="#9be1d2"/>
+    <g fill="#b5eddf"><circle cx="15" cy="16" r="2"/><circle cx="24" cy="11" r="2"/><circle cx="36" cy="16" r="2"/><circle cx="25" cy="20" r="2"/></g>
+    <text x="26" y="33" text-anchor="middle" style="font:bold 11px Arial;fill:white">LLM</text>
+  </g>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1b3947}.section{font-size:16px;font-weight:bold}.body{font-size:14px}.label{font-size:12px;font-weight:bold;fill:#4d6773}.code{font:16px Menlo,Consolas,monospace}.flow{stroke:#52717b;stroke-width:1.8;fill:none;marker-end:url(#arrow)}.loop{stroke:#00816d;stroke-width:2;fill:none;marker-end:url(#mint)}.token{fill:#c6eee1}.chipbox{fill:#f1f5f7;stroke:#cbd8de}
+</style>
+<rect width="540" height="980" rx="9" fill="#fff"/>
+<rect x="9" y="8" width="522" height="103" rx="8" fill="#f1f5f7"/>
+<text x="20" y="31" class="section">1 · Supervised fine-tuning from a reference</text>
+<text x="20" y="55" class="body">Prompt: write the carry assignment. Reference: <tspan font-family="Menlo,monospace">assign carry = a &amp; b;</tspan></text>
+<text x="20" y="78" class="body">After <tspan font-family="Menlo,monospace">assign carry = a</tspan>, the reference supplies &amp;. Its target is 100%.</text>
+<text x="20" y="99" class="body">Loss = −ln P(&amp;). At P(&amp;) = 0.30, loss = 1.204. No teacher model is needed.</text>
+<text x="16" y="134" class="section">Why show three tokens?</text>
+<text x="16" y="156" class="body">A real LLM scores its whole vocabulary at every position, including tokens</text>
+<text x="16" y="175" class="body">for code, text and EOS. For the operator math below, assume only &amp;, | and ^.</text>
+<g transform="translate(0 181)">
+<text x="16" y="23" class="section">2 · Distillation from a teacher model</text>
+<text x="16" y="46" class="body">After <tspan font-family="Menlo,monospace">assign carry = a</tspan>, the student predicts &amp; 30%, | 60%, ^ 10%.</text>
+<rect x="9" y="59" width="257" height="151" rx="7" fill="#edf5f9"/>
+<rect x="274" y="59" width="257" height="151" rx="7" fill="#e6f5ee"/>
+<g class="label"><text x="19" y="80">HARD DISTILLATION</text><text x="284" y="80">SOFT DISTILLATION</text></g>
+<g class="body"><text x="19" y="101">Teacher writes <tspan font-family="Menlo,monospace">a &amp; b</tspan>.</text><text x="284" y="101">Teacher shares token probabilities.</text>
+<text x="19" y="120">Same target as a reference using &amp;.</text><text x="284" y="120">Match the teacher at the same prefix.</text></g>
+<text x="19" y="142" class="label">Token</text>
+<text x="64" y="142" class="label">Target</text>
+<text x="124" y="142" class="label">Gradient</text>
+<text x="203" y="142" class="label">New p</text>
+<text x="19" y="162" class="body">&amp;</text>
+<text x="64" y="162" class="body">100%</text>
+<text x="124" y="162" class="body">−0.70</text>
+<text x="203" y="162" class="body">36.8%</text>
+<text x="19" y="181" class="body">|</text>
+<text x="64" y="181" class="body">0%</text>
+<text x="124" y="181" class="body">+0.60</text>
+<text x="203" y="181" class="body">53.2%</text>
+<text x="19" y="200" class="body">^</text>
+<text x="64" y="200" class="body">0%</text>
+<text x="124" y="200" class="body">+0.10</text>
+<text x="203" y="200" class="body">10.0%</text>
+<text x="284" y="142" class="label">Token</text>
+<text x="329" y="142" class="label">Target</text>
+<text x="389" y="142" class="label">Gradient</text>
+<text x="468" y="142" class="label">New p</text>
+<text x="284" y="162" class="body">&amp;</text>
+<text x="329" y="162" class="body">80%</text>
+<text x="389" y="162" class="body">−0.50</text>
+<text x="468" y="162" class="body">34.9%</text>
+<text x="284" y="181" class="body">|</text>
+<text x="329" y="181" class="body">15%</text>
+<text x="389" y="181" class="body">+0.45</text>
+<text x="468" y="181" class="body">55.0%</text>
+<text x="284" y="200" class="body">^</text>
+<text x="329" y="200" class="body">5%</text>
+<text x="389" y="200" class="body">+0.05</text>
+<text x="468" y="200" class="body">10.1%</text>
+<text x="16" y="230" class="body">Soft target for OR: teacher 15%, student 60%. Training pushes OR down.</text>
+<g transform="translate(0 19)">
+<text x="16" y="234" class="section">One loss, one gradient value per token score</text>
+<text x="16" y="256" class="body">Token order: [&amp;, |, ^]. Subtract the target vector from the student vector.</text>
+<text x="16" y="279" class="label">Hard gradient</text><text x="120" y="279" class="body">[.30, .60, .10] − [1, 0, 0] = [−.70, +.60, +.10]</text>
+<text x="16" y="301" class="label">Soft gradient</text><text x="120" y="301" class="body">[.30, .60, .10] − [.80, .15, .05] = [−.50, +.45, +.05]</text>
+<text x="16" y="326" class="body">Toy step: subtract 0.25 × each gradient from its logit. For soft targets,</text>
+<text x="16" y="346" class="body">the logits change by [+0.125, −0.1125, −0.0125]. Softmax gives “New p”.</text>
+<g transform="translate(0 283)">
+<text x="18" y="100" class="section">Generation · the soft-distilled student runs on its own</text>
+<path d="M18 111h18v12H25l-5 4v-4h-2z" fill="none" stroke="#52717b" stroke-width="1.5"/>
+<text x="45" y="123" class="body">Prompt: “Write the carry assignment for a half adder.”</text>
+<text x="18" y="151" class="label">Prompt + code so far</text>
+<text x="222" y="151" class="label">LLM</text>
+<text x="300" y="151" class="label">Token probabilities*</text>
+<text x="459" y="151" class="label">Sampled</text>
+<rect class="chipbox" x="14" y="165" width="183" height="36" rx="7"/>
+<text x="22" y="188" class="code" style="font-size:15px">assign carry = a</text>
+<path class="flow" d="M199 183h13"/><use xlink:href="#chip" x="216" y="162"/>
+<path class="flow" d="M270 183h21"/>
+<g class="body"><text x="300" y="173">|</text><text x="300" y="190">&amp;</text><text x="300" y="207">^</text>
+<text x="394" y="173">55.0%</text><text x="394" y="190">34.9%</text><text x="394" y="207">10.1%</text></g>
+<g fill="#8297a6"><rect x="339" y="164" width="33" height="8" rx="3"/><rect x="339" y="198" width="6" height="8" rx="3"/></g>
+<rect x="339" y="181" width="21" height="8" rx="3" fill="#00816d"/>
+<path class="flow" d="M429 185h22"/><rect class="token" x="457" y="165" width="51" height="36" rx="7"/>
+<text x="483" y="189" class="code" text-anchor="middle">&amp;</text>
+<path class="loop" d="M483 203v11q0 8-8 8H185q-8 0-8 8v13"/>
+<rect x="251" y="210" width="181" height="22" fill="white"/>
+<text x="342" y="226" text-anchor="middle" style="font:bold 13px Arial;fill:#007360">Append the sampled token</text>
+<rect class="chipbox" x="14" y="248" width="183" height="36" rx="7"/>
+<text x="22" y="272" class="code" style="font-size:15px">assign carry = a</text><rect class="token" x="173" y="254" width="20" height="24" rx="4"/><text x="183" y="272" class="code" text-anchor="middle">&amp;</text>
+<path class="flow" d="M199 266h13"/><use xlink:href="#chip" x="216" y="245"/>
+<path class="flow" d="M270 266h21"/>
+<text x="300" y="264" class="body">b</text><text x="300" y="281" class="body">other</text>
+<rect x="339" y="255" width="48" height="8" rx="3" fill="#00816d"/><rect x="339" y="272" width="12" height="8" rx="3" fill="#8297a6"/>
+<text x="394" y="264" class="body">80%</text><text x="394" y="281" class="body">20%</text>
+<path class="flow" d="M429 266h22"/><rect class="token" x="457" y="248" width="51" height="36" rx="7"/>
+<text x="483" y="272" class="code" text-anchor="middle">b</text>
+<path d="M18 301h504" stroke="#d6e1e4"/>
+<text x="18" y="322" class="body">*Example probabilities. This run continues with a semicolon, then EOS.</text>
+<text x="18" y="347" class="label">Final output</text><text x="104" y="347" class="code">assign carry = a &amp; b;</text>
+</g>
+<rect x="9" y="647" width="522" height="125" rx="7" fill="#f1f5f7"/>
+<text x="20" y="669" class="section">Output length · after the semicolon, should the model stop?</text>
+<text x="20" y="691" class="body">Choices [EOS, continue]. Student [.40, .60]. Target [1, 0].</text>
+<text x="20" y="712" class="body">Logit gradient = [.40, .60] − [1, 0] = [−.60, +.60].</text>
+<text x="20" y="733" class="body">Hold the continue score fixed. With step size 1, raise the EOS score by .60.</text>
+<text x="20" y="755" class="body">P(EOS): 40% → 54.8%. Greedy stops here after seven example code tokens.</text>
+</g>
+</g>
+</svg>

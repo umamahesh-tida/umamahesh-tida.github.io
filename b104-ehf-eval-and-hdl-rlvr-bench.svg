@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1970" viewBox="0 0 1280 1970" role="img" aria-labelledby="title desc"><title id="title">B104 EHF-Eval and HDL-RLVR-Bench — Two Ways to Grade Small Hardware Exercises</title><desc id="desc">Two independent teaching releases illustrate the difference between checking HDL text and testing the synthesized circuit. Dataset size, input and output, procedure, worked example, scoring, results and references.</desc>
+<rect x="0" y="0" width="1280" height="1970" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1970" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B104  /  EHF-Eval and HDL-RLVR-Bench</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="111" text-anchor="start" font-family="Georgia, serif" font-size="45" font-weight="400" fill="#18383c">Two Ways to Grade Small Hardware Exercises</text>
+<text x="46" y="160" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">Two independent teaching releases illustrate the difference between checking HDL text and testing the synthesized circuit.</text>
+<rect x="45" y="190" width="1188" height="110" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="265" text-anchor="start" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fffefa">3 + 3</text>
+<text x="238" y="240" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fffefa">exercises across two independent releases</text>
+<text x="238" y="273" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#cce3d9">EHF: circuit math, Verilog generation, firmware  ·  HDL-RLVR: VHDL generation, VHDL repair, SPICE</text>
+<rect x="45" y="329" width="554" height="131" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="65" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#18383c">EHF: divider brief · HDL-RLVR: ALU spec</text>
+<text x="65" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Define ports and reset behavior, or operations and flags.</text>
+<rect x="679" y="329" width="554" height="131" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="699" y="358" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bfe4d7">OUTPUT TEMPLATE</text>
+<text x="699" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#fffefa">Verilog clock divider or VHDL ALU</text>
+<text x="699" y="430" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#fffefa">Divider: toggle output every second rising edge.</text>
+<path d="M626 397 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="526" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Follow the grading path for the chosen exercise</text>
+<rect x="45" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="98" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">EHF divider</text>
+<text x="60" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Write a divide-by-four module with</text>
+<text x="60" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">active-high asynchronous reset. Six</text>
+<text x="60" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">text checks grade the submitted source.</text>
+<rect x="449" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="464" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="502" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">HDL-RLVR ALU</text>
+<text x="464" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Implement or repair an 8-bit ALU.</text>
+<text x="464" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">GHDL synthesizes it. Simulate the</text>
+<text x="464" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">combinational netlist for every input.</text>
+<rect x="853" y="551" width="380" height="153" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="868" y="579" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="906" y="582" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Collect evidence</text>
+<text x="868" y="622" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The divider returns checklist credit.</text>
+<text x="868" y="649" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The ALU returns a reward using output</text>
+<text x="868" y="676" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">values and the four NZVC flags.</text>
+<text x="45" y="780" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="777" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">ALU addition  /  N = negative, Z = zero, V = signed overflow, C = carry</text>
+<text x="46" y="820" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The same eight-bit adder must distinguish unsigned carry from signed overflow.</text>
+<rect x="45" y="849" width="1188" height="174" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">A + B  (HEX)</text>
+<text x="453" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">8-BIT RESULT</text>
+<text x="844" y="881" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c2e2d6">FLAGS N Z V C</text>
+<text x="67" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">FF + 01</text>
+<text x="453" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">00</text>
+<text x="844" y="923" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">0 1 0 1</text>
+<text x="67" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">7F + 01</text>
+<text x="453" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#fffefa">80</text>
+<text x="844" y="962" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#d2efdf">1 0 1 0</text>
+<rect x="45" y="1039" width="1188" height="65" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="66" y="1079" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">The ALU checks 256 × 256 operand pairs for each of eight opcodes. Flag credit requires the correct result value.</text>
+<text x="45" y="1175" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Different rewards for different artifacts</text>
+<rect x="45" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EHF CLOCK DIVIDER</text>
+<text x="61" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">score = matching text checks / 6</text>
+<text x="61" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Patterns cover names, ports and clock/reset syntax.</text>
+<text x="61" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">The grader never measures the output frequency.</text>
+<rect x="647" y="1201" width="586" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1231" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HDL-RLVR ALU</text>
+<text x="663" y="1272" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">reward = 0.20 + 0.40R + 0.40F</text>
+<text x="663" y="1307" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">For accepted designs, R is the correct-result fraction.</text>
+<text x="663" y="1337" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">F requires correct result and flags. Invalid runs earn 0.</text>
+<text x="46" y="1403" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">These are evaluation rewards. The HDL-RLVR release documents reference and starter runs, without a model-training experiment.</text>
+<text x="45" y="1473" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What each release reports</text>
+<rect x="45" y="1495" width="1188" height="88" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1519" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">EHF · HDL TASK</text>
+<text x="63" y="1561" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">3 / 3</text>
+<text x="410" y="1531" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Gemini-3.5-Flash-Lite and OpenRouter/free · full checklist scores</text>
+<text x="410" y="1562" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Three trials on one divider. The OpenRouter label denotes a routing service.</text>
+<rect x="45" y="1595" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1619" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HDL-RLVR · ALU</text>
+<text x="63" y="1661" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">1.0</text>
+<text x="410" y="1631" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Reference solutions reach full reward</text>
+<text x="410" y="1662" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The generation starter scores 0.206569. The debugging starter scores 0.699216.</text>
+<rect x="45" y="1695" width="1188" height="88" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1719" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MODEL COMPARABILITY</text>
+<text x="63" y="1761" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#06695f">Separate</text>
+<text x="410" y="1731" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">No generated-model scores reported for the exhaustive ALU grader</text>
+<text x="410" y="1762" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The EHF numbers measure static checks. They give no functional accuracy estimate for the VHDL suite.</text>
+<text x="46" y="1851" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The two HDL-RLVR tasks share one ALU specification. The separate third task chooses a resistor for an RC filter.</text>
+<path d="M46 1890 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://github.com/hariprasadd280/ehf-eval/blob/de4b56744ad3be9d565fa5341792ceeab9fa52dc/README.md">
+<text x="46" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">EHF model results ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hariprasadd280/ehf-eval/blob/de4b56744ad3be9d565fa5341792ceeab9fa52dc/graders/grade_all.py">
+<text x="438" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Divider grader ↗</text>
+</a>
+<a target="_blank" href="https://github.com/cadenegan/hdl-rlvr-bench/blob/f023584c05054ec12de1a26068249c0768799509/docs/verification.md">
+<text x="847" y="1933" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">HDL-RLVR verification ↗</text>
+</a>
+</svg>

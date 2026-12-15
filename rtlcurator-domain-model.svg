@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1762" viewBox="0 0 1280 1762" role="img" aria-labelledby="title desc"><title id="title">RTLCurator — Choosing training examples for RTL generation</title><desc id="desc">A blocking assignment makes a delayed output rise one clock early. A contrastive encoder learns to rank better implementations. Labels for ten percent of the target corpus calibrate selection of eighty percent for generator training. On RTLLM v1.1, CodeV functional pass at five rises from 52.86 percent for the full corpus to 63.97 percent for balanced selection.</desc>
+<rect x="0" y="0" width="1280" height="1762" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1762" rx="0" fill="#08685b"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   RTLCURATOR</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="end">Cai et al.   ·   2026</text>
+<text x="40" y="111" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Choosing training examples for RTL generation</text>
+<text x="40" y="155" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065" text-anchor="start">Can a generator learn more from 80% of its training pairs when only 10% receive a validation label?</text>
+<rect x="40" y="197" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="222" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="105" y="226" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">A one-character edit moves the output one clock early</text>
+<text x="40" y="273" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">Requirement   At each rising edge, y takes the value of d sampled on the previous rising edge.</text>
+<rect x="40" y="302" width="444" height="102" rx="8" fill="#e1efe8"/>
+<text x="59" y="333" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">A   /   ONE-CYCLE DELAY</text>
+<text x="59" y="371" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c" text-anchor="start">q &lt;= d;   y &lt;= q;</text>
+<rect x="40" y="416" width="444" height="102" rx="8" fill="#f9ebe0"/>
+<text x="59" y="447" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#924927" text-anchor="start">B   /   EARLY OUTPUT</text>
+<text x="59" y="485" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c" text-anchor="start">q  = d;   y &lt;= q;</text>
+<rect x="503" y="302" width="737" height="216" rx="8" fill="#193b3c"/>
+<text x="779" y="334" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#baefd3" text-anchor="middle">edge 1</text>
+<path d="M779 342 V503" stroke="#74918a" stroke-dasharray="3 5"/>
+<text x="955" y="334" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#baefd3" text-anchor="middle">edge 2</text>
+<path d="M955 342 V503" stroke="#74918a" stroke-dasharray="3 5"/>
+<text x="1131" y="334" font-family="Menlo, monospace" font-size="17" font-weight="600" fill="#baefd3" text-anchor="middle">edge 3</text>
+<path d="M1131 342 V503" stroke="#74918a" stroke-dasharray="3 5"/>
+<text x="526" y="368" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start">clk</text>
+<text x="526" y="410" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start">d</text>
+<text x="526" y="452" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start">y   A</text>
+<text x="526" y="494" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start">y   B</text>
+<path d="M650 370 H779 V353 H861 V370 H955 V353 H1037 V370 H1131 V353 H1210 V370 H1219" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 412 H886 V395 H1070 V412 H1219" fill="none" stroke="#a5d5ef" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 454 H1131 V437 H1219" fill="none" stroke="#baefd3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 496 H955 V479 H1131 V496 H1219" fill="none" stroke="#ffbf96" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="555" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">At edge 2, d = 1 and old q = 0. A reads old q and gives 0. In B, q changes immediately and y gets 1.</text>
+<text x="40" y="586" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">The waveform starts with both registers at 0. A reproduces the input pulse at edge 3.</text>
+<rect x="40" y="625" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="650" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="105" y="654" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Teach the scorer which RTL matches the specification</text>
+<text x="40" y="697" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065" text-anchor="start">Train an encoder on VeriCoder/OriGen examples. Each stage makes the wrong candidate harder to spot.</text>
+<rect x="40" y="721" width="363" height="105" rx="8" fill="#e4eef4"/>
+<text x="56" y="748" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">STAGE 1</text>
+<text x="56" y="783" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Unrelated RTL</text>
+<text x="56" y="811" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Pair a spec with another task’s RTL.</text>
+<rect x="443" y="721" width="367" height="105" rx="8" fill="#e4eef4"/>
+<text x="459" y="748" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">STAGE 2A</text>
+<text x="459" y="783" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Similar design</text>
+<text x="459" y="811" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Choose RTL from a nearby spec.</text>
+<rect x="850" y="721" width="390" height="105" rx="8" fill="#e1efe8"/>
+<text x="866" y="748" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">STAGE 2B</text>
+<text x="866" y="783" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Same spec, wrong timing</text>
+<text x="866" y="811" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Use RTL that fails its simulation.</text>
+<path d="M408 773 H435 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M815 773 H842 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="846" width="1200" height="99" rx="8" fill="#193b3c"/>
+<text x="58" y="877" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#baefd3" text-anchor="start">PAIRWISE LOSS  /  STAGES 2A AND 2B</text>
+<text x="58" y="918" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#ffffff" text-anchor="start">L = log(1 + exp(sB − sA + margin))</text>
+<text x="666" y="894" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">s = cosine similarity of spec and RTL embeddings.</text>
+<text x="666" y="923" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#baefd3" text-anchor="start">Updating the encoder favors A over the early B.</text>
+<rect x="40" y="982" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1007" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="105" y="1011" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Use validation labels to select a larger training set</text>
+<text x="40" y="1055" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065" text-anchor="start">Target pools</text>
+<text x="191" y="1055" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">CodeV   164,111 pairs</text>
+<text x="532" y="1055" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#193b3c" text-anchor="start">RTLCoder   26,532 pairs</text>
+<rect x="40" y="1081" width="555" height="152" rx="8" fill="#e4eef4"/>
+<text x="58" y="1129" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#285b7a" text-anchor="start">10%</text>
+<text x="158" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Validate</text>
+<rect x="60" y="1147" width="37" height="13" rx="3" fill="#285b7a"/>
+<rect x="106" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="152" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="198" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="244" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="290" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="336" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="382" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="428" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="474" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<text x="58" y="1199" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Select queries, simulate, and resolve uncertain cases.</text>
+<rect x="669" y="1081" width="571" height="152" rx="8" fill="#e1efe8"/>
+<text x="687" y="1129" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#08685b" text-anchor="start">80%</text>
+<text x="787" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#193b3c" text-anchor="start">Keep for training</text>
+<rect x="689" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="735" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="781" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="827" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="873" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="919" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="965" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="1011" y="1147" width="37" height="13" rx="3" fill="#08685b"/>
+<rect x="1057" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<rect x="1103" y="1147" width="37" height="13" rx="3" fill="#c7d5d0"/>
+<text x="687" y="1199" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c" text-anchor="start">Balance score ranges, spec clusters, and RTL complexity.</text>
+<path d="M605 1155 H657 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="1267" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Freeze the encoder. Fit a calibrator to the validation labels with weighted binary cross-entropy, then score the pool.</text>
+<text x="40" y="1300" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Keeping only the highest scores favors short modules. On RTLCoder, mean length was 30.6 lines vs. 36.8 with balancing.</text>
+<rect x="40" y="1336" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1361" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="105" y="1365" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Measure the generator trained on each subset</text>
+<text x="40" y="1406" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Fine-tune DeepSeek-Coder-6.7B-Instruct on the selected original pairs. Test on RTLLM v1.1.</text>
+<text x="40" y="1450" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">SELECTION POLICY</text>
+<text x="435" y="1450" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">CODEV  /  FUNCTIONAL PASS@5</text>
+<text x="955" y="1450" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">RTLCODER  /  PASS@5</text>
+<text x="53" y="1493" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Full corpus · 100%</text>
+<rect x="435" y="1476" width="321" height="15" rx="3" fill="#dce5df"/>
+<rect x="435" y="1476" width="169.68060000000003" height="15" rx="3" fill="#285b7a"/>
+<text x="780" y="1493" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">52.86%</text>
+<text x="966" y="1493" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">51.33%</text>
+<text x="53" y="1535" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Random · 80%</text>
+<rect x="435" y="1518" width="321" height="15" rx="3" fill="#dce5df"/>
+<rect x="435" y="1518" width="180.6909" height="15" rx="3" fill="#285b7a"/>
+<text x="780" y="1535" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">56.29%</text>
+<text x="966" y="1535" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">44.94%</text>
+<text x="53" y="1577" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">Highest scores · 80%</text>
+<rect x="435" y="1560" width="321" height="15" rx="3" fill="#dce5df"/>
+<rect x="435" y="1560" width="198.28170000000003" height="15" rx="3" fill="#285b7a"/>
+<text x="780" y="1577" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">61.77%</text>
+<text x="966" y="1577" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">39.85%</text>
+<rect x="40" y="1592" width="1200" height="39" rx="5" fill="#e1efe8"/>
+<text x="53" y="1619" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">Balanced selection · 80%</text>
+<rect x="435" y="1602" width="321" height="15" rx="3" fill="#dce5df"/>
+<rect x="435" y="1602" width="205.34369999999998" height="15" rx="3" fill="#08685b"/>
+<text x="780" y="1619" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">63.97%</text>
+<text x="966" y="1619" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">52.18%</text>
+<text x="40" y="1674" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065" text-anchor="start">Pass@5 counts a task as solved if any of five drafts passes its functional tests. Values average five independent draws.</text>
+<path d="M40 1704 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a xlink:href="https://arxiv.org/pdf/2607.29283" target="_blank">
+<text x="40" y="1740" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">Cai et al. · RTLCurator · arXiv:2607.29283</text>
+</a>
+<text x="1240" y="1740" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065" text-anchor="end">Figure 1 · Equations 3–7 · Tables 1–2</text>
+</svg>

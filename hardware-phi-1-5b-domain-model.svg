@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1725" viewBox="0 0 1280 1725" role="img" aria-labelledby="title desc"><title id="title">Hardware Phi-1.5B — Pretraining on hardware code and text</title><desc id="desc">The medium corpus supplies 10.38 billion tokens. Four checkpoints continue a passage about pin multiplexing, progressing from disconnected fragments to more fluent prose that drifts to processors. Validation loss falls from about 3.4 to 2.1 and perplexity from about 30 to 8.5.</desc>
+<rect x="0" y="0" width="1280" height="1725" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1725" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   ASP-DAC 2024</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Weimin Fu et al.</text>
+<text x="40" y="111" text-anchor="start" font-family="Georgia, serif" font-size="61" font-weight="400" fill="#193b3c">Hardware Phi-1.5B</text>
+<text x="40" y="155" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Pretraining a language model on hardware code and text</text>
+<rect x="40" y="191" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="216" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="220" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Choose the corpus for pretraining</text>
+<rect x="40" y="251" width="344" height="147" rx="8" fill="#e4eef4"/>
+<text x="59" y="282" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">SMALL</text>
+<text x="59" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#193b3c">4.84B tokens</text>
+<text x="59" y="360" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Hardware design code</text>
+<text x="59" y="385" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">and security material</text>
+<rect x="405" y="251" width="414" height="147" rx="8" fill="#193b3c"/>
+<text x="424" y="282" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">MEDIUM   /   USED FOR TRAINING</text>
+<text x="424" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#fff">10.38B tokens</text>
+<text x="424" y="360" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">Small + papers, books,</text>
+<text x="424" y="385" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">Stack Exchange and Wikipedia</text>
+<rect x="840" y="251" width="400" height="147" rx="8" fill="#e4eef4"/>
+<text x="859" y="282" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">LARGE</text>
+<text x="859" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#193b3c">22.62B tokens</text>
+<text x="859" y="360" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Medium + web text from</text>
+<text x="859" y="385" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">C4 and Common Crawl</text>
+<rect x="40" y="440" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="465" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="469" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Predict the next token and update the model weights</text>
+<rect x="40" y="500" width="365" height="115" rx="8" fill="#e4eef4"/>
+<text x="58" y="529" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">TOKENIZE   /   CODEGEN-MONO</text>
+<text x="59" y="573" text-anchor="start" font-family="Menlo, monospace" font-size="33" font-weight="600" fill="#193b3c">SoC</text>
+<path d="M142 562 H184 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="203" y="542" width="64" height="48" rx="6" fill="#fff"/>
+<text x="235" y="574" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="600" fill="#193b3c">So</text>
+<rect x="276" y="542" width="63" height="48" rx="6" fill="#e1efe8"/>
+<text x="307" y="574" text-anchor="middle" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">C</text>
+<path d="M410 562 H437 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="444" y="500" width="796" height="115" rx="8" fill="#e1efe8"/>
+<text x="461" y="529" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">NEXT-TOKEN CROSS-ENTROPY</text>
+<text x="461" y="567" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c">Given the prefix ending in So, predict C.</text>
+<text x="461" y="598" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Loss for this token = −ln p(C | prefix). Average over target tokens.</text>
+<path d="M1072 618 V630 H718 V647 m-6 -7 6 7 6 -7" fill="none" stroke="#08685b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="679" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c">Random weights</text>
+<path d="M244 670 H294 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="311" y="679" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#193b3c">24-layer Phi-style model</text>
+<path d="M609 670 H657 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="680" y="679" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#08685b">Adam updates all layers</text>
+<text x="40" y="718" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065">2,048-token context   ·   learning rate 0.0002   ·   FP16   ·   2 × A100 (80 GB each)   ·   30K steps in 8.1 days</text>
+<rect x="40" y="766" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="791" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="795" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Follow one pin-multiplexing passage across four checkpoints</text>
+<rect x="40" y="827" width="1200" height="108" rx="8" fill="#193b3c"/>
+<text x="59" y="855" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">REFERENCE CONCEPT   /   CWE-1189</text>
+<text x="59" y="891" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#fff">One physical pin can serve different functions.</text>
+<text x="59" y="921" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#fff">The configuration selects which function uses it at a given time.</text>
+<text x="771" y="866" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#fff">GPIO</text>
+<text x="771" y="908" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="600" fill="#fff">UART TX</text>
+<path d="M865 859 H930 M865 902 H930" fill="none" stroke="#baefd3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M930 847 L996 862 V901 L930 915 Z" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="957" y="888" text-anchor="middle" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#fff">MUX</text>
+<path d="M999 881 H1064 m-8 -6 l8 6 -8 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1082" y="890" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#fff">one pin</text>
+<text x="43" y="975" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">STEPS</text>
+<text x="214" y="975" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">GENERATED TEXT   /   SHORT EXCERPTS</text>
+<text x="698" y="975" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">WHAT THE CONTINUATION DOES</text>
+<rect x="40" y="991" width="1200" height="56" rx="6" fill="#edf2ef"/>
+<text x="59" y="1027" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">0</text>
+<text x="214" y="1027" text-anchor="start" font-family="Georgia, serif" font-size="24" font-weight="400" fill="#193b3c">“MoorFontSizeestone”</text>
+<text x="698" y="1027" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Produces disconnected fragments.</text>
+<rect x="40" y="1056" width="1200" height="56" rx="6" fill="#edf2ef"/>
+<text x="59" y="1092" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">10K</text>
+<text x="214" y="1092" text-anchor="start" font-family="Georgia, serif" font-size="24" font-weight="400" fill="#193b3c">“least expensive chips”</text>
+<text x="698" y="1092" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Mentions pins, then wanders into chip cost.</text>
+<rect x="40" y="1121" width="1200" height="56" rx="6" fill="#edf2ef"/>
+<text x="59" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">20K</text>
+<text x="214" y="1157" text-anchor="start" font-family="Georgia, serif" font-size="24" font-weight="400" fill="#193b3c">“I/O multiplexing I/O multiplexing”</text>
+<text x="698" y="1157" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Finds the topic and repeats the phrase.</text>
+<rect x="40" y="1186" width="1200" height="56" rx="6" fill="#e1efe8"/>
+<text x="59" y="1222" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">30K</text>
+<text x="214" y="1222" text-anchor="start" font-family="Georgia, serif" font-size="24" font-weight="400" fill="#193b3c">“embedded computation device”</text>
+<text x="698" y="1222" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#193b3c">Writes linked sentences but drifts to processors.</text>
+<rect x="40" y="1281" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1306" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1310" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Measure how predictable the held-out text becomes</text>
+<rect x="40" y="1340" width="685" height="241" rx="8" fill="#e4eef4"/>
+<text x="58" y="1370" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">VALIDATION CURVES   /   FIG. 6, APPROXIMATE</text>
+<text x="57" y="1406" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">Loss</text>
+<path d="M57 1514 h296" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M64.0 1444.6 L73.6 1467.2 L83.2 1472.4 L92.9 1480.1 L102.5 1485.2 L112.1 1486.0 L121.7 1483.9 L131.3 1489.0 L141.0 1491.2 L150.6 1490.3 L160.2 1489.0 L169.8 1491.2 L179.4 1494.6 L189.1 1493.3 L198.7 1494.6 L208.3 1489.0 L217.9 1498.4 L227.6 1492.5 L237.2 1494.6 L246.8 1497.2 L256.4 1494.2 L266.0 1498.4 L275.7 1500.6 L285.3 1501.4 L294.9 1496.7 L304.5 1496.7 L314.1 1495.4 L323.8 1498.0 L333.4 1499.3 L343.0 1498.0" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="65" y="1430" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a">≈3.4</text>
+<text x="343" y="1478" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#285b7a">≈2.1</text>
+<text x="57" y="1547" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">1K</text>
+<text x="352" y="1547" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">30K steps</text>
+<text x="392" y="1406" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">Perplexity</text>
+<path d="M392 1514 h296" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M399.0 1445.5 L408.6 1477.9 L418.2 1483.1 L427.9 1489.9 L437.5 1493.7 L447.1 1494.3 L456.7 1492.8 L466.3 1496.4 L476.0 1497.7 L485.6 1497.2 L495.2 1496.4 L504.8 1497.7 L514.4 1499.7 L524.1 1499.0 L533.7 1499.7 L543.3 1496.4 L552.9 1501.8 L562.6 1498.5 L572.2 1499.7 L581.8 1501.2 L591.4 1499.5 L601.0 1501.8 L610.7 1502.9 L620.3 1503.3 L629.9 1500.9 L639.5 1500.9 L649.1 1500.2 L658.8 1501.6 L668.4 1502.3 L678.0 1501.6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="400" y="1430" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">≈30</text>
+<text x="678" y="1478" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#08685b">≈8.5</text>
+<text x="392" y="1547" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">1K</text>
+<text x="687" y="1547" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">30K steps</text>
+<rect x="744" y="1340" width="496" height="241" rx="8" fill="#e1efe8"/>
+<text x="763" y="1370" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">HOW TO READ PERPLEXITY</text>
+<text x="763" y="1420" text-anchor="start" font-family="Georgia, serif" font-size="29" font-weight="600" fill="#08685b">PPL = exp(validation loss)</text>
+<text x="763" y="1462" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">A perplexity near 8.5 means the model</text>
+<text x="763" y="1493" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">is about as uncertain, on average, as if</text>
+<text x="763" y="1524" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">it faced 8.5 equally likely next tokens.</text>
+<text x="40" y="1627" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#486065">Functional RTL pass@1 was unreported. The checkpoints were evaluated on text continuation.</text>
+<path d="M40 1663 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/pdf/2402.01728" target="_blank">
+<text x="40" y="1698" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Fu et al. · ASP-DAC 2024 · Table III and Figures 2–11 ↗</text>
+</a>
+<a xlink:href="https://doi.org/10.1109/ASP-DAC58780.2024.10473927" target="_blank">
+<text x="1034" y="1698" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Published paper ↗</text>
+</a>
+</svg>

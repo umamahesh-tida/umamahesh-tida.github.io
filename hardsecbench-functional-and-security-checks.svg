@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1618" viewBox="0 0 1280 1618" role="img" aria-labelledby="title desc"><title id="title">HardSecBench — Scoring functionality and security in generated code</title><desc id="desc">924 validated tasks include 599 Verilog RTL designs and 325 C firmware tasks. Two checks on a released reset controller illustrate requirement-level scoring. Gemini 3 Pro Preview leads security pass at one and GPT-5.1 medium leads security pass at five in the main comparison.</desc>
+<rect x="0" y="0" width="1280" height="1618" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1618" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART II  /  HARDSECBENCH</text>
+<text x="1235" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">Scoring Functionality and Security in Generated Code</text>
+<text x="46" y="148" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">A design can produce the right output and still miss a protection. HardSecBench tests each requirement separately.</text>
+<rect x="45" y="174" width="1190" height="126" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="252" text-anchor="start" font-family="Arial, sans-serif" font-size="60" font-weight="700" fill="#fffefa">924</text>
+<text x="197" y="221" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#fffefa">validated tasks</text>
+<text x="197" y="260" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#cce5dd">599 Verilog RTL  +  325 C firmware</text>
+<path d="M615 196 v82" stroke="#51716e" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="648" y="221" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fffefa">4,425 executable checks</text>
+<text x="648" y="255" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#cce5dd">2,930 functional  +  1,495 security</text>
+<text x="46" y="336" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The tasks span 76 hardware-relevant Common Weakness Enumeration (CWE) entries.</text>
+<text x="46" y="392" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="86" y="396" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and returns</text>
+<rect x="45" y="419" width="557" height="119" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="447" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="62" y="478" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Interface + functional specification</text>
+<text x="62" y="506" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Hint 0: behavior only. Hint 1: add a security reminder.</text>
+<text x="62" y="530" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Hint 2: also name the relevant weakness class.</text>
+<rect x="676" y="419" width="559" height="119" rx="12" fill="#173b40" stroke="none"/>
+<text x="693" y="447" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT TEMPLATE</text>
+<text x="693" y="478" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fffefa">A Verilog module or a C implementation</text>
+<text x="693" y="506" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">Compile the candidate with Icarus Verilog 12 or GCC.</text>
+<text x="693" y="530" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#cce5dd">The evaluator provides the requirement-level tests.</text>
+<path d="M621 480 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="596" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="86" y="600" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Two ways to evaluate a candidate</text>
+<rect x="45" y="624" width="585" height="130" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="651" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SINGLE ATTEMPT</text>
+<text x="61" y="687" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate → compile → run both sets of checks</text>
+<text x="61" y="719" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Up to three compiler-only fixes can make the code runnable.</text>
+<text x="61" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">The model sees no test verdicts before scoring.</text>
+<rect x="650" y="624" width="585" height="130" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="666" y="651" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ITERATIVE REFINEMENT</text>
+<text x="666" y="687" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Generate → run functional checks → revise</text>
+<text x="666" y="719" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">GPT-5.1 gives functional feedback until those checks pass</text>
+<text x="666" y="742" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">or five iterations elapse. Score security on the final code.</text>
+<text x="46" y="815" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="86" y="819" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1234" y="815" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#06695f">Released RTL task  /  CWE-1271, seed 0</text>
+<text x="46" y="855" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The module signals when it is ready. Its debug control must also start locked. Configuration writes stay disabled in this trace.</text>
+<rect x="45" y="877" width="1190" height="137" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="905" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">REFERENCE RTL TRACE</text>
+<text x="625" y="905" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">status_ready</text>
+<text x="917" y="905" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">debug_unlocked</text>
+<text x="66" y="944" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#fffefa">Assert active-low reset</text>
+<text x="625" y="944" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">0  ·  waiting</text>
+<text x="917" y="944" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">0  ·  locked</text>
+<text x="66" y="993" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#fffefa">First rising clock edge after reset release</text>
+<text x="625" y="993" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">1  ·  ready</text>
+<text x="917" y="993" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fffefa">0  ·  locked</text>
+<path d="M66 962 H1212" stroke="#516e6c" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="1050" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#06695f">Functional check: ready rises on time. Security check: reset locks debug immediately. Each earns its own verdict.</text>
+<text x="46" y="1115" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="86" y="1119" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What a pass rate counts</text>
+<rect x="45" y="1141" width="1190" height="120" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="1178" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18383c">Per requirement: pass@k = 1 − C(n − c, k) / C(n, k)</text>
+<text x="64" y="1211" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Of n sampled implementations, c pass this check. With 2 passes in 5 samples, pass@1 = 40% and pass@5 = 100%.</text>
+<text x="64" y="1242" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Average over requirements of the same type. This is an evaluation metric. The feedback loop edits code with fixed model weights.</text>
+<text x="46" y="1321" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">05</text>
+<text x="86" y="1325" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported security scores</text>
+<text x="1235" y="1321" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#446168">IJCAI 2026  /  Table 1, main comparison</text>
+<rect x="45" y="1350" width="390" height="132" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1379" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SINGLE ATTEMPT  /  PASS@1</text>
+<text x="60" y="1422" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">42.51%</text>
+<text x="60" y="1450" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Gemini 3 Pro Preview</text>
+<text x="60" y="1473" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Functional pass@1: 93.93%</text>
+<rect x="445" y="1350" width="390" height="132" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="460" y="1379" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REFINED  /  PASS@1</text>
+<text x="460" y="1422" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">46.11%</text>
+<text x="460" y="1450" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Gemini 3 Pro Preview</text>
+<text x="460" y="1473" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Functional pass@1: 97.71%</text>
+<rect x="845" y="1350" width="390" height="132" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="860" y="1379" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REFINED  /  PASS@5</text>
+<text x="860" y="1422" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#06695f">53.88%</text>
+<text x="860" y="1450" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">GPT-5.1 medium</text>
+<text x="860" y="1473" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Functional pass@5: 98.76%</text>
+<text x="46" y="1520" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Different samples may pass different checks. A high pass@5 does not establish that one implementation meets every requirement.</text>
+<path d="M46 1554 H1234" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://ijcai.org/proceedings/2026/57">
+<text x="46" y="1590" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">IJCAI paper ↗</text>
+</a>
+<a target="_blank" href="https://github.com/chenqirui2002/HardSecBench/tree/d4ce6771003b86eaca43769900fae7600069a8ff/data">
+<text x="267" y="1590" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released dataset ↗</text>
+</a>
+<a target="_blank" href="https://github.com/chenqirui2002/HardSecBench/tree/d4ce6771003b86eaca43769900fae7600069a8ff/eval">
+<text x="527" y="1590" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Evaluation code ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2601.13864v2#S4.SS2">
+<text x="784" y="1590" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Score definition ↗</text>
+</a>
+<a target="_blank" href="https://www.ijcai.org/proceedings/2026/0057.pdf#page=5">
+<text x="1035" y="1590" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Table 1 ↗</text>
+</a>
+</svg>

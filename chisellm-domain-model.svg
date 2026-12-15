@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2010" viewBox="0 0 1280 2010" role="img" aria-labelledby="title desc"><title id="title">ChiseLLM — Learning to generate reusable hardware in Chisel</title><desc id="desc">Two traces follow a single nonzero word through three registers. Disabling all registers at edge two delays its arrival from edge three to edge four. Training data, supervised weight updates, model-card settings, simulation pass rates and adaptability scores follow.</desc>
+<rect x="0" y="0" width="1280" height="2010" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="2010" rx="0" fill="#08685b"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   ChiseLLM</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Wang et al.   ·   2025</text>
+<text x="40" y="109" font-family="Georgia, serif" font-size="49" font-weight="400" fill="#193b3c" text-anchor="start">Learning to generate reusable hardware in Chisel</text>
+<text x="40" y="154" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#456265" text-anchor="start">A three-register Verilog pipeline becomes a Chisel generator with an optional enable input.</text>
+<rect x="40" y="196" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="221" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="225" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Follow the same input word through two versions of sync_signal</text>
+<rect x="40" y="252" width="588" height="96" rx="9" fill="#e8f1f6"/>
+<text x="59" y="281" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">INPUT  /  VERILOG</text>
+<text x="59" y="319" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#193b3c" text-anchor="start">32-bit input  →  R1  →  R2  →  R3  →  output</text>
+<rect x="644" y="252" width="596" height="96" rx="9" fill="#e3f2ec"/>
+<text x="664" y="281" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">OUTPUT  /  CHISEL</text>
+<text x="664" y="319" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Choose the data type, stage count, and enable port.</text>
+<text x="40" y="389" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Worked trace</text>
+<text x="202" y="389" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Start with zeros flushed through all stages. Send word A once, then send zeros.</text>
+<text x="419" y="441" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">↑ EDGE 1</text>
+<text x="658" y="441" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">↑ EDGE 2</text>
+<text x="897" y="441" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">↑ EDGE 3</text>
+<text x="1136" y="441" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#193b3c" text-anchor="middle">↑ EDGE 4</text>
+<text x="45" y="483" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Input sampled</text>
+<text x="45" y="523" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Optional enable</text>
+<text x="419" y="483" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">A</text>
+<text x="419" y="522" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#456265" text-anchor="middle">1</text>
+<text x="658" y="483" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<rect x="594" y="497" width="128" height="35" rx="8" fill="#fae8df"/>
+<text x="658" y="522" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#973d26" text-anchor="middle">0 · hold</text>
+<text x="897" y="483" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<text x="897" y="522" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#456265" text-anchor="middle">1</text>
+<text x="1136" y="483" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#193b3c" text-anchor="middle">0</text>
+<text x="1136" y="522" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#456265" text-anchor="middle">1</text>
+<text x="45" y="580" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a5b79" text-anchor="start">Original RTL</text>
+<text x="45" y="608" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Advances every edge</text>
+<text x="45" y="667" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b" text-anchor="start">Chisel with enable</text>
+<text x="45" y="695" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Advances when enable = 1</text>
+<rect x="330" y="553" width="56" height="43" rx="6" fill="#2a5b79"/>
+<text x="358" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="middle">A</text>
+<rect x="391" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="419" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="452" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="480" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<text x="358" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R1</text>
+<text x="419" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R2</text>
+<text x="480" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R3</text>
+<rect x="569" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="597" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="630" y="553" width="56" height="43" rx="6" fill="#2a5b79"/>
+<text x="658" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="middle">A</text>
+<rect x="691" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="719" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<text x="597" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R1</text>
+<text x="658" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R2</text>
+<text x="719" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R3</text>
+<rect x="808" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="836" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="869" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="897" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="930" y="553" width="56" height="43" rx="6" fill="#2a5b79"/>
+<text x="958" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="897" y="620" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#2a5b79" text-anchor="middle">OUTPUT = A</text>
+<rect x="1047" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="1075" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="1108" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="1136" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="1169" y="553" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="1197" y="582" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<text x="1075" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R1</text>
+<text x="1136" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R2</text>
+<text x="1197" y="620" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R3</text>
+<rect x="330" y="640" width="56" height="43" rx="6" fill="#08685b"/>
+<text x="358" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="middle">A</text>
+<rect x="391" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="419" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="452" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="480" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<text x="358" y="707" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R1</text>
+<text x="419" y="707" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R2</text>
+<text x="480" y="707" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R3</text>
+<rect x="569" y="640" width="56" height="43" rx="6" fill="#08685b"/>
+<text x="597" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="middle">A</text>
+<rect x="630" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="658" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="691" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="719" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<text x="658" y="707" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#973d26" text-anchor="middle">ALL HOLD</text>
+<rect x="808" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="836" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="869" y="640" width="56" height="43" rx="6" fill="#08685b"/>
+<text x="897" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="middle">A</text>
+<rect x="930" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="958" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<text x="836" y="707" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R1</text>
+<text x="897" y="707" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R2</text>
+<text x="958" y="707" font-family="Menlo, monospace" font-size="15" font-weight="600" fill="#456265" text-anchor="middle">R3</text>
+<rect x="1047" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="1075" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="1108" y="640" width="56" height="43" rx="6" fill="#e7ece8"/>
+<text x="1136" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#456265" text-anchor="middle">0</text>
+<rect x="1169" y="640" width="56" height="43" rx="6" fill="#08685b"/>
+<text x="1197" y="669" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="1136" y="707" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#08685b" text-anchor="middle">OUTPUT = A</text>
+<rect x="40" y="733" width="1200" height="52" rx="8" fill="#e3f2ec"/>
+<text x="60" y="767" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">With enable low at edge 2, all three registers hold. Word A reaches the output at edge 4, one clock later.</text>
+<rect x="40" y="829" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="854" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="858" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Learn Chisel from two kinds of examples</text>
+<rect x="40" y="884" width="595" height="150" rx="10" fill="#e8f1f6"/>
+<text x="60" y="914" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#2a5b79" text-anchor="start">COMPLETION</text>
+<text x="60" y="956" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#193b3c" text-anchor="start">8,132 examples</text>
+<text x="60" y="991" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Design specification + partial Chisel</text>
+<text x="60" y="1020" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Complete the missing implementation.</text>
+<rect x="645" y="884" width="595" height="150" rx="10" fill="#e3f2ec"/>
+<text x="665" y="914" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">DECOMPILATION</text>
+<text x="665" y="956" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#193b3c" text-anchor="start">6,802 examples</text>
+<text x="665" y="991" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Existing Verilog RTL</text>
+<text x="665" y="1020" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Generate Chisel that preserves its behavior.</text>
+<text x="40" y="1075" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">DeepSeek-R1 supplies the teaching examples’ reasoning traces. In the pipeline, the reusable choices</text>
+<text x="40" y="1107" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">are the payload type, number of stages, and whether to expose an enable port.</text>
+<rect x="40" y="1148" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="1173" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1177" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Use next-token loss to update the Qwen model</text>
+<rect x="40" y="1205" width="555" height="114" rx="9" fill="#193b3c"/>
+<text x="60" y="1236" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bce9d8" text-anchor="start">STANDARD SUPERVISED LOSS   /   ONE TOKEN</text>
+<text x="60" y="1287" font-family="Menlo, monospace" font-size="25" font-weight="500" fill="white" text-anchor="start">ℓ = −ln p(target token | prefix)</text>
+<text x="605" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<rect x="641" y="1205" width="599" height="114" rx="9" fill="#e3f2ec"/>
+<text x="660" y="1236" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">FULL-PARAMETER FINE-TUNING</text>
+<text x="660" y="1274" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Average the target-token losses and backpropagate.</text>
+<text x="660" y="1302" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">The optimizer updates all Qwen weights.</text>
+<text x="64" y="1362" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#193b3c" text-anchor="start">Qwen2.5-Coder-7B-Instruct</text>
+<text x="491" y="1362" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="551" y="1362" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">ChiseLLM-7B</text>
+<text x="64" y="1404" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#193b3c" text-anchor="start">Qwen2.5-Coder-32B-Instruct</text>
+<text x="491" y="1404" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="551" y="1404" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">ChiseLLM-32B</text>
+<rect x="40" y="1430" width="1200" height="59" rx="8" fill="#e8f1f6"/>
+<text x="60" y="1467" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">3 epochs   ·   8 GPUs (model unspecified)   ·   Learning rate 10⁻⁵   ·   Total training batch 128</text>
+<rect x="40" y="1533" width="49" height="35" rx="6" fill="#08685b"/>
+<text x="64" y="1558" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1562" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Check the circuit’s behavior and the generator’s adaptability</text>
+<text x="40" y="1606" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#193b3c" text-anchor="start">Generated Chisel    →    Scala 2.13 compile    →    Emit SystemVerilog    →    Simulate with the testbench</text>
+<rect x="40" y="1640" width="725" height="270" rx="10" fill="#e8f1f6"/>
+<text x="60" y="1672" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#2a5b79" text-anchor="start">FUNCTIONAL PASS@1  /  RTLLM v2.0 DECOMPILATION</text>
+<rect x="782" y="1640" width="458" height="270" rx="10" fill="#e3f2ec"/>
+<text x="802" y="1672" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#08685b" text-anchor="start">ADAPTABILITY  /  LLM JUDGE</text>
+<text x="60" y="1708" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">32B models trained with different data</text>
+<text x="60" y="1747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Base Qwen</text>
+<rect x="270" y="1728" width="70.41666666666667" height="23" rx="4" fill="#6d8fa0"/>
+<text x="635" y="1748" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">13.00%</text>
+<text x="60" y="1789" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Completion only</text>
+<rect x="270" y="1770" width="196.7875" height="23" rx="4" fill="#6d8fa0"/>
+<text x="635" y="1790" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">36.33%</text>
+<text x="60" y="1831" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c" text-anchor="start">Decompilation only</text>
+<rect x="270" y="1812" width="273.8666666666667" height="23" rx="4" fill="#6d8fa0"/>
+<text x="635" y="1832" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">50.56%</text>
+<text x="60" y="1873" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Both datasets</text>
+<rect x="270" y="1854" width="294.23333333333335" height="23" rx="4" fill="#08685b"/>
+<text x="635" y="1874" font-family="Menlo, monospace" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">54.32%</text>
+<text x="802" y="1713" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">How easily can the code accommodate</text>
+<text x="802" y="1742" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c" text-anchor="start">changes to the design requirements?</text>
+<text x="804" y="1806" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#08685b" text-anchor="start">3.79</text>
+<text x="909" y="1805" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">→</text>
+<text x="964" y="1806" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#08685b" text-anchor="start">5.19</text>
+<text x="804" y="1842" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">Base Qwen</text>
+<text x="964" y="1842" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#456265" text-anchor="start">ChiseLLM-32B</text>
+<text x="802" y="1884" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#456265" text-anchor="start">Mean judge score, RTLLM decompilation</text>
+<rect x="40" y="1942" width="1200" height="2" rx="0" fill="#ccdcd5"/>
+<a href="https://arxiv.org/html/2504.19144v1" target="_blank">
+<text x="40" y="1980" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">Wang et al.  ·  Fig. 5, Table III &amp; Fig. 4 ↗</text>
+</a>
+<a href="https://huggingface.co/observerw/ChiseLLM-7B" target="_blank">
+<text x="424" y="1980" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">7B card ↗</text>
+</a>
+<a href="https://huggingface.co/observerw/ChiseLLM-32B" target="_blank">
+<text x="550" y="1980" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">32B card ↗</text>
+</a>
+<a href="https://huggingface.co/datasets/observerw/ChiseLLM-Completion" target="_blank">
+<text x="705" y="1980" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">Completion dataset ↗</text>
+</a>
+<a href="https://huggingface.co/datasets/observerw/ChiseLLM-Decompile" target="_blank">
+<text x="945" y="1980" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#2a5b79" text-anchor="start">Decompile dataset ↗</text>
+</a>
+</svg>

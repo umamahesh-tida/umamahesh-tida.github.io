@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1910" viewBox="0 0 1280 1910" role="img" aria-labelledby="title desc"><title id="title">B051  /  ScaleBench (RTLPP-200) — Specification-to-RTL Generation and Self-Correction</title><desc id="desc">Can an LLM identify and repair a faulty RTL block, then prove the whole design matches the reference?</desc>
+<rect x="0" y="0" width="1280" height="1910" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1910" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B051  /  ScaleBench (RTLPP-200)</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">Specification-to-RTL Generation and Self-Correction</text>
+<text x="46" y="151" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Can an LLM identify and repair a faulty RTL block, then prove the whole design matches the reference?</text>
+<rect x="45" y="181" width="1188" height="142" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">DATASET SIZE</text>
+<text x="68" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">200</text>
+<text x="191" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">Verilog designs</text>
+<text x="68" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">RTLPP designs with manually reviewed specs</text>
+<text x="460" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">152</text>
+<text x="583" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">sequential</text>
+<text x="460" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">Correct outputs can depend on past cycles</text>
+<text x="852" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">48</text>
+<text x="975" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">combinational</text>
+<text x="852" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">Outputs depend on the current inputs</text>
+<text x="45" y="397" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model sees and produces</text>
+<rect x="45" y="422" width="559" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Natural-language spec with module name and ports</text>
+<text x="63" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Only the specification is exposed to the generator.</text>
+<rect x="674" y="422" width="559" height="116" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="692" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">OUTPUT TEMPLATE</text>
+<text x="692" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">One complete synthesizable Verilog module</text>
+<text x="692" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d4e7de">The reference implementation is held back for scoring.</text>
+<path d="M623 481 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Generate blocks</text>
+<text x="62" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Split the spec by logic type. Retrieve examples.</text>
+<text x="62" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Use the top 8 neighbors to draft RTL blocks.</text>
+<rect x="446" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="506" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Find the bad block</text>
+<text x="463" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Adapt assertion templates to each block.</text>
+<text x="463" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">A failed assertion supplies a counterexample.</text>
+<rect x="847" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="907" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Repair and score</text>
+<text x="864" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Rewrite the flagged block, then recheck.</text>
+<text x="864" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Allow up to 3 rounds before final equivalence.</text>
+<text x="45" y="755" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="752" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Released case  /  parallel_serial_shift_register</text>
+<text x="46" y="793" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">Load a 32-bit word with its first and last bits set. The last bit emerges after 31 shifts. Completion follows on shift 32.</text>
+<rect x="45" y="817" width="559" height="182" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  REGISTER SPEC AND WORKED STIMULUS</text>
+<text x="63" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">WIDTH = 32, din = 32&#x27;h80000001</text>
+<text x="63" y="920" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Rising edge: load = 1</text>
+<text x="63" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Next 32 rising edges: load = 0</text>
+<text x="63" y="978" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Shift the most significant bit out first.</text>
+<rect x="675" y="817" width="559" height="182" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="693" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">OUTPUT  /  WHEN TO ASSERT done</text>
+<text x="693" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">// Sample counter before incrementing it.</text>
+<text x="693" y="920" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">Draft:  done &lt;= (bitcount == 30);</text>
+<text x="693" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">Repair: done &lt;= (bitcount == 31);</text>
+<text x="693" y="978" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">// Counter starts at 0 on load.</text>
+<path d="M623 905 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="1021" width="1188" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1052" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">REPLAY WITH ICARUS VERILOG 12  /  VALUES IMMEDIATELY AFTER EACH EDGE</text>
+<text x="67" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Shift edge</text>
+<text x="371" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Reference sout</text>
+<text x="670" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Early draft: done</text>
+<text x="956" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Reference: done</text>
+<text x="67" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">31</text>
+<text x="371" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">1 (last bit)</text>
+<text x="670" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">1</text>
+<text x="956" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">0</text>
+<text x="67" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">32</text>
+<text x="371" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0</text>
+<text x="670" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0</text>
+<text x="956" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#914917">1</text>
+<text x="46" y="1221" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">A checker for the expected completion cycle exposes the early pulse. One counterexample is enough to reject the draft.</text>
+<text x="45" y="1293" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Scoring and cost</text>
+<rect x="45" y="1317" width="1188" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="68" y="1359" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">Pass@1 (%) = 100 × equivalent final designs / 200. A pipeline returns one design per case.</text>
+<text x="68" y="1397" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">JasperGold proves equivalence. SER = proven output signals / total outputs. Structural similarity compares block types.</text>
+<text x="68" y="1431" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">CorrectRTL uses fixed models at temperature 0.2. Retrieved examples, assertions and counterexamples guide inference.</text>
+<text x="45" y="1536" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by evaluation setting</text>
+<rect x="45" y="1563" width="588" height="141" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SINGLE DRAFT  /  TABLE 5</text>
+<text x="63" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">41 / 200 · 20.5%</text>
+<text x="63" y="1680" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#18383c">Claude Sonnet 4.5  ·  direct generation</text>
+<rect x="645" y="1563" width="588" height="141" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">AFTER SELF-CORRECTION  /  TABLE 5</text>
+<text x="663" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">98 / 200 · 49.0%</text>
+<text x="663" y="1680" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#18383c">Claude Sonnet 4.5  ·  CorrectRTL</text>
+<text x="46" y="1751" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">With the same model, structure-aware generation reached 28%, retrieval raised it to 40%, and assertion-driven repair reached 49%</text>
+<text x="46" y="1782" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">(Table 6). The early pulse above is an illustrative mutation of the released shift register.</text>
+<path d="M46 1825 h1184" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2610.24977">
+<text x="46" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper · Tables 5 and 6 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/CorrectRTL/tree/main/ScaleBench">
+<text x="350" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released benchmark ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/CorrectRTL/tree/main/ScaleBench/data/cases/parallel_serial_shift_register">
+<text x="642" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Shift register ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/CorrectRTL/blob/main/ScaleBench/METRICS.md">
+<text x="894" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Scoring definitions ↗</text>
+</a>
+</svg>

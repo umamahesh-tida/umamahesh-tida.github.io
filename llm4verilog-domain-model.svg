@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1838" viewBox="0 0 1280 1838" role="img" aria-labelledby="title desc"><title id="title">LLM4Verilog — Selecting training examples for Verilog generation</title><desc id="desc">An enabled register illustrates why compilable RTL can miss a requirement. Two filters curate a raw corpus of 788,263 pairs. Code-token loss trains three generators on four H100 GPUs. A paired comparison reports functional pass@1 on VerilogEval-Machine and Human.</desc>
+<rect x="0" y="0" width="1280" height="1838" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1838" rx="0" fill="#08685b"/>
+<text x="40" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   ICCAD 2025</text>
+<text x="1240" y="42" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Zhongzhi Yu et al.</text>
+<text x="40" y="108" text-anchor="start" font-family="Georgia, serif" font-size="59" font-weight="400" fill="#193b3c">LLM4Verilog</text>
+<text x="40" y="149" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#486065">Selecting training examples for Verilog generation</text>
+<rect x="40" y="186" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="211" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="215" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Two drafts compile. Which one holds its value?</text>
+<rect x="40" y="240" width="1200" height="65" rx="8" fill="#193b3c"/>
+<text x="56" y="267" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ILLUSTRATIVE SPECIFICATION</text>
+<text x="56" y="293" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#fff">On a rising clock edge, load d if en is high. Otherwise, hold the previous q.</text>
+<path d="M44 344 h10 v-17 h12" fill="none" stroke="#285b7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="80" y="347" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">Same rising edge for both drafts</text>
+<text x="515" y="347" text-anchor="start" font-family="Menlo, monospace" font-size="21" font-weight="600" fill="#285b7a">Before the edge:  q = 0,  en = 0,  d = 1</text>
+<rect x="40" y="367" width="590" height="168" rx="8" fill="#e1efe8"/>
+<text x="58" y="397" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DRAFT A</text>
+<text x="610" y="397" text-anchor="end" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">COMPILES</text>
+<text x="58" y="433" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c">always @(posedge clk)</text>
+<text x="78" y="465" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">if (en) q &lt;= d;</text>
+<text x="58" y="510" text-anchor="start" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#08685b">q: 0 → 0</text>
+<text x="233" y="508" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Enable is low. No write occurs.</text>
+<rect x="650" y="367" width="590" height="168" rx="8" fill="#fff2e7"/>
+<text x="668" y="397" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#974c2c">DRAFT B</text>
+<text x="1220" y="397" text-anchor="end" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#486065">COMPILES</text>
+<text x="668" y="433" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="500" fill="#193b3c">always @(posedge clk)</text>
+<text x="688" y="465" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#974c2c">q &lt;= d;</text>
+<text x="668" y="510" text-anchor="start" font-family="Menlo, monospace" font-size="27" font-weight="700" fill="#974c2c">q: 0 → 1</text>
+<text x="843" y="508" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">Every edge loads d. Hold fails.</text>
+<rect x="40" y="574" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="599" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="603" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Filter for usable code, then judge the instruction–RTL pair</text>
+<rect x="40" y="631" width="278" height="234" rx="8" fill="#193b3c"/>
+<text x="56" y="667" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">RAW COLLECTION</text>
+<text x="56" y="727" text-anchor="start" font-family="Menlo, monospace" font-size="47" font-weight="700" fill="#fff">788,263</text>
+<text x="56" y="767" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#fff">instruction–RTL pairs</text>
+<text x="56" y="810" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#baefd3">Community submissions</text>
+<path d="M324 747 H351 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="357" y="631" width="390" height="234" rx="8" fill="#e4eef4"/>
+<text x="374" y="667" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">STAGE 1   /   BASIC CHECKS</text>
+<text x="374" y="708" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Compile with Icarus Verilog.</text>
+<text x="374" y="734" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Remove near-duplicates with</text>
+<text x="374" y="760" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">MinHash (Jaccard threshold 0.8).</text>
+<text x="374" y="786" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">Keep code with at least 16 tokens.</text>
+<text x="374" y="840" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#285b7a">→ LLM4Verilog-complete</text>
+<path d="M753 747 H779 m-9 -6 l9 6 -9 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="785" y="631" width="455" height="234" rx="8" fill="#e1efe8"/>
+<text x="803" y="667" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">STAGE 2   /   VERISCORE</text>
+<text x="803" y="707" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">Challenge</text>
+<text x="803" y="734" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">CodeLlama-7B perplexity on the code.</text>
+<text x="803" y="769" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">Completeness</text>
+<text x="803" y="796" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#193b3c">GPT-4o-mini judges instruction fit using</text>
+<text x="803" y="821" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">10 human-labeled examples in its prompt.</text>
+<text x="803" y="850" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b">→ LLM4Verilog-filtered</text>
+<text x="40" y="902" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c">Register example</text>
+<text x="232" y="902" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">The missing hold is a completeness issue. The edge trace above shows the actual behavior.</text>
+<rect x="40" y="945" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="970" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="974" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Use code-token loss to update the generator</text>
+<rect x="40" y="1002" width="474" height="102" rx="8" fill="#e4eef4"/>
+<text x="57" y="1035" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">PROMPT   /   CONTEXT</text>
+<text x="57" y="1076" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">“Load d when enabled; otherwise hold q.”</text>
+<rect x="530" y="1002" width="710" height="102" rx="8" fill="#e1efe8"/>
+<text x="547" y="1035" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">REFERENCE RESPONSE   /   PREDICTION TARGET</text>
+<text x="547" y="1076" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#08685b">always @(posedge clk) if (en) q &lt;= d;</text>
+<rect x="40" y="1123" width="1200" height="79" rx="8" fill="#193b3c"/>
+<text x="59" y="1157" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#fff">Code-token cross-entropy</text>
+<text x="59" y="1185" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="500" fill="#baefd3">Mean −log P(correct next code token | prompt, earlier code)</text>
+<path d="M817 1163 H865 m-9 -6 l9 6 -9 6" fill="none" stroke="#baefd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="886" y="1171" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#fff">Update all model weights</text>
+<text x="40" y="1242" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c">Training setup</text>
+<text x="221" y="1242" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">4 × NVIDIA H100 (80 GB each)   ·   3 epochs   ·   Adam   ·   batch 256   ·   bf16</text>
+<text x="221" y="1275" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Learning rate 5 × 10⁻⁵ with a linear schedule   ·   maximum sequence length 4,096</text>
+<rect x="40" y="1316" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1341" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1345" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Does filtering improve functional pass@1?</text>
+<text x="40" y="1391" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#486065">Each row compares the same model trained on the complete and filtered datasets.</text>
+<text x="56" y="1443" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">GENERATOR</text>
+<text x="619" y="1443" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VERILOGEVAL–MACHINE</text>
+<text x="930" y="1443" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">VERILOGEVAL–HUMAN</text>
+<text x="619" y="1471" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Complete → Filtered</text>
+<text x="930" y="1471" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486065">Complete → Filtered</text>
+<rect x="40" y="1487" width="1200" height="50" rx="6" fill="#fff"/>
+<text x="56" y="1520" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">CodeLlama-Instruct-7B</text>
+<text x="619" y="1520" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#285b7a">73.2%</text>
+<path d="M701 1512 H729 m-9 -6 l9 6 -9 6" fill="none" stroke="#486065" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="744" y="1520" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">77.4%</text>
+<text x="930" y="1520" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#285b7a">44.8%</text>
+<path d="M1012 1512 H1040 m-9 -6 l9 6 -9 6" fill="none" stroke="#486065" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="1520" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">47.5%</text>
+<rect x="40" y="1544" width="1200" height="50" rx="6" fill="#fff"/>
+<text x="56" y="1577" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">CodeQwen1.5-7B-Chat</text>
+<text x="619" y="1577" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#285b7a">74.5%</text>
+<path d="M701 1569 H729 m-9 -6 l9 6 -9 6" fill="none" stroke="#486065" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="744" y="1577" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">77.8%</text>
+<text x="930" y="1577" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#285b7a">50.2%</text>
+<path d="M1012 1569 H1040 m-9 -6 l9 6 -9 6" fill="none" stroke="#486065" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="1577" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">52.7%</text>
+<rect x="40" y="1601" width="1200" height="50" rx="6" fill="#e1efe8"/>
+<text x="56" y="1634" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c">DeepSeek-Coder-6.7B-Instruct</text>
+<text x="619" y="1634" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#285b7a">75.2%</text>
+<path d="M701 1626 H729 m-9 -6 l9 6 -9 6" fill="none" stroke="#486065" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="744" y="1634" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">78.2%</text>
+<text x="930" y="1634" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#285b7a">51.7%</text>
+<path d="M1012 1626 H1040 m-9 -6 l9 6 -9 6" fill="none" stroke="#486065" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="1634" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b">53.5%</text>
+<text x="40" y="1701" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Pass@1 estimates the chance that one generated module passes the benchmark testbench.</text>
+<text x="40" y="1742" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#486065">Table I reports the better result at sampling temperatures 0.2 and 0.8. Human and Machine label the prompt sets.</text>
+<path d="M40 1777 H1240" fill="none" stroke="#c9d8d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://doi.org/10.1109/ICCAD66269.2025.11240644" target="_blank">
+<text x="40" y="1815" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Yu et al.  ·  LLM4Verilog  ·  ICCAD 2025</text>
+</a>
+<text x="1240" y="1815" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486065">§§V–VII   /   Table I</text>
+</svg>

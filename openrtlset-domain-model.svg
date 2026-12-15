@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2135" viewBox="0 0 1280 2135" role="img" aria-labelledby="title detail"><title id="title">OpenRTLSet — From existing RTL to specifications and back</title><desc id="detail">Three sources contribute 131 thousand modules. A released Serial2Parallel record illustrates how DeepSeek describes RTL, how three input words shift through the registers, and how Qwen trains on the description and module header to predict the RTL body. Paired bars compare VerilogEval results after training with 11K or 131K examples.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2135" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2135" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="42" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   OPENRTLSET</text>
+<text x="1240" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Wang et al.  ·  2026</text>
+<text x="40" y="105" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#173c3d" text-anchor="start">From existing RTL to specifications and back</text>
+<rect x="40" y="150" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="175" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="178" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Bring three code sources into one Verilog dataset</text>
+<rect x="40" y="203" width="251" height="132" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="56" y="247" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#265b7d" text-anchor="start">102K</text>
+<text x="56" y="282" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Native Verilog</text>
+<text x="56" y="313" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Split files into modules</text>
+<rect x="310" y="203" width="238" height="132" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="326" y="247" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#265b7d" text-anchor="start">5K</text>
+<text x="326" y="282" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">VHDL</text>
+<text x="326" y="313" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Translate with vhd2vl</text>
+<rect x="568" y="203" width="301" height="132" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="584" y="247" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#265b7d" text-anchor="start">24K</text>
+<text x="584" y="282" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Synthesizable C/C++</text>
+<text x="584" y="313" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Convert with Vitis HLS</text>
+<path d="M880 270 H927" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="938" y="203" width="302" height="132" rx="12" fill="#173c3d" stroke="none"/>
+<text x="955" y="253" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="white" text-anchor="start">131K+</text>
+<text x="955" y="291" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="start">Verilog modules</text>
+<text x="955" y="317" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#cbe1db" text-anchor="start">OpenRTLSet</text>
+<rect x="40" y="353" width="1200" height="91" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="59" y="387" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">RELEASED RECORD  /  ROW 9</text>
+<text x="59" y="422" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Serial2Parallel</text>
+<text x="315" y="422" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Module header  ·  RTL body  ·  description</text>
+<text x="1218" y="422" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="end">lzyiii404/myworkspace  ·  MIT</text>
+<rect x="40" y="484" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="509" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="512" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Read the existing RTL and write a specification</text>
+<rect x="40" y="540" width="314" height="122" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="55" y="570" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">LABELING INPUT</text>
+<text x="55" y="605" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Original Verilog</text>
+<text x="55" y="639" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">Optional Verilator C++ context</text>
+<path d="M359 603 H405" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="415" y="540" width="272" height="122" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="433" y="571" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">LABELING MODEL</text>
+<text x="433" y="612" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#173c3d" text-anchor="start">DeepSeek-R1 70B</text>
+<text x="433" y="641" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Describes module behavior</text>
+<path d="M693 603 H736" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="746" y="540" width="494" height="122" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="763" y="570" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SPECIFICATION  /  PARAPHRASED</text>
+<text x="763" y="606" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Shift one 16-bit word on each rising edge.</text>
+<text x="763" y="640" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">An active-low reset clears all three stages.</text>
+<text x="40" y="710" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SERIAL2PARALLEL   /   THREE WORD REGISTERS</text>
+<rect x="57" y="732" width="180" height="48" rx="7" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="147" y="764" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">i_data</text>
+<path d="M247 756 H368" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="382" y="732" width="180" height="48" rx="7" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="472" y="764" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">Stage 3</text>
+<path d="M572 756 H693" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="707" y="732" width="180" height="48" rx="7" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="797" y="764" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">Stage 2</text>
+<path d="M897 756 H1018" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="1032" y="732" width="180" height="48" rx="7" fill="#e4f2eb" stroke="#c2d3cb"/>
+<text x="1122" y="764" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="middle">Stage 1</text>
+<rect x="40" y="800" width="1200" height="258" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="59" y="835" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SIMULATED TRACE   /   16-BIT HEX WORDS AFTER EACH RISING EDGE</text>
+<text x="181" y="874" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Clock event</text>
+<text x="400" y="874" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">Input word</text>
+<text x="616" y="874" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">o_data_3</text>
+<text x="830" y="874" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">o_data_2</text>
+<text x="1068" y="874" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="middle">o_data_1</text>
+<text x="181" y="910" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="middle">Reset</text>
+<text x="400" y="910" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">—</text>
+<text x="616" y="910" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0000</text>
+<text x="830" y="910" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0000</text>
+<text x="1068" y="910" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0000</text>
+<text x="181" y="950" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="middle">Rise 1</text>
+<rect x="342" y="927" width="116" height="30" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="400" y="950" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0011</text>
+<rect x="558" y="927" width="116" height="30" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="616" y="950" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0011</text>
+<text x="830" y="950" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0000</text>
+<text x="1068" y="950" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0000</text>
+<text x="181" y="990" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="middle">Rise 2</text>
+<text x="400" y="990" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0022</text>
+<text x="616" y="990" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0022</text>
+<rect x="772" y="967" width="116" height="30" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="830" y="990" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0011</text>
+<text x="1068" y="990" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0000</text>
+<text x="181" y="1030" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="middle">Rise 3</text>
+<text x="400" y="1030" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0033</text>
+<text x="616" y="1030" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0033</text>
+<text x="830" y="1030" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="middle">0022</text>
+<rect x="1010" y="1007" width="116" height="30" rx="5" fill="#e4f2eb" stroke="none"/>
+<text x="1068" y="1030" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0011</text>
+<text x="41" y="1096" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Follow 0011 across the registers. The separate o_data_sig output stays at 0 after reset.</text>
+<rect x="40" y="1136" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1161" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1164" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Give Qwen the specification and train it to generate the RTL body</text>
+<rect x="40" y="1191" width="357" height="108" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="56" y="1222" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">MODEL INPUT</text>
+<text x="56" y="1257" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Description + module header</text>
+<text x="56" y="1283" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Behavior, port names and widths</text>
+<path d="M404 1245 H448" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="458" y="1191" width="321" height="108" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="474" y="1222" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">GENERATOR</text>
+<text x="474" y="1257" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Qwen2.5-Coder-32B</text>
+<text x="474" y="1283" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Instruct checkpoint + LoRA</text>
+<path d="M786 1245 H830" fill="none" stroke="#096b60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="839" y="1191" width="401" height="108" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="855" y="1222" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TRAINING TARGET</text>
+<text x="855" y="1257" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Reference RTL body</text>
+<text x="855" y="1283" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Predict its tokens in sequence</text>
+<rect x="40" y="1323" width="526" height="165" rx="12" fill="#173c3d" stroke="none"/>
+<text x="58" y="1355" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#bde4da" text-anchor="start">TARGET EXCERPT  /  SHIFT ON clk ↑</text>
+<text x="60" y="1392" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="white" text-anchor="start">tmp_data_3 &lt;= i_data;</text>
+<text x="60" y="1427" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="white" text-anchor="start">tmp_data_2 &lt;= tmp_data_3;</text>
+<text x="60" y="1462" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="white" text-anchor="start">tmp_data_1 &lt;= tmp_data_2;</text>
+<rect x="585" y="1323" width="655" height="165" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="604" y="1355" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">NEXT-TOKEN LOSS  /  UPDATES THE ADAPTERS</text>
+<text x="604" y="1402" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#173c3d" text-anchor="start">L = −(1/N) Σ<tspan dy="6" font-size="19">t</tspan><tspan dy="-6"> </tspan> log p<tspan dy="6" font-size="19">θ</tspan><tspan dy="-6"> </tspan>(x<tspan dy="6" font-size="19">t</tspan><tspan dy="-6"> </tspan> | x<tspan dy="6" font-size="19">&lt;t</tspan><tspan dy="-6"> </tspan>)</text>
+<text x="604" y="1441" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Higher probability on the observed next token lowers the loss.</text>
+<text x="604" y="1470" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">The released training script scores the tokenized chat sequence.</text>
+<text x="40" y="1528" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Released 32B relabeling run</text>
+<text x="395" y="1528" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">LoRA rank 16   ·   learning rate 4 × 10⁻⁴   ·   30,720-step cap</text>
+<text x="40" y="1567" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">Reported compute per job</text>
+<text x="395" y="1567" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">2 × NVIDIA A40 (48 GB each)   ·   16 CPU cores   ·   160 GB system RAM</text>
+<text x="40" y="1607" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">The paper also evaluates Qwen 7B and Granite 8B. Epoch count for the full 131K run is unreported.</text>
+<rect x="40" y="1649" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1674" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1677" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Test generated modules on the two VerilogEval splits</text>
+<text x="40" y="1720" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Qwen2.5-32B  ·  Functional pass rates at temperature 0.7</text>
+<rect x="710" y="1704" width="16" height="16" rx="3" fill="#67849b" stroke="none"/>
+<text x="736" y="1720" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Best 11K configuration</text>
+<rect x="999" y="1704" width="16" height="16" rx="3" fill="#096b60" stroke="none"/>
+<text x="1025" y="1720" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#096b60" text-anchor="start">Full 131K dataset</text>
+<rect x="40" y="1746" width="590" height="258" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="57" y="1783" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Human</text>
+<text x="59" y="1838" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">pass@1</text>
+<rect x="170" y="1812" width="141.71" height="11" rx="3" fill="#67849b" stroke="none"/>
+<text x="321.71000000000004" y="1823" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#67849b" text-anchor="start">38.3%</text>
+<rect x="170" y="1836" width="156.88" height="11" rx="3" fill="#096b60" stroke="none"/>
+<text x="336.88" y="1847" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">42.4%</text>
+<text x="59" y="1902" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">pass@5</text>
+<rect x="170" y="1876" width="199.43" height="11" rx="3" fill="#67849b" stroke="none"/>
+<text x="379.43" y="1887" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#67849b" text-anchor="start">53.9%</text>
+<rect x="170" y="1900" width="217.19000000000003" height="11" rx="3" fill="#096b60" stroke="none"/>
+<text x="397.19000000000005" y="1911" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">58.7%</text>
+<text x="59" y="1966" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">pass@10</text>
+<rect x="170" y="1940" width="214.97000000000003" height="11" rx="3" fill="#67849b" stroke="none"/>
+<text x="394.97" y="1951" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#67849b" text-anchor="start">58.1%</text>
+<rect x="170" y="1964" width="237.54000000000002" height="11" rx="3" fill="#096b60" stroke="none"/>
+<text x="417.54" y="1975" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">64.2%</text>
+<rect x="650" y="1746" width="590" height="258" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="667" y="1783" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Machine</text>
+<text x="669" y="1838" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">pass@1</text>
+<rect x="780" y="1812" width="233.84000000000003" height="11" rx="3" fill="#67849b" stroke="none"/>
+<text x="1023.84" y="1823" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#67849b" text-anchor="start">63.2%</text>
+<rect x="780" y="1836" width="240.87" height="11" rx="3" fill="#096b60" stroke="none"/>
+<text x="1030.87" y="1847" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">65.1%</text>
+<text x="669" y="1902" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">pass@5</text>
+<rect x="780" y="1876" width="298.59000000000003" height="11" rx="3" fill="#67849b" stroke="none"/>
+<text x="1088.5900000000001" y="1887" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#67849b" text-anchor="start">80.7%</text>
+<rect x="780" y="1900" width="313.76" height="11" rx="3" fill="#096b60" stroke="none"/>
+<text x="1103.76" y="1911" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">84.8%</text>
+<text x="669" y="1966" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="start">pass@10</text>
+<rect x="780" y="1940" width="310.43000000000006" height="11" rx="3" fill="#67849b" stroke="none"/>
+<text x="1100.43" y="1951" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#67849b" text-anchor="start">83.9%</text>
+<rect x="780" y="1964" width="330.41" height="11" rx="3" fill="#096b60" stroke="none"/>
+<text x="1120.41" y="1975" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">89.3%</text>
+<text x="40" y="2047" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Pass@k estimates the chance that at least one of k generated designs passes the benchmark tests.</text>
+<path d="M40 2074 H1240" fill="none" stroke="#c2d3cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<a href="https://arxiv.org/html/2606.10285">
+<text x="40" y="2110" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Paper · Tables I, V, VI</text>
+</a>
+<a href="https://huggingface.co/datasets/ESCAD/OpenRTLSet/viewer/default/train?row=9">
+<text x="345" y="2110" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Serial2Parallel · row 9</text>
+</a>
+<a href="https://github.com/UIUC-ChenLab/OpenRTLSet/blob/main/LLM_flow/finetuning/job_scripts/mgverilog-relabel-4cv6v/qwen2.5-32b/run_ft_qwen2.5-32b.slurm">
+<text x="675" y="2110" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Training configuration</text>
+</a>
+<a href="https://github.com/UIUC-ChenLab/OpenRTLSet">
+<text x="1012" y="2110" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265b7d" text-anchor="start">Data and code</text>
+</a>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="2760" viewBox="0 0 1280 2760" role="img" aria-labelledby="t d"><title id="t">DeepCircuitX — Learning from RTL repositories</title><desc id="d">An AXI Stream asynchronous FIFO links a testbench to two independent clock domains. Three instruction tasks feed CodeGen2.5-7B; a BLEU-4 gate example distinguishes token overlap from functional behavior. A separate MasterRTL experiment predicts power, delay and area from synthesizable designs.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2760" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2760" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   DEEPCIRCUITX</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Li et al.  ·  IEEE ICLAD 2025</text>
+<text x="40" y="106" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#173c3d" text-anchor="start">Learning from RTL repositories</text>
+<text x="42" y="152" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#496263" text-anchor="start">DeepCircuitX supplies the data. CodeGen2.5 learns language tasks. MasterRTL predicts physical metrics.</text>
+<rect x="40" y="198" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="223" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="226" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Follow one word across the FIFO’s two clock domains</text>
+<rect x="40" y="250" width="1200" height="58" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="63" y="286" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#265b7d" text-anchor="start">signal_pipeline  →  bench/axis_async_fifo_tb.v  →  axis_async_fifo_inst</text>
+<rect x="40" y="325" width="1200" height="216" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="63" y="360" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TESTBENCH DRIVES INPUT</text>
+<text x="473" y="360" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DESIGN UNDER TEST</text>
+<text x="903" y="360" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TESTBENCH ACCEPTS OUTPUT</text>
+<text x="64" y="407" font-family="Menlo, monospace" font-size="28" font-weight="400" fill="#265b7d" text-anchor="start">↑ s_clk</text>
+<text x="903" y="407" font-family="Menlo, monospace" font-size="28" font-weight="400" fill="#265b7d" text-anchor="start">↑ m_clk</text>
+<text x="64" y="448" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">s_axis_tvalid = 1</text>
+<text x="64" y="478" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">s_axis_tready = 1</text>
+<text x="903" y="448" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">m_axis_tvalid = 1</text>
+<text x="903" y="478" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">m_axis_tready = 1</text>
+<path d="M 300 435 h 116" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M 765 435 h 94" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="433" y="384" width="309" height="101" rx="9" fill="#e4f2eb" stroke="none"/>
+<text x="461" y="414" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#096b60" text-anchor="start">axis_async_fifo</text>
+<rect x="465" y="430" width="41" height="33" rx="3" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="513" y="430" width="41" height="33" rx="3" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="561" y="430" width="41" height="33" rx="3" fill="#096b60" stroke="#c2d3cb"/>
+<rect x="609" y="430" width="41" height="33" rx="3" fill="#fffefa" stroke="#c2d3cb"/>
+<rect x="657" y="430" width="41" height="33" rx="3" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="581" y="454" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#fffefa" text-anchor="middle">W</text>
+<text x="64" y="518" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Word W enters on a source-clock edge.</text>
+<text x="1205" y="518" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">W leaves on a destination-clock edge.</text>
+<text x="43" y="579" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Over 4,000 RTL repositories across 77 functional categories. The file tree preserves which module each testbench drives.</text>
+<rect x="40" y="635" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="660" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="663" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Turn the same FIFO context into three training tasks</text>
+<rect x="40" y="690" width="1200" height="300" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="729" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TASK</text>
+<text x="302" y="729" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">EXAMPLE INPUT</text>
+<text x="793" y="729" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TARGET OUTPUT</text>
+<rect x="42" y="751" width="1196" height="72" rx="0" fill="#e4f2eb" stroke="none"/>
+<text x="63" y="779" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Understand</text>
+<text x="63" y="808" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">26,155 examples</text>
+<text x="302" y="788" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">FIFO instance and its port map</text>
+<path d="M 732 781 h 38" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="792" y="788" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Explain which clock controls each side.</text>
+<rect x="42" y="827" width="1196" height="72" rx="0" fill="#f8f8f2" stroke="none"/>
+<text x="63" y="855" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Complete</text>
+<text x="63" y="884" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">25,443 examples</text>
+<text x="302" y="864" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Partial instance: .m_clk( ___ )</text>
+<path d="M 732 857 h 38" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="792" y="864" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Fill the missing connection: m_clk.</text>
+<rect x="42" y="903" width="1196" height="72" rx="0" fill="#fffefa" stroke="none"/>
+<text x="63" y="931" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Generate</text>
+<text x="63" y="960" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">28,333 examples</text>
+<text x="302" y="940" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Specify a two-clock FIFO testbench.</text>
+<path d="M 732 933 h 38" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="792" y="940" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Produce the Verilog testbench module.</text>
+<text x="43" y="1029" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Worked prompts illustrate the task formats. GPT-4 and Claude help create annotations used to fine-tune code models.</text>
+<rect x="40" y="1082" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1107" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1110" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Measure what CodeGen2.5-7B gains from fine-tuning</text>
+<rect x="40" y="1137" width="1200" height="229" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="64" y="1179" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">LANGUAGE MODEL  /  AUTHOR EVALUATION</text>
+<text x="713" y="1179" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ORIGINAL</text>
+<text x="985" y="1179" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">FINE-TUNED</text>
+<rect x="43" y="1200" width="1194" height="50" rx="0" fill="#f8f8f2" stroke="none"/>
+<text x="64" y="1233" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Understanding  ·  BLEU-4</text>
+<text x="711" y="1234" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#496263" text-anchor="start">0.1060</text>
+<path d="M 856 1224 h 83" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="985" y="1234" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#096b60" text-anchor="start">13.6858</text>
+<rect x="43" y="1253" width="1194" height="50" rx="0" fill="#fffefa" stroke="none"/>
+<text x="64" y="1286" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">RTLLM  ·  pass@1</text>
+<text x="711" y="1287" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#496263" text-anchor="start">17.24%</text>
+<path d="M 856 1277 h 83" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="985" y="1287" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#096b60" text-anchor="start">24.14%</text>
+<rect x="43" y="1306" width="1194" height="50" rx="0" fill="#f8f8f2" stroke="none"/>
+<text x="64" y="1339" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">VerilogEval  ·  pass@1</text>
+<text x="711" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#496263" text-anchor="start">23.08%</text>
+<path d="M 856 1330 h 83" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="985" y="1340" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#096b60" text-anchor="start">24.36%</text>
+<rect x="40" y="1388" width="1200" height="144" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="62" y="1423" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">EXPLANATION SCORE  /  WORDING OVERLAP</text>
+<text x="62" y="1471" font-family="Georgia, serif" font-size="33" font-weight="400" fill="#265b7d" text-anchor="start">BLEU-4 = BP × (p₁ × p₂ × p₃ × p₄)¹⁄⁴</text>
+<text x="62" y="1508" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">pₙ = clipped precision for groups of n consecutive tokens. BP penalizes overly short outputs.</text>
+<text x="43" y="1576" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">ILLUSTRATIVE RTL CHECK  /  SPECIFICATION: A TWO-INPUT AND GATE</text>
+<text x="43" y="1619" font-family="Menlo, monospace" font-size="26" font-weight="400" fill="#173c3d" text-anchor="start">Reference:  assign y = a &amp; b;</text>
+<text x="43" y="1655" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Seven tokens per statement, counting punctuation. Equal lengths give BP = 1. These single-example scores use no smoothing.</text>
+<rect x="40" y="1677" width="590" height="197" rx="12" fill="#faebe3" stroke="none"/>
+<text x="60" y="1711" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">CANDIDATE A  /  CHANGED OPERATOR</text>
+<text x="60" y="1751" font-family="Menlo, monospace" font-size="28" font-weight="400" fill="#173c3d" text-anchor="start">assign y = a | b;</text>
+<text x="60" y="1785" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">1- to 4-token match rates</text>
+<text x="60" y="1816" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">6/7    4/6    2/5    1/4</text>
+<text x="60" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#99482e" text-anchor="start">BLEU-4</text>
+<text x="149" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#99482e" text-anchor="start">48.9 / 100</text>
+<rect x="650" y="1677" width="590" height="197" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="670" y="1711" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">CANDIDATE B  /  SWAPPED OPERANDS</text>
+<text x="670" y="1751" font-family="Menlo, monospace" font-size="28" font-weight="400" fill="#173c3d" text-anchor="start">assign y = b &amp; a;</text>
+<text x="670" y="1785" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">1- to 4-token match rates</text>
+<text x="670" y="1816" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">7/7    2/6    1/5    0/4</text>
+<text x="670" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#096b60" text-anchor="start">BLEU-4</text>
+<text x="759" y="1850" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">0 / 100</text>
+<rect x="40" y="1894" width="1200" height="207" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="1931" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">FUNCTIONAL CHECK  /  COMPARE OUTPUTS FOR EVERY BINARY INPUT</text>
+<text x="610" y="1964" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#496263" text-anchor="start">00</text>
+<text x="721" y="1964" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#496263" text-anchor="start">01</text>
+<text x="832" y="1964" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#496263" text-anchor="start">10</text>
+<text x="943" y="1964" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#496263" text-anchor="start">11</text>
+<text x="62" y="1964" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Input pair (a, b)</text>
+<text x="62" y="2000" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Reference AND</text>
+<text x="620" y="2000" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<text x="731" y="2000" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<text x="842" y="2000" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<text x="953" y="2000" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<text x="1060" y="2000" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#173c3d" text-anchor="start">Expected</text>
+<text x="62" y="2039" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="start">A  ·  OR</text>
+<text x="620" y="2039" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">0</text>
+<rect x="717" y="2017" width="34" height="28" rx="5" fill="#faebe3" stroke="none"/>
+<text x="731" y="2039" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="middle">1</text>
+<rect x="828" y="2017" width="34" height="28" rx="5" fill="#faebe3" stroke="none"/>
+<text x="842" y="2039" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="middle">1</text>
+<text x="953" y="2039" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="middle">1</text>
+<text x="1060" y="2039" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#99482e" text-anchor="start">FAIL  2/4</text>
+<text x="62" y="2078" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">B  ·  AND, operands swapped</text>
+<text x="620" y="2078" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0</text>
+<text x="731" y="2078" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0</text>
+<text x="842" y="2078" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">0</text>
+<text x="953" y="2078" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="middle">1</text>
+<text x="1060" y="2078" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="start">PASS  4/4</text>
+<text x="43" y="2145" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">BLEU ranks the faulty OR gate higher. It counts shared token sequences and cannot establish circuit behavior.</text>
+<text x="43" y="2183" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Functional pass@1 estimates how often one sampled RTL design passes the benchmark tests. Here only B passes.</text>
+<text x="43" y="2218" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">The paper leaves the fine-tuning loss, epochs, optimizer and GPU configuration unspecified.</text>
+<g transform="translate(0 780)">
+<rect x="40" y="1485" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1510" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1513" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Use synthesizable designs to train a separate PPA predictor</text>
+<rect x="40" y="1541" width="1200" height="201" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="64" y="1579" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">MASTERRTL EXPERIMENT   /   146 TRAINING DESIGNS  ·  10 TEST DESIGNS</text>
+<text x="63" y="1623" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Synthesizable RTL</text>
+<path d="M 291 1615 h 66" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="386" y="1623" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Map to SkyWater 130 nm</text>
+<path d="M 690 1615 h 63" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="782" y="1623" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Reference values from EDA tools</text>
+<text x="64" y="1672" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">MasterRTL learns to predict</text>
+<text x="64" y="1705" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">these values from RTL features.</text>
+<text x="474" y="1674" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">Area</text>
+<text x="474" y="1706" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Total cell area</text>
+<text x="705" y="1674" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">Delay</text>
+<text x="705" y="1706" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Critical path</text>
+<text x="931" y="1674" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">Power</text>
+<text x="931" y="1706" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Dynamic, random workload</text>
+<rect x="40" y="1760" width="1200" height="127" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="63" y="1802" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">MasterRTL area prediction error</text>
+<text x="63" y="1855" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#096b60" text-anchor="start">1.3405</text>
+<text x="168" y="1854" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">10% of training data</text>
+<text x="465" y="1855" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#096b60" text-anchor="start">0.5640</text>
+<text x="570" y="1854" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">50% of training data</text>
+<text x="875" y="1855" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#096b60" text-anchor="start">0.3303</text>
+<text x="980" y="1854" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">100% of training data</text>
+<text x="43" y="1924" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Mean absolute percentage error (MAPE), as reported in Table VIII. Lower values indicate more accurate area estimates.</text>
+<a xlink:href="https://doi.org/10.1109/ICLAD65226.2025.00029">
+<text x="43" y="1962" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#096b60" text-anchor="start">Source: Li et al., DeepCircuitX (ICLAD 2025)  ·  Fig. 2  ·  Tables I, III, VI–VIII</text>
+</a></g></svg>

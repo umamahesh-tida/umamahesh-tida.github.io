@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="2190" viewBox="0 0 1280 2190" role="img" aria-labelledby="t d"><title id="t">DeepRTL2 — Generating, finding, and comparing RTL</title><desc id="d">Text generation and embeddings share a backbone. A Yosys check labels two flip-flop rewrites, one of which incorrectly suppresses clear. A two-stage curriculum trains Llama and DeepSeek variants. Adding hard negatives improves equivalence average precision while search F1 falls slightly.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="2190" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="2190" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   DEEPRTL2</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Liu et al.  ·  Findings of ACL 2025</text>
+<text x="40" y="109" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#173c3d" text-anchor="start">Generating, finding, and comparing RTL</text>
+<rect x="40" y="155" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="180" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="183" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">One backbone produces text or an embedding</text>
+<rect x="40" y="208" width="1200" height="62" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="61" y="248" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#265b7d" text-anchor="start">Query</text>
+<text x="149" y="248" font-family="Georgia, serif" font-size="26" font-weight="400" fill="#173c3d" text-anchor="start">Find a flip-flop whose synchronous clear takes priority over enable.</text>
+<rect x="40" y="291" width="297" height="184" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="61" y="328" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">INPUT</text>
+<text x="61" y="375" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Instruction or RTL</text>
+<text x="61" y="412" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#096b60" text-anchor="start">DeepRTL2 backbone</text>
+<path d="M 338 383 H 372 V 335 H 405" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M 372 383 V 440 H 405" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="414" y="290" width="826" height="88" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="435" y="324" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">TEXT OUTPUT</text>
+<text x="435" y="356" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">Write RTL from a specification, or explain the supplied RTL.</text>
+<rect x="414" y="393" width="826" height="104" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="435" y="425" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">EMBEDDING OUTPUT</text>
+<text x="435" y="458" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Pool token representations into one vector per query or design.</text>
+<text x="435" y="484" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Cosine similarity ranks matches; separate XGBoost models predict area and delay.</text>
+<text x="44" y="532" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">Area and delay targets come from Yosys synthesis and ABC analysis using the SkyWater 130 nm library.</text>
+<rect x="40" y="583" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="608" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="611" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">A one-edge check exposes the faulty rewrite</text>
+<rect x="40" y="639" width="1200" height="58" rx="12" fill="#f8f8f2" stroke="#c2d3cb"/>
+<text x="61" y="677" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Worked example</text>
+<text x="285" y="677" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#265b7d" text-anchor="start">Before ↑CLK:   Q = 1     CLR = 1     EN = 0     D = either bit</text>
+<rect x="40" y="717" width="393" height="161" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="58" y="750" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">REFERENCE</text>
+<text x="58" y="787" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">if (CLR) Q &lt;= 0;</text>
+<text x="58" y="817" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">else if (EN) Q &lt;= D;</text>
+<rect x="41" y="833" width="391" height="44" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="58" y="862" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">After ↑CLK   Q = 0</text>
+<rect x="443" y="717" width="393" height="161" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="461" y="750" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">EQUIVALENT REWRITE</text>
+<text x="461" y="787" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">if (CLR || EN)</text>
+<text x="461" y="817" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">  Q &lt;= CLR ? 0 : D;</text>
+<rect x="444" y="833" width="391" height="44" rx="6" fill="#e4f2eb" stroke="none"/>
+<text x="461" y="862" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">After ↑CLK   Q = 0</text>
+<rect x="846" y="717" width="393" height="161" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="864" y="750" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#99482e" text-anchor="start">FAULTY REWRITE</text>
+<text x="864" y="787" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">if (EN)</text>
+<text x="864" y="817" font-family="Menlo, monospace" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">  Q &lt;= CLR ? 0 : D;</text>
+<rect x="847" y="833" width="391" height="44" rx="6" fill="#faebe3" stroke="none"/>
+<text x="864" y="862" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="start">After ↑CLK   Q = 1</text>
+<text x="43" y="918" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">Clear must win even when enable is low. The faulty guard skips the entire update, so Q holds its old value.</text>
+<rect x="40" y="942" width="1200" height="150" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="977" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">HOW THE PAPER BUILDS TRAINING LABELS</text>
+<text x="62" y="1020" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">GPT-4o rewrites RTL</text>
+<path d="M 320 1012 h 75" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="419" y="1020" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">Yosys compares behavior</text>
+<path d="M 724 1012 h 68" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="820" y="1018" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">Equivalent → positive pair</text>
+<text x="820" y="1057" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="start">Inequivalent → hard negative</text>
+<text x="62" y="1066" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Feedback guides later rewrites. The flip-flop above was checked separately in Yosys.</text>
+<rect x="40" y="1140" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1165" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="1168" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train each checkpoint first on text, then on text and vectors</text>
+<rect x="40" y="1195" width="1200" height="123" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="63" y="1241" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">meta-llama/Llama-3.1-8B-Instruct</text>
+<path d="M 659 1234 H 814" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="852" y="1241" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#096b60" text-anchor="start">DeepRTL2 (Llama)</text>
+<text x="63" y="1294" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">deepseek-ai/deepseek-coder-6.7b-instruct</text>
+<path d="M 659 1287 H 814" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="852" y="1294" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#096b60" text-anchor="start">DeepRTL2 (DeepSeek)</text>
+<rect x="40" y="1336" width="489" height="202" rx="12" fill="#e6eff4" stroke="none"/>
+<text x="62" y="1373" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">STAGE 1  /  LoRA</text>
+<text x="62" y="1414" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Generate RTL and explanations</text>
+<text x="62" y="1449" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Lines → specifications → higher-level prompts</text>
+<text x="62" y="1486" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#265b7d" text-anchor="start">Lgen = mean(−log p(target token))</text>
+<text x="62" y="1519" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">3 epochs  ·  learning rate 5 × 10⁻⁵</text>
+<rect x="546" y="1336" width="694" height="202" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="568" y="1373" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">STAGE 2  /  FULL FINE-TUNING WITH GRIT</text>
+<text x="568" y="1414" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#096b60" text-anchor="start">Ltotal = Lgen + Lembedding</text>
+<text x="568" y="1450" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Contrastive loss rewards similarity to a matching example.</text>
+<text x="568" y="1484" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#173c3d" text-anchor="start">Then add faulty rewrites to penalize similarity to a hard negative.</text>
+<text x="568" y="1519" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">1 epoch  ·  learning rate 2 × 10⁻⁵  ·  contrastive temperature 0.02</text>
+<text x="43" y="1576" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">8 × NVIDIA A800 GPUs (80 GB each)</text>
+<text x="43" y="1614" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">341,310 line-level examples   ·   59,700 search pairs   ·   9,532 equivalent + 23,330 inequivalent pairs</text>
+<text x="43" y="1648" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">18,766 designs with area and delay targets. At inference, similarity predicts a match; Yosys supplies the reference labels.</text>
+<rect x="40" y="1700" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1725" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1728" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Measure what changes when faulty rewrites enter training</text>
+<rect x="40" y="1756" width="1200" height="265" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="62" y="1794" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DEEPRTL2 (LLAMA)</text>
+<text x="687" y="1794" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#496263" text-anchor="middle">Without hard negatives</text>
+<text x="1062" y="1794" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#096b60" text-anchor="middle">With hard negatives</text>
+<text x="62" y="1855" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Equivalence screening</text>
+<text x="62" y="1889" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Average precision on 400 pairs from 50 designs</text>
+<text x="687" y="1865" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#496263" text-anchor="middle">0.518</text>
+<path d="M 813 1855 h 84" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="1062" y="1865" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#096b60" text-anchor="middle">0.667</text>
+<text x="62" y="1960" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">Natural-language code search</text>
+<text x="62" y="1994" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">F1 for retrieving relevant modules</text>
+<text x="687" y="1970" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#496263" text-anchor="middle">0.476</text>
+<path d="M 813 1960 h 84" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="1062" y="1970" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#096b60" text-anchor="middle">0.463</text>
+<path d="M 63 1916 H 1216" fill="none" stroke="#c2d3cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="2042" width="1200" height="72" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="62" y="2086" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">RTL generation</text>
+<text x="313" y="2086" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#096b60" text-anchor="start">33.70% functional pass@1</text>
+<text x="708" y="2086" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">50 RTLLM v2.0 designs  ·  20 samples per task</text>
+<a xlink:href="https://aclanthology.org/2025.findings-acl.336.pdf">
+<text x="43" y="2166" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#096b60" text-anchor="start">Source: Liu et al., DeepRTL2 (Findings of ACL 2025)  ·  Figs. 1 &amp; 3  ·  Tables 1–2, 5–10  ·  Appendix G</text>
+</a></svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1910" viewBox="0 0 1280 1910" role="img" aria-labelledby="title desc"><title id="title">B075  /  RealBench — Generating Verilog for Modules and Complete IP</title><desc id="desc">A design can pass simulation on a long specification and still differ from its reference under formal checking.</desc>
+<rect x="0" y="0" width="1280" height="1910" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1910" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B075  /  RealBench</text>
+<text x="1233" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="108" text-anchor="start" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#18383c">Generating Verilog for Modules and Complete IP</text>
+<text x="46" y="151" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">A design can pass simulation on a long specification and still differ from its reference under formal checking.</text>
+<rect x="45" y="181" width="1188" height="142" rx="12" fill="#173b40" stroke="none"/>
+<text x="67" y="211" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">DATASET SIZE</text>
+<text x="68" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">60</text>
+<text x="191" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">module tasks</text>
+<text x="68" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">6 AES · 14 SD controller · 40 CPU</text>
+<text x="460" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">4</text>
+<text x="583" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">system tasks</text>
+<text x="460" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">AES encrypt, AES decrypt, SD controller, CPU</text>
+<text x="852" y="262" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fffefa">100%</text>
+<text x="975" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffefa">line coverage</text>
+<text x="852" y="297" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cde1d9">Reported for reference designs under test</text>
+<text x="45" y="397" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model sees and produces</text>
+<rect x="45" y="422" width="559" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE</text>
+<text x="63" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Design document with text and optional diagrams</text>
+<text x="63" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Module tasks specify a block; system tasks specify full IP.</text>
+<rect x="674" y="422" width="559" height="116" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="692" y="455" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">OUTPUT TEMPLATE</text>
+<text x="692" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">Verilog for the module or complete design hierarchy</text>
+<text x="692" y="522" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#d4e7de">Retain the published interfaces so the harness can connect.</text>
+<path d="M623 481 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="105" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Generate</text>
+<text x="62" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Read the design specification and interfaces.</text>
+<text x="62" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Generate the RTL for the selected scope.</text>
+<rect x="446" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="463" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="506" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Execute the suite</text>
+<text x="463" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Compile with dependencies. Drive the DUT</text>
+<text x="463" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">and compare its outputs against reference.</text>
+<rect x="847" y="562" width="386" height="115" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="864" y="594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="907" y="595" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#18383c">Check equivalence</text>
+<text x="864" y="630" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The original study also runs a formal checker.</text>
+<text x="864" y="655" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Report this separately from simulation.</text>
+<text x="45" y="755" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Worked check</text>
+<text x="1233" y="752" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#446168">Released module  /  SD controller CRC-7</text>
+<text x="46" y="793" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The SD card CRC register starts at zero. When Enable is high, each input bit advances its seven-bit state.</text>
+<rect x="45" y="817" width="559" height="182" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="63" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  REFERENCE RULE</text>
+<text x="63" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Reset → CRC = 0.  If enabled:</text>
+<text x="63" y="920" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">f = BITVAL XOR CRC[6]</text>
+<text x="63" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#18383c">Shift left; XOR f into bits 3 and 0.</text>
+<rect x="675" y="817" width="559" height="182" rx="12" fill="#173b40" stroke="#c6d5cd"/>
+<text x="693" y="850" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c3e3d8">OUTPUT  /  EQUIVALENT UPDATE EXCERPT</text>
+<text x="693" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">wire f = BITVAL ^ CRC[6];</text>
+<text x="693" y="920" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">// On enabled edge after reset:</text>
+<text x="693" y="949" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">CRC &lt;= {CRC[5:0],1&#x27;b0} ^</text>
+<text x="693" y="978" text-anchor="start" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#fffefa">       (f ? 7&#x27;h09 : 7&#x27;h00);</text>
+<path d="M623 905 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="45" y="1021" width="1188" height="163" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="66" y="1052" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TWO ENABLED EDGES AFTER RESET  /  EXECUTE THE REFERENCE UPDATE</text>
+<text x="67" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Prior CRC</text>
+<text x="371" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Input bit</text>
+<text x="670" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Next CRC</text>
+<text x="956" y="1086" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#446168">Reference check</text>
+<text x="67" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0000000</text>
+<text x="371" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">1</text>
+<text x="670" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0001001</text>
+<text x="956" y="1124" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#18383c">0x09  ✓</text>
+<text x="67" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0001001</text>
+<text x="371" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0</text>
+<text x="670" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#18383c">0010010</text>
+<text x="956" y="1157" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#914917">0x12  ✓</text>
+<text x="46" y="1221" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Passing these two values illustrates the update rule. The full suite also checks reset, enable and other input sequences.</text>
+<text x="45" y="1293" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Scoring and cost</text>
+<rect x="45" y="1317" width="1188" height="139" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="68" y="1359" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#06695f">func@1 = fraction of single drafts passing simulation. formal@1 grades against the formal reference.</text>
+<text x="68" y="1397" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The original study also reports syntax@k and pass@5. Different checkers and scopes yield different percentages.</text>
+<text x="68" y="1431" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Generation and verification score existing models. The Verilog benchmark specifies no model-training loss.</text>
+<text x="45" y="1536" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results by evaluation setting</text>
+<rect x="45" y="1563" width="588" height="141" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="63" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MODULES  /  SIMULATION  /  IJCAI 2026</text>
+<text x="63" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">48.3% functional pass@1</text>
+<text x="63" y="1680" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#18383c">QiMeng-VPID + Claude 3.7  ·  port-level decomposition</text>
+<rect x="645" y="1563" width="588" height="141" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="663" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MODULES  /  ORIGINAL FORMAL CHECK</text>
+<text x="663" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">13.3% formal@1</text>
+<text x="663" y="1680" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#18383c">OpenAI o1-preview  ·  direct generation</text>
+<text x="46" y="1751" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">All four systems scored 0% functional and formal success in the original comparison. The 48.3% simulation score is from a later</text>
+<text x="46" y="1782" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">module-only study. It cannot establish a 48.3% formal or system-level success rate.</text>
+<path d="M46 1825 h1184" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2507.16200">
+<text x="46" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">RealBench · Table III ↗</text>
+</a>
+<a target="_blank" href="https://github.com/IPRC-DIP/RealBench/tree/main/sdc/sd_crc_7">
+<text x="340" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">SD CRC-7 reference ↗</text>
+</a>
+<a target="_blank" href="https://github.com/IPRC-DIP/RealBench">
+<text x="660" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Release ↗</text>
+</a>
+<a target="_blank" href="https://www.ijcai.org/proceedings/2026/47">
+<text x="963" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">QiMeng-VPID ↗</text>
+</a>
+</svg>

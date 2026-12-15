@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2090" viewBox="0 0 1280 2090" role="img" aria-labelledby="title desc"><title id="title">B060 SLDB and HSCO-Bench — Integrating Accelerators and Software into a System-on-Chip</title><desc id="desc">Two benchmark protocols. SLDB tests integration with ten supplied accelerator designs. HSCO-Bench tests hardware–software co-design for ten C applications. Worked checks show a Sobel DMA request and a median filter from NightVision. Separate results report functional pass rates, resource costs and speedup.</desc>
+<rect x="0" y="0" width="1280" height="2090" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2090" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="42" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B060  /  SLDB and HSCO-Bench</text>
+<text x="1233" y="42" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">Integrating Accelerators and Software</text>
+<text x="43" y="170" text-anchor="start" font-family="Georgia, serif" font-size="52" font-weight="400" fill="#18383c">into a System-on-Chip</text>
+<rect x="45" y="204" width="1188" height="127" rx="12" fill="#173b40" stroke="none"/>
+<text x="66" y="274" text-anchor="start" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fffefa">10</text>
+<text x="158" y="267" text-anchor="start" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#fffefa">baseline SoCs</text>
+<text x="66" y="309" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d0e7df">SLDB · one supplied accelerator per system</text>
+<text x="663" y="274" text-anchor="start" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fffefa">10</text>
+<text x="755" y="267" text-anchor="start" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#fffefa">C applications</text>
+<text x="663" y="309" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#d0e7df">HSCO-Bench · one co-design problem per workload</text>
+<path d="M637 225 v86" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="402" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What the model receives and what it returns</text>
+<rect x="45" y="427" width="588" height="180" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="460" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SLDB  /  RTL INTEGRATION</text>
+<text x="65" y="498" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Input   Accelerator RTL + wrapper template</text>
+<text x="65" y="528" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">The platform supplies the memory and DMA interfaces.</text>
+<text x="65" y="558" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Output   RTL wrapper, configuration and driver</text>
+<text x="65" y="588" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The existing accelerator performs the computation.</text>
+<rect x="645" y="427" width="588" height="180" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="665" y="460" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HSCO-BENCH  /  HARDWARE–SOFTWARE CO-DESIGN</text>
+<text x="665" y="498" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Input   C application + accelerator template</text>
+<text x="665" y="528" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">A README describes interfaces and integration rules.</text>
+<text x="665" y="558" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Output   SystemC hardware, C driver and app edits</text>
+<text x="665" y="588" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">The design also specifies how the SoC connects them.</text>
+<text x="45" y="675" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">How a candidate reaches the checker</text>
+<rect x="45" y="700" width="388" height="157" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="738" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">1   Build</text>
+<text x="61" y="768" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SLDB</text>
+<text x="61" y="790" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Connect ports and map registers.</text>
+<text x="61" y="813" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HSCO</text>
+<text x="61" y="835" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Choose a slow kernel to offload.</text>
+<rect x="445" y="700" width="388" height="157" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="738" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">2   Integrate</text>
+<text x="461" y="768" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SLDB</text>
+<text x="461" y="790" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Wire DMA requests and data.</text>
+<text x="461" y="813" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HSCO</text>
+<text x="461" y="835" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Synthesize the kernel and link its driver.</text>
+<rect x="845" y="700" width="388" height="157" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="738" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">3   Validate</text>
+<text x="861" y="768" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SLDB</text>
+<text x="861" y="790" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Simulate all four processing stages.</text>
+<text x="861" y="813" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HSCO</text>
+<text x="861" y="835" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Run the application on a VC707 FPGA.</text>
+<text x="45" y="931" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Two worked checks on the released designs</text>
+<text x="46" y="972" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">SLDB   /   Sobel image filter</text>
+<text x="46" y="1010" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#18383c">An 8 × 4 frame contains 32 output pixels. The released wrapper requests one 64-bit input window per pixel.</text>
+<rect x="45" y="1034" width="388" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1064" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">CONFIGURE</text>
+<text x="62" y="1102" text-anchor="start" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#18383c">8 × 4</text>
+<text x="62" y="1133" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">32 windows to request</text>
+<rect x="445" y="1034" width="388" height="117" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="462" y="1064" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LOAD</text>
+<text x="462" y="1102" text-anchor="start" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#18383c">32 × 8 bytes</text>
+<text x="462" y="1133" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Request valid, ready = 0¹</text>
+<rect x="845" y="1034" width="388" height="117" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="862" y="1064" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">ACCEPT REQUEST</text>
+<text x="862" y="1102" text-anchor="start" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#18383c">ready = 1</text>
+<text x="862" y="1133" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Wrapper can receive the data</text>
+<text x="46" y="1185" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">¹ Ready here is the data-channel signal. Icarus reproduced its transition after the controller accepted the request.</text>
+<text x="46" y="1238" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#06695f">HSCO-Bench   /   NightVision median filter</text>
+<rect x="45" y="1263" width="1188" height="133" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1294" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bce5d2">INPUT WINDOW  /  ONE PIXEL NEIGHBORHOOD</text>
+<text x="65" y="1334" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">9  0  6   /   2  255  4   /   8  1  7</text>
+<text x="65" y="1371" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">The center pixel is 255. Sort all nine values.</text>
+<path d="M632 1283 v91" stroke="#53716b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="657" y="1294" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#bce5d2">EXPECTED CENTER PIXEL</text>
+<text x="657" y="1334" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#fffefa">0  1  2  4  [6]  7  8  9  255</text>
+<text x="657" y="1371" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#d0e7df">The fifth value is 6. The released C kernel returns 6.</text>
+<text x="46" y="1438" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">Opus 4.6 offloaded this kernel. Across the whole NightVision application it achieved 1.08× speedup at +1.12 points of FPGA use.</text>
+<text x="45" y="1511" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Scoring and cost</text>
+<rect x="45" y="1536" width="588" height="180" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="65" y="1569" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SLDB  /  FUNCTIONAL PASS</text>
+<text x="65" y="1607" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">Configure → Load → Compute → Store</text>
+<text x="65" y="1637" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">A complete pass requires all four stages in simulation.</text>
+<text x="65" y="1667" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Three independent drafts per task and model.</text>
+<text x="65" y="1697" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Pass@3 credits a design if any draft passes.</text>
+<rect x="645" y="1536" width="588" height="180" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="665" y="1569" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HSCO-BENCH  /  GOAL AFTER CORRECTNESS</text>
+<text x="665" y="1607" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">Speedup S = CPU-only cycles / accelerated cycles</text>
+<text x="665" y="1637" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Compare outputs to software within task tolerance.</text>
+<text x="665" y="1667" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Fit within FPGA capacity. Report logic, BRAM and DSP use.</text>
+<text x="665" y="1697" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Cost efficiency = (1 − 1/S) / API dollars per attempt.</text>
+<text x="46" y="1756" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Both evaluate inference with fixed models. HSCO assigns failed attempts 1× speedup and zero extra resources for its suite averages.</text>
+<text x="45" y="1823" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported results in each protocol</text>
+<rect x="45" y="1844" width="1188" height="69" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="62" y="1887" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">50%</text>
+<text x="212" y="1872" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">SLDB · OpenAI o1</text>
+<text x="212" y="1898" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18383c">Functional pass@3 on 10 systems. Functional pass@1 was 40%. Model o3-mini-high reached 100% syntax pass@1.</text>
+<rect x="45" y="1921" width="1188" height="69" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1964" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">2.32×</text>
+<text x="212" y="1949" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">HSCO · Claude Opus 4.6</text>
+<text x="212" y="1975" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18383c">Best geometric mean across 10 workloads, with 7/10 successful runs. GPT-5.4 had the fastest single run, 16.22× on TinyCLIP-T.</text>
+<text x="46" y="2030" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">HSCO runs used mini-swe-agent 2.2.8, Catapult HLS and a Virtex-7 FPGA. Source-linked examples above check only the indicated stages.</text>
+<path d="M45 2045 h1186" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2507.06376v1#S5.T4">
+<text x="46" y="2074" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">SLDB · Tables IV–V ↗</text>
+</a>
+<a target="_blank" href="https://github.com/sld-columbia/SLDB/blob/e2e6a54685ad8e71a3a25850c656e073d0c72e06/SLDB_wrappers/sobel_v2_rtl_basic_dma64.v">
+<text x="309" y="2074" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Sobel RTL wrapper ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2605.19399v1#S4.T3">
+<text x="578" y="2074" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">HSCO · Table 3 ↗</text>
+</a>
+<a target="_blank" href="https://github.com/B07901087/hsco_bench/blob/6110c819a83655691a12d59ee2f0eef9a8a58ca1/hsco_testcases/nightvision_vc707_clear_testcase/nightvision.c#L33-L46">
+<text x="826" y="2074" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">NightVision C kernel ↗</text>
+</a>
+</svg>

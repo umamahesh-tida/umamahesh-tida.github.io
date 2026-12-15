@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1740" viewBox="0 0 1440 1740" role="img" aria-labelledby="title desc">
+<title id="title">RTLRewriter · Optimizing existing Verilog with partitioning and guided rewrites</title><desc id="desc">Four panels follow a shared multiplier from the released arithmetic benchmark, show where XGBoost predicts synthesis time and GPT-4V proposes rewrites, explain equivalence and search scores, and compare circuit metrics with Yosys.</desc>
+<rect x="0" y="0" width="1440" height="1740" rx="0" fill="#fbfbf6"/>
+<rect x="0" y="0" width="9" height="1740" rx="0" fill="#00685e"/>
+<text x="48" y="44" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">DOMAIN MODELS</text>
+<text x="48" y="111" text-anchor="start" font-family="Georgia,serif" font-size="65" font-weight="400" fill="#173936">RTLRewriter</text>
+<text x="48" y="157" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="29" font-weight="400" fill="#435f5f">Rewriting Verilog partitions with synthesis-time predictions and equivalence feedback</text>
+<rect x="48" y="206" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="228" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">01</text>
+<text x="110" y="230" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">What changes in a real rewrite? Two outputs share one product</text>
+<rect x="48" y="259" width="615" height="194" rx="8" fill="#e6eef6"/>
+<rect x="727" y="259" width="665" height="194" rx="8" fill="#e1efe9"/>
+<text x="72" y="298" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#2e5d82">ORIGINAL · TWO OF SIX 32-BIT OUTPUTS</text>
+<text x="72" y="349" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#173936">y1 = (A+B) + (C*D)</text>
+<text x="72" y="397" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#173936">y2 = (D*C) + (E−F)</text>
+<path d="M673 352 L715 352" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M709 346 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="751" y="298" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">REWRITTEN · RELEASED DESIGN</text>
+<text x="751" y="345" text-anchor="start" font-family="Menlo,monospace" font-size="33" font-weight="600" fill="#00685e">p = C*D</text>
+<text x="751" y="391" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="26" font-weight="400" fill="#173936">y1 = (A+B) + p</text>
+<text x="751" y="429" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="26" font-weight="400" fill="#173936">y2 = p + (E−F)</text>
+<text x="48" y="499" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="650" fill="#00685e">Worked input</text>
+<text x="210" y="499" text-anchor="start" font-family="Menlo,monospace" font-size="24" font-weight="400" fill="#173936">A=2, B=3, C=4, D=5, E=9, F=6</text>
+<text x="780" y="499" text-anchor="start" font-family="Menlo,monospace" font-size="27" font-weight="600" fill="#00685e">p = 20</text>
+<path d="M907 490 L972 490" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M966 484 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="999" y="499" text-anchor="start" font-family="Menlo,monospace" font-size="27" font-weight="550" fill="#173936">y1 = 25,  y2 = 23</text>
+<text x="48" y="540" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">Commutativity lets the RTL name one common product. Synthesis measures the eventual hardware cost.</text>
+<rect x="48" y="593" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="615" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">02</text>
+<text x="110" y="617" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">Train the time predictor and use it to split a larger design</text>
+<rect x="48" y="648" width="420" height="173" rx="8" fill="#e1efe9"/>
+<text x="66" y="686" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="600" fill="#173936">Train offline</text>
+<text x="66" y="728" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">Industrial modules → operation types</text>
+<text x="66" y="757" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">and bit widths from their syntax trees.</text>
+<text x="66" y="786" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">Target label: module synthesis time.</text>
+<rect x="519" y="648" width="407" height="173" rx="8" fill="#e6eef6"/>
+<text x="537" y="686" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="600" fill="#173936">Predict module costs</text>
+<text x="537" y="728" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">XGBoost estimates each new</text>
+<text x="537" y="757" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">module’s synthesis time. Connection</text>
+<text x="537" y="786" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">types determine the cut penalties.</text>
+<rect x="976" y="648" width="416" height="173" rx="8" fill="#f8eddf"/>
+<text x="994" y="686" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="600" fill="#173936">Choose partitions</text>
+<text x="994" y="728" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">Split the module tree, then schedule</text>
+<text x="994" y="757" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">partitions for parallel synthesis.</text>
+<text x="994" y="786" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">Minimize C = L + λE  (Eq. 1).</text>
+<path d="M478 737 L505 737" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M499 731 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M935 737 L962 737" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M956 731 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="861" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">L = total synthesis time. E = edge-cut cost. The paper leaves predictor training-set size, loss and hardware unspecified.</text>
+<rect x="48" y="922" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="944" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">03</text>
+<text x="110" y="946" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">Generate alternatives, check their behavior and score each edit</text>
+<rect x="48" y="977" width="418" height="173" rx="8" fill="#e6eef6"/>
+<text x="66" y="1016" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="600" fill="#173936">Retrieve and rewrite</text>
+<text x="66" y="1061" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">GPT-4V reads RTL and diagrams.</text>
+<text x="66" y="1090" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">Retrieved examples and guides</text>
+<text x="66" y="1119" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">help it propose alternative RTL.</text>
+<rect x="515" y="977" width="410" height="173" rx="8" fill="#f8eddf"/>
+<text x="533" y="1016" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="600" fill="#173936">Try an input first</text>
+<text x="533" y="1061" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">The original gives y2 = 23.</text>
+<text x="533" y="1090" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">A candidate using p − (E−F)</text>
+<text x="533" y="1119" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">gives 17 and fails this test.</text>
+<rect x="974" y="977" width="418" height="173" rx="8" fill="#e1efe9"/>
+<text x="992" y="1016" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="600" fill="#173936">Prove and synthesize</text>
+<text x="992" y="1061" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">Surviving drafts reach equivalence</text>
+<text x="992" y="1090" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">checking with ABC or egg. Synthesis</text>
+<text x="992" y="1119" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936">then measures the verified rewrite.</text>
+<path d="M474 1065 L503 1065" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M497 1059 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M932 1065 L963 1065" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round"/>
+<path d="M957 1059 l8 6 -8 6" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="1171" width="1344" height="71" rx="8" fill="#edf1e8"/>
+<text x="68" y="1214" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">SEARCH SCORE</text>
+<text x="250" y="1215" text-anchor="start" font-family="Menlo,monospace" font-size="30" font-weight="650" fill="#88551e">0</text>
+<text x="280" y="1213" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#173936">fails verification</text>
+<text x="548" y="1215" text-anchor="start" font-family="Menlo,monospace" font-size="30" font-weight="650" fill="#2e5d82">0.5</text>
+<text x="620" y="1213" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#173936">equivalent, worse</text>
+<text x="959" y="1215" text-anchor="start" font-family="Menlo,monospace" font-size="30" font-weight="650" fill="#00685e">1</text>
+<text x="995" y="1213" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#173936">equivalent, better</text>
+<text x="48" y="1283" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">Eq. 6 updates the cost-aware search tree and guides the next prompt. GPT-4V is used at inference.</text>
+<rect x="48" y="1340" width="45" height="31" rx="4" fill="#00685e"/>
+<text x="70" y="1362" text-anchor="middle" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#fff">04</text>
+<text x="110" y="1364" text-anchor="start" font-family="Georgia,serif" font-size="34" font-weight="400" fill="#173936">What the two benchmarks measure</text>
+<rect x="48" y="1394" width="645" height="163" rx="8" fill="#e6eef6"/>
+<rect x="718" y="1394" width="674" height="163" rx="8" fill="#e1efe9"/>
+<text x="70" y="1430" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#2e5d82">SHORT RTL · TABLE 4</text>
+<text x="70" y="1475" text-anchor="start" font-family="Georgia,serif" font-size="30" font-weight="600" fill="#173936">55 cases · 14 tabulated</text>
+<text x="70" y="1522" text-anchor="start" font-family="Menlo,monospace" font-size="27" font-weight="650" fill="#2e5d82">Wires  0.69×      Cells  0.77×</text>
+<text x="740" y="1430" text-anchor="start" font-family="Menlo,monospace" font-size="18" font-weight="650" fill="#00685e">LARGE RTL · TABLE 5</text>
+<text x="740" y="1475" text-anchor="start" font-family="Georgia,serif" font-size="27" font-weight="600" fill="#173936">5 designs · CPU, CNN, FFT and two others</text>
+<text x="740" y="1522" text-anchor="start" font-family="Menlo,monospace" font-size="27" font-weight="650" fill="#00685e">Area  0.81×      Delay  0.96×</text>
+<text x="48" y="1598" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#435f5f">Ratios compare geometric means with Yosys = 1.00×. Individual designs can trade lower area for longer delay.</text>
+<path d="M48 1639 L1392 1639" fill="none" stroke="#b9cdc4" stroke-width="2" stroke-linecap="round"/>
+<text x="48" y="1676" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="600" fill="#173936">X. Yao et al. · ICCAD 2024</text>
+<a href="https://www.cse.cuhk.edu.hk/~byu/papers/C239-ICCAD2024-RTL-rewrite.pdf" xlink:href="https://www.cse.cuhk.edu.hk/~byu/papers/C239-ICCAD2024-RTL-rewrite.pdf" target="_blank">
+<text x="48" y="1715" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="650" fill="#00685e">↗ Paper · §§3–4 and Tables 4–5</text>
+</a>
+<a href="https://github.com/yaoxufeng/RTLRewriter-Bench" xlink:href="https://github.com/yaoxufeng/RTLRewriter-Bench" target="_blank">
+<text x="466" y="1715" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="650" fill="#00685e">↗ Benchmark and scores</text>
+</a>
+<a href="https://github.com/yaoxufeng/RTLRewriter-Bench/tree/96639fe67bc8f020c05978ef5028d75fcf6980f2/short_benchmark/basic/commutativity_subexpression" xlink:href="https://github.com/yaoxufeng/RTLRewriter-Bench/tree/96639fe67bc8f020c05978ef5028d75fcf6980f2/short_benchmark/basic/commutativity_subexpression" target="_blank">
+<text x="848" y="1715" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="650" fill="#00685e">↗ Original and rewritten arithmetic RTL</text>
+</a>
+</svg>

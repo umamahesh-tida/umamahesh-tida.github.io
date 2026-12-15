@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1640" viewBox="0 0 1440 1640" role="img" aria-labelledby="title desc"><title id="title">Adapting CodeGen2.5 for VHDL generation</title><desc id="desc">Four panels explain Korvala’s dataset, training with low-rank adapters, an illustrative enabled counter and expert evaluation on ten tasks.</desc>
+<rect x="0" y="0" width="1440" height="1640" fill="#fbfbf6" stroke="none" rx="0"/>
+<rect x="0" y="0" width="9" height="1640" fill="#00685e" stroke="none" rx="0"/>
+<text x="48" y="42" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">DOMAIN MODELS</text>
+<text x="48" y="104" xml:space="preserve" font-family="Georgia,serif" font-size="53" font-weight="400" fill="#173936" text-anchor="start">Adapting CodeGen2.5 for VHDL generation</text>
+<text x="48" y="147" xml:space="preserve" font-family="Georgia,serif" font-size="27" font-weight="400" fill="#48625f" text-anchor="start">Aki Korvala  /  Oulu University of Applied Sciences  /  Master’s thesis, 2023</text>
+<rect x="48" y="192" width="48" height="32" fill="#00685e" stroke="none" rx="4"/>
+<text x="72" y="215" xml:space="preserve" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+<text x="112" y="218" xml:space="preserve" font-family="Georgia,serif" font-size="32" font-weight="400" fill="#173936" text-anchor="start">How VHDL files become training examples</text>
+<rect x="48" y="250" width="388" height="155" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="70" y="282" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">TRAINING CORPUS</text>
+<text x="70" y="323" xml:space="preserve" font-family="Georgia,serif" font-size="31" font-weight="400" fill="#173936" text-anchor="start">100 MB of VHDL</text>
+<text x="70" y="361" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">Split the source text into segments.</text>
+<path d="M444 328 h38 m-9 -7 l9 7 l-9 7" fill="none" stroke="#00685e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="491" y="250" width="412" height="155" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="513" y="282" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">ONE RECORD</text>
+<text x="513" y="323" xml:space="preserve" font-family="Georgia,serif" font-size="31" font-weight="400" fill="#173936" text-anchor="start">Description + code</text>
+<text x="513" y="361" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">First line → description</text>
+<text x="513" y="393" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">Remaining lines → VHDL</text>
+<path d="M911 328 h38 m-9 -7 l9 7 l-9 7" fill="none" stroke="#00685e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="959" y="250" width="433" height="155" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="981" y="282" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">MODEL INPUT</text>
+<text x="981" y="323" xml:space="preserve" font-family="Georgia,serif" font-size="31" font-weight="400" fill="#173936" text-anchor="start">CodeGen2.5 tokens</text>
+<text x="981" y="361" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">Keep the base tokenizer.</text>
+<text x="981" y="393" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">Feed the sequences to the trainer.</text>
+<text x="50" y="446" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#48625f" text-anchor="start">The thesis gives the corpus volume. The number of description–code pairs is unspecified.</text>
+<rect x="48" y="498" width="48" height="32" fill="#00685e" stroke="none" rx="4"/>
+<text x="72" y="521" xml:space="preserve" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+<text x="112" y="524" xml:space="preserve" font-family="Georgia,serif" font-size="32" font-weight="400" fill="#173936" text-anchor="start">Where training changes the model</text>
+<rect x="48" y="554" width="565" height="193" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="70" y="589" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">FROZEN BASE</text>
+<text x="70" y="635" xml:space="preserve" font-family="Georgia,serif" font-size="30" font-weight="400" fill="#173936" text-anchor="start">CodeGen2.5 · approximately 7B</text>
+<text x="70" y="676" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936" text-anchor="start">Load the base weights at 8-bit precision.</text>
+<text x="70" y="708" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936" text-anchor="start">A single NVIDIA GPU has 40 GB of memory.</text>
+<path d="M625 649 h62 m-9 -7 l9 7 l-9 7" fill="none" stroke="#00685e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="700" y="554" width="692" height="193" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="723" y="589" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">TRAINABLE LORA ADAPTERS</text>
+<text x="723" y="635" xml:space="preserve" font-family="Georgia,serif" font-size="30" font-weight="400" fill="#173936" text-anchor="start">20.43M weights · 0.295% of the model</text>
+<text x="723" y="676" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936" text-anchor="start">Rank 8   /   scaling α = 16   /   dropout 5%</text>
+<text x="723" y="708" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936" text-anchor="start">Merge the trained adapter with the base for inference.</text>
+<rect x="48" y="765" width="1344" height="114" fill="#f7edd7" stroke="none" rx="10"/>
+<text x="70" y="797" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#8c541b" text-anchor="start">CAUSAL NEXT-TOKEN OBJECTIVE</text>
+<text x="70" y="845" xml:space="preserve" font-family="Menlo,monospace" font-size="26" font-weight="400" fill="#173936" text-anchor="start">L = −mean over tokens of log p(next | prefix)</text>
+<text x="812" y="814" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936" text-anchor="start">A gradient step updates the adapters.</text>
+<text x="812" y="849" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#173936" text-anchor="start">One logged training loss was 0.4173.</text>
+<text x="50" y="915" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#48625f" text-anchor="start">The equation is the standard causal-LM objective. The thesis gives 90 steps for the illustrated run.</text>
+<rect x="48" y="969" width="48" height="32" fill="#00685e" stroke="none" rx="4"/>
+<text x="72" y="992" xml:space="preserve" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+<text x="112" y="995" xml:space="preserve" font-family="Georgia,serif" font-size="32" font-weight="400" fill="#173936" text-anchor="start">How an enabled counter should behave</text>
+<rect x="48" y="1022" width="628" height="252" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="70" y="1056" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">WORKED VERSION OF A THESIS TEST PROMPT</text>
+<text x="70" y="1092" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#173936" text-anchor="start">Generate a 2-bit unsigned counter with enable.</text>
+<text x="70" y="1131" xml:space="preserve" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#00685e" text-anchor="start">if rising_edge(clk) then</text>
+<text x="70" y="1159" xml:space="preserve" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#00685e" text-anchor="start">  if en = '1' then</text>
+<text x="70" y="1187" xml:space="preserve" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#00685e" text-anchor="start">    q &lt;= q + 1;</text>
+<text x="70" y="1215" xml:space="preserve" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#00685e" text-anchor="start">  end if;</text>
+<text x="70" y="1243" xml:space="preserve" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#00685e" text-anchor="start">end if;</text>
+<rect x="693" y="1022" width="699" height="252" fill="#ffffff" stroke="#ced9cc" rx="10"/>
+<text x="718" y="1056" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">ILLUSTRATIVE TRACE   /   STARTING VALUE q = 2</text>
+<text x="718" y="1108" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#48625f" text-anchor="start">Rising edge</text>
+<text x="1015" y="1108" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#48625f" text-anchor="middle">1</text>
+<text x="1150" y="1108" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#48625f" text-anchor="middle">2</text>
+<text x="1285" y="1108" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#48625f" text-anchor="middle">3</text>
+<path d="M718 1123 H1363" fill="none" stroke="#ced9cc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="718" y="1164" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#173936" text-anchor="start">Enable</text>
+<text x="1015" y="1164" xml:space="preserve" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#173936" text-anchor="middle">1</text>
+<text x="1150" y="1164" xml:space="preserve" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#173936" text-anchor="middle">0</text>
+<text x="1285" y="1164" xml:space="preserve" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#173936" text-anchor="middle">1</text>
+<text x="718" y="1211" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#173936" text-anchor="start">q after edge</text>
+<rect x="983" y="1182" width="64" height="38" fill="#edf3eb" stroke="none" rx="5"/>
+<text x="1015" y="1211" xml:space="preserve" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#173936" text-anchor="middle">3</text>
+<rect x="1118" y="1182" width="64" height="38" fill="#f7edd7" stroke="none" rx="5"/>
+<text x="1150" y="1211" xml:space="preserve" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#173936" text-anchor="middle">3</text>
+<rect x="1253" y="1182" width="64" height="38" fill="#edf3eb" stroke="none" rx="5"/>
+<text x="1285" y="1211" xml:space="preserve" font-family="Menlo,monospace" font-size="23" font-weight="650" fill="#173936" text-anchor="middle">0</text>
+<text x="718" y="1252" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#48625f" text-anchor="start">Edge 2 holds at 3. Edge 3 wraps to 0.</text>
+<rect x="48" y="1327" width="48" height="32" fill="#00685e" stroke="none" rx="4"/>
+<text x="72" y="1350" xml:space="preserve" font-family="Menlo,monospace" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+<text x="112" y="1353" xml:space="preserve" font-family="Georgia,serif" font-size="32" font-weight="400" fill="#173936" text-anchor="start">What the ten-prompt evaluation establishes</text>
+<rect x="48" y="1382" width="556" height="160" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="70" y="1415" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">EVALUATION SET</text>
+<text x="70" y="1460" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" fill="#173936" text-anchor="start">4 basic   +   4 intermediate   +   2 advanced</text>
+<text x="70" y="1497" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">Each model answers the same prompt once.</text>
+<text x="70" y="1529" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">An expert grades the response correct or incorrect.</text>
+<rect x="622" y="1382" width="770" height="160" fill="#edf3eb" stroke="none" rx="10"/>
+<text x="645" y="1415" xml:space="preserve" font-family="Menlo,monospace" font-size="16" font-weight="650" fill="#00685e" text-anchor="start">REPORTED RESULT</text>
+<text x="645" y="1460" xml:space="preserve" font-family="Georgia,serif" font-size="29" font-weight="400" fill="#173936" text-anchor="start">GPT-4 ranked highest in the expert review.</text>
+<text x="645" y="1497" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">The comparison included base and adapted CodeGen2.5.</text>
+<text x="645" y="1529" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#173936" text-anchor="start">The study reports human judgments of generated VHDL.</text>
+<path d="M48 1574 H1392" fill="none" stroke="#ced9cc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://www.theseus.fi/bitstream/10024/810386/2/Korvala_Aki.pdf" xlink:href="https://www.theseus.fi/bitstream/10024/810386/2/Korvala_Aki.pdf">
+<text x="48" y="1611" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="550" fill="#00685e" text-anchor="start">Source   Korvala (2023), §§4.2–5.2, pp. 30–40 ↗</text>
+</a>
+<text x="1392" y="1611" xml:space="preserve" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#48625f" text-anchor="end">The counter fragment and trace illustrate expected behavior.</text>
+</svg>

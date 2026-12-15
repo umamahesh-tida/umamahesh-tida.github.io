@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2310" viewBox="0 0 1280 2310" role="img" aria-labelledby="title desc"><title id="title">B024 RTLLM-FIM — Verilog fill-in-the-middle benchmark</title><desc id="desc">29 RTLLM v1.1 designs yield 87 infilling tasks. A published edge detector illustrates prefix and suffix conditioning, pulse timing, five candidate outcomes, syntax versus functional success, the CodeV training objective, and the highest reported results for each gap type.</desc>
+<rect x="0" y="0" width="1280" height="2310" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2310" rx="0" fill="#06695f" stroke="none"/>
+<text x="45" y="39" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">B024</text>
+<text x="1233" y="39" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="107" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">RTLLM-FIM: Verilog Fill-in-the-Middle Benchmark</text>
+<text x="46" y="149" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#446168">Fill-in-the-middle (FIM) gives the model the Verilog on both sides of a gap. The model writes the missing code.</text>
+<rect x="45" y="175" width="1188" height="130" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="65" y="204" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">DATASET SIZE</text>
+<text x="64" y="251" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18383c">29 designs</text>
+<text x="65" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">RTLLM v1.1</text>
+<text x="354" y="252" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="400" fill="#06695f">×</text>
+<text x="422" y="251" text-anchor="start" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#18383c">3 gaps per design</text>
+<text x="423" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Each gap is a separate prompt.</text>
+<text x="790" y="252" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="400" fill="#06695f">=</text>
+<text x="868" y="251" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#18383c">87 tasks</text>
+<text x="868" y="281" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">435 fills per model at five per task.</text>
+<rect x="45" y="325" width="386" height="87" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="358" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Single line</text>
+<text x="60" y="388" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Hide one nonempty line.</text>
+<rect x="350" y="345" width="47" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="350" y="357" width="57" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="350" y="369" width="42" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="350" y="357" width="57" height="6" rx="2" fill="#914917" stroke="none"/>
+<rect x="446" y="325" width="386" height="87" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="461" y="358" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Multiple lines</text>
+<text x="461" y="388" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Hide a block of lines.</text>
+<rect x="751" y="345" width="47" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="751" y="357" width="57" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="751" y="369" width="42" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="751" y="357" width="57" height="6" rx="2" fill="#914917" stroke="none"/>
+<rect x="751" y="369" width="42" height="6" rx="2" fill="#914917" stroke="none"/>
+<rect x="847" y="325" width="386" height="87" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="862" y="358" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#18383c">Random span</text>
+<text x="862" y="388" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Cut at character boundaries.</text>
+<rect x="1152" y="345" width="47" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="1152" y="357" width="57" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="1152" y="369" width="42" height="6" rx="2" fill="#c6d5cd" stroke="none"/>
+<rect x="1169" y="357" width="28" height="6" rx="2" fill="#914917" stroke="none"/>
+<text x="45" y="474" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">01   Read both sides of the gap</text>
+<rect x="45" y="499" width="572" height="111" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="528" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT TEMPLATE  /  MODULE HEADER STAYS VISIBLE</text>
+<text x="65" y="566" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">&lt;PRE&gt; prefix  &lt;SUF&gt; suffix  &lt;MID&gt;</text>
+<text x="65" y="592" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The exact marker tokens depend on the model.</text>
+<path d="M622 552 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="664" y="499" width="569" height="111" rx="12" fill="#173b40" stroke="none"/>
+<text x="683" y="528" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c5e3d7">OUTPUT TEMPLATE  /  MISSING MIDDLE</text>
+<text x="683" y="565" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="400" fill="#fffefa">&lt;generated Verilog span&gt;</text>
+<text x="683" y="592" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#c5e3d7">Rebuild the module in source order: prefix + fill + suffix.</text>
+<text x="45" y="659" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">WORKED EXAMPLE  /  EDGE DETECTOR</text>
+<text x="45" y="700" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#18383c">The input a is sampled on each rising clock edge. Register a0 holds its previous value.</text>
+<rect x="45" y="723" width="1188" height="198" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<path d="M446 740 V903" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M846 740 V903" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="757" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VISIBLE PREFIX</text>
+<text x="65" y="798" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">if (a &amp; ~a0) begin</text>
+<text x="65" y="844" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">This branch runs when the input</text>
+<text x="65" y="870" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">has just changed from 0 to 1.</text>
+<text x="465" y="757" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#914917">MISSING BLOCK</text>
+<text x="465" y="798" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#914917">Set rise and down.</text>
+<text x="465" y="844" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Handle a rise, a fall, and</text>
+<text x="465" y="870" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">a steady input.</text>
+<text x="865" y="757" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">VISIBLE SUFFIX</text>
+<text x="865" y="798" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#18383c">… else a0 &lt;= a;</text>
+<text x="865" y="844" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">A second clocked block saves</text>
+<text x="865" y="870" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">this sample for the next edge.</text>
+<text x="45" y="982" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">02   Check which pulse the filled module produces</text>
+<text x="45" y="1019" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">After reset, a0 starts at 0. At each edge the output pair is written in the order (rise, down).</text>
+<rect x="45" y="1043" width="286" height="136" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="60" y="1071" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STEADY LOW</text>
+<text x="61" y="1109" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">0 → 0</text>
+<rect x="62" y="1125" width="39" height="35" rx="5" fill="#e3ebe5" stroke="none"/>
+<text x="81" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#446168">0</text>
+<rect x="108" y="1125" width="39" height="35" rx="5" fill="#e3ebe5" stroke="none"/>
+<text x="127" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#446168">0</text>
+<text x="156" y="1149" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">No pulse</text>
+<rect x="343" y="1043" width="286" height="136" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="358" y="1071" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RISING</text>
+<text x="359" y="1109" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">0 → 1</text>
+<rect x="360" y="1125" width="39" height="35" rx="5" fill="#06695f" stroke="none"/>
+<text x="379" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">1</text>
+<rect x="406" y="1125" width="39" height="35" rx="5" fill="#e3ebe5" stroke="none"/>
+<text x="425" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#446168">0</text>
+<text x="454" y="1149" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Rise pulse</text>
+<rect x="641" y="1043" width="286" height="136" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="656" y="1071" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">STEADY HIGH</text>
+<text x="657" y="1109" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">1 → 1</text>
+<rect x="658" y="1125" width="39" height="35" rx="5" fill="#e3ebe5" stroke="none"/>
+<text x="677" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#446168">0</text>
+<rect x="704" y="1125" width="39" height="35" rx="5" fill="#e3ebe5" stroke="none"/>
+<text x="723" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#446168">0</text>
+<text x="752" y="1149" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">No pulse</text>
+<rect x="939" y="1043" width="286" height="136" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="954" y="1071" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FALLING</text>
+<text x="955" y="1109" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#18383c">1 → 0</text>
+<rect x="956" y="1125" width="39" height="35" rx="5" fill="#e3ebe5" stroke="none"/>
+<text x="975" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#446168">0</text>
+<rect x="1002" y="1125" width="39" height="35" rx="5" fill="#06695f" stroke="none"/>
+<text x="1021" y="1151" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#fffefa">1</text>
+<text x="1050" y="1149" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">Down pulse</text>
+<text x="46" y="1218" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#18383c">Example fill, shown in compact Verilog</text>
+<text x="46" y="1246" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">  {rise, down} &lt;= 2&#x27;b10;</text>
+<text x="46" y="1269" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">end else if (~a &amp; a0) begin {rise, down} &lt;= 2&#x27;b01;</text>
+<text x="46" y="1292" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">end else begin              {rise, down} &lt;= 2&#x27;b00;</text>
+<text x="45" y="1337" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">03   Score five fills for the same gap</text>
+<text x="46" y="1374" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Temperature 0.2. Compile each reassembled module and simulate it. One successful fill earns the task credit for that metric.</text>
+<text x="46" y="1409" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">LOCAL REPLAY  /  FIVE CHOSEN FILLS</text>
+<text x="535" y="1409" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">COMPILES</text>
+<text x="720" y="1409" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SUPPLIED TEST</text>
+<text x="983" y="1409" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">FALLING EDGE</text>
+<rect x="45" y="1426" width="1188" height="40" rx="6" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1453" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">A  ·  Published assignments</text>
+<text x="535" y="1453" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Yes</text>
+<text x="720" y="1453" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Pass</text>
+<text x="989" y="1453" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">01</text>
+<rect x="45" y="1471" width="1188" height="40" rx="6" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="61" y="1498" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">B  ·  Equivalent two-bit assignments</text>
+<text x="535" y="1498" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Yes</text>
+<text x="720" y="1498" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Pass</text>
+<text x="989" y="1498" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">01</text>
+<rect x="45" y="1516" width="1188" height="40" rx="6" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1543" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">C  ·  Swap the two pulses</text>
+<text x="535" y="1543" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Yes</text>
+<text x="720" y="1543" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#914917">Fail</text>
+<text x="989" y="1543" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">10</text>
+<rect x="45" y="1561" width="1188" height="40" rx="6" fill="#faecdc" stroke="#c6d5cd"/>
+<text x="61" y="1588" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">D  ·  Leave down low on a fall</text>
+<text x="535" y="1588" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Yes</text>
+<text x="720" y="1588" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#06695f">Pass</text>
+<text x="989" y="1588" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">00</text>
+<rect x="45" y="1606" width="1188" height="40" rx="6" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="61" y="1633" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">E  ·  Incomplete assignment</text>
+<text x="535" y="1633" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#914917">No</text>
+<text x="720" y="1633" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#914917">—</text>
+<text x="989" y="1633" text-anchor="start" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#18383c">—</text>
+<text x="46" y="1688" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18383c">Four fills compiled and three passed the supplied test. This gap contributes one syntax success and one functional success.</text>
+<text x="46" y="1717" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Fill D shows a missed failure: the supplied check flags the falling case only when both output bits are wrong.</text>
+<text x="45" y="1783" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">04   Where the cost function is used</text>
+<rect x="45" y="1804" width="1188" height="129" rx="12" fill="#173b40" stroke="none"/>
+<text x="65" y="1833" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#c5e3d7">CODEV-ALL TRAINING  /  CHAT-FIM-TAG</text>
+<text x="65" y="1868" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#fffefa">Loss = mean[−log P(next token | preceding tokens)]</text>
+<text x="65" y="1897" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#c5e3d7">Prefix, suffix and middle tokens contribute. The 184K Verilog–Chisel corpus uses 33.3% FIM. Training updates weights for three epochs.</text>
+<text x="65" y="1920" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#c5e3d7">Four A100 GPUs (80 GB each) · Adafactor. Weights stay fixed while the benchmark samples its five fills.</text>
+<text x="45" y="1990" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Best reported functional results</text>
+<text x="1233" y="1988" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#446168">Zhao et al. · Table VIII · best of five fills per task</text>
+<rect x="45" y="2015" width="386" height="116" rx="12" fill="#e1f1e8" stroke="#c6d5cd"/>
+<text x="59" y="2044" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SINGLE LINE</text>
+<text x="59" y="2084" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#06695f">28/29  ·  96.6%</text>
+<text x="59" y="2116" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">CodeV-All-DS and CodeV-All-QC</text>
+<rect x="446" y="2015" width="386" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="460" y="2044" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MULTIPLE LINES</text>
+<text x="460" y="2084" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#06695f">21/29  ·  72.4%</text>
+<text x="460" y="2116" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">CodeV-All-DS</text>
+<rect x="847" y="2015" width="386" height="116" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="861" y="2044" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RANDOM SPAN</text>
+<text x="861" y="2084" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#06695f">18/29  ·  62.1%</text>
+<text x="861" y="2116" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#18383c">CodeV-All-DS</text>
+<text x="45" y="2169" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">DS uses DeepSeek-Coder (6.7B), QC uses Qwen2.5-Coder (7B). DS reached 100% syntax success in all three categories.</text>
+<path d="M45 2195 H1233" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S4.SS2">
+<text x="45" y="2237" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Task construction and scoring ↗</text>
+</a>
+<a target="_blank" href="https://yyyangzhao.github.io/CodeV-Series/">
+<text x="458" y="2237" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Authors’ published edge-detector case ↗</text>
+</a>
+<a target="_blank" href="https://github.com/hkust-zhiyao/RTLLM/blob/f6d03dee61fd80b868eddc3bf3e675424726a68f/edge_detect/testbench.v">
+<text x="890" y="2237" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Upstream testbench ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S3.SS4">
+<text x="45" y="2280" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Training loss · Eq. 2 ↗</text>
+</a>
+<a target="_blank" href="https://arxiv.org/html/2407.10424v5#S5.T8">
+<text x="458" y="2280" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Benchmark results · Table VIII ↗</text>
+</a>
+<a target="_blank" href="https://huggingface.co/yang-z/CodeV-All-DSC">
+<text x="890" y="2280" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">DeepSeek-based checkpoint ↗</text>
+</a>
+</svg>

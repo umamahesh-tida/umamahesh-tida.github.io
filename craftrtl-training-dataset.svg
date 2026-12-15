@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1880" viewBox="0 0 1280 1880" role="img" aria-labelledby="title desc"><title id="title">CraftRTL: Training Verilog generators with three kinds of examples</title><desc id="desc">A reported 110,000 training examples combine LLM-generated exercises, paired representations and code, and targeted repairs. A generated four-input truth table and the corresponding Verilog agree on all 16 rows in simulation. Results compare training sources and distinguish RTLLM pass at one from pass at five.</desc>
+<rect x="0" y="0" width="1280" height="1880" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="1880" rx="0" fill="#06695f" stroke="none"/>
+<text x="46" y="40" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">PART III  /  CRAFTRTL</text>
+<text x="1234" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#446168">BENCHMARKS AND DATASETS</text>
+<text x="43" y="106" text-anchor="start" font-family="Georgia, serif" font-size="47" font-weight="400" fill="#18383c">Training Verilog generators with three kinds of examples</text>
+<text x="46" y="147" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#446168">CraftRTL combines written exercises, circuits generated from tables and diagrams, and repairs based on recurring model errors.</text>
+<rect x="45" y="174" width="1190" height="116" rx="12" fill="#173b40" stroke="none"/>
+<text x="64" y="230" text-anchor="start" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#fffefa">≈110,000</text>
+<text x="64" y="265" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#cce5dd">training examples reported at ICLR 2025</text>
+<text x="484" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#fffefa">80.1K</text>
+<text x="484" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">LLM-generated</text>
+<text x="749" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#fffefa">28.5K</text>
+<text x="749" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">Correct by construction</text>
+<text x="1057" y="228" text-anchor="start" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#fffefa">1,406</text>
+<text x="1057" y="263" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#cce5dd">Targeted repairs</text>
+<path d="M449 193 v77" stroke="#577773" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="324" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">The public repository provides generators, seeds and examples. The counts above describe the paper’s training corpus.</text>
+<text x="46" y="381" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01</text>
+<text x="87" y="385" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">What goes into each training pair?</text>
+<rect x="45" y="413" width="386" height="197" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="59" y="444" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">01  /  SYNTHETIC EXERCISES</text>
+<text x="59" y="480" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Start from a prompt</text>
+<text x="59" y="514" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Seed tasks, open-source code,</text>
+<text x="59" y="539" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">documents or non-textual inputs.</text>
+<text x="59" y="564" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Nemotron generates a problem</text>
+<text x="59" y="589" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">and its worked RTL solution.</text>
+<rect x="447" y="413" width="386" height="197" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="461" y="444" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02  /  CORRECT BY CONSTRUCTION</text>
+<text x="461" y="480" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Start from one circuit</text>
+<text x="461" y="514" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Generate a problem and reference</text>
+<text x="461" y="539" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">RTL from the same underlying logic.</text>
+<text x="461" y="564" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">12.5K map/table, 8K state machine</text>
+<text x="461" y="589" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">and 8K waveform examples.</text>
+<rect x="849" y="413" width="386" height="197" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="863" y="444" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03  /  TARGETED REPAIR</text>
+<text x="863" y="480" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Start from a recurring error</text>
+<text x="863" y="514" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">847 benchmark error reports guide</text>
+<text x="863" y="539" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">bug injection into open-source RTL.</text>
+<text x="863" y="564" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">Pair the faulty code and hints with</text>
+<text x="863" y="589" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">a repair. Keep 1,406 of 2,736 pairs.</text>
+<text x="46" y="647" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">The repair prompts reflect errors observed on the evaluation benchmarks. The authors also filtered generated data for benchmark overlap.</text>
+<text x="46" y="712" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">02</text>
+<text x="87" y="716" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">From a truth table to a Verilog assignment</text>
+<text x="46" y="755" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">One generated pair. The generator selects the input patterns that produce 1, then uses them to write both the prompt and the answer.</text>
+<rect x="45" y="781" width="499" height="272" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="64" y="812" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">INPUT  /  TABLE + MODULE HEADER</text>
+<text x="64" y="849" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18383c">Four inputs, one output f</text>
+<text x="64" y="889" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">x4 x3</text>
+<text x="193" y="887" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#446168">x2 x1 →</text>
+<text x="211" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">00</text>
+<text x="288" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">01</text>
+<text x="365" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">10</text>
+<text x="442" y="915" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">11</text>
+<text x="72" y="944" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">00</text>
+<text x="213" y="944" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="290" y="944" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<rect x="358" y="925" width="33" height="24" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="367" y="944" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">1</text>
+<text x="444" y="944" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="72" y="972" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">01</text>
+<text x="213" y="972" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<rect x="281" y="953" width="33" height="24" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="290" y="972" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">1</text>
+<text x="367" y="972" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="444" y="972" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="72" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">10</text>
+<text x="213" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="290" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="367" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="444" y="1000" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="72" y="1028" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#446168">11</text>
+<text x="213" y="1028" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<text x="290" y="1028" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<rect x="358" y="1009" width="33" height="24" rx="5" fill="#e1f1e8" stroke="none"/>
+<text x="367" y="1028" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#06695f">1</text>
+<text x="444" y="1028" text-anchor="start" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#446168">0</text>
+<path d="M559 923 h32 m-8 -6 8 6 -8 6" stroke="#06695f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="608" y="781" width="627" height="272" rx="12" fill="#173b40" stroke="none"/>
+<text x="625" y="812" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#cce5dd">OUTPUT  /  GENERATED RTL EXCERPT</text>
+<text x="625" y="852" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fffefa">Each 1-cell gives one AND term.</text>
+<text x="625" y="891" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">assign f = (~x4 &amp; ~x3 &amp;  x2 &amp; ~x1)</text>
+<text x="625" y="928" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">         | (~x4 &amp;  x3 &amp; ~x2 &amp;  x1)</text>
+<text x="625" y="965" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#fffefa">         | ( x4 &amp;  x3 &amp;  x2 &amp; ~x1);</text>
+<text x="625" y="1011" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#cce5dd">The three terms match 0010, 0101 and 1110.</text>
+<rect x="45" y="1072" width="1190" height="76" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="64" y="1119" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#06695f">16 / 16 passed</text>
+<text x="327" y="1117" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#18383c">Icarus simulation swept all four-bit inputs. Output f was 1 on 2, 5 and 14, and 0 elsewhere.</text>
+<text x="46" y="1214" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">03</text>
+<text x="87" y="1218" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Where the cost function is used</text>
+<rect x="45" y="1243" width="600" height="135" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<rect x="664" y="1243" width="571" height="135" rx="12" fill="#fffefa" stroke="#c6d5cd"/>
+<text x="62" y="1274" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">SUPERVISED FINE-TUNING</text>
+<text x="62" y="1314" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#18383c">L = mean[−log P(next response token)]</text>
+<text x="62" y="1345" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Only answer tokens contribute to the loss; the prompt supplies context.</text>
+<text x="62" y="1367" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Adam updates all model weights over one epoch.</text>
+<text x="682" y="1274" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING AND EVALUATION SETUP</text>
+<text x="682" y="1310" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18383c">32 × A100 (80 GB)  ·  batch 256  ·  4,096 tokens</text>
+<text x="682" y="1344" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">At evaluation, simulate 20 drafts per task at each tested setting.</text>
+<text x="682" y="1367" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#446168">Report the better score at temperature 0.2 or 0.8.</text>
+<text x="46" y="1440" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">04</text>
+<text x="87" y="1444" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#18383c">Which examples improved generation?</text>
+<text x="46" y="1482" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">StarCoder2-15B, same model across rows. VerilogEval measures single-draft success; RTLLM here allows five attempts.</text>
+<rect x="45" y="1504" width="1190" height="198" rx="12" fill="#e1f1e8" stroke="none"/>
+<text x="63" y="1537" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">TRAINING DATA</text>
+<text x="518" y="1537" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">MACHINE PASS@1</text>
+<text x="776" y="1537" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">HUMAN PASS@1</text>
+<text x="997" y="1537" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">RTLLM FUNC. PASS@5</text>
+<text x="63" y="1573" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">Base model</text>
+<text x="518" y="1573" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">68.7%</text>
+<text x="776" y="1573" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">37.7%</text>
+<text x="997" y="1573" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">37.6%</text>
+<text x="63" y="1610" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">LLM-generated exercises</text>
+<text x="518" y="1610" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">75.2%</text>
+<text x="776" y="1610" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">54.7%</text>
+<text x="997" y="1610" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">62.1%</text>
+<text x="63" y="1647" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">+ correct-by-construction examples</text>
+<text x="518" y="1647" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">73.9%</text>
+<text x="776" y="1647" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">62.0%</text>
+<text x="997" y="1647" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#18383c">62.8%</text>
+<text x="63" y="1684" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">+ targeted repair examples</text>
+<text x="518" y="1684" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">81.9%</text>
+<text x="776" y="1684" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">68.0%</text>
+<text x="997" y="1684" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#06695f">65.8%</text>
+<text x="46" y="1741" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18383c">At one attempt on RTLLM, CraftRTL’s DeepSeek-Coder-6.7B led its three models at 53.1% functional pass@1; StarCoder2 scored 49.0%.</text>
+<path d="M46 1779 H1235" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<a target="_blank" href="https://proceedings.iclr.cc/paper_files/paper/2025/file/e112a4671e8779aa9f640a0e3f81bd26-Paper-Conference.pdf#page=6">
+<text x="46" y="1829" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Paper and dataset sizes ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/CraftRTL/blob/b0ecdde9e6ebe37c5fa1ad20d54d5427c792441a/correct-by-construction/boolean_logic/sample_truthtable1.py">
+<text x="386" y="1829" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Truth-table generator ↗</text>
+</a>
+<a target="_blank" href="https://github.com/NVlabs/CraftRTL/blob/b0ecdde9e6ebe37c5fa1ad20d54d5427c792441a/code_repair_examples/readme.md">
+<text x="719" y="1829" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Repair examples ↗</text>
+</a>
+<a target="_blank" href="https://proceedings.iclr.cc/paper_files/paper/2025/file/e112a4671e8779aa9f640a0e3f81bd26-Paper-Conference.pdf#page=8">
+<text x="980" y="1829" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Results and ablations ↗</text>
+</a>
+</svg>

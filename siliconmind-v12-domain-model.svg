@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1798" viewBox="0 0 1280 1798" role="img" aria-labelledby="title desc"><title id="title">SiliconMind-V1.2 — How simulation selects examples for Qwen</title><desc id="desc">A guided input reaches the final match of a 15-bit detector. A teacher draft missing the detection pulse is discarded. STG filters 43,000 demonstrations for supervised training, after which Qwen3-8B achieves higher functional pass at one on three benchmarks.</desc>
+<rect x="0" y="0" width="1280" height="1798" rx="0" fill="#fafaf5"/>
+<rect x="0" y="0" width="8" height="1798" rx="0" fill="#08685b"/>
+<text x="40" y="43" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">DOMAIN MODELS   /   JUNE 2026</text>
+<text x="1240" y="43" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">Huang et al.</text>
+<text x="40" y="111" text-anchor="start" font-family="Georgia, serif" font-size="58" font-weight="400" fill="#193b3c">SiliconMind-V1.2</text>
+<text x="40" y="154" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" fill="#486065">How simulation selects RTL examples for Qwen</text>
+<rect x="40" y="191" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="216" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">01</text>
+<text x="105" y="220" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Drive the detector to the final matching bit</text>
+<text x="40" y="260" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#193b3c">The 15-bit detector should pulse when the input completes its target sequence.</text>
+<rect x="40" y="280" width="584" height="85" rx="7" fill="#e4eef4"/>
+<text x="56" y="307" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">RANDOM INPUTS  /  REPORTED</text>
+<text x="56" y="347" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c">States S11–S14 were never reached.</text>
+<rect x="642" y="280" width="598" height="85" rx="7" fill="#e1efe8"/>
+<text x="658" y="307" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FSM-GUIDED INPUTS  /  REPORTED</text>
+<text x="658" y="347" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#193b3c">STG traversed all 30 transitions.</text>
+<rect x="40" y="379" width="1200" height="209" rx="8" fill="#193b3c"/>
+<text x="60" y="409" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">ILLUSTRATIVE OUTPUT TRACE</text>
+<text x="520" y="445" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#fff">14 matching bits so far</text>
+<text x="820" y="445" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#baefd3">15th bit matches</text>
+<text x="1087" y="445" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#fff">next bit</text>
+<path d="M688 455 V577" fill="none" stroke="#839e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M953 455 V577" fill="none" stroke="#839e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="64" y="500" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">Reference detect</text>
+<text x="64" y="557" text-anchor="start" font-family="Menlo, monospace" font-size="23" font-weight="600" fill="#fff">Faulty draft</text>
+<path d="M355 503 H688 V472 H953 V503 H1200" fill="none" stroke="#baefd3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M355 562 H1200" fill="none" stroke="#ffcca6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="820" y="496" text-anchor="middle" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#baefd3">1</text>
+<text x="820" y="551" text-anchor="middle" font-family="Menlo, monospace" font-size="20" font-weight="700" fill="#ffcca6">0</text>
+<text x="40" y="627" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">Same inputs, different outputs. Verilator exposes the missed pulse, so STG discards this draft.</text>
+<rect x="40" y="672" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="697" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">02</text>
+<text x="105" y="701" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Keep hard tasks with a teacher answer that passes</text>
+<text x="40" y="739" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Structured Testbench Generation (STG) compares each candidate’s outputs with a trusted RTL reference.</text>
+<rect x="40" y="762" width="352" height="116" rx="8" fill="#e4eef4"/>
+<text x="54" y="789" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">PYRANET SOURCE</text>
+<text x="54" y="836" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#285b7a">692K</text>
+<text x="54" y="864" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">specification / RTL samples</text>
+<rect x="460" y="762" width="354" height="116" rx="8" fill="#e4eef4"/>
+<text x="474" y="789" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#285b7a">SHORTLIST</text>
+<text x="474" y="836" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#285b7a">≈115K</text>
+<text x="474" y="864" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">selected for difficulty and quality</text>
+<rect x="882" y="762" width="358" height="116" rx="8" fill="#e1efe8"/>
+<text x="896" y="789" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TRAINING SET</text>
+<text x="896" y="836" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#08685b">43K</text>
+<text x="896" y="864" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#193b3c">retained teacher demonstrations</text>
+<path d="M401 819 H449 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M824 819 H871 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="40" y="919" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#285b7a">1. Test base-model RTL.</text>
+<text x="319" y="919" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">If it passes, set the task aside. If it fails, send the specification to GPT-OSS-120B.</text>
+<text x="40" y="956" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#08685b">2. Test teacher RTL.</text>
+<text x="319" y="956" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Keep its rationale and RTL only if the outputs match the reference on the tests.</text>
+<rect x="40" y="1000" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1025" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">03</text>
+<text x="105" y="1029" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Update the student on each accepted answer</text>
+<text x="40" y="1068" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Given the specification and previous answer tokens, Qwen predicts the next token in the teacher response.</text>
+<rect x="40" y="1090" width="1200" height="100" rx="7" fill="#193b3c"/>
+<text x="57" y="1122" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">STANDARD SUPERVISED NEXT-TOKEN LOSS</text>
+<text x="57" y="1166" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#fff">L = −(1/T) Σ log pθ(y[t] | spec, y[1:t−1])</text>
+<path d="M832 1105 V1177" fill="none" stroke="#738b82" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="851" y="1122" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#baefd3">EXAMPLE TARGET TOKEN</text>
+<text x="853" y="1166" text-anchor="start" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#fff">assign</text>
+<text x="40" y="1224" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c">Each y[t] is a target token in the retained answer of length T. The loss updates Qwen’s weights.</text>
+<text x="40" y="1259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#486065">Students: Qwen2.5-Coder-7B-Instruct, Qwen3-4B-Thinking and Qwen3-8B. Epoch count unreported.</text>
+<rect x="40" y="1281" width="384" height="73" rx="6" fill="#e1efe8"/>
+<text x="55" y="1309" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">RENDER TESTBENCH</text>
+<text x="55" y="1338" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">1 Intel Xeon CPU core</text>
+<rect x="444" y="1281" width="388" height="73" rx="6" fill="#e1efe8"/>
+<text x="459" y="1309" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">TEACHER INFERENCE</text>
+<text x="459" y="1338" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">1 NVIDIA GB200</text>
+<rect x="852" y="1281" width="388" height="73" rx="6" fill="#e1efe8"/>
+<text x="867" y="1309" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">STUDENT TRAINING</text>
+<text x="867" y="1338" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">16 NVIDIA H100 GPUs</text>
+<rect x="40" y="1394" width="48" height="34" rx="6" fill="#08685b"/>
+<text x="64" y="1419" text-anchor="middle" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="#fff">04</text>
+<text x="105" y="1423" text-anchor="start" font-family="Georgia, serif" font-size="34" font-weight="400" fill="#193b3c">Compare Qwen3-8B before and after training</text>
+<text x="40" y="1470" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">FUNCTIONAL PASS@1</text>
+<text x="549" y="1470" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">BASE</text>
+<text x="774" y="1470" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">SILICONMIND-V1.2</text>
+<text x="1062" y="1470" text-anchor="start" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#08685b">GAIN</text>
+<rect x="40" y="1485" width="1200" height="47" rx="5" fill="#e4eef4"/>
+<text x="53" y="1517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">VerilogEval-v2</text>
+<text x="271" y="1517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">156 tasks</text>
+<text x="547" y="1517" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#193b3c">52.5%</text>
+<path d="M673 1509 H724 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="775" y="1517" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">80.2%</text>
+<text x="1062" y="1517" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+27.7 pp</text>
+<rect x="40" y="1538" width="1200" height="47" rx="5" fill="#fff"/>
+<text x="53" y="1570" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">RTLLM-v2</text>
+<text x="271" y="1570" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">50 tasks</text>
+<text x="547" y="1570" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#193b3c">40.2%</text>
+<path d="M673 1562 H724 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="775" y="1570" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">68.7%</text>
+<text x="1062" y="1570" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+28.5 pp</text>
+<rect x="40" y="1591" width="1200" height="47" rx="5" fill="#e4eef4"/>
+<text x="53" y="1623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#193b3c">CVDP</text>
+<text x="271" y="1623" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">172 tasks</text>
+<text x="547" y="1623" text-anchor="start" font-family="Menlo, monospace" font-size="24" font-weight="600" fill="#193b3c">17.4%</text>
+<path d="M673 1615 H724 m-8 -6 l8 6 -8 6" fill="none" stroke="#08685b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="775" y="1623" text-anchor="start" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b">36.5%</text>
+<text x="1062" y="1623" text-anchor="start" font-family="Menlo, monospace" font-size="22" font-weight="600" fill="#08685b">+19.1 pp</text>
+<text x="40" y="1676" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#193b3c">Estimated from 20 drafts per task. VerilogEval uses the authors’ race-corrected testbenches.</text>
+<text x="40" y="1708" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#486065">CVDP covers categories cid02 and cid03. Gains are in percentage points (pp).</text>
+<path d="M40 1733 H1240" fill="none" stroke="#c9d8d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<a xlink:href="https://arxiv.org/html/2606.12983v1" target="_blank">
+<text x="40" y="1770" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Paper · Fig. 5, Fig. 8 and Table 5 ↗</text>
+</a>
+<a xlink:href="https://huggingface.co/collections/AS-SiliconMind/siliconmind-v12" target="_blank">
+<text x="940" y="1770" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08685b">Released SiliconMind-V1.2 models ↗</text>
+</a>
+</svg>

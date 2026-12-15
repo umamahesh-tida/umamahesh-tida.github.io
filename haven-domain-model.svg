@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1810" viewBox="0 0 1280 1810" role="img" aria-labelledby="t d"><title id="t">HaVen — From symbolic specifications to Verilog</title><desc id="d">A two-state machine switches when x is zero and holds when x is one. A reversed transition produces zero instead of one. The figure shows symbolic interpretation, three training datasets, and CodeQwen ablations.</desc><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#096b60"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#265b7d"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1810" rx="0" fill="#f8f8f2" stroke="none"/>
+<rect x="0" y="0" width="8" height="1810" rx="0" fill="#096b60" stroke="none"/>
+<text x="40" y="44" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">DOMAIN MODELS   /   HAVEN</text>
+<text x="1240" y="44" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="end">Yang et al.  ·  DATE 2025</text>
+<text x="40" y="108" font-family="Georgia, serif" font-size="50" font-weight="400" fill="#173c3d" text-anchor="start">From symbolic specifications to Verilog</text>
+<rect x="40" y="152" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="177" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="180" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">One clock edge exposes a reversed transition</text>
+<rect x="40" y="204" width="600" height="280" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="65" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SPECIFICATION  /  TWO-STATE MACHINE</text>
+<circle cx="186" cy="361" r="46" fill="#e4f2eb" stroke="#096b60" stroke-width="2"/>
+<text x="186" y="363" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#173c3d" text-anchor="middle">A</text>
+<text x="186" y="387" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#496263" text-anchor="middle">out = 0</text>
+<circle cx="493" cy="361" r="46" fill="#e4f2eb" stroke="#096b60" stroke-width="2"/>
+<text x="493" y="363" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="#173c3d" text-anchor="middle">B</text>
+<text x="493" y="387" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#496263" text-anchor="middle">out = 1</text>
+<path d="M 223 335 Q 340 274 455 335" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M 455 389 Q 340 448 224 389" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M 152 330 C 80 261 75 400 139 366" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M 528 330 C 603 261 607 400 540 366" fill="none" stroke="#265b7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="308" y="296" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">x = 0</text>
+<text x="308" y="445" font-family="Menlo, monospace" font-size="19" font-weight="400" fill="#173c3d" text-anchor="start">x = 0</text>
+<text x="65" y="294" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">x = 1</text>
+<text x="529" y="294" font-family="Menlo, monospace" font-size="18" font-weight="400" fill="#265b7d" text-anchor="start">x = 1</text>
+<rect x="658" y="204" width="582" height="280" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="682" y="244" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">WORKED CHECK  /  START IN A WITH x = 0</text>
+<text x="682" y="284" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">After the next active clock edge</text>
+<rect x="681" y="307" width="537" height="61" rx="7" fill="#e4f2eb" stroke="none"/>
+<text x="700" y="346" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#096b60" text-anchor="start">Expected</text>
+<text x="860" y="346" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">A → B</text>
+<text x="1053" y="346" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">out = 1</text>
+<rect x="681" y="378" width="537" height="61" rx="7" fill="#faebe3" stroke="none"/>
+<text x="700" y="417" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#99482e" text-anchor="start">Faulty RTL</text>
+<text x="860" y="417" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">A → A</text>
+<text x="1053" y="417" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#99482e" text-anchor="start">out = 0</text>
+<text x="684" y="466" font-family="Menlo, monospace" font-size="20" font-weight="400" fill="#99482e" text-anchor="start">Faulty branch in A:  x ? B : A</text>
+<rect x="40" y="530" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="555" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="558" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Interpret the diagram, then generate the RTL</text>
+<rect x="40" y="583" width="590" height="201" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="63" y="620" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">PROMPT MODEL  /  STATE DIAGRAM → RULES</text>
+<text x="63" y="665" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#173c3d" text-anchor="start">From either state</text>
+<text x="63" y="706" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">•  If x = 0, switch to the other state.</text>
+<text x="63" y="749" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#173c3d" text-anchor="start">•  If x = 1, keep the current state.</text>
+<path d="M 634 685 h 37" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="680" y="583" width="560" height="201" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="703" y="620" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">HAVEN-CODEQWEN  /  RTL FRAGMENT</text>
+<text x="703" y="665" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#496263" text-anchor="start">case (state)</text>
+<text x="723" y="698" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#096b60" text-anchor="start">A: next_state = x ? A : B;</text>
+<text x="723" y="731" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">B: next_state = x ? B : A;</text>
+<text x="703" y="764" font-family="Menlo, monospace" font-size="22" font-weight="400" fill="#496263" text-anchor="start">endcase</text>
+<text x="45" y="825" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#496263" text-anchor="start">At inference, a language model interprets state diagrams. A parser expands truth tables and waveforms.</text>
+<rect x="40" y="874" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="899" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="902" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Train CodeQwen on instruction–RTL pairs</text>
+<rect x="40" y="930" width="390" height="127" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="60" y="975" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#096b60" text-anchor="start">≈43K</text>
+<text x="60" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">General examples</text>
+<text x="60" y="1040" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Instructions paired with source RTL</text>
+<rect x="445" y="930" width="390" height="127" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="465" y="975" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#096b60" text-anchor="start">≈14K</text>
+<text x="465" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">HDL knowledge</text>
+<text x="465" y="1040" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Reset, clocking and design conventions</text>
+<rect x="850" y="930" width="390" height="127" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="870" y="975" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#096b60" text-anchor="start">≈5K</text>
+<text x="870" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#173c3d" text-anchor="start">Logic exercises</text>
+<text x="870" y="1040" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#496263" text-anchor="start">Expressions and input–output mappings</text>
+<path d="M 235 1057 V 1081" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 640 1057 V 1081" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1045 1057 V 1081" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 235 1081 H 1045" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 640 1081 v 24" fill="none" stroke="#096b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="40" y="1113" width="1200" height="90" rx="12" fill="#e4f2eb" stroke="none"/>
+<text x="65" y="1147" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">CodeQwen1.5-7B-Chat</text>
+<text x="65" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#496263" text-anchor="start">Starting model</text>
+<path d="M 349 1158 h 65" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="453" y="1147" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="start">Supervised fine-tuning</text>
+<text x="453" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">AdamW updates model weights</text>
+<path d="M 780 1158 h 69" fill="none" stroke="#096b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="885" y="1147" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#173c3d" text-anchor="start">HaVen-CodeQwen</text>
+<text x="885" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Generator used in panel 2</text>
+<text x="45" y="1243" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#173c3d" text-anchor="start">2 × A100 (80 GB)   ·   3 epochs   ·   Batch 256   ·   Learning rate 5 × 10⁻⁵   ·   Cosine schedule</text>
+<text x="45" y="1278" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">The authors report the optimizer and schedule. They do not specify the training-loss formula.</text>
+<rect x="40" y="1325" width="50" height="35" rx="7" fill="#096b60" stroke="none"/>
+<text x="65" y="1350" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1353" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#173c3d" text-anchor="start">Measure what prompting and training each contribute</text>
+<rect x="40" y="1379" width="811" height="326" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="64" y="1419" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">VERILOGEVAL v1 HUMAN  /  CODEQWEN PASS@1</text>
+<text x="65" y="1460" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">Training data</text>
+<text x="305" y="1460" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#496263" text-anchor="start">Symbolic prompt</text>
+<text x="65" y="1499" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">General</text>
+<text x="316" y="1499" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Off</text>
+<rect x="450" y="1480" width="284" height="20" rx="3" fill="#edf1ed" stroke="none"/>
+<rect x="450" y="1480" width="156.2" height="20" rx="3" fill="#8ba6a4" stroke="none"/>
+<text x="757" y="1500" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">38.5%</text>
+<text x="65" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">General</text>
+<text x="316" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#096b60" text-anchor="start">On</text>
+<rect x="450" y="1528" width="284" height="20" rx="3" fill="#edf1ed" stroke="none"/>
+<rect x="450" y="1528" width="166.34285714285716" height="20" rx="3" fill="#82a9b7" stroke="none"/>
+<text x="757" y="1548" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">41.0%</text>
+<text x="65" y="1595" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">General + HDL + logic</text>
+<text x="316" y="1595" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#496263" text-anchor="start">Off</text>
+<rect x="450" y="1576" width="284" height="20" rx="3" fill="#edf1ed" stroke="none"/>
+<rect x="450" y="1576" width="213.40571428571428" height="20" rx="3" fill="#598d85" stroke="none"/>
+<text x="757" y="1596" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#173c3d" text-anchor="start">52.6%</text>
+<text x="65" y="1643" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">General + HDL + logic</text>
+<text x="316" y="1643" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#096b60" text-anchor="start">On</text>
+<rect x="450" y="1624" width="284" height="20" rx="3" fill="#edf1ed" stroke="none"/>
+<rect x="450" y="1624" width="247.8914285714286" height="20" rx="3" fill="#096b60" stroke="none"/>
+<text x="757" y="1644" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="start">61.1%</text>
+<text x="64" y="1690" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Pass@1 estimates how often one sampled design passes the tests.</text>
+<rect x="868" y="1379" width="372" height="326" rx="12" fill="#fffefa" stroke="#c2d3cb"/>
+<text x="889" y="1419" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#096b60" text-anchor="start">SYMBOLIC TASKS SOLVED</text>
+<text x="889" y="1478" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#173c3d" text-anchor="start">State diagrams</text>
+<text x="1214" y="1478" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#096b60" text-anchor="end">11 / 21</text>
+<text x="889" y="1540" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Truth tables</text>
+<text x="1214" y="1540" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#096b60" text-anchor="end">6 / 10</text>
+<text x="889" y="1602" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#173c3d" text-anchor="start">Waveforms</text>
+<text x="1214" y="1602" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#096b60" text-anchor="end">4 / 13</text>
+<path d="M 890 1631 H 1216" fill="none" stroke="#c2d3cb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="889" y="1672" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#173c3d" text-anchor="start">Total</text>
+<text x="1214" y="1672" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#096b60" text-anchor="end">21 / 44</text>
+<text x="43" y="1746" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#496263" text-anchor="start">Counts follow Table V. Its counts yield 47.7%, as in the paper’s text. The table prints 47.4%.</text>
+<a xlink:href="https://arxiv.org/pdf/2501.04908">
+<text x="43" y="1792" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#096b60" text-anchor="start">Source: Yang et al., HaVen (DATE 2025)  ·  Tables II, III &amp; V  ·  Figs. 1–3  ·  §IV-A</text>
+</a></svg>

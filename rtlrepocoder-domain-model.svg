@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1930" viewBox="0 0 1280 1930" role="img" aria-labelledby="title desc"><title id="title">RTLRepoCoder — Completing Verilog lines with cross-file context</title><desc id="desc">One missing AXI write-strobe port illustrates repository-level line completion. Cross-entropy trains DeepSeek on target lines. At inference, retrieval supplies a port connection and its four-bit declaration. Results compare exact match and edit similarity with and without retrieval.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08685b"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1930" rx="0" fill="#fafaf5" stroke="none"/>
+<rect x="0" y="0" width="8" height="1930" rx="0" fill="#08685b" stroke="none"/>
+<text x="40" y="45" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">DOMAIN MODELS   /   RTLRepoCoder</text>
+<text x="1240" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="end">Wu et al.   ·   2025</text>
+<text x="40" y="111" font-family="Georgia, serif" font-size="48" font-weight="400" fill="#193b3c" text-anchor="start">Completing Verilog lines with cross-file context</text>
+<text x="40" y="152" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#456265" text-anchor="start">A missing port in an AXI4-Lite interface shows how another file helps the model predict the next line.</text>
+<rect x="40" y="190" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="215" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="106" y="219" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Start at the cursor in the incomplete file</text>
+<rect x="40" y="250" width="598" height="190" rx="10" fill="#193b3c" stroke="none"/>
+<text x="61" y="282" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#b4e6d2" text-anchor="start">CURRENT FILE    src/axi4_lite_slave.v</text>
+<text x="61" y="325" font-family="Menlo, monospace" font-size="24" font-weight="500" fill="white" text-anchor="start">input[31:0] AXI_WDATA,</text>
+<text x="61" y="362" font-family="Menlo, monospace" font-size="24" font-weight="500" fill="white" text-anchor="start">input AXI_WVALID,</text>
+<rect x="61" y="381" width="544" height="41" rx="6" fill="#2b5050" stroke="none"/>
+<text x="75" y="409" font-family="Menlo, monospace" font-size="21" font-weight="500" fill="#c1ebd9" text-anchor="start">▏ next port declaration</text>
+<rect x="656" y="250" width="584" height="190" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="676" y="282" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">RTL-REPO DATASET</text>
+<text x="676" y="327" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#193b3c" text-anchor="start">4,098 examples</text>
+<text x="676" y="363" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#193b3c" text-anchor="start">from 1,361 GitHub Verilog repositories</text>
+<text x="676" y="405" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">2,924 training examples   ·   1,174 test examples</text>
+<text x="40" y="485" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Input</text>
+<text x="117" y="485" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">Other repository files + current file up to the cursor</text>
+<text x="710" y="485" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#08685b" text-anchor="start">Output</text>
+<text x="817" y="485" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#193b3c" text-anchor="start">One predicted line of Verilog</text>
+<rect x="40" y="537" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="562" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="106" y="566" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Fine-tune DeepSeek to predict the target line</text>
+<rect x="40" y="597" width="558" height="124" rx="9" fill="#e8f1f6" stroke="none"/>
+<text x="60" y="628" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">SUPERVISION</text>
+<text x="60" y="669" font-family="Menlo, monospace" font-size="26" font-weight="700" fill="#193b3c" text-anchor="start">input[3:0] AXI_WSTRB,</text>
+<text x="60" y="702" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Example target line, predicted token by token.</text>
+<path d="M605 657 H648" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="659" y="597" width="581" height="124" rx="9" fill="#e3f2ec" stroke="none"/>
+<text x="678" y="628" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">MEAN NEXT-TOKEN CROSS-ENTROPY</text>
+<text x="678" y="671" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">L = −(1/T) Σ log P(next token | context, prefix)</text>
+<text x="678" y="703" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">T is the number of tokens in the target line.</text>
+<path d="M950 725 V744" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="40" y="750" width="1200" height="66" rx="8" fill="#193b3c" stroke="none"/>
+<text x="64" y="791" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#b4e6d2" text-anchor="start">Weight update</text>
+<text x="272" y="792" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="start">DeepSeek-Coder-Instruct-6.7B   →   RTLRepoCoder-DeepSeek</text>
+<text x="40" y="858" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#193b3c" text-anchor="start">Training setup</text>
+<text x="223" y="858" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">2,000 randomly selected training examples · 1 epoch · 10,240-token window · 8 × A800 GPUs (80 GB each)</text>
+<rect x="40" y="909" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="934" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="106" y="938" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Retrieve the parent module when the context is too long</text>
+<rect x="40" y="968" width="454" height="108" rx="10" fill="#e8f1f6" stroke="none"/>
+<text x="58" y="1000" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#2a5b79" text-anchor="start">BELOW 10,240 TOKENS</text>
+<text x="58" y="1036" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Use the repository and file prefix directly.</text>
+<text x="58" y="1063" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Predict the next line.</text>
+<rect x="511" y="968" width="729" height="108" rx="10" fill="#e3f2ec" stroke="none"/>
+<text x="529" y="1000" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">AT OR ABOVE THE LIMIT</text>
+<text x="529" y="1036" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Split other files at line breaks into chunks of up to 4,096 tokens.</text>
+<text x="529" y="1063" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#456265" text-anchor="start">Query with the file prefix. Add top cosine matches until the window fills.</text>
+<path d="M875 1080 V1100" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="40" y="1106" width="1200" height="151" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="60" y="1137" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">RETRIEVED FROM MODULE configure</text>
+<text x="64" y="1182" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#2a5b79" text-anchor="start">input[3:0] S_AXI_WSTRB,</text>
+<text x="690" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Four input bits, one per write-data byte.</text>
+<text x="64" y="1228" font-family="Menlo, monospace" font-size="25" font-weight="700" fill="#08685b" text-anchor="start">.AXI_WSTRB(S_AXI_WSTRB)</text>
+<text x="690" y="1228" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">This signal feeds the slave’s AXI_WSTRB port.</text>
+<text x="40" y="1292" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#193b3c" text-anchor="start">Same fine-tuned model</text>
+<text x="314" y="1292" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#456265" text-anchor="start">Only the prompt context changes. Retrieval uses Jina embeddings and a Milvus index.</text>
+<rect x="40" y="1313" width="679" height="100" rx="8" fill="#fae8df" stroke="none"/>
+<text x="57" y="1343" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#973d26" text-anchor="start">WITHOUT RETRIEVAL</text>
+<text x="57" y="1387" font-family="Menlo, monospace" font-size="23" font-weight="700" fill="#973d26" text-anchor="start">output[(AXI_DATA_WIDTH/8)-1:0] AXI_WSTRB,</text>
+<path d="M724 1363 H764" fill="none" stroke="#08685b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="775" y="1313" width="465" height="100" rx="8" fill="#e3f2ec" stroke="none"/>
+<text x="792" y="1343" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">WITH RETRIEVAL   ·   EXACT MATCH</text>
+<text x="792" y="1387" font-family="Menlo, monospace" font-size="24" font-weight="700" fill="#08685b" text-anchor="start">input[3:0] AXI_WSTRB,</text>
+<rect x="40" y="1457" width="49" height="35" rx="6" fill="#08685b" stroke="none"/>
+<text x="64" y="1482" font-family="Menlo, monospace" font-size="19" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="106" y="1486" font-family="Georgia, serif" font-size="35" font-weight="400" fill="#193b3c" text-anchor="start">Score the line against the developer’s original</text>
+<text x="40" y="1532" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#456265" text-anchor="start">Exact match requires identical text. Edit similarity gives partial credit based on character edits.</text>
+<rect x="40" y="1556" width="612" height="225" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="56" y="1587" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">FULL TEST SET   ·   1,174 EXAMPLES</text>
+<text x="56" y="1628" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#456265" text-anchor="start">Model setup</text>
+<text x="453" y="1628" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#456265" text-anchor="start">Exact match</text>
+<text x="558" y="1628" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#456265" text-anchor="start">Edit sim.</text>
+<path d="M57 1641 h578" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56" y="1673" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Base · no retrieval</text>
+<text x="493" y="1673" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">16.8%</text>
+<text x="593" y="1673" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">48.6%</text>
+<text x="56" y="1716" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Fine-tuned · no retrieval</text>
+<text x="493" y="1716" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">53.9%</text>
+<text x="593" y="1716" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">83.3%</text>
+<text x="56" y="1759" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Fine-tuned · selective retrieval</text>
+<text x="493" y="1759" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">55.8%</text>
+<text x="593" y="1759" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">84.3%</text>
+<rect x="670" y="1556" width="570" height="225" rx="9" fill="white" stroke="#ccdcd5"/>
+<text x="686" y="1587" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#08685b" text-anchor="start">LONG-CONTEXT SUBSET   ·   &gt;10K TOKENS</text>
+<text x="686" y="1628" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#456265" text-anchor="start">Model setup</text>
+<text x="1041" y="1628" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#456265" text-anchor="start">Exact match</text>
+<text x="1146" y="1628" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#456265" text-anchor="start">Edit sim.</text>
+<path d="M687 1641 h536" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="686" y="1673" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Fine-tuned · no retrieval</text>
+<text x="1081" y="1673" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">50.3%</text>
+<text x="1181" y="1673" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">81.2%</text>
+<text x="686" y="1716" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#193b3c" text-anchor="start">Fine-tuned · with retrieval</text>
+<text x="1081" y="1716" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#08685b" text-anchor="middle">55.0%</text>
+<text x="1181" y="1716" font-family="Menlo, monospace" font-size="22" font-weight="700" fill="#2a5b79" text-anchor="middle">83.5%</text>
+<text x="689" y="1757" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#08685b" text-anchor="start">Retrieval adds 4.7 points in exact match here.</text>
+<rect x="40" y="1801" width="1200" height="58" rx="8" fill="#193b3c" stroke="none"/>
+<text x="60" y="1838" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#b4e6d2" text-anchor="start">Across the full test set</text>
+<text x="356" y="1838" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start">Fine-tuning adds 37.1 exact-match points. Selective retrieval adds another 1.9.</text>
+<path d="M40 1880 H1240" fill="none" stroke="#ccdcd5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="https://arxiv.org/html/2504.08862v1">
+<text x="40" y="1911" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#08685b" text-anchor="start">Wu et al. · RTLRepoCoder · Figure 6, Equation 3 and Tables 1, 2 and 4 · arXiv:2504.08862 ↗</text>
+</a></svg>
