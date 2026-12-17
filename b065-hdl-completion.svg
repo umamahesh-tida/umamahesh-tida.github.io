@@ -75,16 +75,11 @@
 <text x="46" y="1658" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">General training took 7 hours on all lines or 23 minutes on assignments. Local adaptation took 20 minutes or 2 minutes, respectively.</text>
 <text x="46" y="1696" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#446168">A score of 0.297 measures similarity on a 0–1 BLEU scale. It does not mean 29.7% of HDL designs passed simulation.</text>
 <path d="M46 1807 h1185" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<a target="_blank" href="https://ieeexplore.ieee.org/document/9688846">
-<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Liang · IEEE TOCS ↗</text>
+<a target="_blank" rel="noopener noreferrer" href="https://www.proceedings.com/content/062/062400webtoc.pdf#page=6">
+<text x="46" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Proceedings index · p. 6 ↗</text>
 </a>
-<a target="_blank" href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/9688562/9688331/9688846/liang.t1-CS277-large.gif">
-<text x="335" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Corpus sizes · Table I ↗</text>
+<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TOCS53301.2021.9688846">
+<text x="328" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">IEEE paper · access may be required ↗</text>
 </a>
-<a target="_blank" href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/9688562/9688331/9688846/liang.t2-CS277-large.gif">
-<text x="620" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">All lines · Table II ↗</text>
-</a>
-<a target="_blank" href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/9688562/9688331/9688846/liang.t3-CS277-large.gif">
-<text x="933" y="1849" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Assignments · Table III ↗</text>
-</a>
+<text x="705" y="1849" font-family="Arial, sans-serif" font-size="17" fill="#446168">Table I · Corpus     Table II · All lines     Table III · Assignments</text>
 </svg>

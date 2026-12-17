@@ -72,8 +72,8 @@
 <a target="_blank" href="https://arxiv.org/pdf/2607.24854#page=3">
 <text x="46" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Method · §3 ↗</text>
 </a>
-<a target="_blank" href="https://anonymous.4open.science/r/VClare/">
-<text x="294" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Dataset archive ↗</text>
+<a target="_blank" href="https://anonymous.4open.science/api/repo/VClare/file/set.zip">
+<text x="294" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">VClare datasets (ZIP) ↗</text>
 </a>
 <a target="_blank" href="https://arxiv.org/pdf/2607.24854#page=9">
 <text x="617" y="1701" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Rotator · Appendix I ↗</text>

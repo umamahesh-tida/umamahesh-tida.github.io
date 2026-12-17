@@ -179,8 +179,8 @@
 <text x="538" y="829" class="" font-size="16" fill="#172d39" font-weight="400" text-anchor="start">reported pass@1</text>
 <text x="425" y="855" class="" font-size="17" fill="#172d39" font-weight="650" text-anchor="start">GPT-4 plans, then writes RTL.</text>
 <text x="425" y="879" class="" font-size="15" fill="#50656b" font-weight="400" text-anchor="start">Original prompts. Task count undisclosed.</text>
-<a href="https://openreview.net/pdf/6652c5fdceaa48eb13014395736a6164bf4c7300.pdf#page=9" xlink:href="https://openreview.net/pdf/6652c5fdceaa48eb13014395736a6164bf4c7300.pdf#page=9" target="_blank">
-<text x="425" y="919" class="" font-size="14" fill="#006f62" font-weight="650" text-anchor="start">He et al., Table 1 ↗</text>
+<a href="https://lacuna.tiptreesystems.com/pdf/art_2edeb23421ed62037fa3d1b4ca5e9308#page=9" xlink:href="https://lacuna.tiptreesystems.com/pdf/art_2edeb23421ed62037fa3d1b4ca5e9308#page=9" target="_blank">
+<text x="425" y="919" class="" font-size="14" fill="#006f62" font-weight="650" text-anchor="start">He et al. · Table 1 (Lacuna PDF) ↗</text>
 </a>
 <text x="814" y="832" class="" font-size="32" fill="#172d39" font-weight="700" text-anchor="start">98.1% / 97.9%</text>
 <text x="814" y="855" class="" font-size="17" fill="#172d39" font-weight="650" text-anchor="start">Human / Machine pass@1</text>

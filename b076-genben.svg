@@ -92,19 +92,22 @@
 <text x="663" y="1594" text-anchor="start" font-family="Menlo, monospace" font-size="15" font-weight="700" fill="#06695f">GENBEN-ALL  /  KNOWLEDGE  /  TABLE 6</text>
 <text x="663" y="1644" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#06695f">69% mastery · 65% transfer</text>
 <text x="663" y="1680" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#18383c">GPT-4o  ·  100% syntax · 96.9% synthesizability</text>
-<text x="46" y="1751" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Figures follow the 300-test manuscript. The public release has 123 design folders and 324 distinct task IDs across modality</text>
-<text x="46" y="1782" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">directories. The 60 multimodal tests overlap the task categories. Adding them again would inflate the count.</text>
+<text x="46" y="1751" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">Scores come from Table 6 of the 300-test manuscript. The HAL paper on Lacuna covers 324 tests. The release has 123</text>
+<text x="46" y="1782" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">design folders and 324 distinct task IDs. The 60 multimodal tests overlap other categories and count only once.</text>
 <path d="M46 1825 h1184" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <a target="_blank" href="https://openreview.net/pdf?id=gtVo4xcpFI">
-<text x="46" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Study · Tables 3 and 6 ↗</text>
+<text x="46" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">300 tests · OpenReview ↗</text>
+</a>
+<a target="_blank" rel="noopener noreferrer" href="https://lacuna.tiptreesystems.com/pdf/art_80d063a95414713fc24441ba095d4f78">
+<text x="315" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">324 tests · PDF mirror ↗</text>
 </a>
 <a target="_blank" href="https://doi.org/10.1109/ICLAD71857.2026.00036">
-<text x="340" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Published article ↗</text>
+<text x="587" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">ICLAD · IEEE access ↗</text>
 </a>
 <a target="_blank" href="https://github.com/ChatDesignVerification/GenBen/tree/a103f9a892e31bd1c410fe23663bc89f029c6fe9/data/Design/GP_1">
-<text x="660" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released GP_1 ↗</text>
+<text x="852" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Released GP_1 ↗</text>
 </a>
 <a target="_blank" href="https://github.com/ChatDesignVerification/GenBen">
-<text x="963" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Scoring tools ↗</text>
+<text x="1050" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Scoring tools ↗</text>
 </a>
 </svg>

@@ -96,7 +96,7 @@
 <text x="46" y="1782" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#446168">shows this is Qwen’s functional result. Llama scores higher on functionality. The published table covers 26 families.</text>
 <path d="M46 1825 h1184" stroke="#c6d5cd" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <a target="_blank" href="https://doi.org/10.1109/TCSI.2025.3648843">
-<text x="46" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">IEEE paper ↗</text>
+<text x="46" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Table II · IEEE access ↗</text>
 </a>
 <a target="_blank" href="https://github.com/bxsk-ver/MGEMMV/tree/main/evaluation/TestSet/module1/test2">
 <text x="340" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Adder case ↗</text>
@@ -104,7 +104,7 @@
 <a target="_blank" href="https://github.com/bxsk-ver/MGEMMV/blob/main/evaluation/TestSet/python/Pass%40k.py">
 <text x="660" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Scoring code ↗</text>
 </a>
-<a target="_blank" href="https://ieeexplore.ieee.org/mediastore/IEEE/content/media/8919/11541279/11349119/wang.t2-3648843-large.gif">
-<text x="963" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">IEEE Table II ↗</text>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/bxsk-ver/MGEMMV">
+<text x="963" y="1870" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#06695f">Authors’ summary ↗</text>
 </a>
 </svg>

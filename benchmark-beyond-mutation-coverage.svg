@@ -131,6 +131,10 @@
 <text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">Only eight disagreements received manual adjudication. The observed disagreement rate cannot be read as a</text>
 <text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">confirmed false-pass rate for all 269 programs.</text>
 <text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
-<a href="https://openreview.net/pdf?id=Hbh2iIrUj6#page=3" target="_blank" rel="noopener noreferrer"><title>https://openreview.net/pdf?id=Hbh2iIrUj6#page=3</title><rect x="147" y="2150" width="234" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
-<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">OpenReview · paper ↗</text>
-</a></g></svg>
+<a href="https://github.com/snowm0425/rtl-verdict-reliability/blob/main/results/case_square_wave.txt" target="_blank" rel="noopener noreferrer"><title>Waveform example</title><rect x="147" y="2150" width="226" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="198" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">Waveform example ↗</text>
+</a><a href="https://github.com/snowm0425/rtl-verdict-reliability/blob/main/results/dual_verdicts.csv" target="_blank" rel="noopener noreferrer"><title>Verdicts (CSV)</title><rect x="387" y="2150" width="206" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="178" x="403" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">Verdicts (CSV) ↗</text>
+</a><a href="https://openreview.net/pdf?id=Hbh2iIrUj6#page=3" target="_blank" rel="noopener noreferrer"><title>Paper · OpenReview</title><rect x="607" y="2150" width="247" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="219" x="623" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">Paper · OpenReview ↗</text>
+</a><text x="876" y="2179" font-family="Arial, sans-serif" font-size="16" fill="#446168">Browser verification may apply.</text></g></svg>

@@ -124,6 +124,8 @@
 <text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">At $3 per 1,000 tokens the allocator averaged 0.583 kills per cost unit versus 0.102 for the loop. At ≤ $0.30 the</text>
 <text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">full-grid comparison was inconclusive.</text>
 <text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
-<a href="https://openreview.net/pdf?id=6yBmdYjDpl#page=3" target="_blank" rel="noopener noreferrer"><title>https://openreview.net/pdf?id=6yBmdYjDpl#page=3</title><rect x="147" y="2150" width="234" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
-<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">OpenReview · paper ↗</text>
-</a></g></svg>
+<a href="https://aixcresearch.com/publications.html#:~:text=Does%20LLM%20Co-Evolution%20Pay%20Off%20in%20RTL%20Verification" target="_blank" rel="noopener noreferrer"><title>Authors’ publication list</title><rect x="147" y="2150" width="320" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="292" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">Authors’ publication list ↗</text>
+</a><a href="https://openreview.net/pdf?id=6yBmdYjDpl#page=3" target="_blank" rel="noopener noreferrer"><title>Paper · OpenReview</title><rect x="481" y="2150" width="247" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="219" x="497" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">Paper · OpenReview ↗</text>
+</a><text x="750" y="2179" font-family="Arial, sans-serif" font-size="16" fill="#446168">Browser verification may apply.</text></g></svg>
