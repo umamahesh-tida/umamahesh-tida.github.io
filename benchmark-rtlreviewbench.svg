@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2465" viewBox="0 0 1280 2465" role="img" aria-labelledby="title desc"><title id="title">RTLReviewBench — Reviewing correct and faulty RTL in pairs</title><desc id="desc">170 matched pairs 340 total cases. The Clean-114 subset has 114 pairs and 228 individual reviews. A specification and one RTL implementation. Review it without a simulator. A verdict on the implementation and a reason for any defect. The reviewer catches the defect but also rejects its correct counterpart. The pair fails. No training during evaluation Evaluation only   A reviewer sees one blinded implementation at a time. Pairing happens after inference, so the model cannot use one verdict to learn the other. Case accuracy = 1/2 = 50%     •     Pair accuracy = 0/1 = 0% The release covers 126 designs. The Clean-114 evaluation uses 228 individual cases. False alarms count against a reviewer even when it catches every bug.</desc>
+<rect x="0" y="0" width="1280" height="2465" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2465" rx="0" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="46" y="41" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">PART II   /   RTLREVIEWBENCH</text>
+<text data-limit="1190" x="1235" y="41" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#446168" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text data-limit="1190" x="43" y="106" font-family="Georgia, serif" font-weight="700" font-size="51" fill="#173b40" text-anchor="start">RTLReviewBench</text>
+<text data-limit="1190" x="46" y="154" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#06695f" text-anchor="start">Reviewing correct and faulty RTL in pairs</text>
+<rect x="44" y="179" width="1192" height="114" rx="16" fill="#173b40" stroke="none"/>
+<text data-limit="407" x="73" y="247" font-family="Georgia, serif" font-weight="700" font-size="36" fill="white" text-anchor="start">170 matched pairs</text>
+<path d="M503 201v69" stroke="#618185" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="670" x="533" y="225" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">340 total cases. The Clean-114 subset has 114 pairs and 228</text>
+<text data-limit="670" x="533" y="253.75" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">individual reviews.</text>
+<rect x="44" y="313" width="1192" height="306" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="335" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="365" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">01</text>
+<text data-limit="1056" x="139" y="367" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Input and expected output</text>
+<rect x="73" y="395" width="530" height="201" rx="13" fill="#edf2f5" stroke="none"/>
+<path d="M97 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#275e7c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="137" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">INPUT TEMPLATE</text>
+<text data-limit="486" x="95" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">A specification and one RTL implementation.</text>
+<text data-limit="486" x="95" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Review it without a simulator.</text>
+<rect x="88" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="338" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#275e7c" text-anchor="middle">Spec AND · RTL y = a OR b</text>
+<rect x="677" y="395" width="530" height="201" rx="13" fill="#e3f4ed" stroke="none"/>
+<path d="M701 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="741" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">OUTPUT TEMPLATE</text>
+<text data-limit="486" x="699" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">A verdict on the implementation and a reason</text>
+<text data-limit="486" x="699" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">for any defect.</text>
+<rect x="692" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="942" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#06695f" text-anchor="middle">Faulty at a=1, b=0 → y=1</text>
+<path d="M625 497h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="639" width="1192" height="287" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="661" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="691" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">02</text>
+<text data-limit="1056" x="139" y="693" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">How the procedure works</text>
+<rect x="73" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="88" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="104" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">A</text>
+<text data-limit="285" x="130" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Read the specification</text>
+<text data-limit="323" x="90" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Send one blinded case at a time.</text>
+<text data-limit="323" x="90" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Hide the gold verdict and the</text>
+<text data-limit="323" x="90" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">paired design.</text>
+<path d="M434 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="477" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="493" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">B</text>
+<text data-limit="285" x="519" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Judge each version alone</text>
+<text data-limit="323" x="479" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Ask for a verdict and rationale.</text>
+<text data-limit="323" x="479" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Score missed faults separately</text>
+<text data-limit="323" x="479" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">from false alarms.</text>
+<path d="M823 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="851" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="866" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="882" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">C</text>
+<text data-limit="285" x="908" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="19.5" fill="#173b40" text-anchor="start">Check both verdicts together</text>
+<text data-limit="323" x="868" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Pair each clean design with its</text>
+<text data-limit="323" x="868" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">faulty counterpart and require</text>
+<text data-limit="323" x="868" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">both to be correct.</text>
+<rect x="44" y="946" width="1192" height="517" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="968" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="998" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">03</text>
+<text data-limit="1056" x="139" y="1000" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">What if a reviewer always reports a fault?</text>
+<text data-limit="1190" x="75" y="1037" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#446168" text-anchor="start">ILLUSTRATIVE CHECK</text>
+<rect x="74" y="1050" width="346" height="105" rx="12" fill="#ebf2f6" stroke="none"/>
+<text data-limit="1190" x="247" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="middle">START</text>
+<text data-limit="322" x="247" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">1 AND 0 = 0</text>
+<path d="M428 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="467" y="1050" width="346" height="105" rx="12" fill="#f6f1e6" stroke="none"/>
+<text data-limit="1190" x="640" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="middle">CHECK</text>
+<text data-limit="322" x="640" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">1 OR 0 = 1</text>
+<path d="M821 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="860" y="1050" width="346" height="105" rx="12" fill="#e5f2ec" stroke="none"/>
+<text data-limit="1190" x="1033" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="middle">OUTCOME</text>
+<text data-limit="322" x="1033" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">One real defect</text>
+<rect x="73" y="1192" width="1134" height="45" rx="7" fill="#173b40" stroke="none"/>
+<rect x="73" y="1237" width="1134" height="55" rx="0" fill="#f1f4f6" stroke="none"/>
+<rect x="73" y="1292" width="1134" height="55" rx="0" fill="#f8f9f6" stroke="none"/>
+<path d="M451 1238v109M829 1238v109" stroke="#c7d8d3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="340" x="92" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Version under review</text>
+<text data-limit="340" x="470" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Reviewer says</text>
+<text data-limit="340" x="848" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Assessment</text>
+<text data-limit="340" x="92" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Clean AND gate</text>
+<text data-limit="340" x="470" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Faulty</text>
+<text data-limit="340" x="848" y="1272" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#9a3928" text-anchor="start">False alarm</text>
+<text data-limit="340" x="92" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">OR substituted for AND</text>
+<text data-limit="340" x="470" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Faulty</text>
+<text data-limit="340" x="848" y="1327" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">Correct detection</text>
+<text data-limit="1126" x="74" y="1387" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">The reviewer catches the defect but also rejects its correct counterpart. The pair fails.</text>
+<rect x="44" y="1483" width="1192" height="235" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">04</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">No training during evaluation</text>
+<rect x="73" y="1564" width="1134" height="56" rx="10" fill="#f0f3f5" stroke="none"/>
+<text data-limit="1190" x="95" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">TRAINING LOSS</text>
+<text data-limit="1190" x="257" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<path d="M370 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="401" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">GRADIENT</text>
+<text data-limit="1190" x="511" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Not computed</text>
+<path d="M713 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="739" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WEIGHT UPDATE</text>
+<text data-limit="1190" x="890" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<text data-limit="1122" x="75" y="1659" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">A reviewer sees one blinded implementation at a time. Pairing happens after inference, so the model cannot</text>
+<text data-limit="1122" x="75" y="1686.5" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">use one verdict to learn the other.</text>
+<g transform="translate(0 255)"><rect x="44" y="1483" width="1192" height="318" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">05</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Evaluation metric  ·  weights stay fixed</text>
+<rect x="73" y="1563" width="1134" height="64" rx="11" fill="#e2f2ee" stroke="none"/>
+<text data-limit="1095" x="640" y="1604" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#06695f" text-anchor="middle">Case accuracy = 1/2 = 50%     •     Pair accuracy = 0/1 = 0%</text>
+<path d="M640 1649v127" stroke="#d3ded8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="75" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WORKED CALCULATION</text>
+<text data-limit="1190" x="669" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">HOW TO READ THE SCORE</text>
+<text data-limit="538" x="75" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">Only one of these two reviews is right. For a full pair,</text>
+<text data-limit="538" x="75" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">the model must accept the AND gate and reject the OR</text>
+<text data-limit="538" x="75" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">substitution.</text>
+<text data-limit="533" x="669" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">The review uses fixed models and text prompts. The</text>
+<text data-limit="533" x="669" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">evaluator withholds the testbench. Changing the</text>
+<text data-limit="533" x="669" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">answer format can affect the result.</text>
+<rect x="44" y="1821" width="1192" height="310" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1843" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1873" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">06</text>
+<text data-limit="1056" x="139" y="1875" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Clean-114 · Claude Haiku 5.5 with thinking</text>
+<rect x="73" y="1903" width="362" height="114" rx="12" fill="#e5f3ed" stroke="none"/>
+<text data-limit="334" x="254" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#06695f" text-anchor="middle">97.4%</text>
+<text data-limit="340" x="254" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Case accuracy</text>
+<rect x="95" y="2001" width="318" height="6" rx="3" fill="#d1dfdd" stroke="none"/>
+<rect x="95" y="2001" width="309.732" height="6" rx="3" fill="#06695f" stroke="none"/>
+<rect x="459" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="640" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">94.7%</text>
+<text data-limit="340" x="640" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Both reviews correct</text>
+<rect x="481" y="2001" width="318" height="6" rx="3" fill="#d1dfdd" stroke="none"/>
+<rect x="481" y="2001" width="301.146" height="6" rx="3" fill="#275e7c" stroke="none"/>
+<rect x="845" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="1026" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">1.8%</text>
+<text data-limit="340" x="1026" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Clean designs rejected</text>
+<rect x="867" y="2001" width="318" height="6" rx="3" fill="#d1dfdd" stroke="none"/>
+<rect x="867" y="2001" width="5.724" height="6" rx="3" fill="#275e7c" stroke="none"/>
+<text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">The release covers 126 designs. The Clean-114 evaluation uses 228 individual cases. False alarms count</text>
+<text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">against a reviewer even when it catches every bug.</text>
+<text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
+<a href="https://github.com/yasirmahmud/RTLReviewBench" target="_blank" rel="noopener noreferrer"><title>https://github.com/yasirmahmud/RTLReviewBench</title><rect x="147" y="2150" width="289" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">GitHub · RTLReviewBench ↗</text>
+</a></g></svg>

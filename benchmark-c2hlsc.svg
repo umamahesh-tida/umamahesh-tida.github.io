@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2549" viewBox="0 0 1280 2549" role="img" aria-labelledby="title desc"><title id="title">C2HLSC — Refactoring software C for hardware synthesis</title><desc id="desc">10 benchmarks Nine real-world programs and one additional benchmark in the study A C function with a construct that the selected HLS tool cannot synthesize. Equivalent HLS-compatible C with a requested area or latency target. A bounded loop makes the maximum iteration count explicit. Guarding each iteration preserves which elements contribute to the answer. No training during evaluation Search and constraints Synthesis objective Reduce the selected area or latency measure while preserving software outputs The model rewrites software C. Test and Catapult feedback guide another code edit. Area and latency are alternative hardware goals, chosen before the run. Success rate = successful runs / attempts for that target The two groups used different optimization targets for the same program. These are repeated runs on AES, not the overall success rate for the ten benchmarks.</desc>
+<rect x="0" y="0" width="1280" height="2549" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2549" rx="0" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="46" y="41" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">DATASET INDEX   /   C2HLSC</text>
+<text data-limit="1190" x="1235" y="41" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#446168" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text data-limit="1190" x="43" y="106" font-family="Georgia, serif" font-weight="700" font-size="51" fill="#173b40" text-anchor="start">C2HLSC</text>
+<text data-limit="1190" x="46" y="154" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#06695f" text-anchor="start">Refactoring software C for hardware synthesis</text>
+<rect x="44" y="179" width="1192" height="114" rx="16" fill="#173b40" stroke="none"/>
+<text data-limit="407" x="73" y="247" font-family="Georgia, serif" font-weight="700" font-size="36" fill="white" text-anchor="start">10 benchmarks</text>
+<path d="M503 201v69" stroke="#618185" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="670" x="533" y="225" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">Nine real-world programs and one additional benchmark in the</text>
+<text data-limit="670" x="533" y="253.75" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">study</text>
+<rect x="44" y="313" width="1192" height="306" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="335" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="365" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">01</text>
+<text data-limit="1056" x="139" y="367" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Input and expected output</text>
+<rect x="73" y="395" width="530" height="201" rx="13" fill="#edf2f5" stroke="none"/>
+<path d="M97 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#275e7c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="137" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">INPUT TEMPLATE</text>
+<text data-limit="486" x="95" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">A C function with a construct that the selected</text>
+<text data-limit="486" x="95" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">HLS tool cannot synthesize.</text>
+<rect x="88" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="338" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#275e7c" text-anchor="middle">n=2 · physical storage [3,4,9]</text>
+<rect x="677" y="395" width="530" height="201" rx="13" fill="#e3f4ed" stroke="none"/>
+<path d="M701 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="741" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">OUTPUT TEMPLATE</text>
+<text data-limit="486" x="699" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Equivalent HLS-compatible C with a requested</text>
+<text data-limit="486" x="699" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">area or latency target.</text>
+<rect x="692" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="942" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#06695f" text-anchor="middle">if (i &lt; n) sum += x[i];</text>
+<path d="M625 497h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="639" width="1192" height="287" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="661" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="691" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">02</text>
+<text data-limit="1056" x="139" y="693" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">How the procedure works</text>
+<rect x="73" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="88" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="104" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">A</text>
+<text data-limit="285" x="130" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Locate unsupported C</text>
+<text data-limit="323" x="90" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Identify unsupported constructs</text>
+<text data-limit="323" x="90" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">such as recursion or unbounded</text>
+<text data-limit="323" x="90" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">pointer operations.</text>
+<path d="M434 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="477" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="493" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">B</text>
+<text data-limit="285" x="519" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Rewrite and replay</text>
+<text data-limit="323" x="479" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Refactor to bounded</text>
+<text data-limit="323" x="479" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">HLS-compatible operations.</text>
+<text data-limit="323" x="479" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Replay original software inputs</text>
+<text data-limit="323" x="479" y="876.86" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">after each edit.</text>
+<path d="M823 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="851" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="866" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="882" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">C</text>
+<text data-limit="285" x="908" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Run Catapult HLS</text>
+<text data-limit="323" x="868" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Use Catapult feedback to revise</text>
+<text data-limit="323" x="868" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">the kernel under the selected</text>
+<text data-limit="323" x="868" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">area or latency objective.</text>
+<rect x="44" y="946" width="1192" height="517" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="968" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="998" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">03</text>
+<text data-limit="1056" x="139" y="1000" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Can a fixed loop preserve a variable input length?</text>
+<text data-limit="1190" x="75" y="1037" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#446168" text-anchor="start">ILLUSTRATIVE CHECK</text>
+<rect x="74" y="1050" width="346" height="105" rx="12" fill="#ebf2f6" stroke="none"/>
+<text data-limit="1190" x="247" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="middle">START</text>
+<text data-limit="322" x="247" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">[3, 4, 9]</text>
+<path d="M428 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="467" y="1050" width="346" height="105" rx="12" fill="#f6f1e6" stroke="none"/>
+<text data-limit="1190" x="640" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="middle">CHECK</text>
+<text data-limit="322" x="640" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">Keep i &lt; 2</text>
+<path d="M821 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="860" y="1050" width="346" height="105" rx="12" fill="#e5f2ec" stroke="none"/>
+<text data-limit="1190" x="1033" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="middle">OUTCOME</text>
+<text data-limit="322" x="1033" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">3 + 4 = 7</text>
+<rect x="73" y="1192" width="1134" height="45" rx="7" fill="#173b40" stroke="none"/>
+<rect x="73" y="1237" width="1134" height="55" rx="0" fill="#f1f4f6" stroke="none"/>
+<rect x="73" y="1292" width="1134" height="55" rx="0" fill="#f8f9f6" stroke="none"/>
+<path d="M451 1238v109M829 1238v109" stroke="#c7d8d3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="340" x="92" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Input of length 2</text>
+<text data-limit="340" x="470" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Original behavior</text>
+<text data-limit="340" x="848" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Refactored result</text>
+<text data-limit="340" x="92" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Sum [3, 4] with padding 9</text>
+<text data-limit="340" x="470" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">7</text>
+<text data-limit="340" x="848" y="1272" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">16  ·  includes padding</text>
+<text data-limit="340" x="92" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Guard each index by length</text>
+<text data-limit="340" x="470" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">7</text>
+<text data-limit="340" x="848" y="1327" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">7  ·  correct</text>
+<text data-limit="1126" x="74" y="1387" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">A bounded loop makes the maximum iteration count explicit. Guarding each iteration preserves which</text>
+<text data-limit="1126" x="74" y="1416.44" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">elements contribute to the answer.</text>
+<rect x="44" y="1483" width="1192" height="319" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">04</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">No training during evaluation</text>
+<rect x="73" y="1564" width="1134" height="56" rx="10" fill="#f0f3f5" stroke="none"/>
+<text data-limit="1190" x="95" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">TRAINING LOSS</text>
+<text data-limit="1190" x="257" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<path d="M370 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="401" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">GRADIENT</text>
+<text data-limit="1190" x="511" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Not computed</text>
+<path d="M713 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="739" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WEIGHT UPDATE</text>
+<text data-limit="1190" x="890" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<text data-limit="1190" x="76" y="1654" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="start">SYNTHESIS OBJECTIVE</text>
+<text data-limit="1100" x="640" y="1698" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="600" fill="#173b40" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="25">Reduce the selected area or latency measure while preserving software outputs</tspan></text><text data-limit="1122" x="75" y="1740" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">The model rewrites software C. Test and Catapult feedback guide another code edit. Area and latency are</text>
+<text data-limit="1122" x="75" y="1767.5" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">alternative hardware goals, chosen before the run.</text>
+<g transform="translate(0 339)"><rect x="44" y="1483" width="1192" height="318" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">05</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Evaluation metric  ·  weights stay fixed</text>
+<rect x="73" y="1563" width="1134" height="64" rx="11" fill="#e2f2ee" stroke="none"/>
+<text data-limit="1095" x="640" y="1604" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#06695f" text-anchor="middle">Success rate = successful runs / attempts for that target</text>
+<path d="M640 1649v127" stroke="#d3ded8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="75" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WORKED CALCULATION</text>
+<text data-limit="1190" x="669" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">HOW TO READ THE SCORE</text>
+<text data-limit="538" x="75" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">The unguarded sum is 3 + 4 + 9 = 16. Guarding by</text>
+<text data-limit="538" x="75" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">logical length removes the extra 9. For n = 0 the same</text>
+<text data-limit="538" x="75" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">guard must skip every element.</text>
+<text data-limit="533" x="669" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">The loop passes test and synthesis feedback to a</text>
+<text data-limit="533" x="669" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">pretrained model. Area and latency are alternative</text>
+<text data-limit="533" x="669" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">implementation goals. The success rate counts runs</text>
+<text data-limit="533" x="669" y="1775.86" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">meeting the chosen goal.</text>
+<rect x="44" y="1821" width="1192" height="310" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1843" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1873" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">06</text>
+<text data-limit="1056" x="139" y="1875" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">C2HLSC · Claude Sonnet 3.5 on AES</text>
+<rect x="73" y="1903" width="362" height="114" rx="12" fill="#e5f3ed" stroke="none"/>
+<text data-limit="334" x="254" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#06695f" text-anchor="middle">1/10</text>
+<text data-limit="340" x="254" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Area target</text>
+<rect x="459" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="640" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">8/10</text>
+<text data-limit="340" x="640" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Latency target</text>
+<rect x="845" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="1026" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">70 pp</text>
+<text data-limit="340" x="1026" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Success-rate gap</text>
+<text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">The two groups used different optimization targets for the same program. These are repeated runs on AES, not</text>
+<text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">the overall success rate for the ten benchmarks.</text>
+<text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
+<a href="https://arxiv.org/abs/2412.00214" target="_blank" rel="noopener noreferrer"><title>https://arxiv.org/abs/2412.00214</title><rect x="147" y="2150" width="205" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">arXiv 2412.00214 ↗</text>
+</a><a href="https://github.com/Lucaz97/c2hlsc" target="_blank" rel="noopener noreferrer"><title>https://github.com/Lucaz97/c2hlsc</title><rect x="365" y="2150" width="193" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="381" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">GitHub · c2hlsc ↗</text>
+</a></g></svg>

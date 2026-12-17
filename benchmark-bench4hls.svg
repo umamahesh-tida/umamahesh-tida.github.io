@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2927" viewBox="0 0 1280 2927" role="img" aria-labelledby="title desc"><title id="title">Bench4HLS — Evaluating HLS functionality and implementation cost</title><desc id="desc">170 designs Bench4HLS evaluation split used in the MementoHLS study A natural-language kernel specification and an HLS C++ interface. Generated HLS code plus latency, resource and power reports for valid designs. The first kernel returns 8 and skips the second product. It cannot qualify even though its implementation is faster. The second one reaches the expected sum. LoRA adaptation before MementoHLS repair Reported training   MementoHLS compares base models with LoRA variants trained on the SAGE-HLS corpus. The precise loss settings are unspecified. The following standard LoRA example illustrates the update. Token loss ℓ = −ln p_{θ}(target ∣ specification, prior C++ tokens) With a target “+” token at probability 0.25, the loss is 1.386. Its logit gradient is −0.75. Each other token receives a gradient equal to its probability. Frozen backbone W = W₀ + s BA        G = ∂L / ∂W W₀ stays fixed. The low-rank matrices A and B are trainable. Let s be the fixed LoRA scale. G comes from backpropagating the token loss through the model. Adapter gradients ∂L / ∂A = s B^{T} G           ∂L / ∂B = s G A^{T} A scalar illustration with s = 1, A = 2, B = 0 and G = −0.75 gives gradients 0 and −1.50. The two factors can move by different amounts. Example SGD step A′ = A − η ∂L / ∂A         B′ = B − η ∂L / ∂B With η = 0.1 the new values are A′ = 2 and B′ = 0.15. At evaluation, Vitis results change the candidate code. No training occurs in the repair loop. Joint pass = testbench passes AND synthesis succeeds LoRA alone scored 31.4%. Adding LoRA to repair gained 1.8 percentage points. The 170-design evaluation is separate from HLS-Eval’s 94 tasks.</desc>
+<rect x="0" y="0" width="1280" height="2927" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2927" rx="0" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="46" y="41" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">DATASET INDEX   /   BENCH4HLS</text>
+<text data-limit="1190" x="1235" y="41" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#446168" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text data-limit="1190" x="43" y="106" font-family="Georgia, serif" font-weight="700" font-size="51" fill="#173b40" text-anchor="start">Bench4HLS</text>
+<text data-limit="1190" x="46" y="154" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#06695f" text-anchor="start">Evaluating HLS functionality and implementation cost</text>
+<rect x="44" y="179" width="1192" height="114" rx="16" fill="#173b40" stroke="none"/>
+<text data-limit="407" x="73" y="247" font-family="Georgia, serif" font-weight="700" font-size="36" fill="white" text-anchor="start">170 designs</text>
+<path d="M503 201v69" stroke="#618185" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="670" x="533" y="225" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">Bench4HLS evaluation split used in the MementoHLS study</text>
+<rect x="44" y="313" width="1192" height="306" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="335" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="365" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">01</text>
+<text data-limit="1056" x="139" y="367" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Input and expected output</text>
+<rect x="73" y="395" width="530" height="201" rx="13" fill="#edf2f5" stroke="none"/>
+<path d="M97 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#275e7c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="137" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">INPUT TEMPLATE</text>
+<text data-limit="486" x="95" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">A natural-language kernel specification and an</text>
+<text data-limit="486" x="95" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">HLS C++ interface.</text>
+<rect x="88" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="338" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#275e7c" text-anchor="middle">x=[2,3], w=[4,5] · dot product</text>
+<rect x="677" y="395" width="530" height="201" rx="13" fill="#e3f4ed" stroke="none"/>
+<path d="M701 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="741" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">OUTPUT TEMPLATE</text>
+<text data-limit="486" x="699" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Generated HLS code plus latency, resource and</text>
+<text data-limit="486" x="699" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">power reports for valid designs.</text>
+<rect x="692" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="942" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#06695f" text-anchor="middle">2 × 4 + 3 × 5 = 23</text>
+<path d="M625 497h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="639" width="1192" height="287" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="661" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="691" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">02</text>
+<text data-limit="1056" x="139" y="693" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">How the procedure works</text>
+<rect x="73" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="88" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="104" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">A</text>
+<text data-limit="285" x="130" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Simulate C++</text>
+<text data-limit="323" x="90" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Compile using the supplied</text>
+<text data-limit="323" x="90" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">interface. Compare C simulation</text>
+<text data-limit="323" x="90" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">outputs with reference vectors.</text>
+<path d="M434 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="477" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="493" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">B</text>
+<text data-limit="285" x="519" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Run synthesis</text>
+<text data-limit="323" x="479" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Run Vitis HLS on a candidate</text>
+<text data-limit="323" x="479" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">and require both numerical</text>
+<text data-limit="323" x="479" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">correctness and successful</text>
+<text data-limit="323" x="479" y="876.86" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">synthesis.</text>
+<path d="M823 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="851" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="866" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="882" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">C</text>
+<text data-limit="285" x="908" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Measure cost</text>
+<text data-limit="323" x="868" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Read latency and utilization</text>
+<text data-limit="323" x="868" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">reports. Use Vivado for power</text>
+<text data-limit="323" x="868" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">estimates with matched settings.</text>
+<rect x="44" y="946" width="1192" height="517" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="968" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="998" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">03</text>
+<text data-limit="1056" x="139" y="1000" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Which result qualifies for a cost comparison?</text>
+<text data-limit="1190" x="75" y="1037" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#446168" text-anchor="start">ILLUSTRATIVE CHECK</text>
+<rect x="74" y="1050" width="346" height="105" rx="12" fill="#ebf2f6" stroke="none"/>
+<text data-limit="1190" x="247" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="middle">START</text>
+<text data-limit="322" x="247" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">2 × 4 = 8</text>
+<path d="M428 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="467" y="1050" width="346" height="105" rx="12" fill="#f6f1e6" stroke="none"/>
+<text data-limit="1190" x="640" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="middle">CHECK</text>
+<text data-limit="322" x="640" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">3 × 5 = 15</text>
+<path d="M821 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="860" y="1050" width="346" height="105" rx="12" fill="#e5f2ec" stroke="none"/>
+<text data-limit="1190" x="1033" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="middle">OUTCOME</text>
+<text data-limit="322" x="1033" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">Add → 23</text>
+<rect x="73" y="1192" width="1134" height="45" rx="7" fill="#173b40" stroke="none"/>
+<rect x="73" y="1237" width="1134" height="55" rx="0" fill="#f1f4f6" stroke="none"/>
+<rect x="73" y="1292" width="1134" height="55" rx="0" fill="#f8f9f6" stroke="none"/>
+<path d="M451 1238v109M829 1238v109" stroke="#c7d8d3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="340" x="92" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Candidate</text>
+<text data-limit="340" x="470" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Test and synthesis</text>
+<text data-limit="340" x="848" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Latency</text>
+<text data-limit="340" x="92" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Drops one product</text>
+<text data-limit="340" x="470" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#9a3928" text-anchor="start">Test fails</text>
+<text data-limit="340" x="848" y="1272" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#9a3928" text-anchor="start">8 cycles  ·  exclude</text>
+<text data-limit="340" x="92" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Correct dot product</text>
+<text data-limit="340" x="470" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Both pass</text>
+<text data-limit="340" x="848" y="1327" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">10 cycles  ·  eligible</text>
+<text data-limit="1126" x="74" y="1387" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">The first kernel returns 8 and skips the second product. It cannot qualify even though its implementation is</text>
+<text data-limit="1126" x="74" y="1416.44" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">faster. The second one reaches the expected sum.</text>
+<rect x="44" y="1483" width="1192" height="697" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">04</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">LoRA adaptation before MementoHLS repair</text>
+<text data-limit="1190" x="76" y="1579" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">TRAINING OBJECTIVE    /    SEPARATE FROM BENCHMARK SCORING</text>
+<text data-limit="1124" x="76" y="1613" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">MementoHLS compares base models with LoRA variants trained on the SAGE-HLS corpus. The precise loss</text>
+<text data-limit="1124" x="76" y="1641.16" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">settings are unspecified. The following standard LoRA example illustrates the update.</text>
+<rect x="73" y="1667" width="1134" height="114" rx="10" fill="#edf4f7" stroke="none"/>
+<text data-limit="217" x="93" y="1704" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">TOKEN LOSS</text>
+<path d="M322 1681v32" stroke="#aec8d5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="1705" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#275e7c" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">ℓ = −ln p</tspan><tspan dy="6.75" font-size="19.169999999999998">θ</tspan><tspan dy="-6.75" font-size="27">(target ∣ specification, prior C++ tokens)</tspan></text><text data-limit="1087" x="94" y="1741" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">With a target “+” token at probability 0.25, the loss is 1.386. Its logit gradient is −0.75. Each other token receives a</text>
+<text data-limit="1087" x="94" y="1766.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">gradient equal to its probability.</text>
+<rect x="73" y="1791" width="1134" height="114" rx="10" fill="#eaf5f0" stroke="none"/>
+<text data-limit="217" x="93" y="1828" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">FROZEN BACKBONE</text>
+<path d="M322 1805v32" stroke="#98caba" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="1829" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#06695f" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">W = W₀ + s BA • G = ∂L / ∂W</tspan></text><text data-limit="1087" x="94" y="1865" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">W₀ stays fixed. The low-rank matrices A and B are trainable. Let s be the fixed LoRA scale. G comes from</text>
+<text data-limit="1087" x="94" y="1890.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">backpropagating the token loss through the model.</text>
+<rect x="73" y="1915" width="1134" height="114" rx="10" fill="#edf4f7" stroke="none"/>
+<text data-limit="217" x="93" y="1952" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">ADAPTER GRADIENTS</text>
+<path d="M322 1929v32" stroke="#aec8d5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="1953" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#275e7c" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">∂L / ∂A = s B</tspan><tspan dy="-11.61" font-size="19.169999999999998">T</tspan><tspan dy="11.61" font-size="27"> G • ∂L / ∂B = s G A</tspan><tspan dy="-11.61" font-size="19.169999999999998">T</tspan></text><text data-limit="1087" x="94" y="1989" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">A scalar illustration with s = 1, A = 2, B = 0 and G = −0.75 gives gradients 0 and −1.50. The two factors can move</text>
+<text data-limit="1087" x="94" y="2014.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">by different amounts.</text>
+<rect x="73" y="2039" width="1134" height="114" rx="10" fill="#eaf5f0" stroke="none"/>
+<text data-limit="217" x="93" y="2076" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">EXAMPLE SGD STEP</text>
+<path d="M322 2053v32" stroke="#98caba" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="2077" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#06695f" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">A′ = A − η ∂L / ∂A • B′ = B − η ∂L / ∂B</tspan></text><text data-limit="1087" x="94" y="2113" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">With η = 0.1 the new values are A′ = 2 and B′ = 0.15. At evaluation, Vitis results change the candidate code. No</text>
+<text data-limit="1087" x="94" y="2138.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">training occurs in the repair loop.</text>
+<g transform="translate(0 717)"><rect x="44" y="1483" width="1192" height="318" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">05</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Evaluation metric  ·  weights stay fixed</text>
+<rect x="73" y="1563" width="1134" height="64" rx="11" fill="#e2f2ee" stroke="none"/>
+<text data-limit="1095" x="640" y="1604" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#06695f" text-anchor="middle">Joint pass = testbench passes AND synthesis succeeds</text>
+<path d="M640 1649v127" stroke="#d3ded8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="75" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WORKED CALCULATION</text>
+<text data-limit="1190" x="669" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">HOW TO READ THE SCORE</text>
+<text data-limit="538" x="75" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">If the first kernel returns only 8 and the second returns</text>
+<text data-limit="538" x="75" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">23, only the second qualifies. Its 10 cycles can now be</text>
+<text data-limit="538" x="75" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">compared against a valid reference.</text>
+<text data-limit="533" x="669" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">MementoHLS runs inference on an A100 80 GB with</text>
+<text data-limit="533" x="669" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">up to five repair rounds. Vitis HLS 2024.2 checks the</text>
+<text data-limit="533" x="669" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">output. The authors do not specify the adapter-training</text>
+<text data-limit="533" x="669" y="1775.86" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">device.</text>
+<rect x="44" y="1821" width="1192" height="310" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1843" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1873" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">06</text>
+<text data-limit="1056" x="139" y="1875" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">MementoHLS · Qwen2.5-Coder-7B on Bench4HLS</text>
+<rect x="73" y="1903" width="362" height="114" rx="12" fill="#e5f3ed" stroke="none"/>
+<text data-limit="334" x="254" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#06695f" text-anchor="middle">26.4%</text>
+<text data-limit="340" x="254" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Base model</text>
+<rect x="95" y="2001" width="318" height="6" rx="3" fill="#d1dfdd" stroke="none"/>
+<rect x="95" y="2001" width="83.95199999999998" height="6" rx="3" fill="#06695f" stroke="none"/>
+<rect x="459" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="640" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">42.3%</text>
+<text data-limit="340" x="640" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Repair alone</text>
+<rect x="481" y="2001" width="318" height="6" rx="3" fill="#d1dfdd" stroke="none"/>
+<rect x="481" y="2001" width="134.514" height="6" rx="3" fill="#275e7c" stroke="none"/>
+<rect x="845" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="1026" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">44.1%</text>
+<text data-limit="340" x="1026" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">LoRA and repair</text>
+<rect x="867" y="2001" width="318" height="6" rx="3" fill="#d1dfdd" stroke="none"/>
+<rect x="867" y="2001" width="140.238" height="6" rx="3" fill="#275e7c" stroke="none"/>
+<text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">LoRA alone scored 31.4%. Adding LoRA to repair gained 1.8 percentage points. The 170-design evaluation is</text>
+<text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">separate from HLS-Eval’s 94 tasks.</text>
+<text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
+<a href="https://github.com/zfsadik/Bench4HLS" target="_blank" rel="noopener noreferrer"><title>https://github.com/zfsadik/Bench4HLS</title><rect x="147" y="2150" width="238" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">GitHub · Bench4HLS ↗</text>
+</a><a href="https://arxiv.org/abs/2611.07324" target="_blank" rel="noopener noreferrer"><title>https://arxiv.org/abs/2611.07324</title><rect x="398" y="2150" width="204" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="414" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">arXiv 2611.07324 ↗</text>
+</a><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer"><title>https://arxiv.org/abs/2106.09685</title><rect x="615" y="2150" width="205" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="631" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">arXiv 2106.09685 ↗</text>
+</a></g></svg>

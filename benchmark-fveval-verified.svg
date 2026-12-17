@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2927" viewBox="0 0 1280 2927" role="img" aria-labelledby="title desc"><title id="title">FVEval-Verified — Checking assertions against revised references</title><desc id="desc">356 records 73 human and 283 machine records counted in the two release files A verified language requirement and the signal definitions for that instance. An SVA property that matches the corrected reference semantics. The second input is a counterexample to equivalence. A shared passing example does not establish that the formulas agree. QiMeng-CodeV-SVA training before formal testing Reported training   The authors use Qwen3 at 8B and 14B. The 105K round-trip pairs yield 83K final training instances. The held-out FVEval-Verified tasks do not update the model. SFT loss · §3.4 L_{SFT} = −∑_{examples} ∑_{t} ln p_{θ}(y_{t} ∣ RTL, rule, y_{&lt;t}) The target includes the reasoning trace followed by the verified assertion. Both parts contribute to the published summed negative log-likelihood. Logit gradient ∂L / ∂z_{t,j} = p_{t,j} − 1[ j = y_{t} ] For an illustrative XOR target with p(XOR) = 0.30 and p(OR) = 0.60, the two gradients are −0.70 and +0.60. All other logits also receive gradients. Weight gradient g = ∇_{θ} L = ∑_{t} (J_{t})^{T} (p_{t} − y_{t}) Sum over all supervised positions. J maps small parameter changes to logits. Here y is the one-hot target. Formal checks filter pairs before training. Weight update θ′ = θ − η g   (SGD illustration) The paper specifies 2 epochs, batch size 128, rate 2 × 10⁻⁵ and 8 H800 GPUs. The simple step illustrates the gradient direction, independent of optimizer choice. Formal equivalence passes only when no input makes the two verdicts differ The associated 8B results were 32.3% to 72.0% on human tasks and 46.1% to 83.5% on machine tasks. Keep these updated tests separate from original FVEval.</desc>
+<rect x="0" y="0" width="1280" height="2927" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2927" rx="0" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="46" y="41" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">DATASET INDEX   /   FVEVAL-VERIFIED</text>
+<text data-limit="1190" x="1235" y="41" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#446168" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text data-limit="1190" x="43" y="106" font-family="Georgia, serif" font-weight="700" font-size="51" fill="#173b40" text-anchor="start">FVEval-Verified</text>
+<text data-limit="1190" x="46" y="154" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#06695f" text-anchor="start">Checking assertions against revised references</text>
+<rect x="44" y="179" width="1192" height="114" rx="16" fill="#173b40" stroke="none"/>
+<text data-limit="407" x="73" y="247" font-family="Georgia, serif" font-weight="700" font-size="36" fill="white" text-anchor="start">356 records</text>
+<path d="M503 201v69" stroke="#618185" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="670" x="533" y="225" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">73 human and 283 machine records counted in the two release</text>
+<text data-limit="670" x="533" y="253.75" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">files</text>
+<rect x="44" y="313" width="1192" height="306" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="335" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="365" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">01</text>
+<text data-limit="1056" x="139" y="367" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Input and expected output</text>
+<rect x="73" y="395" width="530" height="201" rx="13" fill="#edf2f5" stroke="none"/>
+<path d="M97 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#275e7c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="137" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">INPUT TEMPLATE</text>
+<text data-limit="486" x="95" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">A verified language requirement and the signal</text>
+<text data-limit="486" x="95" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">definitions for that instance.</text>
+<rect x="88" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="338" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#275e7c" text-anchor="middle">Reference · exactly one of a and b</text>
+<rect x="677" y="395" width="530" height="201" rx="13" fill="#e3f4ed" stroke="none"/>
+<path d="M701 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="741" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">OUTPUT TEMPLATE</text>
+<text data-limit="486" x="699" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">An SVA property that matches the corrected</text>
+<text data-limit="486" x="699" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">reference semantics.</text>
+<rect x="692" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="942" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#06695f" text-anchor="middle">Target a ^ b   ·   draft a | b</text>
+<path d="M625 497h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="639" width="1192" height="287" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="661" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="691" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">02</text>
+<text data-limit="1056" x="139" y="693" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">How the procedure works</text>
+<rect x="73" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="88" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="104" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">A</text>
+<text data-limit="285" x="130" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Pick the release</text>
+<text data-limit="323" x="90" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Use the corrected human or</text>
+<text data-limit="323" x="90" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">machine split. Keep the verified</text>
+<text data-limit="323" x="90" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">property hidden during</text>
+<text data-limit="323" x="90" y="876.86" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">generation.</text>
+<path d="M434 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="477" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="493" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">B</text>
+<text data-limit="285" x="519" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Check both directions</text>
+<text data-limit="323" x="479" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Check whether either implication</text>
+<text data-limit="323" x="479" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">between the reference and</text>
+<text data-limit="323" x="479" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">candidate can fail.</text>
+<path d="M823 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="851" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="866" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="882" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">C</text>
+<text data-limit="285" x="908" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Find a disagreement</text>
+<text data-limit="323" x="868" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Reject the candidate if a</text>
+<text data-limit="323" x="868" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">counterexample makes one</text>
+<text data-limit="323" x="868" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">property true and the other false.</text>
+<rect x="44" y="946" width="1192" height="517" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="968" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="998" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">03</text>
+<text data-limit="1056" x="139" y="1000" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Is “at least one” the same as “exactly one”?</text>
+<text data-limit="1190" x="75" y="1037" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#446168" text-anchor="start">ILLUSTRATIVE CHECK</text>
+<rect x="74" y="1050" width="346" height="105" rx="12" fill="#ebf2f6" stroke="none"/>
+<text data-limit="1190" x="247" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="middle">START</text>
+<text data-limit="322" x="247" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">Input 11</text>
+<path d="M428 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="467" y="1050" width="346" height="105" rx="12" fill="#f6f1e6" stroke="none"/>
+<text data-limit="1190" x="640" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="middle">CHECK</text>
+<text data-limit="322" x="640" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">OR = 1   ·   XOR = 0</text>
+<path d="M821 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="860" y="1050" width="346" height="105" rx="12" fill="#e5f2ec" stroke="none"/>
+<text data-limit="1190" x="1033" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="middle">OUTCOME</text>
+<text data-limit="322" x="1033" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">Counterexample</text>
+<rect x="73" y="1192" width="1134" height="45" rx="7" fill="#173b40" stroke="none"/>
+<rect x="73" y="1237" width="1134" height="55" rx="0" fill="#f1f4f6" stroke="none"/>
+<rect x="73" y="1292" width="1134" height="55" rx="0" fill="#f8f9f6" stroke="none"/>
+<path d="M451 1238v109M829 1238v109" stroke="#c7d8d3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="340" x="92" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Inputs a, b</text>
+<text data-limit="340" x="470" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">At least one</text>
+<text data-limit="340" x="848" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Exactly one</text>
+<text data-limit="340" x="92" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">1, 0</text>
+<text data-limit="340" x="470" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">True</text>
+<text data-limit="340" x="848" y="1272" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">True</text>
+<text data-limit="340" x="92" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">1, 1</text>
+<text data-limit="340" x="470" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">True</text>
+<text data-limit="340" x="848" y="1327" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">False</text>
+<text data-limit="1126" x="74" y="1387" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">The second input is a counterexample to equivalence. A shared passing example does not establish that</text>
+<text data-limit="1126" x="74" y="1416.44" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">the formulas agree.</text>
+<rect x="44" y="1483" width="1192" height="697" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">04</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">QiMeng-CodeV-SVA training before formal testing</text>
+<text data-limit="1190" x="76" y="1579" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">TRAINING OBJECTIVE    /    SEPARATE FROM BENCHMARK SCORING</text>
+<text data-limit="1124" x="76" y="1613" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">The authors use Qwen3 at 8B and 14B. The 105K round-trip pairs yield 83K final training instances. The</text>
+<text data-limit="1124" x="76" y="1641.16" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">held-out FVEval-Verified tasks do not update the model.</text>
+<rect x="73" y="1667" width="1134" height="114" rx="10" fill="#edf4f7" stroke="none"/>
+<text data-limit="217" x="93" y="1704" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">SFT LOSS · §3.4</text>
+<path d="M322 1681v32" stroke="#aec8d5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="1705" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#275e7c" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">L</tspan><tspan dy="6.75" font-size="19.169999999999998">SFT</tspan><tspan dy="-6.75" font-size="27"> = −∑</tspan><tspan dy="6.75" font-size="19.169999999999998">examples</tspan><tspan dy="-6.75" font-size="27"> ∑</tspan><tspan dy="6.75" font-size="19.169999999999998">t</tspan><tspan dy="-6.75" font-size="27"> ln p</tspan><tspan dy="6.75" font-size="19.169999999999998">θ</tspan><tspan dy="-6.75" font-size="27">(y</tspan><tspan dy="6.75" font-size="19.169999999999998">t</tspan><tspan dy="-6.75" font-size="27"> ∣ RTL, rule, y</tspan><tspan dy="6.75" font-size="19.169999999999998">&lt;t</tspan><tspan dy="-6.75" font-size="27">)</tspan></text><text data-limit="1087" x="94" y="1741" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">The target includes the reasoning trace followed by the verified assertion. Both parts contribute to the published</text>
+<text data-limit="1087" x="94" y="1766.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">summed negative log-likelihood.</text>
+<rect x="73" y="1791" width="1134" height="114" rx="10" fill="#eaf5f0" stroke="none"/>
+<text data-limit="217" x="93" y="1828" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">LOGIT GRADIENT</text>
+<path d="M322 1805v32" stroke="#98caba" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="1829" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#06695f" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">∂L / ∂z</tspan><tspan dy="6.75" font-size="19.169999999999998">t,j</tspan><tspan dy="-6.75" font-size="27"> = p</tspan><tspan dy="6.75" font-size="19.169999999999998">t,j</tspan><tspan dy="-6.75" font-size="27"> − 1[ j = y</tspan><tspan dy="6.75" font-size="19.169999999999998">t</tspan><tspan dy="-6.75" font-size="27"> ]</tspan></text><text data-limit="1087" x="94" y="1865" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">For an illustrative XOR target with p(XOR) = 0.30 and p(OR) = 0.60, the two gradients are −0.70 and +0.60. All</text>
+<text data-limit="1087" x="94" y="1890.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">other logits also receive gradients.</text>
+<rect x="73" y="1915" width="1134" height="114" rx="10" fill="#edf4f7" stroke="none"/>
+<text data-limit="217" x="93" y="1952" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">WEIGHT GRADIENT</text>
+<path d="M322 1929v32" stroke="#aec8d5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="1953" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#275e7c" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">g = ∇</tspan><tspan dy="6.75" font-size="19.169999999999998">θ</tspan><tspan dy="-6.75" font-size="27"> L = ∑</tspan><tspan dy="6.75" font-size="19.169999999999998">t</tspan><tspan dy="-6.75" font-size="27"> (J</tspan><tspan dy="6.75" font-size="19.169999999999998">t</tspan><tspan dy="-6.75" font-size="27">)</tspan><tspan dy="-11.61" font-size="19.169999999999998">T</tspan><tspan dy="11.61" font-size="27"> (p</tspan><tspan dy="6.75" font-size="19.169999999999998">t</tspan><tspan dy="-6.75" font-size="27"> − y</tspan><tspan dy="6.75" font-size="19.169999999999998">t</tspan><tspan dy="-6.75" font-size="27">)</tspan></text><text data-limit="1087" x="94" y="1989" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">Sum over all supervised positions. J maps small parameter changes to logits. Here y is the one-hot target. Formal</text>
+<text data-limit="1087" x="94" y="2014.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">checks filter pairs before training.</text>
+<rect x="73" y="2039" width="1134" height="114" rx="10" fill="#eaf5f0" stroke="none"/>
+<text data-limit="217" x="93" y="2076" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">WEIGHT UPDATE</text>
+<path d="M322 2053v32" stroke="#98caba" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="836" x="753" y="2077" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="600" fill="#06695f" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="27">θ′ = θ − η g (SGD illustration)</tspan></text><text data-limit="1087" x="94" y="2113" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">The paper specifies 2 epochs, batch size 128, rate 2 × 10⁻⁵ and 8 H800 GPUs. The simple step illustrates the</text>
+<text data-limit="1087" x="94" y="2138.625" font-family="Arial, sans-serif" font-weight="400" font-size="20.5" fill="#173b40" text-anchor="start">gradient direction, independent of optimizer choice.</text>
+<g transform="translate(0 717)"><rect x="44" y="1483" width="1192" height="318" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">05</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Evaluation metric  ·  weights stay fixed</text>
+<rect x="73" y="1563" width="1134" height="64" rx="11" fill="#e2f2ee" stroke="none"/>
+<text data-limit="1095" x="640" y="1604" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#06695f" text-anchor="middle">Formal equivalence passes only when no input makes the two verdicts differ</text>
+<path d="M640 1649v127" stroke="#d3ded8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="75" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WORKED CALCULATION</text>
+<text data-limit="1190" x="669" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">HOW TO READ THE SCORE</text>
+<text data-limit="538" x="75" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">Of inputs 00, 01, 10, 11, three agree. At 11 the OR is</text>
+<text data-limit="538" x="75" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">true and the XOR is false. The exact equivalence</text>
+<text data-limit="538" x="75" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">verdict is therefore 0 despite 75% input agreement.</text>
+<text data-limit="533" x="669" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">Human reviewers corrected or removed problematic</text>
+<text data-limit="533" x="669" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">tests. The verified release has 73 and 283 entries</text>
+<text data-limit="533" x="669" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">versus 79 and 300 in the original language tracks.</text>
+<rect x="44" y="1821" width="1192" height="310" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1843" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1873" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">06</text>
+<text data-limit="1056" x="139" y="1875" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">QiMeng-CodeV-SVA · 14B base to tuned</text>
+<rect x="73" y="1903" width="362" height="114" rx="12" fill="#e5f3ed" stroke="none"/>
+<text data-limit="334" x="254" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#06695f" text-anchor="middle">61.6 → 75.8%</text>
+<text data-limit="340" x="254" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Human split</text>
+<rect x="459" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="640" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">75.3 → 84.0%</text>
+<text data-limit="340" x="640" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Machine split</text>
+<rect x="845" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="1026" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">+14.2 pp</text>
+<text data-limit="340" x="1026" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Human improvement</text>
+<text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">The associated 8B results were 32.3% to 72.0% on human tasks and 46.1% to 83.5% on machine tasks. Keep</text>
+<text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">these updated tests separate from original FVEval.</text>
+<text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
+<a href="https://huggingface.co/datasets/wyt2000/FVEval-Verified" target="_blank" rel="noopener noreferrer"><title>https://huggingface.co/datasets/wyt2000/FVEval-Verified</title><rect x="147" y="2150" width="180" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">Hugging Face ↗</text>
+</a><a href="https://arxiv.org/abs/2603.14239" target="_blank" rel="noopener noreferrer"><title>https://arxiv.org/abs/2603.14239</title><rect x="340" y="2150" width="205" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="356" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">arXiv 2603.14239 ↗</text>
+</a></g></svg>

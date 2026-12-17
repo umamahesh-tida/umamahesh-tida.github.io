@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2549" viewBox="0 0 1280 2549" role="img" aria-labelledby="title desc"><title id="title">Does LLM Co-Evolution Pay Off? — Comparing verification strategies under a budget</title><desc id="desc">43 mutants 10 RTLLM designs × 3 seeds × 5 strategies = 150 runs. Each strategy faces 129 mutant–seed cases. A faulty design variant, an initial verification strategy and a fixed budget. Evidence that a test or formal check exposes the fault, plus the cost incurred. The iterative loop detects one more mutant in this example. It consumes more than twice the cost units. Efficiency rankings depend on the price assigned to tokens. No training during evaluation Search and constraints Resource efficiency · reported comparison Cell efficiency = detected mutants / (tool seconds + token charges) The loop allocates verification effort and revises test artifacts. The comparison measures the number of detected mutants per cost unit. It does not train a policy. Mean efficiency = sum of per-cell efficiencies / number of included cells At $3 per 1,000 tokens the allocator averaged 0.583 kills per cost unit versus 0.102 for the loop. At ≤ $0.30 the full-grid comparison was inconclusive.</desc>
+<rect x="0" y="0" width="1280" height="2549" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2549" rx="0" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="46" y="41" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">LITERATURE REVIEW   /   DOES LLM CO-EVOLUTION PAY OFF?</text>
+<text data-limit="1190" x="1235" y="41" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#446168" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text data-limit="1190" x="43" y="106" font-family="Georgia, serif" font-weight="700" font-size="51" fill="#173b40" text-anchor="start">Does LLM Co-Evolution Pay Off?</text>
+<text data-limit="1190" x="46" y="154" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#06695f" text-anchor="start">Comparing verification strategies under a budget</text>
+<rect x="44" y="179" width="1192" height="114" rx="16" fill="#173b40" stroke="none"/>
+<text data-limit="407" x="73" y="247" font-family="Georgia, serif" font-weight="700" font-size="36" fill="white" text-anchor="start">43 mutants</text>
+<path d="M503 201v69" stroke="#618185" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="670" x="533" y="225" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">10 RTLLM designs × 3 seeds × 5 strategies = 150 runs. Each</text>
+<text data-limit="670" x="533" y="253.75" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">strategy faces 129 mutant–seed cases.</text>
+<rect x="44" y="313" width="1192" height="306" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="335" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="365" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">01</text>
+<text data-limit="1056" x="139" y="367" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Input and expected output</text>
+<rect x="73" y="395" width="530" height="201" rx="13" fill="#edf2f5" stroke="none"/>
+<path d="M97 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#275e7c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="137" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">INPUT TEMPLATE</text>
+<text data-limit="486" x="95" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">A faulty design variant, an initial verification</text>
+<text data-limit="486" x="95" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">strategy and a fixed budget.</text>
+<rect x="88" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="338" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#275e7c" text-anchor="middle">43 mutants × 3 seeds = 129 cases</text>
+<rect x="677" y="395" width="530" height="201" rx="13" fill="#e3f4ed" stroke="none"/>
+<path d="M701 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="741" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">OUTPUT TEMPLATE</text>
+<text data-limit="486" x="699" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Evidence that a test or formal check exposes</text>
+<text data-limit="486" x="699" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">the fault, plus the cost incurred.</text>
+<rect x="692" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="942" y="567" font-family="Menlo, monospace" font-weight="700" font-size="18.5" fill="#06695f" text-anchor="middle">One detection at most per mutant and seed</text>
+<path d="M625 497h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="639" width="1192" height="287" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="661" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="691" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">02</text>
+<text data-limit="1056" x="139" y="693" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">How the procedure works</text>
+<rect x="73" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="88" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="104" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">A</text>
+<text data-limit="285" x="130" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Repeat by seed</text>
+<text data-limit="323" x="90" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Run five systems over ten</text>
+<text data-limit="323" x="90" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">RTLLM designs and three seeds.</text>
+<text data-limit="323" x="90" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Each system has 30</text>
+<text data-limit="323" x="90" y="876.86" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">design–seed cells.</text>
+<path d="M434 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="477" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="493" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">B</text>
+<text data-limit="285" x="519" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Record detections</text>
+<text data-limit="323" x="479" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Count a detected fault only when</text>
+<text data-limit="323" x="479" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">a usable check exposes the</text>
+<text data-limit="323" x="479" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">mutant. Record time and tokens</text>
+<text data-limit="323" x="479" y="876.86" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">separately.</text>
+<path d="M823 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="851" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="866" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="882" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">C</text>
+<text data-limit="285" x="908" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Normalize by cost</text>
+<text data-limit="323" x="868" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">For each cell, divide detections</text>
+<text data-limit="323" x="868" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">by the combined cost. Then</text>
+<text data-limit="323" x="868" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">average the cell ratios.</text>
+<rect x="44" y="946" width="1192" height="517" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="968" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="998" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">03</text>
+<text data-limit="1056" x="139" y="1000" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Why can fewer detections earn a better score?</text>
+<text data-limit="1190" x="75" y="1037" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#446168" text-anchor="start">ILLUSTRATIVE CHECK</text>
+<rect x="74" y="1050" width="346" height="105" rx="12" fill="#ebf2f6" stroke="none"/>
+<text data-limit="1190" x="247" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="middle">START</text>
+<text data-limit="322" x="247" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">2 s of tool time</text>
+<path d="M428 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="467" y="1050" width="346" height="105" rx="12" fill="#f6f1e6" stroke="none"/>
+<text data-limit="1190" x="640" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="middle">CHECK</text>
+<text data-limit="322" x="640" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">1,000 tokens at $3</text>
+<path d="M821 1102h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="860" y="1050" width="346" height="105" rx="12" fill="#e5f2ec" stroke="none"/>
+<text data-limit="1190" x="1033" y="1083" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="middle">OUTCOME</text>
+<text data-limit="322" x="1033" y="1126" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#173b40" text-anchor="middle">5 cost units</text>
+<rect x="73" y="1192" width="1134" height="45" rx="7" fill="#173b40" stroke="none"/>
+<rect x="73" y="1237" width="1134" height="55" rx="0" fill="#f1f4f6" stroke="none"/>
+<rect x="73" y="1292" width="1134" height="55" rx="0" fill="#f8f9f6" stroke="none"/>
+<path d="M451 1238v109M829 1238v109" stroke="#c7d8d3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="340" x="92" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Example strategy</text>
+<text data-limit="340" x="470" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Kills / cost units</text>
+<text data-limit="340" x="848" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Kills per unit</text>
+<text data-limit="340" x="92" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Fixed allocation</text>
+<text data-limit="340" x="470" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">4 / 4</text>
+<text data-limit="340" x="848" y="1272" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">1.00</text>
+<text data-limit="340" x="92" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Iterative feedback</text>
+<text data-limit="340" x="470" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">5 / 10</text>
+<text data-limit="340" x="848" y="1327" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">0.50</text>
+<text data-limit="1126" x="74" y="1387" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">The iterative loop detects one more mutant in this example. It consumes more than twice the cost units.</text>
+<text data-limit="1126" x="74" y="1416.44" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">Efficiency rankings depend on the price assigned to tokens.</text>
+<rect x="44" y="1483" width="1192" height="319" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">04</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">No training during evaluation</text>
+<rect x="73" y="1564" width="1134" height="56" rx="10" fill="#f0f3f5" stroke="none"/>
+<text data-limit="1190" x="95" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">TRAINING LOSS</text>
+<text data-limit="1190" x="257" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<path d="M370 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="401" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">GRADIENT</text>
+<text data-limit="1190" x="511" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Not computed</text>
+<path d="M713 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="739" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WEIGHT UPDATE</text>
+<text data-limit="1190" x="890" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<text data-limit="1190" x="76" y="1654" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="start">RESOURCE EFFICIENCY · REPORTED COMPARISON</text>
+<text data-limit="1100" x="640" y="1698" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="600" fill="#173b40" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="26">Cell efficiency = detected mutants / (tool seconds + token charges)</tspan></text><text data-limit="1122" x="75" y="1740" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">The loop allocates verification effort and revises test artifacts. The comparison measures the number of</text>
+<text data-limit="1122" x="75" y="1767.5" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">detected mutants per cost unit. It does not train a policy.</text>
+<g transform="translate(0 339)"><rect x="44" y="1483" width="1192" height="318" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">05</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Evaluation metric  ·  weights stay fixed</text>
+<rect x="73" y="1563" width="1134" height="64" rx="11" fill="#e2f2ee" stroke="none"/>
+<text data-limit="1095" x="640" y="1604" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#06695f" text-anchor="middle">Mean efficiency = sum of per-cell efficiencies / number of included cells</text>
+<path d="M640 1649v127" stroke="#d3ded8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="75" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WORKED CALCULATION</text>
+<text data-limit="1190" x="669" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">HOW TO READ THE SCORE</text>
+<text data-limit="538" x="75" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">Tool time 2 s plus 1,000 tokens at $3 per thousand</text>
+<text data-limit="538" x="75" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">gives 5 units. Two detections yield 0.40 per unit. With</text>
+<text data-limit="538" x="75" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">another cell at 0.50, their mean is 0.45.</text>
+<text data-limit="533" x="669" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">One second and one dollar each contribute one unit by</text>
+<text data-limit="533" x="669" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">convention. Tool time includes simulation and SMT</text>
+<text data-limit="533" x="669" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">solving. Model latency is excluded.</text>
+<rect x="44" y="1821" width="1192" height="310" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1843" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1873" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">06</text>
+<text data-limit="1056" x="139" y="1875" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Co-evolution study · Table 2 · kills out of 129</text>
+<rect x="73" y="1903" width="362" height="114" rx="12" fill="#e5f3ed" stroke="none"/>
+<text data-limit="334" x="254" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#06695f" text-anchor="middle">60</text>
+<text data-limit="340" x="254" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Co-evolving loop</text>
+<rect x="459" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="640" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">57</text>
+<text data-limit="340" x="640" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Deterministic allocator</text>
+<rect x="845" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="1026" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">36</text>
+<text data-limit="340" x="1026" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Bounded formal only</text>
+<text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">At $3 per 1,000 tokens the allocator averaged 0.583 kills per cost unit versus 0.102 for the loop. At ≤ $0.30 the</text>
+<text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">full-grid comparison was inconclusive.</text>
+<text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
+<a href="https://openreview.net/pdf?id=6yBmdYjDpl#page=3" target="_blank" rel="noopener noreferrer"><title>https://openreview.net/pdf?id=6yBmdYjDpl#page=3</title><rect x="147" y="2150" width="234" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">OpenReview · paper ↗</text>
+</a></g></svg>

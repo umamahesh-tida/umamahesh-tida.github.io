@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2549" viewBox="0 0 1280 2549" role="img" aria-labelledby="title desc"><title id="title">DVBench — Generating a complete UVM testbench</title><desc id="desc">95 tasks Nine hardware domains and five difficulty levels Interface and specification for a device that must reject writes when full. A UVM verification environment with drivers, monitors and a scoreboard. A driver must actually attempt the extra write. The scoreboard must then notice if the count changes. No training during evaluation Search and constraints Repair loop Success requires the golden run, the model checks, coverage and all mutant checks The agent edits the UVM files and reruns the tools. Compiler messages and simulation results guide changes to the verification environment. Success rate = successful verification tasks / all tasks Codex with GPT-6.1 Sol solved 44 tasks. Claude Code with GPT-6 Astra solved 43. Only 48 of the 95 compiling testbenches in the leading setup met every requirement.</desc>
+<rect x="0" y="0" width="1280" height="2549" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="10" height="2549" rx="0" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="46" y="41" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">PART II   /   DVBENCH</text>
+<text data-limit="1190" x="1235" y="41" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#446168" text-anchor="end">BENCHMARKS AND DATASETS</text>
+<text data-limit="1190" x="43" y="106" font-family="Georgia, serif" font-weight="700" font-size="51" fill="#173b40" text-anchor="start">DVBench</text>
+<text data-limit="1190" x="46" y="154" font-family="Georgia, serif" font-weight="400" font-size="34" fill="#06695f" text-anchor="start">Generating a complete UVM testbench</text>
+<rect x="44" y="179" width="1192" height="114" rx="16" fill="#173b40" stroke="none"/>
+<text data-limit="407" x="73" y="247" font-family="Georgia, serif" font-weight="700" font-size="36" fill="white" text-anchor="start">95 tasks</text>
+<path d="M503 201v69" stroke="#618185" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="670" x="533" y="225" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f2f9f7" text-anchor="start">Nine hardware domains and five difficulty levels</text>
+<rect x="44" y="313" width="1192" height="306" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="335" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="365" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">01</text>
+<text data-limit="1056" x="139" y="367" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Input and expected output</text>
+<rect x="73" y="395" width="530" height="201" rx="13" fill="#edf2f5" stroke="none"/>
+<path d="M97 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#275e7c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="137" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="start">INPUT TEMPLATE</text>
+<text data-limit="486" x="95" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Interface and specification for a device that</text>
+<text data-limit="486" x="95" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">must reject writes when full.</text>
+<rect x="88" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="338" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#275e7c" text-anchor="middle">full=1, wr_en=1, count=16</text>
+<rect x="677" y="395" width="530" height="201" rx="13" fill="#e3f4ed" stroke="none"/>
+<path d="M701 412h18l8 8v18h-26z m18 0v9h8 m-20 6h13m-13 5h9" stroke="#06695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="741" y="432" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="start">OUTPUT TEMPLATE</text>
+<text data-limit="486" x="699" y="466" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">A UVM verification environment with drivers,</text>
+<text data-limit="486" x="699" y="493.28" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">monitors and a scoreboard.</text>
+<rect x="692" y="539" width="500" height="43" rx="7" fill="#ffffff" stroke="none"/>
+<text data-limit="475" x="942" y="567" font-family="Menlo, monospace" font-weight="700" font-size="20" fill="#06695f" text-anchor="middle">scoreboard expects count == 16</text>
+<path d="M625 497h29m-10 -10l10 10 -10 10" stroke="#06695f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="639" width="1192" height="287" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="661" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="691" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">02</text>
+<text data-limit="1056" x="139" y="693" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">How the procedure works</text>
+<rect x="73" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="88" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="104" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">A</text>
+<text data-limit="285" x="130" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Build the bench</text>
+<text data-limit="323" x="90" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Generate the UVM components</text>
+<text data-limit="323" x="90" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">and an independent model of</text>
+<text data-limit="323" x="90" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">expected behavior.</text>
+<path d="M434 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="477" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="493" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">B</text>
+<text data-limit="285" x="519" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Run the reference</text>
+<text data-limit="323" x="479" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Compile, run the golden RTL and</text>
+<text data-limit="323" x="479" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">compare independent predictions</text>
+<text data-limit="323" x="479" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">on supplied histories.</text>
+<path d="M823 811h21m-8 -8l8 8 -8 8" stroke="#06695f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="851" y="722" width="356" height="181" rx="13" fill="#f6f8f5" stroke="#d3ded8"/>
+<rect x="866" y="738" width="32" height="32" rx="16" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="882" y="761" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="white" text-anchor="middle">C</text>
+<text data-limit="285" x="908" y="761" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Challenge the bench</text>
+<text data-limit="323" x="868" y="800" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">Run ten mutants and check line,</text>
+<text data-limit="323" x="868" y="825.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">condition, branch and toggle</text>
+<text data-limit="323" x="868" y="851.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#446168" text-anchor="start">coverage targets.</text>
+<rect x="44" y="946" width="1192" height="517" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="968" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="998" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">03</text>
+<text data-limit="1056" x="139" y="1000" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Does the testbench distinguish both devices?</text>
+<text data-limit="1190" x="75" y="1037" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#446168" text-anchor="start">ILLUSTRATIVE TRACE   /   SAMPLED VALUES</text>
+<rect x="73" y="1050" width="1134" height="125" rx="10" fill="#f4f7f6" stroke="none"/>
+<text data-limit="463.5" x="468.75" y="1076" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="#446168" text-anchor="middle">input</text>
+<path d="M230 1064v98" stroke="#c2d6d0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="463.5" x="946.25" y="1076" font-family="Menlo, monospace" font-weight="700" font-size="18" fill="#446168" text-anchor="middle">after write</text>
+<path d="M707.5 1064v98" stroke="#c2d6d0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="96" y="1116" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="#275e7c" text-anchor="start">wr</text>
+<path d="M230 1121h477.5" stroke="#275e7c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="468.75" y="1112" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="middle">0</text>
+<path d="M707.5 1101h477.5" stroke="#275e7c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M707.5 1101v20" stroke="#275e7c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="946.25" y="1121" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#275e7c" text-anchor="middle">1</text>
+<text data-limit="1190" x="96" y="1155" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="#06695f" text-anchor="start">full</text>
+<path d="M230 1140h477.5" stroke="#06695f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="468.75" y="1160" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="middle">1</text>
+<path d="M707.5 1140h477.5" stroke="#06695f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="946.25" y="1160" font-family="Menlo, monospace" font-weight="700" font-size="17" fill="#06695f" text-anchor="middle">1</text>
+<rect x="73" y="1192" width="1134" height="45" rx="7" fill="#173b40" stroke="none"/>
+<rect x="73" y="1237" width="1134" height="55" rx="0" fill="#f1f4f6" stroke="none"/>
+<rect x="73" y="1292" width="1134" height="55" rx="0" fill="#f8f9f6" stroke="none"/>
+<path d="M451 1238v109M829 1238v109" stroke="#c7d8d3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="340" x="92" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">At full capacity</text>
+<text data-limit="340" x="470" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Expected count</text>
+<text data-limit="340" x="848" y="1221" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="white" text-anchor="start">Observed count</text>
+<text data-limit="340" x="92" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Correct queue</text>
+<text data-limit="340" x="470" y="1272" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">16</text>
+<text data-limit="340" x="848" y="1272" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">16  ·  accepted</text>
+<text data-limit="340" x="92" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">Faulty queue</text>
+<text data-limit="340" x="470" y="1327" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#173b40" text-anchor="start">16</text>
+<text data-limit="340" x="848" y="1327" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#06695f" text-anchor="start">17  ·  flagged</text>
+<text data-limit="1126" x="74" y="1387" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#446168" text-anchor="start">A driver must actually attempt the extra write. The scoreboard must then notice if the count changes.</text>
+<rect x="44" y="1483" width="1192" height="319" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">04</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">No training during evaluation</text>
+<rect x="73" y="1564" width="1134" height="56" rx="10" fill="#f0f3f5" stroke="none"/>
+<text data-limit="1190" x="95" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">TRAINING LOSS</text>
+<text data-limit="1190" x="257" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<path d="M370 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="401" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">GRADIENT</text>
+<text data-limit="1190" x="511" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">Not computed</text>
+<path d="M713 1577v30" stroke="#d3ded8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="739" y="1599" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WEIGHT UPDATE</text>
+<text data-limit="1190" x="890" y="1599" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#173b40" text-anchor="start">None</text>
+<text data-limit="1190" x="76" y="1654" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#965b17" text-anchor="start">REPAIR LOOP</text>
+<text data-limit="1100" x="640" y="1698" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#173b40" xml:space="preserve" style="white-space:pre"><tspan dy="0" font-size="24">Success requires the golden run, the model checks, coverage and all mutant checks</tspan></text><text data-limit="1122" x="75" y="1740" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">The agent edits the UVM files and reruns the tools. Compiler messages and simulation results guide changes</text>
+<text data-limit="1122" x="75" y="1767.5" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">to the verification environment.</text>
+<g transform="translate(0 339)"><rect x="44" y="1483" width="1192" height="318" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1505" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1535" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">05</text>
+<text data-limit="1056" x="139" y="1537" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Evaluation metric  ·  weights stay fixed</text>
+<rect x="73" y="1563" width="1134" height="64" rx="11" fill="#e2f2ee" stroke="none"/>
+<text data-limit="1095" x="640" y="1604" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#06695f" text-anchor="middle">Success rate = successful verification tasks / all tasks</text>
+<path d="M640 1649v127" stroke="#d3ded8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text data-limit="1190" x="75" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#275e7c" text-anchor="start">WORKED CALCULATION</text>
+<text data-limit="1190" x="669" y="1665" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">HOW TO READ THE SCORE</text>
+<text data-limit="538" x="75" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">Rejecting 9 of 10 mutants leaves a survivor and fails the</text>
+<text data-limit="538" x="75" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">full contract. The reference model and coverage targets</text>
+<text data-limit="538" x="75" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">must pass too.</text>
+<text data-limit="533" x="669" y="1699" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">The study builds UVM benches in Synopsys VCS. An</text>
+<text data-limit="533" x="669" y="1724.62" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">agent can revise its files with feedback. Each task</text>
+<text data-limit="533" x="669" y="1750.24" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#173b40" text-anchor="start">ultimately earns one pass or one failure.</text>
+<rect x="44" y="1821" width="1192" height="310" rx="19" fill="white" stroke="#d3ded8"/>
+<rect x="73" y="1843" width="49" height="44" rx="10" fill="#06695f" stroke="none"/>
+<text data-limit="1190" x="97" y="1873" font-family="Menlo, monospace" font-weight="700" font-size="21" fill="white" text-anchor="middle">06</text>
+<text data-limit="1056" x="139" y="1875" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#173b40" text-anchor="start">Codex with GPT-6 Astra · Table 1 · 95 tasks</text>
+<rect x="73" y="1903" width="362" height="114" rx="12" fill="#e5f3ed" stroke="none"/>
+<text data-limit="334" x="254" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#06695f" text-anchor="middle">95/95</text>
+<text data-limit="340" x="254" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Compiled</text>
+<rect x="459" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="640" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">92/95</text>
+<text data-limit="340" x="640" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">Accepted golden RTL</text>
+<rect x="845" y="1903" width="362" height="114" rx="12" fill="#edf3f5" stroke="none"/>
+<text data-limit="334" x="1026" y="1950" font-family="Georgia, serif" font-weight="700" font-size="35" fill="#275e7c" text-anchor="middle">48/95</text>
+<text data-limit="340" x="1026" y="1986" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#173b40" text-anchor="middle">All gates · 50.53%</text>
+<text data-limit="1133" x="74" y="2056" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">Codex with GPT-6.1 Sol solved 44 tasks. Claude Code with GPT-6 Astra solved 43. Only 48 of the 95 compiling</text>
+<text data-limit="1133" x="74" y="2082.84" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#446168" text-anchor="start">testbenches in the leading setup met every requirement.</text>
+<text data-limit="1190" x="49" y="2180" font-family="Menlo, monospace" font-weight="700" font-size="16" fill="#06695f" text-anchor="start">SOURCES</text>
+<a href="https://huggingface.co/datasets/qianjiaru/DVBench" target="_blank" rel="noopener noreferrer"><title>https://huggingface.co/datasets/qianjiaru/DVBench</title><rect x="147" y="2150" width="180" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="163" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">Hugging Face ↗</text>
+</a><a href="https://arxiv.org/abs/2611.25066" target="_blank" rel="noopener noreferrer"><title>https://arxiv.org/abs/2611.25066</title><rect x="340" y="2150" width="204" height="44" rx="9" fill="#fff" stroke="#d3ded8"/>
+<text data-limit="1190" x="356" y="2179" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#06695f" text-anchor="start">arXiv 2611.25066 ↗</text>
+</a></g></svg>
